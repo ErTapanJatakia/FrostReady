@@ -101,7 +101,7 @@ class MainActivity : android.app.Activity() {
         val density = resources.displayMetrics.density
         val availableWidthDp = (resources.configuration.screenWidthDp - 36).coerceAtLeast(280)
         val contentWidth = (minOf(availableWidthDp, 680) * density).toInt()
-        scroll.addView(content, ScrollView.LayoutParams(contentWidth, -2).apply { gravity = Gravity.TOP or Gravity.CENTER_HORIZONTAL })
+        scroll.addView(content, android.widget.FrameLayout.LayoutParams(contentWidth, -2, Gravity.TOP or Gravity.CENTER_HORIZONTAL))
         root.addView(scroll, LinearLayout.LayoutParams(-1, 0, 1f))
         setContentView(root)
 
