@@ -29,21 +29,22 @@ internal fun isValidIsoDate(value: String): Boolean = try {
     false
 }
 
-private class FrostDatabase(context: Context) : SQLiteOpenHelper(context, "frostready.db", null, 1) {
+private class FrostDatabase(context: Context) : SQLiteOpenHelper(context.applicationContext, "frostready.db", null, 1) {
+    private val appContext = context.applicationContext
     override fun onCreate(db: SQLiteDatabase) {
         db.execSQL("CREATE TABLE tasks(id INTEGER PRIMARY KEY AUTOINCREMENT, title TEXT NOT NULL, category TEXT NOT NULL, due TEXT, done INTEGER NOT NULL DEFAULT 0)")
         db.execSQL("CREATE TABLE supplies(id INTEGER PRIMARY KEY AUTOINCREMENT, title TEXT NOT NULL, quantity TEXT NOT NULL)")
         db.execSQL("CREATE TABLE maintenance(id INTEGER PRIMARY KEY AUTOINCREMENT, title TEXT NOT NULL, date TEXT, notes TEXT)")
         val defaults = listOf(
-            context.getString(R.string.default_task_1) to "Heating",
-            context.getString(R.string.default_task_2) to "Heating",
-            context.getString(R.string.default_task_3) to "Heating",
-            context.getString(R.string.default_task_4) to "Insulation",
-            context.getString(R.string.default_task_5) to "Insulation",
-            context.getString(R.string.default_task_6) to "Insulation",
-            context.getString(R.string.default_task_7) to "Safety",
-            context.getString(R.string.default_task_8) to "Safety",
-            context.getString(R.string.default_task_9) to "Supplies"
+            appContext.getString(R.string.default_task_1) to "Heating",
+            appContext.getString(R.string.default_task_2) to "Heating",
+            appContext.getString(R.string.default_task_3) to "Heating",
+            appContext.getString(R.string.default_task_4) to "Insulation",
+            appContext.getString(R.string.default_task_5) to "Insulation",
+            appContext.getString(R.string.default_task_6) to "Insulation",
+            appContext.getString(R.string.default_task_7) to "Safety",
+            appContext.getString(R.string.default_task_8) to "Safety",
+            appContext.getString(R.string.default_task_9) to "Supplies"
         )
         defaults.forEach { (title, category) ->
             val values = ContentValues().apply { put("title", title); put("category", category) }
