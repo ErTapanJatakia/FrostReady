@@ -107,7 +107,7 @@ class MainActivity : android.app.Activity() {
         progress.addView(text(getString(R.string.readiness), 20f, ink, true))
         progress.addView(text("$done / ${tasks.size} ${getString(R.string.completed)}", 17f, blue, true))
         val bar = android.widget.ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal).apply {
-            max = tasks.size.coerceAtLeast(1); progress = done
+            max = tasks.size.coerceAtLeast(1); this.progress = done
         }
         progress.addView(bar, LinearLayout.LayoutParams(-1, 12))
         content.addView(progress)
