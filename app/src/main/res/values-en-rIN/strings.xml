@@ -32,4 +32,5 @@
     <string name="ready">ready</string>
     <string name="items">items</string>
     <string name="record_hint">What was inspected or serviced?</string>
+    <string name="invalid_date">Enter a valid date in YYYY-MM-DD format.</string>
 </resources>
