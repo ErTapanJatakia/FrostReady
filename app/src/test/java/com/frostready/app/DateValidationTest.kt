@@ -1,11 +1,28 @@
 package com.frostready.app
 
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
-import java.time.LocalDate
 
 class DateValidationTest {
-    @Test fun isoDateCanBeParsed() {
-        assertTrue(LocalDate.parse("2026-12-09").year == 2026)
+    @Test fun acceptsValidIsoDate() {
+        assertTrue(isValidIsoDate("2026-12-09"))
+    }
+
+    @Test fun rejectsImpossibleCalendarDate() {
+        assertFalse(isValidIsoDate("2026-02-30"))
+    }
+
+    @Test fun acceptsLeapDayInLeapYear() {
+        assertTrue(isValidIsoDate("2024-02-29"))
+    }
+
+    @Test fun rejectsLeapDayOutsideLeapYear() {
+        assertFalse(isValidIsoDate("2025-02-29"))
+    }
+
+    @Test fun rejectsNonIsoAndEmptyValues() {
+        assertFalse(isValidIsoDate("09/12/2026"))
+        assertFalse(isValidIsoDate(""))
     }
 }
