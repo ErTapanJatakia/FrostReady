@@ -59,7 +59,7 @@ jobs:
         if: github.event_name != 'pull_request'
         run: |
           APK="app/build/outputs/apk/release/app-release.apk"
-          apksigner verify --verbose "$APK"
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose "$APK"
           ACTUAL="$(keytool -printcert -jarfile "$APK" | awk -F': ' '/SHA256:/{print $2; exit}' | tr -d ':')"
           EXPECTED="20D6108C9BA3CAB48A433DCD4B1C907BB25CD6885B6CAAE3CD2697EBAB163A3B"
           test "$ACTUAL" = "$EXPECTED"
