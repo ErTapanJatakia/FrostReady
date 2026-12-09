@@ -10,6 +10,7 @@
     <string name="add_supply">Добавить запас</string>
     <string name="add_record">Добавить запись</string>
     <string name="task_hint">Задача или обслуживание</string>
+    <string name="required_field">Заполните это поле.</string>
     <string name="supply_hint">Название запаса</string>
     <string name="quantity_hint">Количество / заметки</string>
     <string name="date_hint">Срок (ГГГГ-ММ-ДД, необязательно)</string>
