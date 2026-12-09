@@ -204,19 +204,34 @@ class MainActivity : android.app.Activity() {
         content.addView(row)
     }
 
-    private fun dialog(title: String, fields: List<Pair<String, Int>>, save: (List<String>) -> Unit) {
+    private fun dialog(
+        title: String,
+        fields: List<Pair<String, Int>>,
+        validate: (List<String>) -> Pair<Int, Int>?,
+        save: (List<String>) -> Unit
+    ) {
         val box = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(20, 8, 20, 0) }
         val inputs = fields.map { (hint, type) ->
             EditText(this).apply { this.hint = hint; inputType = type; setSingleLine(true); box.addView(this) }
         }
-        AlertDialog.Builder(this).setTitle(title).setView(box)
-            .setPositiveButton(getString(R.string.save)) { _, _ ->
+        val alert = AlertDialog.Builder(this).setTitle(title).setView(box)
+            .setPositiveButton(getString(R.string.save), null)
+            .setNegativeButton(getString(R.string.cancel), null)
+            .create()
+        alert.setOnShowListener {
+            alert.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
                 val values = inputs.map { it.text.toString().trim() }
-                if (values.firstOrNull().isNullOrBlank()) {
-                    AlertDialog.Builder(this).setMessage(getString(R.string.task_hint)).setPositiveButton("OK", null).show()
-                } else save(values)
+                val issue = validate(values)
+                if (issue != null) {
+                    inputs[issue.first].error = getString(issue.second)
+                    inputs[issue.first].requestFocus()
+                } else {
+                    alert.dismiss()
+                    save(values)
+                }
             }
-            .setNegativeButton(getString(R.string.cancel), null).show()
+        }
+        alert.show()
     }
 
     private fun addTask() {
@@ -232,35 +247,62 @@ class MainActivity : android.app.Activity() {
             override fun onItemSelected(parent: android.widget.AdapterView<*>?, view: View?, position: Int, id: Long) { selected = position }
         }
         box.addView(spinner)
-        AlertDialog.Builder(this).setTitle(getString(R.string.add_task)).setView(box)
-            .setPositiveButton(getString(R.string.save)) { _, _ ->
-                val title = name.text.toString().trim(); val due = date.text.toString().trim()
+        val alert = AlertDialog.Builder(this).setTitle(getString(R.string.add_task)).setView(box)
+            .setPositiveButton(getString(R.string.save), null)
+            .setNegativeButton(getString(R.string.cancel), null)
+            .create()
+        alert.setOnShowListener {
+            alert.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
+                val title = name.text.toString().trim()
+                val due = date.text.toString().trim()
                 when {
-                    title.isBlank() -> Toast.makeText(this, getString(R.string.task_hint), Toast.LENGTH_SHORT).show()
-                    due.isNotBlank() && !isValidIsoDate(due) -> Toast.makeText(this, getString(R.string.invalid_date), Toast.LENGTH_LONG).show()
+                    title.isBlank() -> {
+                        name.error = getString(R.string.required_field)
+                        name.requestFocus()
+                    }
+                    due.isNotBlank() && !isValidIsoDate(due) -> {
+                        date.error = getString(R.string.invalid_date)
+                        date.requestFocus()
+                    }
                     else -> {
+                        alert.dismiss()
                         db.add("tasks", ContentValues().apply { put("title", title); put("category", categories[selected]); put("due", due) })
                         render()
                     }
                 }
-            }.setNegativeButton(getString(R.string.cancel), null).show()
+            }
+        }
+        alert.show()
     }
 
-    private fun addSupply() = dialog(getString(R.string.add_supply), listOf(
-        getString(R.string.supply_hint) to InputType.TYPE_CLASS_TEXT,
-        getString(R.string.quantity_hint) to InputType.TYPE_CLASS_TEXT
-    )) { v -> db.add("supplies", ContentValues().apply { put("title", v[0]); put("quantity", v[1]) }); render() }
+    private fun addSupply() = dialog(
+        getString(R.string.add_supply),
+        listOf(
+            getString(R.string.supply_hint) to InputType.TYPE_CLASS_TEXT,
+            getString(R.string.quantity_hint) to InputType.TYPE_CLASS_TEXT
+        ),
+        validate = { values -> if (values[0].isBlank()) 0 to R.string.required_field else null }
+    ) { v ->
+        db.add("supplies", ContentValues().apply { put("title", v[0]); put("quantity", v[1]) })
+        render()
+    }
 
-    private fun addMaintenance() = dialog(getString(R.string.add_record), listOf(
-        getString(R.string.record_hint) to InputType.TYPE_CLASS_TEXT,
-        getString(R.string.date_hint) to InputType.TYPE_CLASS_TEXT,
-        getString(R.string.note_hint) to InputType.TYPE_CLASS_TEXT
-    )) { v ->
-        if (v[1].isBlank() || isValidIsoDate(v[1])) {
-            db.add("maintenance", ContentValues().apply { put("title", v[0]); put("date", v[1]); put("notes", v[2]) })
-            render()
-        } else {
-            Toast.makeText(this, getString(R.string.invalid_date), Toast.LENGTH_LONG).show()
+    private fun addMaintenance() = dialog(
+        getString(R.string.add_record),
+        listOf(
+            getString(R.string.record_hint) to InputType.TYPE_CLASS_TEXT,
+            getString(R.string.date_hint) to InputType.TYPE_CLASS_TEXT,
+            getString(R.string.note_hint) to InputType.TYPE_CLASS_TEXT
+        ),
+        validate = { values ->
+            when {
+                values[0].isBlank() -> 0 to R.string.required_field
+                values[1].isNotBlank() && !isValidIsoDate(values[1]) -> 1 to R.string.invalid_date
+                else -> null
+            }
         }
+    ) { v ->
+        db.add("maintenance", ContentValues().apply { put("title", v[0]); put("date", v[1]); put("notes", v[2]) })
+        render()
     }
 }
