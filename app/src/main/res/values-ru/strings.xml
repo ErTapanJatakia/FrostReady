@@ -1,0 +1,34 @@
+<resources>
+    <string name="app_name">FrostReady</string>
+    <string name="tagline">Подготовьте дом к зиме.</string>
+    <string name="readiness">Готовность к зиме</string>
+    <string name="checklist">Список подготовки</string>
+    <string name="maintenance">История обслуживания</string>
+    <string name="inventory">Зимние запасы</string>
+    <string name="add_task">Добавить задачу</string>
+    <string name="add_supply">Добавить запас</string>
+    <string name="add_record">Добавить запись</string>
+    <string name="task_hint">Задача или обслуживание</string>
+    <string name="supply_hint">Название запаса</string>
+    <string name="quantity_hint">Количество / заметки</string>
+    <string name="date_hint">Срок (ГГГГ-ММ-ДД, необязательно)</string>
+    <string name="note_hint">Заметки (необязательно)</string>
+    <string name="save">Сохранить</string>
+    <string name="cancel">Отмена</string>
+    <string name="completed">выполнено</string>
+    <string name="upcoming">Предстоящие и просроченные</string>
+    <string name="empty">Пока пусто. Добавьте первую запись.</string>
+    <string name="delete">Удалить</string>
+    <string name="all_done">Все задачи выполнены. Отличная работа!</string>
+    <string name="heating">Отопление</string>
+    <string name="insulation">Утепление</string>
+    <string name="supplies">Запасы</string>
+    <string name="safety">Безопасность</string>
+    <string name="winter_tip">Совет на зиму</string>
+    <string name="tip_text">Проверьте датчики дыма и угарного газа, не закрывайте вентиляцию и поручайте обслуживание отопления специалистам.</string>
+    <string name="due">Срок</string>
+    <string name="no_date">Дата не указана</string>
+    <string name="ready">готово</string>
+    <string name="items">записей</string>
+    <string name="record_hint">Что было проверено или обслужено?</string>
+</resources>
