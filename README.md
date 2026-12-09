@@ -11,7 +11,7 @@ FrostReady is an offline-first Android household winter-preparedness companion. 
 - Household winter-supplies inventory.
 - Due-date tracking and an upcoming-items dashboard.
 - Local persistence; no account or network requirement.
-- Russian and English (India) interface strings.
+- Russian and English (India) interface strings, including the preloaded checklist.
 - Phone and tablet-compatible adaptive, scrollable layout.
 
 ## Technical profile

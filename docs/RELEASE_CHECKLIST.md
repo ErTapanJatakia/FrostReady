@@ -10,7 +10,8 @@
 
 ## Owner acceptance
 - [ ] Install and launch on a physical Android phone.
-- [ ] Verify Russian default and English locale.
+- [ ] Verify Russian default and English locale, including all preloaded checklist labels.
+- [ ] Verify invalid task and maintenance dates show localized validation feedback.
 - [ ] Add, complete and reopen checklist items.
 - [ ] Add and delete inventory records.
 - [ ] Add and delete maintenance records.
