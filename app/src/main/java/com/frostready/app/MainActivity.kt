@@ -21,6 +21,13 @@ import android.graphics.drawable.GradientDrawable
 import java.time.LocalDate
 import java.time.format.DateTimeParseException
 
+internal fun isValidIsoDate(value: String): Boolean = try {
+    LocalDate.parse(value)
+    true
+} catch (_: DateTimeParseException) {
+    false
+}
+
 private class FrostDatabase(context: Context) : SQLiteOpenHelper(context, "frostready.db", null, 1) {
     override fun onCreate(db: SQLiteDatabase) {
         db.execSQL("CREATE TABLE tasks(id INTEGER PRIMARY KEY AUTOINCREMENT, title TEXT NOT NULL, category TEXT NOT NULL, due TEXT, done INTEGER NOT NULL DEFAULT 0)")
@@ -91,7 +98,10 @@ class MainActivity : android.app.Activity() {
         root = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setBackgroundColor(pale) }
         val scroll = ScrollView(this)
         content = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(18, 20, 18, 24) }
-        scroll.addView(content)
+        val density = resources.displayMetrics.density
+        val availableWidthDp = (resources.configuration.screenWidthDp - 36).coerceAtLeast(280)
+        val contentWidth = (minOf(availableWidthDp, 680) * density).toInt()
+        scroll.addView(content, ScrollView.LayoutParams(contentWidth, -2).apply { gravity = Gravity.TOP or Gravity.CENTER_HORIZONTAL })
         root.addView(scroll, LinearLayout.LayoutParams(-1, 0, 1f))
         setContentView(root)
 
@@ -134,11 +144,11 @@ class MainActivity : android.app.Activity() {
 
         section(getString(R.string.upcoming), null) {}
         val today = LocalDate.now()
-        val dueRows = tasks.filter { it[3].isNotBlank() && it[4] != "1" && validDate(it[3]) }
+        val dueRows = tasks.filter { it[3].isNotBlank() && it[4] != "1" && isValidIsoDate(it[3]) }
             .sortedBy { it[3] }
         if (dueRows.isEmpty()) content.addView(text(getString(R.string.empty), 13f, muted))
         dueRows.forEach { row ->
-            val overdue = try { LocalDate.parse(row[3]).isBefore(today) } catch (_: Exception) { false }
+            val overdue = LocalDate.parse(row[3]).isBefore(today)
             content.addView(text("${if (overdue) "⚠ " else "• "}${row[1]} — ${row[3]}", 14f, if (overdue) Color.rgb(170, 75, 55) else ink))
         }
 
@@ -214,7 +224,7 @@ class MainActivity : android.app.Activity() {
         AlertDialog.Builder(this).setTitle(getString(R.string.add_task)).setView(box)
             .setPositiveButton(getString(R.string.save)) { _, _ ->
                 val title = name.text.toString().trim(); val due = date.text.toString().trim()
-                if (title.isNotBlank() && (due.isBlank() || validDate(due))) {
+                if (title.isNotBlank() && (due.isBlank() || isValidIsoDate(due))) {
                     db.add("tasks", ContentValues().apply { put("title", title); put("category", categories[selected]); put("due", due) })
                     render()
                 }
@@ -231,11 +241,9 @@ class MainActivity : android.app.Activity() {
         getString(R.string.date_hint) to InputType.TYPE_CLASS_TEXT,
         getString(R.string.note_hint) to InputType.TYPE_CLASS_TEXT
     )) { v ->
-        if (v[1].isBlank() || validDate(v[1])) {
+        if (v[1].isBlank() || isValidIsoDate(v[1])) {
             db.add("maintenance", ContentValues().apply { put("title", v[0]); put("date", v[1]); put("notes", v[2]) })
             render()
         }
     }
-
-    private fun validDate(value: String): Boolean = try { LocalDate.parse(value); true } catch (_: DateTimeParseException) { false }
 }
