@@ -35,11 +35,15 @@ private class FrostDatabase(context: Context) : SQLiteOpenHelper(context, "frost
         db.execSQL("CREATE TABLE supplies(id INTEGER PRIMARY KEY AUTOINCREMENT, title TEXT NOT NULL, quantity TEXT NOT NULL)")
         db.execSQL("CREATE TABLE maintenance(id INTEGER PRIMARY KEY AUTOINCREMENT, title TEXT NOT NULL, date TEXT, notes TEXT)")
         val defaults = listOf(
-            "Inspect heating system" to "Heating", "Replace or clean heating filters" to "Heating",
-            "Check radiators and thermostats" to "Heating", "Seal window and door draughts" to "Insulation",
-            "Check loft and pipe insulation" to "Insulation", "Inspect roof and gutters" to "Insulation",
-            "Test smoke and CO alarms" to "Safety", "Prepare emergency lighting and batteries" to "Safety",
-            "Check first-aid and winter essentials" to "Supplies"
+            context.getString(R.string.default_task_1) to "Heating",
+            context.getString(R.string.default_task_2) to "Heating",
+            context.getString(R.string.default_task_3) to "Heating",
+            context.getString(R.string.default_task_4) to "Insulation",
+            context.getString(R.string.default_task_5) to "Insulation",
+            context.getString(R.string.default_task_6) to "Insulation",
+            context.getString(R.string.default_task_7) to "Safety",
+            context.getString(R.string.default_task_8) to "Safety",
+            context.getString(R.string.default_task_9) to "Supplies"
         )
         defaults.forEach { (title, category) ->
             val values = ContentValues().apply { put("title", title); put("category", category) }

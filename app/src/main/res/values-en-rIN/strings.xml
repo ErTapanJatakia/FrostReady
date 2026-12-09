@@ -33,4 +33,13 @@
     <string name="items">items</string>
     <string name="record_hint">What was inspected or serviced?</string>
     <string name="invalid_date">Enter a valid date in YYYY-MM-DD format.</string>
+    <string name="default_task_1">Inspect the heating system</string>
+    <string name="default_task_2">Replace or clean heating filters</string>
+    <string name="default_task_3">Check radiators and thermostats</string>
+    <string name="default_task_4">Seal window and door draughts</string>
+    <string name="default_task_5">Check loft and pipe insulation</string>
+    <string name="default_task_6">Inspect the roof and gutters</string>
+    <string name="default_task_7">Test smoke and carbon-monoxide alarms</string>
+    <string name="default_task_8">Prepare emergency lighting and batteries</string>
+    <string name="default_task_9">Check first-aid and winter essentials</string>
 </resources>

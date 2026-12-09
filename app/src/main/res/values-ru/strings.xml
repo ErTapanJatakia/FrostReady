@@ -32,4 +32,13 @@
     <string name="items">записей</string>
     <string name="record_hint">Что было проверено или обслужено?</string>
     <string name="invalid_date">Введите корректную дату в формате ГГГГ-ММ-ДД.</string>
+    <string name="default_task_1">Осмотрите систему отопления</string>
+    <string name="default_task_2">Замените или очистите фильтры отопления</string>
+    <string name="default_task_3">Проверьте радиаторы и термостаты</string>
+    <string name="default_task_4">Устраните сквозняки у окон и дверей</string>
+    <string name="default_task_5">Проверьте утепление чердака и труб</string>
+    <string name="default_task_6">Осмотрите крышу и водостоки</string>
+    <string name="default_task_7">Проверьте датчики дыма и угарного газа</string>
+    <string name="default_task_8">Подготовьте аварийное освещение и батарейки</string>
+    <string name="default_task_9">Проверьте аптечку и зимние принадлежности</string>
 </resources>
