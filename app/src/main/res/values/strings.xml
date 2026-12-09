@@ -1,0 +1,34 @@
+<resources>
+    <string name="app_name">FrostReady</string>
+    <string name="tagline">Prepare your home. Stay winter-ready.</string>
+    <string name="readiness">Winter readiness</string>
+    <string name="checklist">Preparation checklist</string>
+    <string name="maintenance">Maintenance records</string>
+    <string name="inventory">Winter supplies</string>
+    <string name="add_task">Add task</string>
+    <string name="add_supply">Add supply</string>
+    <string name="add_record">Add record</string>
+    <string name="task_hint">Task or maintenance item</string>
+    <string name="supply_hint">Supply name</string>
+    <string name="quantity_hint">Quantity / notes</string>
+    <string name="date_hint">Due date (YYYY-MM-DD, optional)</string>
+    <string name="note_hint">Notes (optional)</string>
+    <string name="save">Save</string>
+    <string name="cancel">Cancel</string>
+    <string name="completed">completed</string>
+    <string name="upcoming">Upcoming and overdue</string>
+    <string name="empty">Nothing here yet. Add your first item.</string>
+    <string name="delete">Delete</string>
+    <string name="all_done">Your checklist is complete. Nice work!</string>
+    <string name="heating">Heating</string>
+    <string name="insulation">Insulation</string>
+    <string name="supplies">Supplies</string>
+    <string name="safety">Safety</string>
+    <string name="winter_tip">Winter tip</string>
+    <string name="tip_text">Test smoke and carbon-monoxide alarms, keep vents clear, and arrange qualified servicing for heating equipment.</string>
+    <string name="due">Due</string>
+    <string name="no_date">No date set</string>
+    <string name="ready">ready</string>
+    <string name="items">items</string>
+    <string name="record_hint">What was inspected or serviced?</string>
+</resources>
