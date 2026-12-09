@@ -226,7 +226,7 @@ class MainActivity : android.app.Activity() {
         val name = EditText(this).apply { hint = getString(R.string.task_hint); box.addView(this) }
         val date = EditText(this).apply { hint = getString(R.string.date_hint); box.addView(this) }
         val spinner = android.widget.Spinner(this)
-        spinner.adapter = android.widget.ArrayAdapter(this, android.R.layout.simple_spinner_dropdown_item, categories)
+        spinner.adapter = android.widget.ArrayAdapter(this, android.R.layout.simple_spinner_dropdown_item, categories.map { categoryLabel(it) })
         spinner.onItemSelectedListener = object : android.widget.AdapterView.OnItemSelectedListener {
             override fun onNothingSelected(parent: android.widget.AdapterView<*>?) {}
             override fun onItemSelected(parent: android.widget.AdapterView<*>?, view: View?, position: Int, id: Long) { selected = position }
