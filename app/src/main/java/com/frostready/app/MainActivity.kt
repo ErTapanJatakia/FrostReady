@@ -11,6 +11,7 @@ import android.widget.EditText
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
+import android.widget.Toast
 import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteOpenHelper
 import android.content.ContentValues
@@ -46,9 +47,14 @@ private class FrostDatabase(context: Context) : SQLiteOpenHelper(context, "frost
         }
     }
     override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {}
+    private fun requireTable(table: String): String {
+        require(table == "tasks" || table == "supplies" || table == "maintenance") { "Unsupported table" }
+        return table
+    }
     fun rows(table: String): List<Array<String>> {
+        val safeTable = requireTable(table)
         val result = mutableListOf<Array<String>>()
-        readableDatabase.rawQuery("SELECT * FROM $table ORDER BY id DESC", null).use { c ->
+        readableDatabase.rawQuery("SELECT * FROM $safeTable ORDER BY id DESC", null).use { c ->
             while (c.moveToNext()) result.add(Array(c.columnCount) { i -> c.getString(i) ?: "" })
         }
         return result
@@ -56,8 +62,8 @@ private class FrostDatabase(context: Context) : SQLiteOpenHelper(context, "frost
     fun setDone(id: String, done: Boolean) {
         writableDatabase.update("tasks", ContentValues().apply { put("done", if (done) 1 else 0) }, "id=?", arrayOf(id))
     }
-    fun add(table: String, values: ContentValues) { writableDatabase.insert(table, null, values) }
-    fun remove(table: String, id: String) { writableDatabase.delete(table, "id=?", arrayOf(id)) }
+    fun add(table: String, values: ContentValues) { writableDatabase.insert(requireTable(table), null, values) }
+    fun remove(table: String, id: String) { writableDatabase.delete(requireTable(table), "id=?", arrayOf(id)) }
 }
 
 class MainActivity : android.app.Activity() {
@@ -224,9 +230,13 @@ class MainActivity : android.app.Activity() {
         AlertDialog.Builder(this).setTitle(getString(R.string.add_task)).setView(box)
             .setPositiveButton(getString(R.string.save)) { _, _ ->
                 val title = name.text.toString().trim(); val due = date.text.toString().trim()
-                if (title.isNotBlank() && (due.isBlank() || isValidIsoDate(due))) {
-                    db.add("tasks", ContentValues().apply { put("title", title); put("category", categories[selected]); put("due", due) })
-                    render()
+                when {
+                    title.isBlank() -> Toast.makeText(this, getString(R.string.task_hint), Toast.LENGTH_SHORT).show()
+                    due.isNotBlank() && !isValidIsoDate(due) -> Toast.makeText(this, getString(R.string.invalid_date), Toast.LENGTH_LONG).show()
+                    else -> {
+                        db.add("tasks", ContentValues().apply { put("title", title); put("category", categories[selected]); put("due", due) })
+                        render()
+                    }
                 }
             }.setNegativeButton(getString(R.string.cancel), null).show()
     }
@@ -244,6 +254,8 @@ class MainActivity : android.app.Activity() {
         if (v[1].isBlank() || isValidIsoDate(v[1])) {
             db.add("maintenance", ContentValues().apply { put("title", v[0]); put("date", v[1]); put("notes", v[2]) })
             render()
+        } else {
+            Toast.makeText(this, getString(R.string.invalid_date), Toast.LENGTH_LONG).show()
         }
     }
 }
