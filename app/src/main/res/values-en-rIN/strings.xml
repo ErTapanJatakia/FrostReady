@@ -10,6 +10,7 @@
     <string name="add_supply">Add supply</string>
     <string name="add_record">Add record</string>
     <string name="task_hint">Task or maintenance item</string>
+    <string name="required_field">Please fill in this field.</string>
     <string name="supply_hint">Supply name</string>
     <string name="quantity_hint">Quantity / notes</string>
     <string name="date_hint">Due date (YYYY-MM-DD, optional)</string>
