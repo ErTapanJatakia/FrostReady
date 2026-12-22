@@ -27,6 +27,24 @@ class ReminderReconciliationTest {
         assertEquals(listOf(1L, 5L), plan.scheduled.map { it.task.id })
     }
 
+    @Test fun failedStaleAlarmCancellationRemainsQueuedForNextSync() {
+        val plan = ReminderReconciliation.plan(
+            listOf(ReminderTask(1, "Tomorrow", "2026-12-24", false)),
+            setOf("1", "2", "3"),
+            now
+        )
+
+        assertEquals(setOf("2", "3"), plan.cancelIds)
+        assertEquals(
+            setOf("1", "3"),
+            ReminderReconciliation.idsToPersist(plan, setOf("3"))
+        )
+        assertEquals(
+            setOf("1"),
+            ReminderReconciliation.idsToPersist(plan, emptySet())
+        )
+    }
+
     @Test fun emptyTaskSetCancelsEveryPreviouslyScheduledAlarm() {
         val plan = ReminderReconciliation.plan(emptyList(), setOf("7", "8"), now)
         assertTrue(plan.scheduled.isEmpty())
