@@ -1,0 +1,42 @@
+package com.frostready.app
+
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Test
+import java.time.ZoneId
+import java.time.ZonedDateTime
+
+class ReminderReconciliationTest {
+    private val zone = ZoneId.of("Asia/Kolkata")
+    private val now = ZonedDateTime.of(2026, 12, 23, 8, 0, 0, 0, zone)
+
+    @Test fun retainsOnlyFutureIncompleteTasksAndCancelsStaleIds() {
+        val tasks = listOf(
+            ReminderTask(1, "Tomorrow", "2026-12-24", false),
+            ReminderTask(2, "Completed", "2026-12-24", true),
+            ReminderTask(3, "Overdue", "2026-12-22", false),
+            ReminderTask(4, "Invalid date", "not-a-date", false),
+            ReminderTask(5, "Due today", "2026-12-23", false)
+        )
+
+        val plan = ReminderReconciliation.plan(tasks, setOf("1", "2", "3", "4", "99"), now)
+
+        assertEquals(setOf("1", "5"), plan.desiredIds)
+        assertEquals(setOf("2", "3", "4", "99"), plan.cancelIds)
+        assertEquals(listOf(1L, 5L), plan.scheduled.map { it.task.id })
+    }
+
+    @Test fun emptyTaskSetCancelsEveryPreviouslyScheduledAlarm() {
+        val plan = ReminderReconciliation.plan(emptyList(), setOf("7", "8"), now)
+        assertTrue(plan.scheduled.isEmpty())
+        assertTrue(plan.desiredIds.isEmpty())
+        assertEquals(setOf("7", "8"), plan.cancelIds)
+    }
+
+    @Test fun invalidCurrentTaskIsCancelledEvenIfItWasNotInStoredIdSet() {
+        val plan = ReminderReconciliation.plan(
+            listOf(ReminderTask(42, "No date", "", false)), emptySet(), now
+        )
+        assertEquals(setOf("42"), plan.cancelIds)
+    }
+}
