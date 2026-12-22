@@ -336,7 +336,13 @@ class MainActivity : android.app.Activity() {
             getString(R.string.supply_hint) to InputType.TYPE_CLASS_TEXT,
             getString(R.string.quantity_hint) to InputType.TYPE_CLASS_TEXT
         ),
-        validate = { values -> if (values[0].isBlank()) 0 to R.string.required_field else null },
+        validate = { values ->
+            when {
+                values[0].isBlank() -> 0 to R.string.required_field
+                values[1].isBlank() -> 1 to R.string.required_field
+                else -> null
+            }
+        },
         save = { values ->
             runCatching { repository.updateSupply(item.id, values[0], values[1]) }
                 .onSuccess { render() }
@@ -373,7 +379,13 @@ class MainActivity : android.app.Activity() {
             getString(R.string.supply_hint) to InputType.TYPE_CLASS_TEXT,
             getString(R.string.quantity_hint) to InputType.TYPE_CLASS_TEXT
         ),
-        validate = { values -> if (values[0].isBlank()) 0 to R.string.required_field else null }
+        validate = { values ->
+            when {
+                values[0].isBlank() -> 0 to R.string.required_field
+                values[1].isBlank() -> 1 to R.string.required_field
+                else -> null
+            }
+        }
     ) { v ->
         runCatching { repository.addSupply(v[0], v[1]) }
             .onSuccess { render() }
