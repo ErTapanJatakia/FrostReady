@@ -1,5 +1,10 @@
 # FrostReady V1 release checklist
 
+## Latest implementation batch
+
+- [x] Inventory and maintenance editors retain input and remain open if persistence fails; dismiss only after successful save. Fresh CI and physical verification pending.
+- [x] Reviewed manifest: no INTERNET permission, backup disabled, reminder receivers not exported. Documented unencrypted SQLite residual risk in backend contract; no claim of encryption.
+
 ## Automated gates — current evidence
 
 - [x] Reminder receiver now revalidates the task against SQLite immediately before notification, suppressing deleted, completed, changed-date, invalid-date and overdue/stale alarms; JVM policy tests cover these cases.
