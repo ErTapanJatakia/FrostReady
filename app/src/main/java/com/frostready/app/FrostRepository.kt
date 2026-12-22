@@ -9,24 +9,15 @@ internal data class ChecklistTask(
     val completed: Boolean
 )
 
-internal data class SupplyItem(
-    val id: Long,
-    val title: String,
-    val quantity: String
-)
-
-internal data class MaintenanceRecord(
-    val id: Long,
-    val title: String,
-    val date: String?,
-    val notes: String?
-)
+internal data class SupplyItem(val id: Long, val title: String, val quantity: String)
+internal data class MaintenanceRecord(val id: Long, val title: String, val date: String?, val notes: String?)
 
 internal interface FrostRepository : AutoCloseable {
     fun tasks(): List<ChecklistTask>
     fun supplies(): List<SupplyItem>
     fun maintenanceRecords(): List<MaintenanceRecord>
     fun addTask(title: String, category: String, dueDate: String?)
+    fun updateTask(id: Long, title: String, category: String, dueDate: String?)
     fun setTaskCompleted(id: Long, completed: Boolean)
     fun deleteTask(id: Long)
     fun addSupply(title: String, quantity: String)
@@ -36,31 +27,20 @@ internal interface FrostRepository : AutoCloseable {
     override fun close()
 }
 
-/** SQLite-backed repository. All SQL and persistence details stay outside presentation code. */
+/** SQLite-backed adapter; UI code depends only on FrostRepository. */
 internal class SqliteFrostRepository(context: android.content.Context) : FrostRepository {
     private val database = FrostDatabase(context)
-
-    override fun tasks(): List<ChecklistTask> = database.tasks()
-    override fun supplies(): List<SupplyItem> = database.supplies()
-    override fun maintenanceRecords(): List<MaintenanceRecord> = database.maintenanceRecords()
-
-    override fun addTask(title: String, category: String, dueDate: String?) =
-        database.addTask(title, category, dueDate)
-
-    override fun setTaskCompleted(id: Long, completed: Boolean) =
-        database.setTaskCompleted(id, completed)
-
+    override fun tasks() = database.tasks()
+    override fun supplies() = database.supplies()
+    override fun maintenanceRecords() = database.maintenanceRecords()
+    override fun addTask(title: String, category: String, dueDate: String?) = database.addTask(title, category, dueDate)
+    override fun updateTask(id: Long, title: String, category: String, dueDate: String?) =
+        database.updateTask(id, title, category, dueDate)
+    override fun setTaskCompleted(id: Long, completed: Boolean) = database.setTaskCompleted(id, completed)
     override fun deleteTask(id: Long) = database.deleteTask(id)
-
-    override fun addSupply(title: String, quantity: String) =
-        database.addSupply(title, quantity)
-
+    override fun addSupply(title: String, quantity: String) = database.addSupply(title, quantity)
     override fun deleteSupply(id: Long) = database.deleteSupply(id)
-
-    override fun addMaintenance(title: String, date: String?, notes: String?) =
-        database.addMaintenance(title, date, notes)
-
+    override fun addMaintenance(title: String, date: String?, notes: String?) = database.addMaintenance(title, date, notes)
     override fun deleteMaintenance(id: Long) = database.deleteMaintenance(id)
-
     override fun close() = database.close()
 }
