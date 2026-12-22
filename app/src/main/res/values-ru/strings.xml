@@ -42,4 +42,9 @@
     <string name="default_task_7">Проверьте датчики дыма и угарного газа</string>
     <string name="default_task_8">Подготовьте аварийное освещение и батарейки</string>
     <string name="default_task_9">Проверьте аптечку и зимние принадлежности</string>
+
+    <string name="reminder_channel_name">Напоминания о сроках</string>
+    <string name="reminder_channel_description">Локальные напоминания о предстоящих задачах по подготовке к зиме.</string>
+    <string name="reminder_notification_title">Срок выполнения сегодня</string>
+    <string name="reminder_notification_body">%1$s — запланированная задача на сегодня.</string>
 </resources>
