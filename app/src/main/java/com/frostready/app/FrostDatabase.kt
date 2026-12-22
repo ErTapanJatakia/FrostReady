@@ -7,6 +7,14 @@ import android.database.sqlite.SQLiteOpenHelper
 
 internal class FrostDatabase(context: Context) : SQLiteOpenHelper(context.applicationContext, "frostready.db", null, DATABASE_VERSION) {
     private val appContext = context.applicationContext
+    override fun onConfigure(db: SQLiteDatabase) {
+        super.onConfigure(db)
+        db.setForeignKeyConstraintsEnabled(true)
+        // Requests SQLite to overwrite deleted cell content where supported.
+        // This is defence-in-depth, not database encryption.
+        db.execSQL("PRAGMA secure_delete=ON")
+    }
+
     override fun onCreate(db: SQLiteDatabase) {
         db.execSQL("CREATE TABLE tasks(id INTEGER PRIMARY KEY AUTOINCREMENT, title TEXT NOT NULL, category TEXT NOT NULL, due TEXT, done INTEGER NOT NULL DEFAULT 0)")
         db.execSQL("CREATE TABLE supplies(id INTEGER PRIMARY KEY AUTOINCREMENT, title TEXT NOT NULL, quantity TEXT NOT NULL)")
