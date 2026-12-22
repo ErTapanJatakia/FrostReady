@@ -100,11 +100,16 @@ internal class LocalReminderScheduler(context: Context) {
             val previousIds = preferences.getStringSet(SCHEDULED_IDS, emptySet()).orEmpty().toSet()
             val plan = ReminderReconciliation.plan(tasks, previousIds, ZonedDateTime.now())
 
+            val failedCancellationIds = mutableSetOf<String>()
             plan.cancelIds.forEach { id ->
                 val numericId = id.toLongOrNull() ?: return@forEach
                 try {
                     cancel(numericId)
                 } catch (error: Exception) {
+                    // Keep failed cancellations in bookkeeping. Otherwise a deleted
+                    // task disappears from the next plan and its stale alarm would
+                    // never be retried.
+                    failedCancellationIds.add(id)
                     Log.w(TAG, "Unable to cancel stale reminder for task $numericId", error)
                 }
             }
@@ -119,11 +124,10 @@ internal class LocalReminderScheduler(context: Context) {
                 }
             }
 
-            // Persist synchronously: if Android terminates the process immediately
-            // after scheduling, the next reconciliation must see the committed set.
-            // Desired IDs are retained even after a transient scheduling error so
-            // every subsequent sync retries them; delivery revalidates task state.
-            if (!preferences.edit().putStringSet(SCHEDULED_IDS, plan.desiredIds).commit()) {
+            // Keep failed stale IDs until a later cancellation succeeds. Scheduling
+            // is retried on every sync because every desired task is re-submitted.
+            val idsToPersist = plan.desiredIds + failedCancellationIds
+            if (!preferences.edit().putStringSet(SCHEDULED_IDS, idsToPersist).commit()) {
                 Log.w(TAG, "Unable to persist scheduled reminder IDs; a later sync will reconcile again")
             }
         }
