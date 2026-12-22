@@ -114,7 +114,7 @@ class MainActivity : android.app.Activity() {
                                 .onSuccess { render() }
                                 .onFailure {
                                     Toast.makeText(this@MainActivity, it.message ?: "Could not update task", Toast.LENGTH_LONG).show()
-                                    isChecked = !checked
+                                    render()
                                 }
                         }
                     }
