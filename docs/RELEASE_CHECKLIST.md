@@ -6,6 +6,7 @@
 - [x] Notification channel initialization is best-effort, and channel creation/delivery failures are contained; notification-policy races do not crash activity startup or reminder delivery. Fresh CI/device verification pending.
 
 
+- [x] SQLite repository and reminder scheduler initialization failures now display a localized retry state; retry recreates local services rather than crashing during activity startup.
 - [x] Guarded activity data loading: task, maintenance and inventory reads now load as one snapshot. A failed local read displays a retry state rather than crashing or showing incomplete data; the recovery message and retry action are localized in Russian and English (India).
 - [x] Isolated reminder reconciliation from activity rendering and resume. Reminder service/preferences errors are logged and do not block record management; lifecycle syncs retry later. Repository close errors are also contained and logged.
 - [ ] Fresh CI verification of this activity lifecycle/read-recovery batch is pending.
