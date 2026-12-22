@@ -77,3 +77,9 @@ After Google AI Studio changes are imported, verify:
 4. Date and category validation still use the shared rules.
 5. No new INTERNET permission, SDK, cloud service or paid dependency was introduced.
 6. Existing application ID, signing identity and version remain unchanged.
+
+## Local data and failure handling
+- The manifest requests only notification and boot-completed permissions; it does not request INTERNET. Android backup is disabled and reminder receivers are not exported. The launcher activity is exported for launcher access.
+- SQLite data is stored in the app's private storage, not encrypted by the application. Device compromise, privileged access or an unlocked device can expose records. secure_delete is not a guarantee of forensic erasure. Do not store secrets in titles or notes.
+- Inventory and maintenance editors retain entered values when persistence fails; dismiss only after a successful write. Validation errors remain in the editor. A successful write refreshes the dashboard.
+- Notification permission denial must not block local record management. Inexact reminders may be delayed by the operating system; device verification remains required.
