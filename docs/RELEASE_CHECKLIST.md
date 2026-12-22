@@ -3,6 +3,7 @@
 ## Automated gates — current evidence
 
 - [x] Added emulator regression coverage for SQLite `PRAGMA integrity_check` after mixed writes and manifest assertions that Android backup is disabled and `INTERNET` is not requested (commit `8459f45fc91a94df5bee60897b6cedf603801bab`). These tests are compiled by the build job; emulator execution remains pending.
+- [x] Added the missing multi-row result helper for `PRAGMA integrity_check` in commit `576c0811e2ee472f63a816b4fb3e638d1dec9d74`; the check now asserts the complete result is exactly `ok`.
 - [ ] Run #73 (`51186062938`) on commit `bccd0a2d11166434da44628fd4aa7459d6771bd7`: build job passed debug assembly, instrumentation APK compilation, JVM tests and debug APK upload. Instrumentation job was cancelled before runner startup; no emulator tests executed.
 
 - [x] Corrected the missing `indexNames()` helper that caused Run #63's instrumentation-test Kotlin compilation failure.
