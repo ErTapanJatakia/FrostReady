@@ -25,8 +25,11 @@ internal class DueReminderReceiver : BroadcastReceiver() {
         if (taskId <= 0L) return
 
         val currentTask = try {
-            SqliteFrostRepository(context).use { repository ->
+            val repository = SqliteFrostRepository(context)
+            try {
                 repository.tasks().firstOrNull { it.id == taskId }
+            } finally {
+                repository.close()
             }
         } catch (error: Exception) {
             Log.e(TAG, "Unable to verify reminder task before delivery", error)
