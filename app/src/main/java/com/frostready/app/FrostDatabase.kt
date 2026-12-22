@@ -43,25 +43,6 @@ internal class FrostDatabase(context: Context) : SQLiteOpenHelper(context.applic
     companion object {
         private const val DATABASE_VERSION = 2
     }
-    fun reminderTasks(): List<ReminderTask> {
-        val result = mutableListOf<ReminderTask>()
-        readableDatabase.rawQuery(
-            "SELECT id, title, due, done FROM tasks WHERE due IS NOT NULL AND due != ''",
-            null
-        ).use { cursor ->
-            while (cursor.moveToNext()) {
-                result.add(
-                    ReminderTask(
-                        id = cursor.getLong(0),
-                        title = cursor.getString(1) ?: "",
-                        dueDate = cursor.getString(2) ?: "",
-                        completed = cursor.getInt(3) == 1
-                    )
-                )
-            }
-        }
-        return result
-    }
     fun tasks(): List<ChecklistTask> {
         val result = mutableListOf<ChecklistTask>()
         readableDatabase.rawQuery("SELECT id, title, category, due, done FROM tasks ORDER BY id DESC", null).use { cursor ->
