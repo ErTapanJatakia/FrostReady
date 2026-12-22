@@ -8,6 +8,14 @@ import java.time.ZoneId
 import java.time.ZonedDateTime
 
 class ReminderReconciliationTest {
+    @Test fun legacyPendingIntentRequestCodesNeverTruncateLongTaskIds() {
+        assertEquals(1, ReminderLegacyPendingIntentPolicy.requestCode(1L))
+        assertEquals(Int.MAX_VALUE, ReminderLegacyPendingIntentPolicy.requestCode(Int.MAX_VALUE.toLong()))
+        assertEquals(null, ReminderLegacyPendingIntentPolicy.requestCode(Int.MAX_VALUE.toLong() + 1L))
+        assertEquals(null, ReminderLegacyPendingIntentPolicy.requestCode(0L))
+        assertEquals(null, ReminderLegacyPendingIntentPolicy.requestCode(-1L))
+    }
+
     private val zone = ZoneId.of("Asia/Kolkata")
     private val now = ZonedDateTime.of(2026, 12, 23, 8, 0, 0, 0, zone)
 
