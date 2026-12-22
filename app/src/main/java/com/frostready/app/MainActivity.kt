@@ -109,7 +109,14 @@ class MainActivity : android.app.Activity() {
                     val line = card()
                     val check = CheckBox(this).apply {
                         text = row.title; textSize = 15f; setTextColor(ink); isChecked = row.completed
-                        setOnCheckedChangeListener { _, checked -> repository.setTaskCompleted(row.id, checked); render() }
+                        setOnCheckedChangeListener { _, checked ->
+                            runCatching { repository.setTaskCompleted(row.id, checked) }
+                                .onSuccess { render() }
+                                .onFailure {
+                                    Toast.makeText(this@MainActivity, it.message ?: "Could not update task", Toast.LENGTH_LONG).show()
+                                    isChecked = !checked
+                                }
+                        }
                     }
                     line.addView(check)
                     if (!row.dueDate.isNullOrBlank()) line.addView(text("${getString(R.string.due)}: ${row.dueDate}", 12f, muted))
@@ -368,8 +375,9 @@ class MainActivity : android.app.Activity() {
         ),
         validate = { values -> if (values[0].isBlank()) 0 to R.string.required_field else null }
     ) { v ->
-        repository.addSupply(v[0], v[1])
-        render()
+        runCatching { repository.addSupply(v[0], v[1]) }
+            .onSuccess { render() }
+            .onFailure { Toast.makeText(this, it.message ?: "Could not add supply", Toast.LENGTH_LONG).show() }
     }
 
     private fun addMaintenance() = dialog(
@@ -387,7 +395,8 @@ class MainActivity : android.app.Activity() {
             }
         }
     ) { v ->
-        repository.addMaintenance(v[0], v[1].ifBlank { null }, v[2].ifBlank { null })
-        render()
+        runCatching { repository.addMaintenance(v[0], v[1].ifBlank { null }, v[2].ifBlank { null }) }
+            .onSuccess { render() }
+            .onFailure { Toast.makeText(this, it.message ?: "Could not add maintenance record", Toast.LENGTH_LONG).show() }
     }
 }
