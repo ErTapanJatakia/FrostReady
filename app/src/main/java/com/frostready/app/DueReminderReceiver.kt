@@ -9,6 +9,8 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
+import android.util.Log
+import java.time.LocalDate
 
 internal class DueReminderReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
@@ -20,8 +22,17 @@ internal class DueReminderReceiver : BroadcastReceiver() {
             ReminderPendingIntentFactory.EXTRA_TASK_ID,
             intent.getIntExtra(ReminderPendingIntentFactory.LEGACY_EXTRA_TASK_ID, 0).toLong()
         )
-        val taskTitle = intent.getStringExtra(ReminderPendingIntentFactory.EXTRA_TASK_TITLE).orEmpty()
-        if (taskId <= 0L || taskTitle.isBlank()) return
+        if (taskId <= 0L) return
+
+        val currentTask = try {
+            SqliteFrostRepository(context).use { repository ->
+                repository.tasks().firstOrNull { it.id == taskId }
+            }
+        } catch (error: Exception) {
+            Log.e(TAG, "Unable to verify reminder task before delivery", error)
+            return
+        }
+        val taskTitle = ReminderDeliveryPolicy.notificationTitle(currentTask, taskId, LocalDate.now()) ?: return
 
         ensureChannel(context)
         val openApp = ReminderPendingIntentFactory.openApp(context, taskId)
