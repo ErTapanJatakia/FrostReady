@@ -24,8 +24,8 @@ Known CI regression and correction:
 - [ ] Verify Russian default and English (India) locale, including preloaded checklist labels.
 - [ ] Verify required-field and invalid-date feedback in both locales.
 - [ ] Add, edit, complete, delete and reopen checklist items.
-- [ ] Add and delete inventory records.
-- [ ] Add and delete maintenance records.
+- [ ] Add, edit and delete inventory records.
+- [ ] Add, edit and delete maintenance records.
 - [ ] Verify due-date sorting and overdue indication.
 - [ ] Allow notifications and verify a future task reminder appears at 9:00 AM local time.
 - [ ] Verify a task due today is scheduled only when 9:00 AM has not passed.
