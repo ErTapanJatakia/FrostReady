@@ -1,39 +1,43 @@
 # FrostReady V1 release checklist
 
-## Automated gates — last verified on main
-- [x] Debug APK assembles.
-- [x] Unit-test task completes.
-- [x] Release APK assembles with configured signing secrets.
-- [x] APK signature verifies.
-- [x] Signer SHA-256 equals the FrostReady release certificate fingerprint.
-- [x] Debug and signed release APK artifacts uploaded.
-- [x] Task, supply and maintenance form validation compiles and passes the automated build/test workflow.
-- [ ] Local reminder feature branch passes Android CI, including reminder unit tests.
+## Automated gates — latest branch validation pending
+- [x] Debug APK assembled on earlier successful feature-branch CI.
+- [x] Reminder timing tests compiled and passed in CI Run #26.
+- [x] Typed repository and validation implementation compiled in CI Run #26.
+- [ ] Latest database migration, reminder reconciliation and checklist editing changes pass CI.
+- [ ] Release APK assembles with configured signing secrets.
+- [ ] APK signature verifies.
+- [ ] Signer SHA-256 equals the FrostReady release certificate fingerprint.
+- [ ] Debug and signed release APK artifacts uploaded.
 
-Latest successful verification on `main` (before the local-reminder feature branch):
-- Workflow run: https://github.com/ErTapanJatakia/FrostReady/actions/runs/48354698054
-- Source commit: fe663538e8ab3b7591aa478a35969dee49fde439
-- Completed: 2026-12-09
-- Workflow result: success
+Previous successful verification:
+- Workflow run: https://github.com/ErTapanJatakia/FrostReady/actions/runs/51170597404
+- Source commit: 173ed3c78df77527a7570ab953839ec43fa50bd2
+- Result: success (earlier reminder implementation; not the latest code).
+
+Known CI regression and correction:
+- Run #34 exposed stale `DateValidationTest` references to the former top-level date helper after validation was moved into `FrostValidation`.
+- Updated that test to call `FrostValidation.isValidIsoDate`; latest CI must confirm the correction.
 
 ## Owner acceptance — still required
 - [ ] Install and launch on a physical Android phone.
 - [ ] Verify Russian default and English (India) locale, including preloaded checklist labels.
 - [ ] Verify required-field and invalid-date feedback in both locales.
-- [ ] Add, complete and reopen checklist items.
+- [ ] Add, edit, complete, delete and reopen checklist items.
 - [ ] Add and delete inventory records.
 - [ ] Add and delete maintenance records.
 - [ ] Verify due-date sorting and overdue indication.
-- [ ] Allow notifications and verify a future task reminder appears at 9:00 AM local time on its due date.
-- [ ] Verify completing a task cancels its pending reminder.
+- [ ] Allow notifications and verify a future task reminder appears at 9:00 AM local time.
+- [ ] Verify a task due today is scheduled only when 9:00 AM has not passed.
+- [ ] Verify editing, completing or deleting a task reconciles its pending reminder.
 - [ ] Verify reminders are restored after device restart and time-zone changes.
 - [ ] Verify app remains usable when notification permission is denied.
-- [ ] Verify records persist after force-close/relaunch.
+- [ ] Verify records persist after force-close/relaunch and after the V1-to-V2 database upgrade.
 - [ ] Check tablet layout and scrolling.
 - [ ] Review app listing and upload to RuStore.
 
 ## Known V1 scope limitations
-- Local due-date reminders use inexact Android alarms and may be deferred by battery optimisation. They are scheduled for 9:00 AM local time on future due dates; overdue and due-today items are not re-alerted. Android 13+ requires notification permission.
+- Local due-date reminders use inexact Android alarms and may be deferred by battery optimisation. Android 13+ requires notification permission.
 - Preloaded checklist labels are localized when the local database is first created. Existing seeded records are stored as text; changing the device language later does not automatically rewrite those existing records.
 
 Version remains 1.0.0 / V1 until the owner confirms RuStore upload.
