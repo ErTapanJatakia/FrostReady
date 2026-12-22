@@ -24,6 +24,46 @@ internal object ReminderTime {
     }
 }
 
+internal data class PlannedReminder(val task: ReminderTask, val triggerAtMillis: Long)
+
+internal data class ReminderSyncPlan(
+    val scheduled: List<PlannedReminder>,
+    val desiredIds: Set<String>,
+    val cancelIds: Set<String>
+)
+
+/** Pure reconciliation logic, independently testable without Android services. */
+internal object ReminderReconciliation {
+    fun plan(
+        tasks: List<ReminderTask>,
+        previouslyScheduledIds: Set<String>,
+        now: ZonedDateTime
+    ): ReminderSyncPlan {
+        val scheduled = mutableListOf<PlannedReminder>()
+        val desiredIds = mutableSetOf<String>()
+        val invalidOrInactiveIds = mutableSetOf<String>()
+
+        tasks.forEach { task ->
+            val dueDate = runCatching { LocalDate.parse(task.dueDate) }.getOrNull()
+            val triggerAt = if (!task.completed && dueDate != null) {
+                ReminderTime.nextTriggerAtMillis(dueDate, now)
+            } else null
+            if (triggerAt == null) {
+                invalidOrInactiveIds.add(task.id.toString())
+            } else {
+                scheduled.add(PlannedReminder(task, triggerAt))
+                desiredIds.add(task.id.toString())
+            }
+        }
+
+        return ReminderSyncPlan(
+            scheduled = scheduled,
+            desiredIds = desiredIds,
+            cancelIds = (previouslyScheduledIds - desiredIds) + invalidOrInactiveIds
+        )
+    }
+}
+
 /**
  * Reconciles the complete desired alarm set with previously scheduled IDs.
  * This also cancels alarms for records deleted since the previous sync.
@@ -37,24 +77,12 @@ internal class LocalReminderScheduler(context: Context) {
 
     @Synchronized
     fun sync(tasks: List<ReminderTask>) {
-        val desiredIds = mutableSetOf<String>()
-        tasks.forEach { task ->
-            val dueDate = runCatching { LocalDate.parse(task.dueDate) }.getOrNull()
-            val triggerAt = if (!task.completed && dueDate != null) {
-                ReminderTime.nextTriggerAtMillis(dueDate, ZonedDateTime.now())
-            } else null
-
-            if (triggerAt == null) {
-                cancel(task.id)
-            } else {
-                schedule(task, triggerAt)
-                desiredIds.add(task.id.toString())
-            }
-        }
-
         val previousIds = preferences.getStringSet(SCHEDULED_IDS, emptySet()).orEmpty().toSet()
-        (previousIds - desiredIds).forEach { id -> id.toLongOrNull()?.let(::cancel) }
-        preferences.edit().putStringSet(SCHEDULED_IDS, desiredIds).apply()
+        val plan = ReminderReconciliation.plan(tasks, previousIds, ZonedDateTime.now())
+
+        plan.cancelIds.forEach { id -> id.toLongOrNull()?.let(::cancel) }
+        plan.scheduled.forEach { reminder -> schedule(reminder.task, reminder.triggerAtMillis) }
+        preferences.edit().putStringSet(SCHEDULED_IDS, plan.desiredIds).apply()
     }
 
     private fun schedule(task: ReminderTask, triggerAt: Long) {
