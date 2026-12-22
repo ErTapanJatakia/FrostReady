@@ -3,6 +3,7 @@ package com.frostready.app
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import java.time.LocalDate
 import java.time.ZoneId
 import java.time.ZonedDateTime
 
@@ -84,5 +85,40 @@ class ReminderReconciliationTest {
         assertEquals(setOf("9"), plan.desiredIds)
         assertEquals(setOf("0", "-1", "99"), plan.cancelIds)
         assertEquals(listOf(9L), plan.scheduled.map { it.task.id })
+    }
+}
+
+class ReminderDeliveryPolicyTest {
+    private val today = LocalDate.parse("2026-12-23")
+
+    @Test fun allowsOnlyCurrentIncompleteTaskDueToday() {
+        val task = ChecklistTask(7L, "  Check heating  ", "Heating", "2026-12-23", false)
+        assertEquals("Check heating", ReminderDeliveryPolicy.notificationTitle(task, 7L, today))
+    }
+
+    @Test fun suppressesDeletedCompletedAndMismatchedTasks() {
+        val active = ChecklistTask(7L, "Check heating", "Heating", "2026-12-23", false)
+        assertEquals(null, ReminderDeliveryPolicy.notificationTitle(null, 7L, today))
+        assertEquals(null, ReminderDeliveryPolicy.notificationTitle(active.copy(completed = true), 7L, today))
+        assertEquals(null, ReminderDeliveryPolicy.notificationTitle(active.copy(id = 8L), 7L, today))
+        assertEquals(null, ReminderDeliveryPolicy.notificationTitle(active, 0L, today))
+    }
+
+    @Test fun suppressesEditedInvalidAndNoLongerDueTasks() {
+        val active = ChecklistTask(7L, "Check heating", "Heating", "2026-12-23", false)
+        assertEquals(null, ReminderDeliveryPolicy.notificationTitle(active.copy(title = "  "), 7L, today))
+        assertEquals(null, ReminderDeliveryPolicy.notificationTitle(active.copy(dueDate = "not-a-date"), 7L, today))
+        assertEquals(null, ReminderDeliveryPolicy.notificationTitle(active.copy(dueDate = null), 7L, today))
+        assertEquals(null, ReminderDeliveryPolicy.notificationTitle(active.copy(dueDate = "2026-12-24"), 7L, today))
+        assertEquals(null, ReminderDeliveryPolicy.notificationTitle(active.copy(dueDate = "2026-12-22"), 7L, today))
+    }
+
+    @Test fun rescheduleActionsIncludeBootClockTimezoneAndPackageReplacementOnly() {
+        assertEquals(true, ReminderRescheduleActions.shouldHandle("android.intent.action.BOOT_COMPLETED"))
+        assertEquals(true, ReminderRescheduleActions.shouldHandle("android.intent.action.TIME_SET"))
+        assertEquals(true, ReminderRescheduleActions.shouldHandle("android.intent.action.TIMEZONE_CHANGED"))
+        assertEquals(true, ReminderRescheduleActions.shouldHandle("android.intent.action.MY_PACKAGE_REPLACED"))
+        assertEquals(false, ReminderRescheduleActions.shouldHandle("android.intent.action.PACKAGE_ADDED"))
+        assertEquals(false, ReminderRescheduleActions.shouldHandle(null))
     }
 }
