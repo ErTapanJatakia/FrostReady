@@ -100,11 +100,23 @@ internal class LocalReminderScheduler(context: Context) {
             val previousIds = preferences.getStringSet(SCHEDULED_IDS, emptySet()).orEmpty().toSet()
             val plan = ReminderReconciliation.plan(tasks, previousIds, ZonedDateTime.now())
 
-            plan.cancelIds.forEach { id -> id.toLongOrNull()?.let(::cancel) }
-            plan.scheduled.forEach { reminder -> schedule(reminder.task, reminder.triggerAtMillis) }
+            plan.cancelIds.forEach { id ->
+                val numericId = id.toLongOrNull() ?: return@forEach
+                runCatching { cancel(numericId) }
+                    .onFailure { Log.w(TAG, "Unable to cancel stale reminder for task $numericId", it) }
+            }
+            plan.scheduled.forEach { reminder ->
+                // AlarmManager is an OS boundary. A transient service/permission
+                // failure must not crash Activity rendering or prevent other tasks
+                // from being reconciled. Every sync retries the complete desired set.
+                runCatching { schedule(reminder.task, reminder.triggerAtMillis) }
+                    .onFailure { Log.w(TAG, "Unable to schedule reminder for task ${reminder.task.id}", it) }
+            }
 
             // Persist synchronously: if Android terminates the process immediately
             // after scheduling, the next reconciliation must see the committed set.
+            // Desired IDs are retained even after a transient scheduling error so
+            // every subsequent sync retries them; delivery revalidates task state.
             if (!preferences.edit().putStringSet(SCHEDULED_IDS, plan.desiredIds).commit()) {
                 Log.w(TAG, "Unable to persist scheduled reminder IDs; a later sync will reconcile again")
             }
