@@ -12,6 +12,7 @@ import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
 import android.widget.Toast
+import android.util.Log
 import android.graphics.Typeface
 import android.graphics.Color
 import android.graphics.drawable.GradientDrawable
@@ -42,12 +43,21 @@ class MainActivity : android.app.Activity() {
     override fun onResume() {
         super.onResume()
         if (::repository.isInitialized && ::reminderScheduler.isInitialized) {
-            reminderScheduler.sync(repository.tasks().map { ReminderTask(it.id, it.title, it.dueDate.orEmpty(), it.completed) })
+            runCatching {
+                val tasks = repository.tasks()
+                reminderScheduler.sync(tasks.map { ReminderTask(it.id, it.title, it.dueDate.orEmpty(), it.completed) })
+            }.onFailure {
+                // Reminder infrastructure is best-effort; never make the screen unusable.
+                Log.w(TAG, "Unable to reconcile reminders while resuming", it)
+            }
         }
     }
 
     override fun onDestroy() {
-        if (::repository.isInitialized) repository.close()
+        if (::repository.isInitialized) {
+            runCatching { repository.close() }
+                .onFailure { Log.w(TAG, "Unable to close local repository cleanly", it) }
+        }
         super.onDestroy()
     }
 
@@ -87,8 +97,23 @@ class MainActivity : android.app.Activity() {
         header.addView(text(getString(R.string.tagline), 15f, muted))
         content.addView(header)
 
-        val tasks = repository.tasks()
-        reminderScheduler.sync(tasks.map { ReminderTask(it.id, it.title, it.dueDate.orEmpty(), it.completed) })
+        val loaded = runCatching {
+            Triple(repository.tasks(), repository.maintenanceRecords(), repository.supplies())
+        }.getOrElse { error ->
+            Log.e(TAG, "Unable to load local FrostReady records", error)
+            val failure = card()
+            failure.addView(text("Local data could not be loaded.", 17f, ink, true))
+            failure.addView(text("Your records have not been changed. Check available device storage and try again.", 13f, muted))
+            failure.addView(button("Retry", ::render))
+            content.addView(failure)
+            return
+        }
+        val tasks = loaded.first
+        val records = loaded.second
+        val supplies = loaded.third
+        runCatching {
+            reminderScheduler.sync(tasks.map { ReminderTask(it.id, it.title, it.dueDate.orEmpty(), it.completed) })
+        }.onFailure { Log.w(TAG, "Unable to reconcile local reminders during render", it) }
         val today = LocalDate.now()
         val dashboard = FrostDashboardSnapshot.from(tasks, today)
         val done = dashboard.completedTasks
@@ -140,7 +165,6 @@ class MainActivity : android.app.Activity() {
         }
 
         section(getString(R.string.maintenance), getString(R.string.add_record)) { addMaintenance() }
-        val records = repository.maintenanceRecords()
         if (records.isEmpty()) content.addView(text(getString(R.string.empty), 13f, muted))
         records.forEach { r ->
             val c = card(); c.addView(text(r.title, 16f, ink, true))
@@ -154,7 +178,6 @@ class MainActivity : android.app.Activity() {
         }
 
         section(getString(R.string.inventory), getString(R.string.add_supply)) { addSupply() }
-        val supplies = repository.supplies()
         if (supplies.isEmpty()) content.addView(text(getString(R.string.empty), 13f, muted))
         supplies.forEach { r ->
             val c = card(); c.addView(text(r.title, 16f, ink, true)); c.addView(text(r.quantity, 13f, muted))
@@ -174,6 +197,7 @@ class MainActivity : android.app.Activity() {
 
     companion object {
         private const val REQUEST_NOTIFICATIONS = 7301
+        private const val TAG = "FrostReadyMainActivity"
     }
 
     private fun categoryLabel(category: String): String = when (category) {
