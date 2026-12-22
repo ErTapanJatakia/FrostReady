@@ -29,8 +29,8 @@ Use `SqliteFrostRepository(context)` on Android. Close it with the owning lifecy
 - Version 1 to 2 migration adds non-unique indexes for task due date, task category and maintenance date.
 - SQLite connections enable foreign-key enforcement and `secure_delete` as defence-in-depth; this does not encrypt the database.
 - Instrumentation coverage creates a representative V1 database, upgrades it, checks task/supply/maintenance row preservation and verifies all expected indexes.
-- Instrumentation coverage also exercises task, supply and maintenance create/update/delete paths, including task completion and trimmed input persistence.
-- CI compiles instrumentation tests on Linux and executes them on an API 35 x86_64 Android emulator hosted by macOS, where hardware virtualization is available.
+- Instrumentation coverage exercises task, supply and maintenance create/update/delete paths, including task completion and trimmed input persistence.
+- Instrumentation coverage verifies missing-row mutations and invalid IDs fail explicitly, invalid dates/categories/blank required fields do not persist partial records, and the configured SQLite PRAGMAs are active.
 - The migration does not recreate, clear or rewrite existing user tables or rows.
 - Future schema changes must increment the database version and provide a forward migration. Never use destructive migration for ordinary upgrades.
 
@@ -47,6 +47,12 @@ Do not silently coerce malformed dates into a different date.
 Incomplete tasks with valid due dates receive a local inexact reminder at 09:00 in the device's current time zone. A task due today is scheduled only if 09:00 is still in the future. Overdue, completed, invalid-date and deleted tasks have no pending reminder. The scheduler reconciles its previously scheduled task IDs to cancel stale alarms.
 
 Android 13+ notification permission is runtime-controlled. If permission is revoked between the permission check and notification delivery, the receiver suppresses the resulting `SecurityException` instead of crashing. Rescheduling work after boot or a clock/time-zone change runs asynchronously, closes its repository in a finally block, logs recoverable failures and always finishes the broadcast's pending result. Do not add a network reminder service or exact-alarm dependency.
+
+## CI validation contract
+- Linux CI builds the debug app, compiles the Android instrumentation APK and runs the JVM unit tests.
+- The separate API 35 x86_64 emulator job executes the instrumentation suite on macOS 14.
+- CI concurrency is configured not to cancel an in-progress emulator validation merely because a newer commit arrives; queued runs are allowed to finish in order.
+- A successful build job alone is not equivalent to a successful emulator instrumentation run. Both jobs must pass before the automated validation gate is green.
 
 ## Non-negotiable product constraints
 - Package ID remains `com.frostready.app`.
