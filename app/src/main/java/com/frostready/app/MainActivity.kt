@@ -142,7 +142,7 @@ class MainActivity : android.app.Activity() {
             if (!r.notes.isNullOrBlank()) c.addView(text(r.notes, 13f, muted))
             val actions = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
             actions.addView(button(getString(R.string.edit)) { editMaintenance(r) }, LinearLayout.LayoutParams(0, -2, 1f))
-            actions.addView(button(getString(R.string.delete)) { repository.deleteMaintenance(r.id); render() }, LinearLayout.LayoutParams(0, -2, 1f))
+            actions.addView(button(getString(R.string.delete)) { confirmDeleteMaintenance(r) }, LinearLayout.LayoutParams(0, -2, 1f))
             c.addView(actions)
             content.addView(c)
         }
@@ -154,7 +154,7 @@ class MainActivity : android.app.Activity() {
             val c = card(); c.addView(text(r.title, 16f, ink, true)); c.addView(text(r.quantity, 13f, muted))
             val actions = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
             actions.addView(button(getString(R.string.edit)) { editSupply(r) }, LinearLayout.LayoutParams(0, -2, 1f))
-            actions.addView(button(getString(R.string.delete)) { repository.deleteSupply(r.id); render() }, LinearLayout.LayoutParams(0, -2, 1f))
+            actions.addView(button(getString(R.string.delete)) { confirmDeleteSupply(r) }, LinearLayout.LayoutParams(0, -2, 1f))
             c.addView(actions)
             content.addView(c)
         }
@@ -188,8 +188,8 @@ class MainActivity : android.app.Activity() {
         title: String,
         fields: List<Pair<String, Int>>,
         validate: (List<String>) -> Pair<Int, Int>?,
-        save: (List<String>) -> Unit,
-        initialValues: List<String> = emptyList()
+        initialValues: List<String> = emptyList(),
+        save: (List<String>) -> Unit
     ) {
         val box = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(20, 8, 20, 0) }
         val inputs = fields.mapIndexed { index, (hint, type) ->
@@ -293,6 +293,32 @@ class MainActivity : android.app.Activity() {
                     .onFailure {
                         Toast.makeText(this, it.message ?: "Could not delete task", Toast.LENGTH_LONG).show()
                     }
+            }
+            .show()
+    }
+
+    private fun confirmDeleteSupply(item: SupplyItem) {
+        AlertDialog.Builder(this)
+            .setTitle(getString(R.string.delete))
+            .setMessage(item.title)
+            .setNegativeButton(getString(R.string.cancel), null)
+            .setPositiveButton(getString(R.string.delete)) { _, _ ->
+                runCatching { repository.deleteSupply(item.id) }
+                    .onSuccess { render() }
+                    .onFailure { Toast.makeText(this, it.message ?: "Could not delete supply", Toast.LENGTH_LONG).show() }
+            }
+            .show()
+    }
+
+    private fun confirmDeleteMaintenance(record: MaintenanceRecord) {
+        AlertDialog.Builder(this)
+            .setTitle(getString(R.string.delete))
+            .setMessage(record.title)
+            .setNegativeButton(getString(R.string.cancel), null)
+            .setPositiveButton(getString(R.string.delete)) { _, _ ->
+                runCatching { repository.deleteMaintenance(record.id) }
+                    .onSuccess { render() }
+                    .onFailure { Toast.makeText(this, it.message ?: "Could not delete maintenance record", Toast.LENGTH_LONG).show() }
             }
             .show()
     }
