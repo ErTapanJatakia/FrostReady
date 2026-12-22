@@ -52,4 +52,7 @@
     <string name="local_data_load_failed">Could not load local data.</string>
     <string name="local_data_load_recovery">Your records have not been changed. Check available device storage and try again.</string>
     <string name="retry">Retry</string>
+    <string name="notifications_disabled_title">Notifications are turned off</string>
+    <string name="notifications_disabled_message">FrostReady can still manage your local records, but Android is blocking due-date reminders. Enable notifications in system settings.</string>
+    <string name="open_notification_settings">Open notification settings</string>
 </resources>
