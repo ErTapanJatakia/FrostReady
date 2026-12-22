@@ -22,13 +22,6 @@ import android.graphics.drawable.GradientDrawable
 import java.time.LocalDate
 import java.time.format.DateTimeParseException
 
-internal fun isValidIsoDate(value: String): Boolean = try {
-    LocalDate.parse(value)
-    true
-} catch (_: DateTimeParseException) {
-    false
-}
-
 internal class FrostDatabase(context: Context) : SQLiteOpenHelper(context.applicationContext, "frostready.db", null, 1) {
     private val appContext = context.applicationContext
     override fun onCreate(db: SQLiteDatabase) {
@@ -52,21 +45,6 @@ internal class FrostDatabase(context: Context) : SQLiteOpenHelper(context.applic
         }
     }
     override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {}
-    private fun requireTable(table: String): String {
-        require(table == "tasks" || table == "supplies" || table == "maintenance") { "Unsupported table" }
-        return table
-    }
-    fun rows(table: String): List<Array<String>> {
-        val safeTable = requireTable(table)
-        val result = mutableListOf<Array<String>>()
-        readableDatabase.rawQuery("SELECT * FROM $safeTable ORDER BY id DESC", null).use { c ->
-            while (c.moveToNext()) result.add(Array(c.columnCount) { i -> c.getString(i) ?: "" })
-        }
-        return result
-    }
-    fun setDone(id: String, done: Boolean) {
-        writableDatabase.update("tasks", ContentValues().apply { put("done", if (done) 1 else 0) }, "id=?", arrayOf(id))
-    }
     fun reminderTasks(): List<ReminderTask> {
         val result = mutableListOf<ReminderTask>()
         readableDatabase.rawQuery(
@@ -118,8 +96,11 @@ internal class FrostDatabase(context: Context) : SQLiteOpenHelper(context.applic
         return result
     }
     fun addTask(title: String, category: String, dueDate: String?) {
+        val safeTitle = requireNotNull(FrostValidation.requiredText(title)) { "Task title is required" }
+        val safeCategory = FrostValidation.requiredCategory(category)
+        val safeDueDate = dueDate?.let { FrostValidation.optionalIsoDate(it) }
         writableDatabase.insertOrThrow("tasks", null, ContentValues().apply {
-            put("title", title); put("category", category); put("due", dueDate)
+            put("title", safeTitle); put("category", safeCategory); put("due", safeDueDate)
         })
     }
     fun setTaskCompleted(id: Long, completed: Boolean) {
@@ -127,18 +108,21 @@ internal class FrostDatabase(context: Context) : SQLiteOpenHelper(context.applic
     }
     fun deleteTask(id: Long) { writableDatabase.delete("tasks", "id=?", arrayOf(id.toString())) }
     fun addSupply(title: String, quantity: String) {
-        writableDatabase.insertOrThrow("supplies", null, ContentValues().apply { put("title", title); put("quantity", quantity) })
+        val safeTitle = requireNotNull(FrostValidation.requiredText(title)) { "Supply title is required" }
+        writableDatabase.insertOrThrow("supplies", null, ContentValues().apply {
+            put("title", safeTitle); put("quantity", quantity.trim())
+        })
     }
     fun deleteSupply(id: Long) { writableDatabase.delete("supplies", "id=?", arrayOf(id.toString())) }
     fun addMaintenance(title: String, date: String?, notes: String?) {
+        val safeTitle = requireNotNull(FrostValidation.requiredText(title)) { "Maintenance title is required" }
+        val safeDate = date?.let { FrostValidation.optionalIsoDate(it) }
         writableDatabase.insertOrThrow("maintenance", null, ContentValues().apply {
-            put("title", title); put("date", date); put("notes", notes)
+            put("title", safeTitle); put("date", safeDate); put("notes", notes?.trim())
         })
     }
     fun deleteMaintenance(id: Long) { writableDatabase.delete("maintenance", "id=?", arrayOf(id.toString())) }
 
-    fun add(table: String, values: ContentValues) { writableDatabase.insert(requireTable(table), null, values) }
-    fun remove(table: String, id: String) { writableDatabase.delete(requireTable(table), "id=?", arrayOf(id)) }
 }
 
 class MainActivity : android.app.Activity() {
@@ -245,7 +229,7 @@ class MainActivity : android.app.Activity() {
 
         section(getString(R.string.upcoming), null) {}
         val today = LocalDate.now()
-        val dueRows = tasks.filter { !it.dueDate.isNullOrBlank() && !it.completed && isValidIsoDate(it.dueDate) }
+        val dueRows = tasks.filter { !it.dueDate.isNullOrBlank() && !it.completed && FrostValidation.isValidIsoDate(it.dueDate) }
             .sortedBy { it.dueDate }
         if (dueRows.isEmpty()) content.addView(text(getString(R.string.empty), 13f, muted))
         dueRows.forEach { row ->
@@ -354,7 +338,7 @@ class MainActivity : android.app.Activity() {
                         name.error = getString(R.string.required_field)
                         name.requestFocus()
                     }
-                    due.isNotBlank() && !isValidIsoDate(due) -> {
+                    due.isNotBlank() && !FrostValidation.isValidIsoDate(due) -> {
                         date.error = getString(R.string.invalid_date)
                         date.requestFocus()
                     }
@@ -391,7 +375,7 @@ class MainActivity : android.app.Activity() {
         validate = { values ->
             when {
                 values[0].isBlank() -> 0 to R.string.required_field
-                values[1].isNotBlank() && !isValidIsoDate(values[1]) -> 1 to R.string.invalid_date
+                values[1].isNotBlank() && !FrostValidation.isValidIsoDate(values[1]) -> 1 to R.string.invalid_date
                 else -> null
             }
         }
