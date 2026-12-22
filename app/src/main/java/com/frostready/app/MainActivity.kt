@@ -140,7 +140,10 @@ class MainActivity : android.app.Activity() {
             val c = card(); c.addView(text(r.title, 16f, ink, true))
             c.addView(text(if (r.date.isNullOrBlank()) getString(R.string.no_date) else r.date, 12f, muted))
             if (!r.notes.isNullOrBlank()) c.addView(text(r.notes, 13f, muted))
-            c.addView(button(getString(R.string.delete)) { repository.deleteMaintenance(r.id); render() })
+            val actions = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+            actions.addView(button(getString(R.string.edit)) { editMaintenance(r) }, LinearLayout.LayoutParams(0, -2, 1f))
+            actions.addView(button(getString(R.string.delete)) { repository.deleteMaintenance(r.id); render() }, LinearLayout.LayoutParams(0, -2, 1f))
+            c.addView(actions)
             content.addView(c)
         }
 
@@ -149,7 +152,10 @@ class MainActivity : android.app.Activity() {
         if (supplies.isEmpty()) content.addView(text(getString(R.string.empty), 13f, muted))
         supplies.forEach { r ->
             val c = card(); c.addView(text(r.title, 16f, ink, true)); c.addView(text(r.quantity, 13f, muted))
-            c.addView(button(getString(R.string.delete)) { repository.deleteSupply(r.id); render() })
+            val actions = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+            actions.addView(button(getString(R.string.edit)) { editSupply(r) }, LinearLayout.LayoutParams(0, -2, 1f))
+            actions.addView(button(getString(R.string.delete)) { repository.deleteSupply(r.id); render() }, LinearLayout.LayoutParams(0, -2, 1f))
+            c.addView(actions)
             content.addView(c)
         }
 
@@ -182,11 +188,18 @@ class MainActivity : android.app.Activity() {
         title: String,
         fields: List<Pair<String, Int>>,
         validate: (List<String>) -> Pair<Int, Int>?,
-        save: (List<String>) -> Unit
+        save: (List<String>) -> Unit,
+        initialValues: List<String> = emptyList()
     ) {
         val box = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(20, 8, 20, 0) }
-        val inputs = fields.map { (hint, type) ->
-            EditText(this).apply { this.hint = hint; inputType = type; setSingleLine(true); box.addView(this) }
+        val inputs = fields.mapIndexed { index, (hint, type) ->
+            EditText(this).apply {
+                this.hint = hint
+                inputType = type
+                setSingleLine(true)
+                setText(initialValues.getOrNull(index).orEmpty())
+                box.addView(this)
+            }
         }
         val alert = AlertDialog.Builder(this).setTitle(title).setView(box)
             .setPositiveButton(getString(R.string.save), null)
@@ -283,6 +296,43 @@ class MainActivity : android.app.Activity() {
             }
             .show()
     }
+
+    private fun editSupply(item: SupplyItem) = dialog(
+        getString(R.string.edit),
+        listOf(
+            getString(R.string.supply_hint) to InputType.TYPE_CLASS_TEXT,
+            getString(R.string.quantity_hint) to InputType.TYPE_CLASS_TEXT
+        ),
+        validate = { values -> if (values[0].isBlank()) 0 to R.string.required_field else null },
+        save = { values ->
+            runCatching { repository.updateSupply(item.id, values[0], values[1]) }
+                .onSuccess { render() }
+                .onFailure { Toast.makeText(this, it.message ?: "Could not update supply", Toast.LENGTH_LONG).show() }
+        },
+        initialValues = listOf(item.title, item.quantity)
+    )
+
+    private fun editMaintenance(record: MaintenanceRecord) = dialog(
+        getString(R.string.edit),
+        listOf(
+            getString(R.string.record_hint) to InputType.TYPE_CLASS_TEXT,
+            getString(R.string.date_hint) to InputType.TYPE_CLASS_TEXT,
+            getString(R.string.note_hint) to InputType.TYPE_CLASS_TEXT
+        ),
+        validate = { values ->
+            when {
+                values[0].isBlank() -> 0 to R.string.required_field
+                values[1].isNotBlank() && !FrostValidation.isValidIsoDate(values[1]) -> 1 to R.string.invalid_date
+                else -> null
+            }
+        },
+        save = { values ->
+            runCatching { repository.updateMaintenance(record.id, values[0], values[1].ifBlank { null }, values[2].ifBlank { null }) }
+                .onSuccess { render() }
+                .onFailure { Toast.makeText(this, it.message ?: "Could not update maintenance record", Toast.LENGTH_LONG).show() }
+        },
+        initialValues = listOf(record.title, record.date.orEmpty(), record.notes.orEmpty())
+    )
 
     private fun addSupply() = dialog(
         getString(R.string.add_supply),
