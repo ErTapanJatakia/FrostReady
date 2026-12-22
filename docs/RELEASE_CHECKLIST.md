@@ -9,7 +9,7 @@
 - [x] Debug and signed release APK artifacts uploaded.
 - [x] Task, supply and maintenance form validation compiles and passes the automated build/test workflow.
 
-Latest successful verification:
+Latest successful verification on `main` (before the local-reminder feature branch):
 - Workflow run: https://github.com/ErTapanJatakia/FrostReady/actions/runs/48347063435
 - Source commit: 884074c95316e13927f1fd149483dc85384a7215
 - Completed: 2026-12-09
@@ -22,7 +22,7 @@ Latest successful verification:
 - [ ] Add, complete and reopen checklist items.
 - [ ] Add and delete inventory records.
 - [ ] Add and delete maintenance records.
-- [ ] Verify due-date sorting and overdue indication.
+- [ ] Verify due-date sorting and overdue indication.\n- [ ] Allow notifications and verify a future task reminder appears at 9:00 AM local time on its due date.\n- [ ] Verify completing a task cancels its pending reminder.\n- [ ] Verify reminders are restored after device restart and time-zone changes.\n- [ ] Verify app remains usable when notification permission is denied.
 - [ ] Verify records persist after force-close/relaunch.
 - [ ] Check tablet layout and scrolling.
 - [ ] Review app listing and upload to RuStore.
