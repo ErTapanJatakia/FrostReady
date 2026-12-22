@@ -31,6 +31,7 @@ Use `SqliteFrostRepository(context)` on Android. Close it with the owning lifecy
 - Instrumentation coverage creates a representative V1 database, upgrades it, checks task/supply/maintenance row preservation and verifies all expected indexes.
 - Instrumentation coverage exercises task, supply and maintenance create/update/delete paths, including task completion and trimmed input persistence.
 - Instrumentation coverage verifies missing-row mutations and invalid IDs fail explicitly, invalid dates/categories/blank required fields do not persist partial records, and the configured SQLite PRAGMAs are active.
+- Instrumentation coverage runs SQLite `PRAGMA integrity_check` after mixed writes and asserts the app manifest disables Android backup and does not request `INTERNET`.
 - The migration does not recreate, clear or rewrite existing user tables or rows.
 - Future schema changes must increment the database version and provide a forward migration. Never use destructive migration for ordinary upgrades.
 
