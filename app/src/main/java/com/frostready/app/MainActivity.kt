@@ -245,6 +245,10 @@ class MainActivity : android.app.Activity() {
                     }
                     line.addView(check)
                     if (!row.dueDate.isNullOrBlank()) line.addView(text("${getString(R.string.due)}: ${row.dueDate}", 12f, muted))
+                    val actions = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+                    actions.addView(button(getString(R.string.edit)) { showTaskEditor(row) }, LinearLayout.LayoutParams(0, -2, 1f))
+                    actions.addView(button(getString(R.string.delete)) { confirmDeleteTask(row) }, LinearLayout.LayoutParams(0, -2, 1f))
+                    line.addView(actions)
                     content.addView(line)
                 }
             }
@@ -336,20 +340,33 @@ class MainActivity : android.app.Activity() {
         alert.show()
     }
 
-    private fun addTask() {
+    private fun addTask() = showTaskEditor(null)
+
+    private fun showTaskEditor(existing: ChecklistTask?) {
         val categories = arrayOf("Heating", "Insulation", "Safety", "Supplies")
-        var selected = 0
+        var selected = categories.indexOf(existing?.category).coerceAtLeast(0)
         val box = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(20, 8, 20, 0) }
-        val name = EditText(this).apply { hint = getString(R.string.task_hint); box.addView(this) }
-        val date = EditText(this).apply { hint = getString(R.string.date_hint); box.addView(this) }
+        val name = EditText(this).apply {
+            hint = getString(R.string.task_hint)
+            setText(existing?.title.orEmpty())
+            box.addView(this)
+        }
+        val date = EditText(this).apply {
+            hint = getString(R.string.date_hint)
+            setText(existing?.dueDate.orEmpty())
+            box.addView(this)
+        }
         val spinner = android.widget.Spinner(this)
         spinner.adapter = android.widget.ArrayAdapter(this, android.R.layout.simple_spinner_dropdown_item, categories.map { categoryLabel(it) })
+        spinner.setSelection(selected)
         spinner.onItemSelectedListener = object : android.widget.AdapterView.OnItemSelectedListener {
             override fun onNothingSelected(parent: android.widget.AdapterView<*>?) {}
             override fun onItemSelected(parent: android.widget.AdapterView<*>?, view: View?, position: Int, id: Long) { selected = position }
         }
         box.addView(spinner)
-        val alert = AlertDialog.Builder(this).setTitle(getString(R.string.add_task)).setView(box)
+        val alert = AlertDialog.Builder(this)
+            .setTitle(if (existing == null) getString(R.string.add_task) else getString(R.string.edit))
+            .setView(box)
             .setPositiveButton(getString(R.string.save), null)
             .setNegativeButton(getString(R.string.cancel), null)
             .create()
@@ -367,14 +384,36 @@ class MainActivity : android.app.Activity() {
                         date.requestFocus()
                     }
                     else -> {
-                        alert.dismiss()
-                        repository.addTask(title, categories[selected], due.ifBlank { null })
-                        render()
+                        val result = runCatching {
+                            if (existing == null) repository.addTask(title, categories[selected], due.ifBlank { null })
+                            else repository.updateTask(existing.id, title, categories[selected], due.ifBlank { null })
+                        }
+                        if (result.isSuccess) {
+                            alert.dismiss()
+                            render()
+                        } else {
+                            Toast.makeText(this, result.exceptionOrNull()?.message ?: "Could not save task", Toast.LENGTH_LONG).show()
+                        }
                     }
                 }
             }
         }
         alert.show()
+    }
+
+    private fun confirmDeleteTask(task: ChecklistTask) {
+        AlertDialog.Builder(this)
+            .setTitle(getString(R.string.delete))
+            .setMessage(task.title)
+            .setNegativeButton(getString(R.string.cancel), null)
+            .setPositiveButton(getString(R.string.delete)) { _, _ ->
+                runCatching { repository.deleteTask(task.id) }
+                    .onSuccess { render() }
+                    .onFailure {
+                        Toast.makeText(this, it.message ?: "Could not delete task", Toast.LENGTH_LONG).show()
+                    }
+            }
+            .show()
     }
 
     private fun addSupply() = dialog(
