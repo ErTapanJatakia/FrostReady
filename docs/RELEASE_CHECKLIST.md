@@ -2,6 +2,12 @@
 
 ## Latest implementation batch
 
+- [x] Guarded activity data loading: task, maintenance and inventory reads now load as one snapshot. A failed local read displays a retry state rather than crashing or showing incomplete data.
+- [x] Isolated reminder reconciliation from activity rendering and resume. Reminder service/preferences errors are logged and do not block record management; lifecycle syncs retry later. Repository close errors are also contained and logged.
+- [ ] Fresh CI verification of this activity lifecycle/read-recovery batch is pending.
+
+## Latest implementation batch
+
 - [x] Failed cancellation of stale/deleted task alarms is retained in scheduler bookkeeping until a later sync succeeds; pure JVM regression test covers retaining failed IDs and dropping successful cancellations. Fresh CI/device verification pending.
 
 - [x] Isolated individual Android alarm cancellation/scheduling failures so one failing OS service call does not abort reconciliation or crash dashboard rendering. Operational exceptions are logged; subsequent syncs retry the full desired set and notification delivery revalidates current task state. CI/device verification pending.
@@ -86,6 +92,6 @@ No physical-device or store-submission acceptance is implied by automated CI.
 - Local due-date reminders use inexact Android alarms and may be deferred by battery optimisation. Android 13+ requires notification permission.
 - Preloaded checklist labels are localized when the local database is first created. Existing seeded records are stored as text; changing the device language later does not automatically rewrite those existing records.
 
-The dashboard, expanded validation, targeted task lookup, rejected-update rollback tests and reminder reconciliation locking were added after Run #81. At the latest check the current head had no workflow runs or combined status entries returned; these additions remain unverified by CI until a new run completes.
+Run #104 (commit `b7b6e8a2865ed83c8b251dfb1b735ed3308cff5d`) completed the Linux build job successfully, including debug assembly, instrumentation APK compilation, JVM unit tests and debug APK upload. Its macOS instrumentation job was cancelled before any steps were reported; no emulator tests ran. The activity lifecycle/read-recovery changes were committed after that run and require a fresh CI run.
 
 Version remains 1.0.0 / V1 until the owner confirms RuStore upload.
