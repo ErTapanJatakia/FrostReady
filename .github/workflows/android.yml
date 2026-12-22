@@ -34,8 +34,8 @@ jobs:
           SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
           yes | "$SDKMANAGER" --licenses >/dev/null
           "$SDKMANAGER" --install "platform-tools" "platforms;android-35" "build-tools;35.0.0"
-      - name: Build debug and run unit tests
-        run: gradle --no-daemon :app:assembleDebug :app:testDebugUnitTest
+      - name: Build debug, compile instrumentation tests and run unit tests
+        run: gradle --no-daemon :app:assembleDebug :app:assembleDebugAndroidTest :app:testDebugUnitTest
       - name: Decode release keystore
         if: github.event_name != 'pull_request'
         env:
