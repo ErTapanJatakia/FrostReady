@@ -32,6 +32,7 @@
 - [x] Added instrumentation regression coverage proving rejected task and maintenance updates preserve their prior records.
 - [x] Reminder reconciliation is serialized across scheduler instances and synchronously persists the scheduled-ID set; fresh CI/device verification pending.
 
+- [x] Added Android instrumentation tests proving task, inventory and maintenance records survive database close/reopen, and blank-title updates preserve existing rows. Emulator execution remains pending.
 - [x] Added emulator regression coverage for SQLite `PRAGMA integrity_check` after mixed writes and manifest assertions that Android backup is disabled and `INTERNET` is not requested (commit `8459f45fc91a94df5bee60897b6cedf603801bab`). These tests are compiled by the build job; emulator execution remains pending.
 - [x] Added the missing multi-row result helper for `PRAGMA integrity_check` in commit `576c0811e2ee472f63a816b4fb3e638d1dec9d74`; the check now asserts the complete result is exactly `ok`.
 - [x] Run #74 (`51187250193`) build job passed debug assembly, instrumentation APK compilation, JVM tests and debug APK upload. Instrumentation job was cancelled before runner startup; no emulator tests executed.
