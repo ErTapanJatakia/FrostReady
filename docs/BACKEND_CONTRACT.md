@@ -38,8 +38,10 @@ Use `SqliteFrostRepository(context)` on Android. Close it with the owning lifecy
 Use `FrostValidation` for:
 - Real ISO calendar-date validation.
 - Normalizing optional dates.
-- Required text normalization.
+- Required text normalization for task, supply, maintenance titles and inventory quantities.
 - Allow-listed checklist categories: Heating, Insulation, Safety, Supplies.
+
+Inventory quantities are required and trimmed at the persistence boundary. Blank quantities must be rejected for both insert and update; failed updates must leave the existing quantity unchanged.
 
 Do not silently coerce malformed dates into a different date.
 
