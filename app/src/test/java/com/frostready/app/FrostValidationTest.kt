@@ -31,7 +31,23 @@ class FrostValidationTest {
     }
 
     @Test fun onlyKnownChecklistCategoriesAreAccepted() {
-        assertEquals("Heating", FrostValidation.requiredCategory(" Heating "))
-        assertTrue(runCatching { FrostValidation.requiredCategory("Other") }.isFailure)
+        listOf("Heating", "Insulation", "Safety", "Supplies").forEach { category ->
+            assertEquals(category, FrostValidation.requiredCategory(" $category "))
+        }
+        listOf("", "Other", "heating", "Heating & Cooling").forEach { category ->
+            assertTrue(runCatching { FrostValidation.requiredCategory(category) }.isFailure)
+        }
+    }
+
+    @Test fun rejectsAdditionalImpossibleCalendarDates() {
+        assertFalse(FrostValidation.isValidIsoDate("2026-13-01"))
+        assertFalse(FrostValidation.isValidIsoDate("2026-04-31"))
+        assertFalse(FrostValidation.isValidIsoDate("not-a-date"))
+    }
+
+    @Test fun malformedNonEmptyOptionalDateFailsWithActionableMessage() {
+        val error = runCatching { FrostValidation.optionalIsoDate("2026-02-30") }.exceptionOrNull()
+        assertTrue(error is IllegalArgumentException)
+        assertTrue(error?.message?.contains("yyyy-MM-dd") == true)
     }
 }
