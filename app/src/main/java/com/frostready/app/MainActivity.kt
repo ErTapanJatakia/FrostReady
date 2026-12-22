@@ -89,7 +89,8 @@ class MainActivity : android.app.Activity() {
 
         val tasks = repository.tasks()
         reminderScheduler.sync(tasks.map { ReminderTask(it.id, it.title, it.dueDate.orEmpty(), it.completed) })
-        val done = tasks.count { it.completed }
+        val dashboard = FrostDashboardSnapshot.from(tasks, LocalDate.now())
+        val done = dashboard.completedTasks
         val progress = card()
         progress.addView(text(getString(R.string.readiness), 20f, ink, true))
         progress.addView(text("$done / ${tasks.size} ${getString(R.string.completed)}", 17f, blue, true))
@@ -131,12 +132,9 @@ class MainActivity : android.app.Activity() {
         if (done == tasks.size && tasks.isNotEmpty()) content.addView(text(getString(R.string.all_done), 14f, blue, true))
 
         section(getString(R.string.upcoming), null) {}
-        val today = LocalDate.now()
-        val dueRows = tasks.filter { !it.dueDate.isNullOrBlank() && !it.completed && FrostValidation.isValidIsoDate(it.dueDate) }
-            .sortedBy { it.dueDate }
-        if (dueRows.isEmpty()) content.addView(text(getString(R.string.empty), 13f, muted))
-        dueRows.forEach { row ->
-            val overdue = LocalDate.parse(row.dueDate!!).isBefore(today)
+        if (dashboard.dueTasks.isEmpty()) content.addView(text(getString(R.string.empty), 13f, muted))
+        dashboard.dueTasks.forEach { row ->
+            val overdue = LocalDate.parse(row.dueDate!!).isBefore(LocalDate.now())
             content.addView(text("${if (overdue) "⚠ " else "• "}${row.title} — ${row.dueDate!!}", 14f, if (overdue) Color.rgb(170, 75, 55) else ink))
         }
 
