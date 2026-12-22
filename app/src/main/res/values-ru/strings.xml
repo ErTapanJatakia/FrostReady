@@ -48,4 +48,7 @@
     <string name="reminder_notification_title">Срок выполнения сегодня</string>
     <string name="reminder_notification_body">%1$s — запланированная задача на сегодня.</string>
     <string name="edit">Редактировать</string>
+    <string name="local_data_load_failed">Не удалось загрузить локальные данные.</string>
+    <string name="local_data_load_recovery">Ваши записи не изменены. Проверьте свободное место на устройстве и повторите попытку.</string>
+    <string name="retry">Повторить</string>
 </resources>
