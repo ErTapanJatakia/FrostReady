@@ -102,15 +102,21 @@ internal class LocalReminderScheduler(context: Context) {
 
             plan.cancelIds.forEach { id ->
                 val numericId = id.toLongOrNull() ?: return@forEach
-                runCatching { cancel(numericId) }
-                    .onFailure { Log.w(TAG, "Unable to cancel stale reminder for task $numericId", it) }
+                try {
+                    cancel(numericId)
+                } catch (error: Exception) {
+                    Log.w(TAG, "Unable to cancel stale reminder for task $numericId", error)
+                }
             }
             plan.scheduled.forEach { reminder ->
                 // AlarmManager is an OS boundary. A transient service/permission
                 // failure must not crash Activity rendering or prevent other tasks
                 // from being reconciled. Every sync retries the complete desired set.
-                runCatching { schedule(reminder.task, reminder.triggerAtMillis) }
-                    .onFailure { Log.w(TAG, "Unable to schedule reminder for task ${reminder.task.id}", it) }
+                try {
+                    schedule(reminder.task, reminder.triggerAtMillis)
+                } catch (error: Exception) {
+                    Log.w(TAG, "Unable to schedule reminder for task ${reminder.task.id}", error)
+                }
             }
 
             // Persist synchronously: if Android terminates the process immediately
