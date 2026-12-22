@@ -195,7 +195,7 @@ class MainActivity : android.app.Activity() {
         fields: List<Pair<String, Int>>,
         validate: (List<String>) -> Pair<Int, Int>?,
         initialValues: List<String> = emptyList(),
-        save: (List<String>) -> Unit
+        save: (List<String>) -> Boolean
     ) {
         val box = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(20, 8, 20, 0) }
         val inputs = fields.mapIndexed { index, (hint, type) ->
@@ -219,8 +219,7 @@ class MainActivity : android.app.Activity() {
                     inputs[issue.first].error = getString(issue.second)
                     inputs[issue.first].requestFocus()
                 } else {
-                    alert.dismiss()
-                    save(values)
+                    if (save(values)) alert.dismiss()
                 }
             }
         }
@@ -345,7 +344,7 @@ class MainActivity : android.app.Activity() {
         save = { values ->
             runCatching { repository.updateSupply(item.id, values[0], values[1]) }
                 .onSuccess { render() }
-                .onFailure { Toast.makeText(this, it.message ?: "Could not update supply", Toast.LENGTH_LONG).show() }
+                .onFailure { Toast.makeText(this, it.message ?: "Could not update supply", Toast.LENGTH_LONG).show() }.isSuccess
         },
         initialValues = listOf(item.title, item.quantity)
     )
@@ -367,7 +366,7 @@ class MainActivity : android.app.Activity() {
         save = { values ->
             runCatching { repository.updateMaintenance(record.id, values[0], values[1].ifBlank { null }, values[2].ifBlank { null }) }
                 .onSuccess { render() }
-                .onFailure { Toast.makeText(this, it.message ?: "Could not update maintenance record", Toast.LENGTH_LONG).show() }
+                .onFailure { Toast.makeText(this, it.message ?: "Could not update maintenance record", Toast.LENGTH_LONG).show() }.isSuccess
         },
         initialValues = listOf(record.title, record.date.orEmpty(), record.notes.orEmpty())
     )
@@ -388,7 +387,7 @@ class MainActivity : android.app.Activity() {
     ) { v ->
         runCatching { repository.addSupply(v[0], v[1]) }
             .onSuccess { render() }
-            .onFailure { Toast.makeText(this, it.message ?: "Could not add supply", Toast.LENGTH_LONG).show() }
+            .onFailure { Toast.makeText(this, it.message ?: "Could not add supply", Toast.LENGTH_LONG).show() }.isSuccess
     }
 
     private fun addMaintenance() = dialog(
@@ -408,6 +407,6 @@ class MainActivity : android.app.Activity() {
     ) { v ->
         runCatching { repository.addMaintenance(v[0], v[1].ifBlank { null }, v[2].ifBlank { null }) }
             .onSuccess { render() }
-            .onFailure { Toast.makeText(this, it.message ?: "Could not add maintenance record", Toast.LENGTH_LONG).show() }
+            .onFailure { Toast.makeText(this, it.message ?: "Could not add maintenance record", Toast.LENGTH_LONG).show() }.isSuccess
     }
 }
