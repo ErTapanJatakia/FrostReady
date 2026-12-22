@@ -142,7 +142,7 @@ internal class FrostDatabase(context: Context) : SQLiteOpenHelper(context.applic
 }
 
 class MainActivity : android.app.Activity() {
-    private lateinit var db: FrostDatabase
+    private lateinit var repository: FrostRepository
     private lateinit var reminderScheduler: LocalReminderScheduler
     private lateinit var root: LinearLayout
     private lateinit var content: LinearLayout
@@ -153,7 +153,7 @@ class MainActivity : android.app.Activity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        db = FrostDatabase(this)
+        repository = SqliteFrostRepository(this)
         reminderScheduler = LocalReminderScheduler(this)
         render()
         if (android.os.Build.VERSION.SDK_INT >= 33 &&
@@ -166,11 +166,11 @@ class MainActivity : android.app.Activity() {
     override fun onResume() {
         super.onResume()
         if (::db.isInitialized && ::reminderScheduler.isInitialized) {
-            reminderScheduler.sync(db.reminderTasks())
+            reminderScheduler.sync(repository.tasks().map { ReminderTask(it.id, it.title, it.dueDate.orEmpty(), it.completed) })
         }
     }
 
-    private fun text(value: String, size: Float = 15f, color: Int = ink, bold: Boolean = false): TextView =
+    override fun onDestroy() {\n        if (::repository.isInitialized) repository.close()\n        super.onDestroy()\n    }\n\n    private fun text(value: String, size: Float = 15f, color: Int = ink, bold: Boolean = false): TextView =
         TextView(this).apply {
             this.text = value; textSize = size; setTextColor(color)
             if (bold) setTypeface(null, Typeface.BOLD)
@@ -206,9 +206,9 @@ class MainActivity : android.app.Activity() {
         header.addView(text(getString(R.string.tagline), 15f, muted))
         content.addView(header)
 
-        val tasks = db.rows("tasks")
+        val tasks = repository.tasks()
         reminderScheduler.sync(db.reminderTasks())
-        val done = tasks.count { it[4] == "1" }
+        val done = tasks.count { it.completed }
         val progress = card()
         progress.addView(text(getString(R.string.readiness), 20f, ink, true))
         progress.addView(text("$done / ${tasks.size} ${getString(R.string.completed)}", 17f, blue, true))
@@ -221,17 +221,17 @@ class MainActivity : android.app.Activity() {
         section(getString(R.string.checklist), getString(R.string.add_task)) { addTask() }
         val categories = listOf("Heating", "Insulation", "Safety", "Supplies")
         categories.forEach { category ->
-            val group = tasks.filter { it[2] == category }
+            val group = tasks.filter { it.category == category }
             if (group.isNotEmpty()) {
                 content.addView(text(categoryLabel(category), 16f, blue, true))
                 group.forEach { row ->
                     val line = card()
                     val check = CheckBox(this).apply {
-                        text = row[1]; textSize = 15f; setTextColor(ink); isChecked = row[4] == "1"
-                        setOnCheckedChangeListener { _, checked -> db.setDone(row[0], checked); render() }
+                        text = row.title; textSize = 15f; setTextColor(ink); isChecked = row.completed
+                        setOnCheckedChangeListener { _, checked -> repository.setTaskCompleted(row.id, checked); render() }
                     }
                     line.addView(check)
-                    if (row[3].isNotBlank()) line.addView(text("${getString(R.string.due)}: ${row[3]}", 12f, muted))
+                    if (!row.dueDate.isNullOrBlank()) line.addView(text("${getString(R.string.due)}: ${row.dueDate}", 12f, muted))
                     content.addView(line)
                 }
             }
@@ -240,31 +240,31 @@ class MainActivity : android.app.Activity() {
 
         section(getString(R.string.upcoming), null) {}
         val today = LocalDate.now()
-        val dueRows = tasks.filter { it[3].isNotBlank() && it[4] != "1" && isValidIsoDate(it[3]) }
-            .sortedBy { it[3] }
+        val dueRows = tasks.filter { !it.dueDate.isNullOrBlank() && !it.completed && isValidIsoDate(it.dueDate) }
+            .sortedBy { it.dueDate }
         if (dueRows.isEmpty()) content.addView(text(getString(R.string.empty), 13f, muted))
         dueRows.forEach { row ->
-            val overdue = LocalDate.parse(row[3]).isBefore(today)
-            content.addView(text("${if (overdue) "⚠ " else "• "}${row[1]} — ${row[3]}", 14f, if (overdue) Color.rgb(170, 75, 55) else ink))
+            val overdue = LocalDate.parse(row.dueDate).isBefore(today)
+            content.addView(text("${if (overdue) "⚠ " else "• "}${row.title} — ${row.dueDate}", 14f, if (overdue) Color.rgb(170, 75, 55) else ink))
         }
 
         section(getString(R.string.maintenance), getString(R.string.add_record)) { addMaintenance() }
-        val records = db.rows("maintenance")
+        val records = repository.maintenanceRecords()
         if (records.isEmpty()) content.addView(text(getString(R.string.empty), 13f, muted))
         records.forEach { r ->
-            val c = card(); c.addView(text(r[1], 16f, ink, true))
-            c.addView(text(if (r[2].isBlank()) getString(R.string.no_date) else r[2], 12f, muted))
-            if (r[3].isNotBlank()) c.addView(text(r[3], 13f, muted))
-            c.addView(button(getString(R.string.delete)) { db.remove("maintenance", r[0]); render() })
+            val c = card(); c.addView(text(r.title, 16f, ink, true))
+            c.addView(text(if (r.date.isNullOrBlank()) getString(R.string.no_date) else r.date, 12f, muted))
+            if (!r.notes.isNullOrBlank()) c.addView(text(r.notes, 13f, muted))
+            c.addView(button(getString(R.string.delete)) { repository.deleteMaintenance(r.id); render() })
             content.addView(c)
         }
 
         section(getString(R.string.inventory), getString(R.string.add_supply)) { addSupply() }
-        val supplies = db.rows("supplies")
+        val supplies = repository.supplies()
         if (supplies.isEmpty()) content.addView(text(getString(R.string.empty), 13f, muted))
         supplies.forEach { r ->
-            val c = card(); c.addView(text(r[1], 16f, ink, true)); c.addView(text(r[2], 13f, muted))
-            c.addView(button(getString(R.string.delete)) { db.remove("supplies", r[0]); render() })
+            val c = card(); c.addView(text(r.title, 16f, ink, true)); c.addView(text(r.quantity, 13f, muted))
+            c.addView(button(getString(R.string.delete)) { repository.deleteSupply(r.id); render() })
             content.addView(c)
         }
 
@@ -355,7 +355,7 @@ class MainActivity : android.app.Activity() {
                     }
                     else -> {
                         alert.dismiss()
-                        db.add("tasks", ContentValues().apply { put("title", title); put("category", categories[selected]); put("due", due) })
+                        repository.addTask(title, categories[selected], due.ifBlank { null })
                         render()
                     }
                 }
@@ -372,7 +372,7 @@ class MainActivity : android.app.Activity() {
         ),
         validate = { values -> if (values[0].isBlank()) 0 to R.string.required_field else null }
     ) { v ->
-        db.add("supplies", ContentValues().apply { put("title", v[0]); put("quantity", v[1]) })
+        repository.addSupply(v[0], v[1])
         render()
     }
 
@@ -391,7 +391,7 @@ class MainActivity : android.app.Activity() {
             }
         }
     ) { v ->
-        db.add("maintenance", ContentValues().apply { put("title", v[0]); put("date", v[1]); put("notes", v[2]) })
+        repository.addMaintenance(v[0], v[1].ifBlank { null }, v[2].ifBlank { null })
         render()
     }
 }
