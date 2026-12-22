@@ -102,9 +102,9 @@ class MainActivity : android.app.Activity() {
         }.getOrElse { error ->
             Log.e(TAG, "Unable to load local FrostReady records", error)
             val failure = card()
-            failure.addView(text("Local data could not be loaded.", 17f, ink, true))
-            failure.addView(text("Your records have not been changed. Check available device storage and try again.", 13f, muted))
-            failure.addView(button("Retry", ::render))
+            failure.addView(text(getString(R.string.local_data_load_failed), 17f, ink, true))
+            failure.addView(text(getString(R.string.local_data_load_recovery), 13f, muted))
+            failure.addView(button(getString(R.string.retry), ::render))
             content.addView(failure)
             return
         }
