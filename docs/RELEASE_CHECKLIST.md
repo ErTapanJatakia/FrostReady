@@ -5,7 +5,7 @@
 - [x] Reminder timing tests compiled and passed in CI Run #26.
 - [x] Typed repository and validation implementation compiled in CI Run #26.
 - [x] Batch 3 database migration, reminder reconciliation and checklist editing changes passed CI Run #47 (commit `705a45be`).
-- [ ] Batch 4 pure reminder-plan tests and strict database mutation checks pass CI.
+- [ ] Batch 4 pure reminder-plan tests, daylight-saving boundary tests and strict database mutation checks pass CI.
 - [ ] Android instrumentation migration test runs on an available emulator/device and confirms V1 row preservation plus index creation.
 - [ ] Notification-permission revocation race handling compiles and is regression-checked.
 - [ ] Release APK assembles with configured signing secrets.
