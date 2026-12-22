@@ -21,7 +21,7 @@ import android.graphics.Color
 import android.graphics.drawable.GradientDrawable
 import java.time.LocalDate
 
-internal class FrostDatabase(context: Context) : SQLiteOpenHelper(context.applicationContext, "frostready.db", null, 1) {
+internal class FrostDatabase(context: Context) : SQLiteOpenHelper(context.applicationContext, "frostready.db", null, DATABASE_VERSION) {
     private val appContext = context.applicationContext
     override fun onCreate(db: SQLiteDatabase) {
         db.execSQL("CREATE TABLE tasks(id INTEGER PRIMARY KEY AUTOINCREMENT, title TEXT NOT NULL, category TEXT NOT NULL, due TEXT, done INTEGER NOT NULL DEFAULT 0)")
@@ -42,8 +42,23 @@ internal class FrostDatabase(context: Context) : SQLiteOpenHelper(context.applic
             val values = ContentValues().apply { put("title", title); put("category", category) }
             db.insert("tasks", null, values)
         }
+        createIndexes(db)
     }
-    override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {}
+
+    override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
+        // SQLiteOpenHelper executes upgrades in a transaction; existing user rows are preserved.
+        if (oldVersion < 2) createIndexes(db)
+    }
+
+    private fun createIndexes(db: SQLiteDatabase) {
+        db.execSQL("CREATE INDEX IF NOT EXISTS idx_tasks_due ON tasks(due)")
+        db.execSQL("CREATE INDEX IF NOT EXISTS idx_tasks_category ON tasks(category)")
+        db.execSQL("CREATE INDEX IF NOT EXISTS idx_maintenance_date ON maintenance(date)")
+    }
+
+    companion object {
+        private const val DATABASE_VERSION = 2
+    }
     fun reminderTasks(): List<ReminderTask> {
         val result = mutableListOf<ReminderTask>()
         readableDatabase.rawQuery(
@@ -101,6 +116,16 @@ internal class FrostDatabase(context: Context) : SQLiteOpenHelper(context.applic
         writableDatabase.insertOrThrow("tasks", null, ContentValues().apply {
             put("title", safeTitle); put("category", safeCategory); put("due", safeDueDate)
         })
+    }
+    fun updateTask(id: Long, title: String, category: String, dueDate: String?) {
+        require(id > 0) { "Invalid task identifier" }
+        val safeTitle = requireNotNull(FrostValidation.requiredText(title)) { "Task title is required" }
+        val safeCategory = FrostValidation.requiredCategory(category)
+        val safeDueDate = dueDate?.let { FrostValidation.optionalIsoDate(it) }
+        val changed = writableDatabase.update("tasks", ContentValues().apply {
+            put("title", safeTitle); put("category", safeCategory); put("due", safeDueDate)
+        }, "id=?", arrayOf(id.toString()))
+        check(changed == 1) { "Task no longer exists" }
     }
     fun setTaskCompleted(id: Long, completed: Boolean) {
         writableDatabase.update("tasks", ContentValues().apply { put("done", if (completed) 1 else 0) }, "id=?", arrayOf(id.toString()))
