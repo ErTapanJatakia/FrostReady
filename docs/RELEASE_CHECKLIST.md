@@ -1,27 +1,33 @@
 # FrostReady V1 release checklist
 
-## Automated gates — latest verified CI
-- [x] Debug APK assembled.
-- [x] JVM unit-test suite passed in the prior verified run, including validation, reminder reconciliation, local-time scheduling and daylight-saving boundary tests.
-- [x] Android instrumentation-test APK compilation included in CI.
-- [ ] Latest branch changes (emulator runner split, receiver resilience and SQLite CRUD instrumentation) are awaiting CI verification.
-- [ ] Android emulator executes `:app:connectedDebugAndroidTest` on the macOS 14 hosted runner.
-- [x] CI Run #54 completed successfully for commit `be61cda035f511c57d6584875e321607e9e1f681`, including debug assembly, instrumentation APK compilation and JVM tests.
-- [ ] Latest instrumentation run verifies V1-to-V2 migration preserves all legacy rows and creates expected indexes, and exercises task/supply/maintenance create, update and delete operations plus task completion.
+## Automated gates — current evidence
+
+- [x] Corrected the missing `indexNames()` helper that caused Run #63's instrumentation-test Kotlin compilation failure.
+- [x] Run #64 build job passed on commit `c12c73754f3e10bb908c2c966b1db906c7d5c053`: debug build, instrumentation APK compilation and JVM tests completed successfully.
+- [ ] Run #64 emulator instrumentation job was cancelled before test execution; this is not an instrumentation pass.
+- [ ] Current branch head includes a CI concurrency change, expanded SQLite instrumentation coverage and documentation updates; these changes still require a fresh workflow run.
+- [ ] API 35 x86_64 Android emulator executes `:app:connectedDebugAndroidTest` on the macOS 14 hosted runner.
+- [ ] Latest instrumentation run verifies V1-to-V2 migration preserves legacy task/supply/maintenance rows and creates expected indexes.
+- [ ] Latest instrumentation run verifies task/supply/maintenance CRUD, task completion, missing-row and invalid-ID rejection, invalid-write non-persistence, and SQLite PRAGMA configuration.
 - [ ] Release APK assembles with configured signing secrets on a push/workflow-dispatch run.
 - [ ] APK signature verifies and signer SHA-256 equals the FrostReady release certificate fingerprint.
-- [ ] Debug and signed release APK artifacts uploaded by a non-PR release workflow run.
+- [ ] Debug and signed release APK artifacts are uploaded by a non-PR release workflow run.
 
 ### CI failure diagnosis and corrective action
+
 - Run #59: https://github.com/ErTapanJatakia/FrostReady/actions/runs/51176737920
 - The Linux build, instrumentation APK compilation and JVM tests passed. The emulator step failed before test execution because the GitHub Linux runner had no hardware acceleration; the emulator was launched with `-accel off` and exited with: `Software CPU emulation (-accel off) is not supported`.
-- The instrumentation job has therefore been separated from the Linux build and moved to a macOS 14 hosted runner with hardware virtualization. This is an infrastructure correction, not a change to app SDK or runtime requirements.
+- The instrumentation job was separated from the Linux build and moved to a macOS 14 hosted runner with hardware virtualization.
+- Run #63: https://github.com/ErTapanJatakia/FrostReady/actions/runs/51179705392
+- Root cause: `FrostDatabaseMigrationTest.kt` referenced a missing `indexNames()` helper, so `:app:compileDebugAndroidTestKotlin` failed. The helper was added in commit `c12c73754f3e10bb908c2c966b1db906c7d5c053`.
+- Run #64: https://github.com/ErTapanJatakia/FrostReady/actions/runs/51180163943
+- The build job passed; the instrumentation job was cancelled before execution. The reason for that cancellation is not established by the available job record, so it is not attributed to an emulator or code failure.
+- CI concurrency now uses `cancel-in-progress: false` so a newer commit should not automatically terminate an in-progress emulator validation. A fresh run must verify this behavior.
 
-Latest prior successful pull-request verification:
+Prior successful pull-request verification:
 - Workflow run: https://github.com/ErTapanJatakia/FrostReady/actions/runs/51175654636
-- Source commit: `8256e68f6ce2bee9db6fe33c2d524a870537ec64`
 - Result: success.
-- Scope: debug assembly, JVM tests and debug APK artifact upload. Release-signing steps are skipped for pull-request events.
+- Scope: debug assembly, instrumentation APK compilation, JVM tests and debug APK artifact upload. It did not execute the Android instrumentation tests on an emulator and did not perform release signing.
 
 ## Owner acceptance — still required
 
