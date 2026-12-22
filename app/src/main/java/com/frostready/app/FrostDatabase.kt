@@ -51,6 +51,29 @@ internal class FrostDatabase(context: Context) : SQLiteOpenHelper(context.applic
     companion object {
         private const val DATABASE_VERSION = 2
     }
+    /** Fetches one task without loading the full checklist; returns null when it was deleted. */
+    fun task(id: Long): ChecklistTask? {
+        if (id <= 0L) return null
+        return readableDatabase.query(
+            "tasks",
+            arrayOf("id", "title", "category", "due", "done"),
+            "id=?",
+            arrayOf(id.toString()),
+            null,
+            null,
+            null,
+            "1"
+        ).use { cursor ->
+            if (!cursor.moveToFirst()) null else ChecklistTask(
+                id = cursor.getLong(0),
+                title = cursor.getString(1),
+                category = cursor.getString(2),
+                dueDate = cursor.getString(3)?.takeIf { it.isNotBlank() },
+                completed = cursor.getInt(4) == 1
+            )
+        }
+    }
+
     fun tasks(): List<ChecklistTask> {
         val result = mutableListOf<ChecklistTask>()
         readableDatabase.rawQuery("SELECT id, title, category, due, done FROM tasks ORDER BY id DESC", null).use { cursor ->
