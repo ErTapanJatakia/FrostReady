@@ -49,4 +49,7 @@
     <string name="reminder_notification_title">Task due today</string>
     <string name="reminder_notification_body">%1$s is scheduled for today.</string>
     <string name="edit">Edit</string>
+    <string name="local_data_load_failed">Could not load local data.</string>
+    <string name="local_data_load_recovery">Your records have not been changed. Check available device storage and try again.</string>
+    <string name="retry">Retry</string>
 </resources>
