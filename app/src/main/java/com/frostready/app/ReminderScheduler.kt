@@ -94,7 +94,10 @@ internal class LocalReminderScheduler(context: Context) {
     private val alarmManager = appContext.getSystemService(Context.ALARM_SERVICE) as AlarmManager
     private val preferences = appContext.getSharedPreferences(PREFERENCES, Context.MODE_PRIVATE)
 
-    init { createNotificationChannel() }
+    init {
+        runCatching { createNotificationChannel() }
+            .onFailure { Log.w(TAG, "Unable to create reminder notification channel", it) }
+    }
 
     fun sync(tasks: List<ReminderTask>) {
         synchronized(PROCESS_SYNC_LOCK) {
