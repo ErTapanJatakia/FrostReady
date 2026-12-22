@@ -4,11 +4,13 @@
 
 - [x] Reminder receiver now revalidates the task against SQLite immediately before notification, suppressing deleted, completed, changed-date, invalid-date and overdue/stale alarms; JVM policy tests cover these cases.
 - [x] Reminder restoration now also handles `MY_PACKAGE_REPLACED`, with a focused JVM test for boot, clock, timezone and package-update action filtering.
-- [ ] Execute the new reminder delivery-policy tests and lifecycle action tests in CI; current latest run is queued.
+- [x] Reminder delivery-policy and lifecycle action JVM tests pass in Run #74 (build job).
+- [x] Dashboard projection tests cover completion counts, overdue counts, invalid dates, empty dates, stable ordering and empty datasets; current-branch build verification pending.
 
 - [x] Added emulator regression coverage for SQLite `PRAGMA integrity_check` after mixed writes and manifest assertions that Android backup is disabled and `INTERNET` is not requested (commit `8459f45fc91a94df5bee60897b6cedf603801bab`). These tests are compiled by the build job; emulator execution remains pending.
 - [x] Added the missing multi-row result helper for `PRAGMA integrity_check` in commit `576c0811e2ee472f63a816b4fb3e638d1dec9d74`; the check now asserts the complete result is exactly `ok`.
-- [ ] Run #73 (`51186062938`) on commit `bccd0a2d11166434da44628fd4aa7459d6771bd7`: build job passed debug assembly, instrumentation APK compilation, JVM tests and debug APK upload. Instrumentation job was cancelled before runner startup; no emulator tests executed.
+- [x] Run #74 (`51187250193`) build job passed debug assembly, instrumentation APK compilation, JVM tests and debug APK upload. Instrumentation job was cancelled before runner startup; no emulator tests executed.
+- [x] Run #81 (`51187373228`) on the previous branch head: build job passed the same checks and uploaded the debug APK. Instrumentation job again concluded cancelled with no steps; no emulator tests executed.
 
 - [x] Corrected the missing `indexNames()` helper that caused Run #63's instrumentation-test Kotlin compilation failure.
 - [x] Run #64 build job passed on commit `c12c73754f3e10bb908c2c966b1db906c7d5c053`: debug build, instrumentation APK compilation and JVM tests completed successfully.
@@ -40,7 +42,7 @@
 - Build job passed and uploaded the debug APK artifact. Instrumentation job was cancelled before runner startup; a targeted retry was also cancelled before runner steps. No test assertion, emulator startup, or instrumentation execution occurred. Cancellation actor/reason is not available in the returned job metadata.
 - Run #69: https://github.com/ErTapanJatakia/FrostReady/actions/runs/51183020219
 - Build job passed, including `:app:assembleDebug`, `:app:assembleDebugAndroidTest` and `:app:testDebugUnitTest`. The macOS instrumentation job concluded `cancelled` with zero steps and no downloadable job log. This is a pre-run infrastructure/runner cancellation, not a test assertion or Kotlin compilation failure; the precise cancellation actor remains unknown.
-- The workflow has no concurrency group and explicit job timeouts, yet repeated macOS instrumentation jobs (including Run #71 and its targeted retry) still cancelled before runner steps. The available evidence does not establish a runner-availability, account-policy, workflow-code, or manual-cancellation cause. Do not claim a root cause or alter app code to address it. Next investigate GitHub Actions run/job metadata and hosted-runner service/account configuration; keep the emulator test gate required.
+- The workflow has no concurrency group and explicit job timeouts, yet repeated macOS instrumentation jobs (including Runs #74 and #81) still cancelled before runner steps. The available evidence does not establish a runner-availability, account-policy, workflow-code, or manual-cancellation cause. Do not claim a root cause or alter app code to address it. Next investigate GitHub Actions run/job metadata and hosted-runner service/account configuration; keep the emulator test gate required.
 
 Prior successful pull-request verification:
 - Workflow run: https://github.com/ErTapanJatakia/FrostReady/actions/runs/51175654636
