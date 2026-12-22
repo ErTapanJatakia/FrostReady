@@ -5,7 +5,7 @@ This document is the integration boundary for the later Google AI Studio UI/UX t
 ## Architecture ownership
 - `MainActivity` is the Android presentation layer.
 - `FrostRepository` is the application data contract.
-- `SqliteFrostRepository` is the local persistence adapter.
+- `SqliteFrostRepository` is the local persistence adapter and exposes a targeted `task(id)` lookup for reminder delivery.
 - `FrostDatabase` owns SQLite schema, SQL and schema upgrades.
 - `FrostValidation` owns reusable input/domain validation and is covered by JVM tests for ISO dates, normalization and category allow-listing.
 - `FrostDashboardSnapshot` is the pure dashboard projection for task totals, completion, overdue counts and date-sorted due items.
@@ -23,7 +23,7 @@ Dates are nullable ISO-8601 calendar dates in `yyyy-MM-dd` format. Empty optiona
 `FrostDashboardSnapshot.from(tasks, today)` is deterministic and Android-independent. It excludes completed tasks and malformed/empty dates from due items, orders valid due items by date and then stable task ID, and reports overdue counts against the supplied local date. Pass one captured `LocalDate` per render so the dashboard uses a consistent day boundary.
 
 ## Repository contract
-`FrostRepository` exposes typed reads and writes for checklist tasks, supplies and maintenance records. Checklist tasks, supplies and maintenance records support add, update and delete; checklist tasks also support completion toggling. Mutations require positive record IDs and fail explicitly when the target row no longer exists. Implementations must remain local/offline and preserve the existing SQLite database and its user data.
+`FrostRepository` exposes typed reads and writes for checklist tasks, supplies and maintenance records. `task(id)` performs a single-row lookup and returns null for missing or non-positive IDs; reminder delivery uses this targeted read instead of loading the full checklist. Checklist tasks, supplies and maintenance records support add, update and delete; checklist tasks also support completion toggling. Mutations require positive record IDs and fail explicitly when the target row no longer exists. Implementations must remain local/offline and preserve the existing SQLite database and its user data.
 
 Use `SqliteFrostRepository(context)` on Android. Close it with the owning lifecycle. Do not instantiate `FrostDatabase` from UI code.
 
@@ -33,6 +33,7 @@ Use `SqliteFrostRepository(context)` on Android. Close it with the owning lifecy
 - SQLite connections enable foreign-key enforcement and `secure_delete` as defence-in-depth; this does not encrypt the database.
 - Instrumentation coverage creates a representative V1 database, upgrades it, checks task/supply/maintenance row preservation and verifies all expected indexes.
 - Instrumentation coverage exercises task, supply and maintenance create/update/delete paths, including task completion and trimmed input persistence.
+- Instrumentation coverage verifies targeted task lookup returns the requested row only, handles missing/non-positive IDs, and rejected task/maintenance updates leave existing records unchanged.
 - Instrumentation coverage verifies missing-row mutations and invalid IDs fail explicitly, invalid dates/categories/blank required fields do not persist partial records, and the configured SQLite PRAGMAs are active.
 - Instrumentation coverage runs SQLite `PRAGMA integrity_check` after mixed writes and asserts the app manifest disables Android backup and does not request `INTERNET`.
 - The migration does not recreate, clear or rewrite existing user tables or rows.
