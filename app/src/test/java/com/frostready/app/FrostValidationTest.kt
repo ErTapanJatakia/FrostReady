@@ -22,8 +22,7 @@ class FrostValidationTest {
     @Test fun normalizesOptionalDatesAndRejectsInvalidValues() {
         assertNull(FrostValidation.optionalIsoDate("  "))
         assertEquals("2026-12-23", FrostValidation.optionalIsoDate(" 2026-12-23 "))
-        val invalid = runCatching { FrostValidation.optionalIsoDate("2026-02-30") }
-        assertTrue(invalid.isFailure)
+        assertTrue(runCatching { FrostValidation.optionalIsoDate("2026-02-30") }.isFailure)
     }
 
     @Test fun requiredTextRejectsBlankAndTrimsInput() {
