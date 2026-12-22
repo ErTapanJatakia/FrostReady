@@ -27,7 +27,7 @@ internal class DueReminderReceiver : BroadcastReceiver() {
         val currentTask = try {
             val repository = SqliteFrostRepository(context)
             try {
-                repository.tasks().firstOrNull { it.id == taskId }
+                repository.task(taskId)
             } finally {
                 repository.close()
             }
