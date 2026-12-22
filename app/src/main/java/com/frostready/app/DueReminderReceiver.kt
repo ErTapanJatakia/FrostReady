@@ -37,27 +37,30 @@ internal class DueReminderReceiver : BroadcastReceiver() {
         }
         val taskTitle = ReminderDeliveryPolicy.notificationTitle(currentTask, taskId, LocalDate.now()) ?: return
 
-        ensureChannel(context)
-        val openApp = ReminderPendingIntentFactory.openApp(context, taskId)
-        val builder = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            Notification.Builder(context, LocalReminderScheduler.CHANNEL_ID)
-        } else {
-            Notification.Builder(context)
-        }
-        val notification = builder
-            .setSmallIcon(android.R.drawable.ic_dialog_info)
-            .setContentTitle(context.getString(R.string.reminder_notification_title))
-            .setContentText(context.getString(R.string.reminder_notification_body, taskTitle))
-            .setAutoCancel(true)
-            .setContentIntent(openApp)
-            .build()
+        try {
+            ensureChannel(context)
+            val openApp = ReminderPendingIntentFactory.openApp(context, taskId)
+            val builder = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                Notification.Builder(context, LocalReminderScheduler.CHANNEL_ID)
+            } else {
+                Notification.Builder(context)
+            }
+            val notification = builder
+                .setSmallIcon(android.R.drawable.ic_dialog_info)
+                .setContentTitle(context.getString(R.string.reminder_notification_title))
+                .setContentText(context.getString(R.string.reminder_notification_body, taskTitle))
+                .setAutoCancel(true)
+                .setContentIntent(openApp)
+                .build()
 
-        // Permission can be revoked between the explicit check above and notify().
-        // Treat that race as a suppressed reminder rather than crashing the receiver.
-        runCatching {
+            // Permission can be revoked between the explicit check above and notify().
             context.getSystemService(NotificationManager::class.java).notify(taskId.toString(), 0, notification)
-        }.onFailure { error ->
-            if (error !is SecurityException) throw error
+        } catch (error: SecurityException) {
+            // Permission/channel policy can change between checks and delivery.
+            Log.w(TAG, "Notification permission or policy prevented reminder delivery", error)
+        } catch (error: Exception) {
+            // A reminder is best-effort; storage and the rest of the app remain usable.
+            Log.e(TAG, "Unable to deliver due reminder", error)
         }
     }
 
