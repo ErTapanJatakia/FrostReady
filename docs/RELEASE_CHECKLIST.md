@@ -7,8 +7,10 @@
 - [ ] Run #64 emulator instrumentation job was cancelled before test execution; this is not an instrumentation pass.
 - [x] Run #69 build job passed on commit `ba44b4429a7c19d17c1b6c5b09ee55da2cdd1a13`: debug APK assembly, instrumentation APK compilation and JVM unit tests passed.
 - [ ] Run #69 instrumentation job was cancelled before runner startup; GitHub returned no job steps or job logs, so no emulator test executed.
-- [ ] Current branch head includes expanded SQLite instrumentation coverage, URI-keyed 64-bit reminder identities and a CI workflow without a concurrency group; instrumentation still requires a completed emulator run.
-- Run #70 exposed a regression in the new malformed-ID test: non-positive IDs were omitted from desired scheduling but not included in the cancellation set. Corrected by adding them to inactive IDs and making scheduler cancellation safely ignore non-positive values. A fresh run is required.
+- [x] Run #71 build job passed on commit `71b070ff0c85691309576511f1482de5ee2297b1`: debug APK assembly, instrumentation APK compilation, JVM unit tests and debug APK artifact upload all passed.
+- [ ] Run #71 instrumentation job was cancelled before any runner step appeared. Retrying that exact job produced the same cancellation with no steps/logs. The available GitHub job record does not identify the cancellation actor or reason; no emulator test ran.
+- Run #70 exposed a regression in the malformed-ID test: non-positive IDs were omitted from desired scheduling but not included in the cancellation set. Corrected in commit `71b070ff0c85691309576511f1482de5ee2297b1` by adding them to inactive IDs and safely ignoring non-positive IDs during PendingIntent cancellation.
+- The next source hardening also rejects blank task titles during reminder planning, cancelling any prior alarm rather than leaving a scheduled notification that the receiver would silently suppress. A focused JVM regression test covers this case.
 - [ ] API 35 x86_64 Android emulator executes `:app:connectedDebugAndroidTest` on the macOS 14 hosted runner.
 - [ ] Latest instrumentation run verifies V1-to-V2 migration preserves legacy task/supply/maintenance rows and creates expected indexes.
 - [ ] Latest instrumentation run verifies task/supply/maintenance CRUD, task completion, missing-row and invalid-ID rejection, invalid-write non-persistence, and SQLite PRAGMA configuration.
@@ -26,9 +28,11 @@
 - Run #64: https://github.com/ErTapanJatakia/FrostReady/actions/runs/51180163943
 - The build job passed; the instrumentation job was cancelled before execution. The reason for that cancellation is not established by the available job record, so it is not attributed to an emulator or code failure.
 - Runs #65–68 all completed with the Linux build job successful, while the macOS instrumentation job was cancelled before runner steps appeared. The available job records do not identify a cancellation actor or a specific emulator failure.
+- Run #71: https://github.com/ErTapanJatakia/FrostReady/actions/runs/51184112238
+- Build job passed and uploaded the debug APK artifact. Instrumentation job was cancelled before runner startup; a targeted retry was also cancelled before runner steps. No test assertion, emulator startup, or instrumentation execution occurred. Cancellation actor/reason is not available in the returned job metadata.
 - Run #69: https://github.com/ErTapanJatakia/FrostReady/actions/runs/51183020219
 - Build job passed, including `:app:assembleDebug`, `:app:assembleDebugAndroidTest` and `:app:testDebugUnitTest`. The macOS instrumentation job concluded `cancelled` with zero steps and no downloadable job log. This is a pre-run infrastructure/runner cancellation, not a test assertion or Kotlin compilation failure; the precise cancellation actor remains unknown.
-- The workflow has no concurrency group and explicit job timeouts, yet the macOS job still did not start. Do not attribute this to concurrency or alter app code to address it without new evidence. The next CI investigation must focus on GitHub Actions runner availability/account policy and runner assignment, not emulator code.
+- The workflow has no concurrency group and explicit job timeouts, yet repeated macOS instrumentation jobs (including Run #71 and its targeted retry) still cancelled before runner steps. The available evidence does not establish a runner-availability, account-policy, workflow-code, or manual-cancellation cause. Do not claim a root cause or alter app code to address it. Next investigate GitHub Actions run/job metadata and hosted-runner service/account configuration; keep the emulator test gate required.
 
 Prior successful pull-request verification:
 - Workflow run: https://github.com/ErTapanJatakia/FrostReady/actions/runs/51175654636

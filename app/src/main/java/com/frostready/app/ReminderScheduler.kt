@@ -53,6 +53,13 @@ internal object ReminderReconciliation {
                 return@forEach
             }
 
+            // A blank title cannot produce a useful notification. Treat corrupt
+            // persisted input as inactive so it cannot leave a silent alarm behind.
+            if (task.title.isBlank()) {
+                invalidOrInactiveIds.add(task.id.toString())
+                return@forEach
+            }
+
             val dueDate = runCatching { LocalDate.parse(task.dueDate) }.getOrNull()
             val triggerAt = if (!task.completed && dueDate != null) {
                 ReminderTime.nextTriggerAtMillis(dueDate, now)

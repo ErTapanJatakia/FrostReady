@@ -55,6 +55,21 @@ class ReminderReconciliationTest {
         assertEquals(setOf("42"), plan.cancelIds)
     }
 
+    @Test fun blankTitlesAreNotScheduledAndExistingAlarmIsCancelled() {
+        val plan = ReminderReconciliation.plan(
+            listOf(
+                ReminderTask(11, "   ", "2026-12-24", false),
+                ReminderTask(12, "Valid task", "2026-12-24", false)
+            ),
+            setOf("11", "12"),
+            now
+        )
+
+        assertEquals(setOf("12"), plan.desiredIds)
+        assertEquals(setOf("11"), plan.cancelIds)
+        assertEquals(listOf(12L), plan.scheduled.map { it.task.id })
+    }
+
     @Test fun nonPositiveTaskIdsAreIgnoredWithoutAbortingOtherReminders() {
         val plan = ReminderReconciliation.plan(
             listOf(
