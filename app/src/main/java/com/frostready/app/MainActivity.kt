@@ -29,7 +29,7 @@ internal fun isValidIsoDate(value: String): Boolean = try {
     false
 }
 
-private class FrostDatabase(context: Context) : SQLiteOpenHelper(context.applicationContext, "frostready.db", null, 1) {
+internal class FrostDatabase(context: Context) : SQLiteOpenHelper(context.applicationContext, "frostready.db", null, 1) {
     private val appContext = context.applicationContext
     override fun onCreate(db: SQLiteDatabase) {
         db.execSQL("CREATE TABLE tasks(id INTEGER PRIMARY KEY AUTOINCREMENT, title TEXT NOT NULL, category TEXT NOT NULL, due TEXT, done INTEGER NOT NULL DEFAULT 0)")
@@ -67,12 +67,32 @@ private class FrostDatabase(context: Context) : SQLiteOpenHelper(context.applica
     fun setDone(id: String, done: Boolean) {
         writableDatabase.update("tasks", ContentValues().apply { put("done", if (done) 1 else 0) }, "id=?", arrayOf(id))
     }
+    fun reminderTasks(): List<ReminderTask> {
+        val result = mutableListOf<ReminderTask>()
+        readableDatabase.rawQuery(
+            "SELECT id, title, due, done FROM tasks WHERE due IS NOT NULL AND due != ''",
+            null
+        ).use { cursor ->
+            while (cursor.moveToNext()) {
+                result.add(
+                    ReminderTask(
+                        id = cursor.getLong(0),
+                        title = cursor.getString(1) ?: "",
+                        dueDate = cursor.getString(2) ?: "",
+                        completed = cursor.getInt(3) == 1
+                    )
+                )
+            }
+        }
+        return result
+    }
     fun add(table: String, values: ContentValues) { writableDatabase.insert(requireTable(table), null, values) }
     fun remove(table: String, id: String) { writableDatabase.delete(requireTable(table), "id=?", arrayOf(id)) }
 }
 
 class MainActivity : android.app.Activity() {
     private lateinit var db: FrostDatabase
+    private lateinit var reminderScheduler: LocalReminderScheduler
     private lateinit var root: LinearLayout
     private lateinit var content: LinearLayout
     private val ink = Color.rgb(25, 43, 59)
@@ -83,7 +103,20 @@ class MainActivity : android.app.Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         db = FrostDatabase(this)
+        reminderScheduler = LocalReminderScheduler(this)
         render()
+        if (android.os.Build.VERSION.SDK_INT >= 33 &&
+            checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) != android.content.pm.PackageManager.PERMISSION_GRANTED
+        ) {
+            requestPermissions(arrayOf(android.Manifest.permission.POST_NOTIFICATIONS), REQUEST_NOTIFICATIONS)
+        }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        if (::db.isInitialized && ::reminderScheduler.isInitialized) {
+            reminderScheduler.sync(db.reminderTasks())
+        }
     }
 
     private fun text(value: String, size: Float = 15f, color: Int = ink, bold: Boolean = false): TextView =
@@ -123,6 +156,7 @@ class MainActivity : android.app.Activity() {
         content.addView(header)
 
         val tasks = db.rows("tasks")
+        reminderScheduler.sync(db.reminderTasks())
         val done = tasks.count { it[4] == "1" }
         val progress = card()
         progress.addView(text(getString(R.string.readiness), 20f, ink, true))
@@ -188,6 +222,10 @@ class MainActivity : android.app.Activity() {
         tip.addView(text(getString(R.string.tip_text), 13f, muted))
         content.addView(tip)
         content.addView(text("FrostReady • V1 • Data stays on this device", 11f, muted))
+    }
+
+    companion object {
+        private const val REQUEST_NOTIFICATIONS = 7301
     }
 
     private fun categoryLabel(category: String): String = when (category) {
