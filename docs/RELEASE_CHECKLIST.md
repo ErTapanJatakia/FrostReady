@@ -2,6 +2,8 @@
 
 ## Latest implementation batch
 
+- [x] Failed cancellation of stale/deleted task alarms is retained in scheduler bookkeeping until a later sync succeeds; pure JVM regression test covers retaining failed IDs and dropping successful cancellations. Fresh CI/device verification pending.
+
 - [x] Isolated individual Android alarm cancellation/scheduling failures so one failing OS service call does not abort reconciliation or crash dashboard rendering. Operational exceptions are logged; subsequent syncs retry the full desired set and notification delivery revalidates current task state. CI/device verification pending.
 
 - [x] Inventory and maintenance editors retain input and remain open if persistence fails; dismiss only after successful save. Fresh CI and physical verification pending.
