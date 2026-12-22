@@ -9,7 +9,7 @@ This document is the integration boundary for the later Google AI Studio UI/UX t
 - `FrostDatabase` owns SQLite schema, SQL and schema upgrades.
 - `FrostValidation` owns reusable input/domain validation and is covered by JVM tests for ISO dates, normalization and category allow-listing.
 - `FrostDashboardSnapshot` is the pure dashboard projection for task totals, completion, overdue counts and date-sorted due items.
-- `LocalReminderScheduler` and its broadcast receivers own local reminder delivery.
+- `LocalReminderScheduler` and its broadcast receivers own local reminder delivery; reconciliation is serialized across scheduler instances in the process.
 
 A redesigned UI should call repository operations and render domain models. It should not execute SQL, construct ContentValues, or duplicate date/category validation.
 
@@ -51,7 +51,7 @@ Inventory quantities are required and trimmed at the persistence boundary. Blank
 Do not silently coerce malformed dates into a different date.
 
 ## Reminders
-Incomplete tasks with valid due dates receive a local inexact reminder at 09:00 in the device's current time zone. A task due today is scheduled only if 09:00 is still in the future. Overdue, completed, invalid-date and deleted tasks have no pending reminder. The scheduler reconciles its previously scheduled task IDs to cancel stale alarms.
+Incomplete tasks with valid due dates receive a local inexact reminder at 09:00 in the device's current time zone. A task due today is scheduled only if 09:00 is still in the future. Overdue, completed, invalid-date and deleted tasks have no pending reminder. The scheduler reconciles its previously scheduled task IDs to cancel stale alarms. A process-wide lock prevents activity and receiver scheduler instances from interleaving their reconciliation transactions; the resulting ID set is synchronously committed to preferences so abrupt process termination does not discard the latest bookkeeping.
 
 Android 13+ notification permission is runtime-controlled. If permission is revoked between the permission check and notification delivery, the receiver suppresses the resulting `SecurityException` instead of crashing. Rescheduling work after boot or a clock/time-zone change runs asynchronously, closes its repository in a finally block, logs recoverable failures and always finishes the broadcast's pending result. Do not add a network reminder service or exact-alarm dependency.
 
