@@ -247,6 +247,66 @@ class FrostDatabaseMigrationTest {
         }
     }
 
+    @Test fun committedRecordsSurviveDatabaseCloseAndReopen() {
+        context.deleteDatabase(databaseName)
+        val first = FrostDatabase(context)
+        val taskId: Long
+        val supplyId: Long
+        val maintenanceId: Long
+        try {
+            first.addTask("Persisted task", "Heating", "2027-04-01")
+            first.addSupply("Persisted supplies", "4 bags")
+            first.addMaintenance("Persisted maintenance", "2027-04-02", "Reopen verification")
+            taskId = first.tasks().single { it.title == "Persisted task" }.id
+            supplyId = first.supplies().single { it.title == "Persisted supplies" }.id
+            maintenanceId = first.maintenanceRecords().single { it.title == "Persisted maintenance" }.id
+        } finally {
+            first.close()
+        }
+
+        val reopened = FrostDatabase(context)
+        try {
+            assertEquals("Persisted task", reopened.task(taskId)?.title)
+            assertEquals("4 bags", reopened.supplies().single { it.id == supplyId }.quantity)
+            assertEquals(
+                "Reopen verification",
+                reopened.maintenanceRecords().single { it.id == maintenanceId }.notes
+            )
+            assertEquals(listOf("ok"), textValues(reopened.writableDatabase, "PRAGMA integrity_check"))
+        } finally {
+            reopened.close()
+        }
+    }
+
+    @Test fun rejectedBlankTitleUpdatesPreserveExistingRows() {
+        val database = FrostDatabase(context)
+        try {
+            database.addTask("Stable task title", "Safety", null)
+            val task = database.tasks().single { it.title == "Stable task title" }
+            assertFailure<IllegalArgumentException> {
+                database.updateTask(task.id, "   ", "Heating", null)
+            }
+            assertEquals(task, database.task(task.id))
+
+            database.addSupply("Stable supply title", "2 boxes")
+            val supply = database.supplies().single { it.title == "Stable supply title" }
+            assertFailure<IllegalArgumentException> {
+                database.updateSupply(supply.id, " ", "3 boxes")
+            }
+            assertEquals(supply, database.supplies().single { it.id == supply.id })
+
+            database.addMaintenance("Stable maintenance title", null, "Original")
+            val maintenance = database.maintenanceRecords().single { it.title == "Stable maintenance title" }
+            assertFailure<IllegalArgumentException> {
+                database.updateMaintenance(maintenance.id, "  ", null, "Changed")
+            }
+            assertEquals(maintenance, database.maintenanceRecords().single { it.id == maintenance.id })
+            assertEquals(listOf("ok"), textValues(database.writableDatabase, "PRAGMA integrity_check"))
+        } finally {
+            database.close()
+        }
+    }
+
     private inline fun <reified T : Throwable> assertFailure(noinline action: () -> Unit) {
         var thrown: Throwable? = null
         try {
