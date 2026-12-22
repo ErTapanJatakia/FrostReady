@@ -70,13 +70,48 @@ class FrostDatabaseMigrationTest {
     @Test fun mutationsRejectMissingRowsAndInvalidIdentifiers() {
         val database = FrostDatabase(context)
         try {
-            var missingRowRejected = false
-            try { database.deleteTask(999999L) } catch (_: IllegalStateException) { missingRowRejected = true }
-            assertTrue("Deleting a missing task must be explicit", missingRowRejected)
+            assertFailure<IllegalStateException> { database.updateTask(999999L, "Missing", "Safety", null) }
+            assertFailure<IllegalStateException> { database.setTaskCompleted(999999L, true) }
+            assertFailure<IllegalStateException> { database.deleteTask(999999L) }
 
-            var invalidIdRejected = false
-            try { database.setTaskCompleted(0L, true) } catch (_: IllegalArgumentException) { invalidIdRejected = true }
-            assertTrue("Non-positive task IDs must be rejected", invalidIdRejected)
+            assertFailure<IllegalStateException> { database.updateSupply(999999L, "Missing", "1") }
+            assertFailure<IllegalStateException> { database.deleteSupply(999999L) }
+
+            assertFailure<IllegalStateException> { database.updateMaintenance(999999L, "Missing", null, null) }
+            assertFailure<IllegalStateException> { database.deleteMaintenance(999999L) }
+
+            assertFailure<IllegalArgumentException> { database.setTaskCompleted(0L, true) }
+            assertFailure<IllegalArgumentException> { database.deleteSupply(-1L) }
+            assertFailure<IllegalArgumentException> { database.deleteMaintenance(0L) }
+        } finally {
+            database.close()
+        }
+    }
+
+    @Test fun invalidWritesAreRejectedWithoutPersistingPartialRecords() {
+        val database = FrostDatabase(context)
+        try {
+            val initialTaskCount = database.tasks().size
+            assertFailure<IllegalArgumentException> { database.addTask(" ", "Safety", null) }
+            assertFailure<IllegalArgumentException> { database.addTask("Invalid category", "Other", null) }
+            assertFailure<IllegalArgumentException> { database.addTask("Invalid date", "Safety", "2027-02-30") }
+            assertFailure<IllegalArgumentException> { database.addSupply(" ", "2 bags") }
+            assertFailure<IllegalArgumentException> { database.addMaintenance("Invalid date", "2027-02-30", null) }
+
+            assertEquals(initialTaskCount, database.tasks().size)
+            assertFalse(database.tasks().any { it.title == "Invalid category" || it.title == "Invalid date" })
+            assertTrue(database.supplies().isEmpty())
+            assertTrue(database.maintenanceRecords().isEmpty())
+        } finally {
+            database.close()
+        }
+    }
+
+    @Test fun sqliteConnectionEnablesConfiguredDefenceInDepthPragmas() {
+        val database = FrostDatabase(context)
+        try {
+            assertEquals(1, pragmaValue(database.writableDatabase, "PRAGMA foreign_keys"))
+            assertEquals(1, pragmaValue(database.writableDatabase, "PRAGMA secure_delete"))
         } finally {
             database.close()
         }
@@ -122,6 +157,23 @@ class FrostDatabaseMigrationTest {
             database.close()
         }
     }
+
+    private inline fun <reified T : Throwable> assertFailure(noinline action: () -> Unit) {
+        var thrown: Throwable? = null
+        try {
+            action()
+        } catch (error: Throwable) {
+            thrown = error
+        }
+        assertTrue("Expected ${T::class.java.simpleName}, got ${thrown?.javaClass?.simpleName ?: "no exception"}",
+            thrown is T)
+    }
+
+    private fun pragmaValue(database: SQLiteDatabase, pragma: String): Int =
+        database.rawQuery(pragma, null).use { cursor ->
+            check(cursor.moveToFirst()) { "PRAGMA returned no value: $pragma" }
+            cursor.getInt(0)
+        }
 
     private fun indexNames(database: SQLiteDatabase, table: String): Set<String> {
         return database.rawQuery(
