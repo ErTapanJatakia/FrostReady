@@ -321,6 +321,9 @@ class MainActivity : android.app.Activity() {
                     .onSuccess { render() }
                     .onFailure {
                         Toast.makeText(this, it.message ?: "Could not delete task", Toast.LENGTH_LONG).show()
+                        // Re-read persisted state after a failed mutation; the record may
+                        // have been changed or removed by another process since this view loaded.
+                        render()
                     }
             }
             .show()
@@ -334,7 +337,10 @@ class MainActivity : android.app.Activity() {
             .setPositiveButton(getString(R.string.delete)) { _, _ ->
                 runCatching { repository.deleteSupply(item.id) }
                     .onSuccess { render() }
-                    .onFailure { Toast.makeText(this, it.message ?: "Could not delete supply", Toast.LENGTH_LONG).show() }
+                    .onFailure {
+                    Toast.makeText(this, it.message ?: "Could not delete supply", Toast.LENGTH_LONG).show()
+                    render()
+                }
             }
             .show()
     }
@@ -347,7 +353,10 @@ class MainActivity : android.app.Activity() {
             .setPositiveButton(getString(R.string.delete)) { _, _ ->
                 runCatching { repository.deleteMaintenance(record.id) }
                     .onSuccess { render() }
-                    .onFailure { Toast.makeText(this, it.message ?: "Could not delete maintenance record", Toast.LENGTH_LONG).show() }
+                    .onFailure {
+                        Toast.makeText(this, it.message ?: "Could not delete maintenance record", Toast.LENGTH_LONG).show()
+                        render()
+                    }
             }
             .show()
     }
