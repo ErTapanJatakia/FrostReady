@@ -2,7 +2,7 @@
 
 ## Latest implementation batch
 
-- [x] Guarded activity data loading: task, maintenance and inventory reads now load as one snapshot. A failed local read displays a retry state rather than crashing or showing incomplete data.
+- [x] Guarded activity data loading: task, maintenance and inventory reads now load as one snapshot. A failed local read displays a retry state rather than crashing or showing incomplete data; the recovery message and retry action are localized in Russian and English (India).
 - [x] Isolated reminder reconciliation from activity rendering and resume. Reminder service/preferences errors are logged and do not block record management; lifecycle syncs retry later. Repository close errors are also contained and logged.
 - [ ] Fresh CI verification of this activity lifecycle/read-recovery batch is pending.
 
