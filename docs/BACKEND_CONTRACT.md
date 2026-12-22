@@ -8,6 +8,7 @@ This document is the integration boundary for the later Google AI Studio UI/UX t
 - `SqliteFrostRepository` is the local persistence adapter.
 - `FrostDatabase` owns SQLite schema, SQL and schema upgrades.
 - `FrostValidation` owns reusable input/domain validation.
+- `FrostDashboardSnapshot` is the pure dashboard projection for task totals, completion, overdue counts and date-sorted due items.
 - `LocalReminderScheduler` and its broadcast receivers own local reminder delivery.
 
 A redesigned UI should call repository operations and render domain models. It should not execute SQL, construct ContentValues, or duplicate date/category validation.
@@ -18,6 +19,8 @@ A redesigned UI should call repository operations and render domain models. It s
 - `MaintenanceRecord(id, title, date, notes)`
 
 Dates are nullable ISO-8601 calendar dates in `yyyy-MM-dd` format. Empty optional dates are represented as null in the domain layer.
+
+`FrostDashboardSnapshot.from(tasks, today)` is deterministic and Android-independent. It excludes completed tasks and malformed/empty dates from due items, orders valid due items by date and then stable task ID, and reports overdue counts against the supplied local date. Pass one captured `LocalDate` per render so the dashboard uses a consistent day boundary.
 
 ## Repository contract
 `FrostRepository` exposes typed reads and writes for checklist tasks, supplies and maintenance records. Checklist tasks, supplies and maintenance records support add, update and delete; checklist tasks also support completion toggling. Mutations require positive record IDs and fail explicitly when the target row no longer exists. Implementations must remain local/offline and preserve the existing SQLite database and its user data.
@@ -52,11 +55,10 @@ Incomplete tasks with valid due dates receive a local inexact reminder at 09:00 
 Android 13+ notification permission is runtime-controlled. If permission is revoked between the permission check and notification delivery, the receiver suppresses the resulting `SecurityException` instead of crashing. Rescheduling work after boot or a clock/time-zone change runs asynchronously, closes its repository in a finally block, logs recoverable failures and always finishes the broadcast's pending result. Do not add a network reminder service or exact-alarm dependency.
 
 ## CI validation contract
-- Linux CI builds the debug app, compiles the Android instrumentation APK and runs the JVM unit tests.
+- Linux CI builds the debug app, compiles the Android instrumentation APK and runs the JVM unit tests, including dashboard projection coverage.
 - The separate API 35 x86_64 emulator job executes the instrumentation suite on macOS 14.
-- CI concurrency is configured not to cancel an in-progress emulator validation merely because a newer commit arrives; queued runs are allowed to finish in order.
+- No workflow-level concurrency group is used. This avoids GitHub's single-pending-run replacement behaviour, while explicit job timeouts bound stuck jobs.
 - A successful build job alone is not equivalent to a successful emulator instrumentation run. Both jobs must pass before the automated validation gate is green.
-- No workflow-level concurrency group is used: GitHub retains only one pending run per concurrency group, which can silently replace queued emulator validation when successive commits arrive. Runner timeouts bound stuck jobs instead.
 
 ## Non-negotiable product constraints
 - Package ID remains `com.frostready.app`.
