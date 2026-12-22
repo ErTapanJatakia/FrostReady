@@ -36,15 +36,6 @@ jobs:
           "$SDKMANAGER" --install "platform-tools" "platforms;android-35" "build-tools;35.0.0"
       - name: Build debug, compile instrumentation tests and run unit tests
         run: gradle --no-daemon :app:assembleDebug :app:assembleDebugAndroidTest :app:testDebugUnitTest
-      - name: Run database migration instrumentation tests on Android emulator
-        uses: reactivecircus/android-emulator-runner@v2
-        with:
-          api-level: 35
-          arch: x86_64
-          profile: pixel_2
-          disable-animations: true
-          emulator-boot-timeout: 600
-          script: gradle --no-daemon :app:connectedDebugAndroidTest
       - name: Decode release keystore
         if: github.event_name != 'pull_request'
         env:
@@ -85,3 +76,36 @@ jobs:
           name: FrostReady-release-signed
           path: app/build/outputs/apk/release/app-release.apk
           retention-days: 14
+
+  instrumentation:
+    needs: build
+    # macOS hosted runners provide hardware virtualization; GitHub's Linux VM
+    # currently launches this emulator with -accel off, which this emulator
+    # build rejects instead of falling back to software CPU emulation.
+    runs-on: macos-14
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.13'
+      - name: Install Android SDK
+        run: |
+          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$SDKMANAGER" --licenses >/dev/null
+          "$SDKMANAGER" --install "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+      - name: Run database migration instrumentation tests on Android emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          arch: x86_64
+          profile: pixel_2
+          disable-animations: true
+          emulator-boot-timeout: 600
+          script: gradle --no-daemon :app:connectedDebugAndroidTest
