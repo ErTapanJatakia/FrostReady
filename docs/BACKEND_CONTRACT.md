@@ -79,6 +79,8 @@ After Google AI Studio changes are imported, verify:
 6. Existing application ID, signing identity and version remain unchanged.
 
 ## Local data and failure handling
+- Android instrumentation coverage verifies committed task, inventory and maintenance records survive closing and reopening the SQLite helper, and the reopened database still passes `PRAGMA integrity_check`.
+- Regression coverage verifies blank-title updates are rejected for tasks, supplies and maintenance records without changing the previously committed rows.
 - The manifest requests only notification and boot-completed permissions; it does not request INTERNET. Android backup is disabled and reminder receivers are not exported. The launcher activity is exported for launcher access.
 - SQLite data is stored in the app's private storage, not encrypted by the application. Device compromise, privileged access or an unlocked device can expose records. secure_delete is not a guarantee of forensic erasure. Do not store secrets in titles or notes.
 - Inventory and maintenance editors retain entered values when persistence fails; dismiss only after a successful write. Validation errors remain in the editor. A successful write refreshes the dashboard.
