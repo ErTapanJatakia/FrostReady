@@ -11,54 +11,65 @@ import java.time.LocalDate
 import java.time.ZoneId
 import java.time.ZonedDateTime
 
-internal data class ReminderTask(
-    val id: Long,
-    val title: String,
-    val dueDate: String,
-    val completed: Boolean
-)
+internal data class ReminderTask(val id: Long, val title: String, val dueDate: String, val completed: Boolean)
 
-/** Pure date calculation kept separate so reminder timing can be tested without Android. */
+/** Pure date calculation: a due-today task is reminded only if 09:00 has not passed. */
 internal object ReminderTime {
     const val REMINDER_HOUR = 9
 
-    fun nextTriggerAtMillis(
-        dueDate: LocalDate,
-        now: ZonedDateTime,
-        zone: ZoneId = now.zone
-    ): Long? {
-        // Completed, overdue and due-today items are deliberately not scheduled.
-        if (!dueDate.isAfter(now.toLocalDate())) return null
+    fun nextTriggerAtMillis(dueDate: LocalDate, now: ZonedDateTime, zone: ZoneId = now.zone): Long? {
+        if (dueDate.isBefore(now.toLocalDate())) return null
         val trigger = dueDate.atTime(REMINDER_HOUR, 0).atZone(zone).toInstant().toEpochMilli()
         return trigger.takeIf { it > now.toInstant().toEpochMilli() }
     }
 }
 
 /**
- * Schedules one inexact local alarm per dated checklist item.
- * No network, account, exact-alarm permission or background service is required.
+ * Reconciles the complete desired alarm set with previously scheduled IDs.
+ * This also cancels alarms for records deleted since the previous sync.
  */
 internal class LocalReminderScheduler(context: Context) {
     private val appContext = context.applicationContext
     private val alarmManager = appContext.getSystemService(Context.ALARM_SERVICE) as AlarmManager
+    private val preferences = appContext.getSharedPreferences(PREFERENCES, Context.MODE_PRIVATE)
 
-    init {
-        createNotificationChannel()
-    }
+    init { createNotificationChannel() }
 
+    @Synchronized
     fun sync(tasks: List<ReminderTask>) {
+        val desiredIds = mutableSetOf<String>()
         tasks.forEach { task ->
-            val pendingIntent = pendingIntent(task)
             val dueDate = runCatching { LocalDate.parse(task.dueDate) }.getOrNull()
             val triggerAt = if (!task.completed && dueDate != null) {
                 ReminderTime.nextTriggerAtMillis(dueDate, ZonedDateTime.now())
             } else null
 
             if (triggerAt == null) {
-                alarmManager.cancel(pendingIntent)
+                cancel(task.id)
             } else {
-                alarmManager.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, triggerAt, pendingIntent)
+                schedule(task, triggerAt)
+                desiredIds.add(task.id.toString())
             }
+        }
+
+        val previousIds = preferences.getStringSet(SCHEDULED_IDS, emptySet()).orEmpty().toSet()
+        (previousIds - desiredIds).forEach { id -> id.toLongOrNull()?.let(::cancel) }
+        preferences.edit().putStringSet(SCHEDULED_IDS, desiredIds).apply()
+    }
+
+    private fun schedule(task: ReminderTask, triggerAt: Long) {
+        alarmManager.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, triggerAt, pendingIntent(task))
+    }
+
+    private fun cancel(id: Long) {
+        val intent = Intent(appContext, DueReminderReceiver::class.java)
+        val pending = PendingIntent.getBroadcast(
+            appContext, id.toInt(), intent,
+            PendingIntent.FLAG_NO_CREATE or PendingIntent.FLAG_IMMUTABLE
+        )
+        if (pending != null) {
+            alarmManager.cancel(pending)
+            pending.cancel()
         }
     }
 
@@ -68,24 +79,18 @@ internal class LocalReminderScheduler(context: Context) {
             putExtra(EXTRA_TASK_TITLE, task.title)
         }
         return PendingIntent.getBroadcast(
-            appContext,
-            task.id.toInt(),
-            intent,
+            appContext, task.id.toInt(), intent,
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
     }
 
     private fun createNotificationChannel() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            val channel = NotificationChannel(
-                CHANNEL_ID,
-                appContext.getString(R.string.reminder_channel_name),
-                NotificationManager.IMPORTANCE_DEFAULT
-            ).apply {
+            val channel = NotificationChannel(CHANNEL_ID, appContext.getString(R.string.reminder_channel_name),
+                NotificationManager.IMPORTANCE_DEFAULT).apply {
                 description = appContext.getString(R.string.reminder_channel_description)
             }
-            appContext.getSystemService(NotificationManager::class.java)
-                .createNotificationChannel(channel)
+            appContext.getSystemService(NotificationManager::class.java).createNotificationChannel(channel)
         }
     }
 
@@ -93,5 +98,7 @@ internal class LocalReminderScheduler(context: Context) {
         const val CHANNEL_ID = "frostready_due_reminders"
         const val EXTRA_TASK_ID = "frostready.extra.TASK_ID"
         const val EXTRA_TASK_TITLE = "frostready.extra.TASK_TITLE"
+        private const val PREFERENCES = "frostready_reminders"
+        private const val SCHEDULED_IDS = "scheduled_task_ids"
     }
 }
