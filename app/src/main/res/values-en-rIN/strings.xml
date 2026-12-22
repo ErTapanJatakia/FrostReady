@@ -43,4 +43,9 @@
     <string name="default_task_7">Test smoke and carbon-monoxide alarms</string>
     <string name="default_task_8">Prepare emergency lighting and batteries</string>
     <string name="default_task_9">Check first-aid and winter essentials</string>
+
+    <string name="reminder_channel_name">Due-date reminders</string>
+    <string name="reminder_channel_description">Local reminders for upcoming winter-preparation tasks.</string>
+    <string name="reminder_notification_title">Task due today</string>
+    <string name="reminder_notification_body">%1$s is scheduled for today.</string>
 </resources>
