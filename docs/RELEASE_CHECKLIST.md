@@ -7,6 +7,9 @@
 - [x] Reminder delivery-policy and lifecycle action JVM tests pass in Run #74 (build job).
 - [x] Dashboard projection tests cover completion counts, overdue counts, invalid dates, empty dates, stable ordering and empty datasets; latest source changes await CI.
 - [x] Expanded validation tests cover leap years, impossible dates, whitespace normalization, error messaging and all supported checklist categories; latest source changes await CI.
+- [x] Reminder delivery now uses a targeted SQLite task lookup rather than loading the full checklist; instrumentation tests cover present, missing and non-positive IDs.
+- [x] Added instrumentation regression coverage proving rejected task and maintenance updates preserve their prior records.
+- [x] Reminder reconciliation is serialized across scheduler instances and synchronously persists the scheduled-ID set; fresh CI/device verification pending.
 
 - [x] Added emulator regression coverage for SQLite `PRAGMA integrity_check` after mixed writes and manifest assertions that Android backup is disabled and `INTERNET` is not requested (commit `8459f45fc91a94df5bee60897b6cedf603801bab`). These tests are compiled by the build job; emulator execution remains pending.
 - [x] Added the missing multi-row result helper for `PRAGMA integrity_check` in commit `576c0811e2ee472f63a816b4fb3e638d1dec9d74`; the check now asserts the complete result is exactly `ok`.
@@ -74,6 +77,6 @@ No physical-device or store-submission acceptance is implied by automated CI.
 - Local due-date reminders use inexact Android alarms and may be deferred by battery optimisation. Android 13+ requires notification permission.
 - Preloaded checklist labels are localized when the local database is first created. Existing seeded records are stored as text; changing the device language later does not automatically rewrite those existing records.
 
-The dashboard and expanded validation tests were added after Run #81. No workflow run is currently returned for the branch head at the latest check; do not treat these additions as CI-verified until a run completes.
+The dashboard, expanded validation, targeted task lookup, rejected-update rollback tests and reminder reconciliation locking were added after Run #81. At the latest check the current head had no workflow runs or combined status entries returned; these additions remain unverified by CI until a new run completes.
 
 Version remains 1.0.0 / V1 until the owner confirms RuStore upload.
