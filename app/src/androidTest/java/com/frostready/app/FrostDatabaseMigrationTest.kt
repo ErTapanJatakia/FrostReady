@@ -122,4 +122,17 @@ class FrostDatabaseMigrationTest {
             database.close()
         }
     }
+
+    private fun indexNames(database: SQLiteDatabase, table: String): Set<String> {
+        return database.rawQuery(
+            "SELECT name FROM sqlite_master WHERE type = 'index' AND tbl_name = ?",
+            arrayOf(table)
+        ).use { cursor ->
+            buildSet {
+                while (cursor.moveToNext()) {
+                    add(cursor.getString(0))
+                }
+            }
+        }
+    }
 }
