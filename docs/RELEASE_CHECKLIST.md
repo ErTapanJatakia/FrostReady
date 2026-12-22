@@ -99,3 +99,6 @@ No physical-device or store-submission acceptance is implied by automated CI.
 Run #104 (commit `b7b6e8a2865ed83c8b251dfb1b735ed3308cff5d`) completed the Linux build job successfully, including debug assembly, instrumentation APK compilation, JVM unit tests and debug APK upload. Its macOS instrumentation job was cancelled before any steps were reported; no emulator tests ran. The activity lifecycle/read-recovery changes were committed after that run and require a fresh CI run.
 
 Version remains 1.0.0 / V1 until the owner confirms RuStore upload.
+
+
+Latest source verification note (2026-12-23): PR #1 head is now `a2ee3018330c62cd13863c479a56b552cf3bbfb7`. No pull-request or push workflow run and no combined status checks were returned for this exact head at the time of inspection. Run #110 (`c8fe20373e8e2550a878e5d4efc9b10c95e03b24), which predates the reminder hardening in this batch, passed its Linux build/unit-test job and uploaded a debug APK; its macOS instrumentation job was cancelled before any steps appeared. Therefore the latest reminder hardening is source-implemented but not yet CI-verified, and emulator execution remains outstanding.
