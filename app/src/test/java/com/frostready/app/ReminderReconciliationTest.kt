@@ -54,4 +54,20 @@ class ReminderReconciliationTest {
         )
         assertEquals(setOf("42"), plan.cancelIds)
     }
+
+    @Test fun nonPositiveTaskIdsAreIgnoredWithoutAbortingOtherReminders() {
+        val plan = ReminderReconciliation.plan(
+            listOf(
+                ReminderTask(0, "Corrupt zero ID", "2026-12-24", false),
+                ReminderTask(-1, "Corrupt negative ID", "2026-12-24", false),
+                ReminderTask(9, "Valid task", "2026-12-24", false)
+            ),
+            setOf("0", "-1", "9", "99"),
+            now
+        )
+
+        assertEquals(setOf("9"), plan.desiredIds)
+        assertEquals(setOf("99"), plan.cancelIds)
+        assertEquals(listOf(9L), plan.scheduled.map { it.task.id })
+    }
 }

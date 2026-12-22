@@ -45,6 +45,11 @@ internal object ReminderReconciliation {
         val invalidOrInactiveIds = mutableSetOf<String>()
 
         tasks.forEach { task ->
+            // SQLite AUTOINCREMENT IDs are positive. Treat malformed repository
+            // input as inactive rather than allowing an invalid PendingIntent ID
+            // to abort reconciliation for every other task.
+            if (task.id <= 0L) return@forEach
+
             val dueDate = runCatching { LocalDate.parse(task.dueDate) }.getOrNull()
             val triggerAt = if (!task.completed && dueDate != null) {
                 ReminderTime.nextTriggerAtMillis(dueDate, now)

@@ -5,7 +5,9 @@
 - [x] Corrected the missing `indexNames()` helper that caused Run #63's instrumentation-test Kotlin compilation failure.
 - [x] Run #64 build job passed on commit `c12c73754f3e10bb908c2c966b1db906c7d5c053`: debug build, instrumentation APK compilation and JVM tests completed successfully.
 - [ ] Run #64 emulator instrumentation job was cancelled before test execution; this is not an instrumentation pass.
-- [ ] Current branch head includes expanded SQLite instrumentation coverage, URI-keyed 64-bit reminder identities and a CI workflow without a concurrency group; these changes still require a fresh workflow run.
+- [x] Run #69 build job passed on commit `ba44b4429a7c19d17c1b6c5b09ee55da2cdd1a13`: debug APK assembly, instrumentation APK compilation and JVM unit tests passed.
+- [ ] Run #69 instrumentation job was cancelled before runner startup; GitHub returned no job steps or job logs, so no emulator test executed.
+- [ ] Current branch head includes expanded SQLite instrumentation coverage, URI-keyed 64-bit reminder identities and a CI workflow without a concurrency group; instrumentation still requires a completed emulator run.
 - [ ] API 35 x86_64 Android emulator executes `:app:connectedDebugAndroidTest` on the macOS 14 hosted runner.
 - [ ] Latest instrumentation run verifies V1-to-V2 migration preserves legacy task/supply/maintenance rows and creates expected indexes.
 - [ ] Latest instrumentation run verifies task/supply/maintenance CRUD, task completion, missing-row and invalid-ID rejection, invalid-write non-persistence, and SQLite PRAGMA configuration.
@@ -23,7 +25,9 @@
 - Run #64: https://github.com/ErTapanJatakia/FrostReady/actions/runs/51180163943
 - The build job passed; the instrumentation job was cancelled before execution. The reason for that cancellation is not established by the available job record, so it is not attributed to an emulator or code failure.
 - Runs #65–68 all completed with the Linux build job successful, while the macOS instrumentation job was cancelled before runner steps appeared. The available job records do not identify a cancellation actor or a specific emulator failure.
-- The previous concurrency setting did not produce a reliable instrumentation run. The workflow now removes concurrency grouping entirely, avoiding replacement of pending runs in a shared group; explicit job timeouts bound resource use.
+- Run #69: https://github.com/ErTapanJatakia/FrostReady/actions/runs/51183020219
+- Build job passed, including `:app:assembleDebug`, `:app:assembleDebugAndroidTest` and `:app:testDebugUnitTest`. The macOS instrumentation job concluded `cancelled` with zero steps and no downloadable job log. This is a pre-run infrastructure/runner cancellation, not a test assertion or Kotlin compilation failure; the precise cancellation actor remains unknown.
+- The workflow has no concurrency group and explicit job timeouts, yet the macOS job still did not start. Do not attribute this to concurrency or alter app code to address it without new evidence. The next CI investigation must focus on GitHub Actions runner availability/account policy and runner assignment, not emulator code.
 
 Prior successful pull-request verification:
 - Workflow run: https://github.com/ErTapanJatakia/FrostReady/actions/runs/51175654636
