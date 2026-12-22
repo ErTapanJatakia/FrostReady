@@ -21,8 +21,10 @@ internal interface FrostRepository : AutoCloseable {
     fun setTaskCompleted(id: Long, completed: Boolean)
     fun deleteTask(id: Long)
     fun addSupply(title: String, quantity: String)
+    fun updateSupply(id: Long, title: String, quantity: String)
     fun deleteSupply(id: Long)
     fun addMaintenance(title: String, date: String?, notes: String?)
+    fun updateMaintenance(id: Long, title: String, date: String?, notes: String?)
     fun deleteMaintenance(id: Long)
     override fun close()
 }
@@ -39,8 +41,10 @@ internal class SqliteFrostRepository(context: android.content.Context) : FrostRe
     override fun setTaskCompleted(id: Long, completed: Boolean) = database.setTaskCompleted(id, completed)
     override fun deleteTask(id: Long) = database.deleteTask(id)
     override fun addSupply(title: String, quantity: String) = database.addSupply(title, quantity)
+    override fun updateSupply(id: Long, title: String, quantity: String) = database.updateSupply(id, title, quantity)
     override fun deleteSupply(id: Long) = database.deleteSupply(id)
     override fun addMaintenance(title: String, date: String?, notes: String?) = database.addMaintenance(title, date, notes)
+    override fun updateMaintenance(id: Long, title: String, date: String?, notes: String?) = database.updateMaintenance(id, title, date, notes)
     override fun deleteMaintenance(id: Long) = database.deleteMaintenance(id)
     override fun close() = database.close()
 }
