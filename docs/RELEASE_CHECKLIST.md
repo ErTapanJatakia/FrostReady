@@ -1,26 +1,20 @@
 # FrostReady V1 release checklist
 
-## Automated gates — latest Batch 4 validation pending
-- [x] Debug APK assembled on earlier successful feature-branch CI.
-- [x] Reminder timing tests compiled and passed in CI Run #26.
-- [x] Typed repository and validation implementation compiled in CI Run #26.
-- [x] Batch 3 database migration, reminder reconciliation and checklist editing changes passed CI Run #47 (commit `705a45be`).
-- [ ] Batch 4 pure reminder-plan tests, daylight-saving boundary tests and strict database mutation checks pass CI.
-- [ ] Android instrumentation migration test runs on an available emulator/device and confirms V1 row preservation plus index creation.
-- [ ] Notification-permission revocation race handling compiles and is regression-checked.
-- [ ] Release APK assembles with configured signing secrets.
-- [ ] APK signature verifies.
-- [ ] Signer SHA-256 equals the FrostReady release certificate fingerprint.
-- [ ] Debug and signed release APK artifacts uploaded.
+## Automated gates — latest verified CI
+- [x] Debug APK assembled.
+- [x] JVM unit-test suite passed, including validation, reminder reconciliation, local-time scheduling and daylight-saving boundary tests.
+- [x] Android instrumentation-test APK compilation included in CI; this validates test-source compilation but does not execute tests on an emulator/device.
+- [x] CI Run #53 completed successfully for PR head commit `8256e68f6ce2bee9db6fe33c2d524a870537ec64`.
+- [ ] Execute `:app:connectedDebugAndroidTest` on an Android emulator or physical device and verify V1-to-V2 migration preserves all legacy rows and creates expected indexes.
+- [ ] Release APK assembles with configured signing secrets on a push/workflow-dispatch run.
+- [ ] APK signature verifies and signer SHA-256 equals the FrostReady release certificate fingerprint.
+- [ ] Debug and signed release APK artifacts uploaded by a non-PR release workflow run.
 
-Previous successful verification:
-- Workflow run: https://github.com/ErTapanJatakia/FrostReady/actions/runs/51170597404
-- Source commit: 173ed3c78df77527a7570ab953839ec43fa50bd2
-- Result: success (earlier reminder implementation; not the latest code).
-
-Known CI regression and correction:
-- Run #34 exposed stale `DateValidationTest` references to the former top-level date helper after validation was moved into `FrostValidation`.
-- Updated that test to call `FrostValidation.isValidIsoDate`; latest CI must confirm the correction.
+Latest successful pull-request verification:
+- Workflow run: https://github.com/ErTapanJatakia/FrostReady/actions/runs/51174898987
+- Source commit: `8256e68f6ce2bee9db6fe33c2d524a870537ec64`
+- Result: success.
+- Scope: debug assembly, JVM tests and debug APK artifact upload. Release-signing steps are skipped for pull-request events.
 
 ## Owner acceptance — still required
 
