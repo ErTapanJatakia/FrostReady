@@ -258,3 +258,14 @@ internal object ReminderDeliveryPolicy {
         return title
     }
 }
+
+
+/** Parses only the app's canonical reminder-open URI; malformed or hostile IDs are ignored. */
+internal object ReminderNavigationPolicy {
+    private val taskUri = Regex("^frostready://open/task/([1-9][0-9]*)$")
+
+    fun taskIdFromUri(uri: String?): Long? {
+        val match = taskUri.matchEntire(uri.orEmpty()) ?: return null
+        return match.groupValues[1].toLongOrNull()?.takeIf { it > 0L }
+    }
+}

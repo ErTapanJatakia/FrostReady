@@ -52,4 +52,7 @@
     <string name="local_data_load_failed">Не удалось загрузить локальные данные.</string>
     <string name="local_data_load_recovery">Ваши записи не изменены. Проверьте свободное место на устройстве и повторите попытку.</string>
     <string name="retry">Повторить</string>
+    <string name="reminder_opened_task">Задача из напоминания</string>
+    <string name="reminder_task_unavailable">Эта задача больше не существует. Список обновлён из локальных данных.</string>
+    <string name="dismiss">Закрыть</string>
 </resources>

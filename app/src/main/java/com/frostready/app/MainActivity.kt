@@ -24,6 +24,7 @@ class MainActivity : android.app.Activity() {
     private lateinit var root: LinearLayout
     private lateinit var content: LinearLayout
     private var initializationFailure: Throwable? = null
+    private var deepLinkedTaskId: Long? = null
     private val ink = Color.rgb(25, 43, 59)
     private val blue = Color.rgb(44, 104, 143)
     private val muted = Color.rgb(103, 119, 132)
@@ -31,6 +32,7 @@ class MainActivity : android.app.Activity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        deepLinkedTaskId = ReminderNavigationPolicy.taskIdFromUri(intent?.dataString)
         initializeLocalServices()
         render()
         if (android.os.Build.VERSION.SDK_INT >= 33 &&
@@ -38,6 +40,13 @@ class MainActivity : android.app.Activity() {
         ) {
             requestPermissions(arrayOf(android.Manifest.permission.POST_NOTIFICATIONS), REQUEST_NOTIFICATIONS)
         }
+    }
+
+    override fun onNewIntent(intent: android.content.Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        deepLinkedTaskId = ReminderNavigationPolicy.taskIdFromUri(intent.dataString)
+        render()
     }
 
     override fun onResume() {
@@ -156,6 +165,27 @@ class MainActivity : android.app.Activity() {
         }
         progress.addView(bar, LinearLayout.LayoutParams(-1, 12))
         content.addView(progress)
+
+        // Resolve notification navigation against current persisted state, not stale alarm text.
+        deepLinkedTaskId?.let { requestedId ->
+            val focusedTask = tasks.firstOrNull { it.id == requestedId }
+            val focusCard = card()
+            focusCard.addView(text(getString(R.string.reminder_opened_task), 16f, blue, true))
+            if (focusedTask == null) {
+                focusCard.addView(text(getString(R.string.reminder_task_unavailable), 14f, muted))
+            } else {
+                focusCard.addView(text(focusedTask.title, 17f, ink, true))
+                if (!focusedTask.dueDate.isNullOrBlank()) {
+                    focusCard.addView(text("${getString(R.string.due)}: ${focusedTask.dueDate}", 13f, muted))
+                }
+                focusCard.addView(button(getString(R.string.edit)) { showTaskEditor(focusedTask) })
+            }
+            focusCard.addView(button(getString(R.string.dismiss)) {
+                deepLinkedTaskId = null
+                render()
+            })
+            content.addView(focusCard)
+        }
 
         section(getString(R.string.checklist), getString(R.string.add_task)) { addTask() }
         val categories = listOf("Heating", "Insulation", "Safety", "Supplies")

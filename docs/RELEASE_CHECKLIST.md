@@ -21,6 +21,10 @@
 - [x] Failed checklist, inventory and maintenance deletes now refresh persisted dashboard state after showing an error, preventing stale rows after concurrent changes. Latest-head CI verification pending.
 - [x] Reviewed manifest: no INTERNET permission, backup disabled, reminder receivers not exported. Documented unencrypted SQLite residual risk in backend contract; no claim of encryption.
 
+## Latest implementation batch
+
+- [x] Reminder notification taps now route to the matching task using a strict positive-ID deep-link parser; the activity resolves the task from current SQLite-backed state, supports taps delivered to an existing activity, and safely reports deleted tasks. JVM tests cover malformed, negative, zero and overflowing IDs. Fresh CI/device verification pending.
+
 ## Automated gates — current evidence
 
 - [x] Reminder receiver now revalidates the task against SQLite immediately before notification, suppressing deleted, completed, changed-date, invalid-date and overdue/stale alarms; JVM policy tests cover these cases.
@@ -108,3 +112,5 @@ Latest source verification note (2026-12-23): The latest application-code change
 
 
 Latest verification update (2026-12-23): Run #111 (`51192949414`) was associated with source head `24d4a64bb241fcbffbf6c15c4463ebb7f865d32f`. Its Linux `build` job succeeded, including debug APK assembly, Android instrumentation APK compilation, JVM unit tests and debug APK artifact upload. Its macOS instrumentation job was cancelled before any steps were reported; no emulator tests ran. Subsequent commits add failed-delete dashboard recovery and recoverable local-service initialization (`44efd4aca2898d827f8f779a98dbab4e11e0883e` plus documentation commits). Those newer changes are not covered by Run #111. The current PR head requires a fresh workflow run; the current combined commit status has no checks reported.
+
+Latest CI verification (2026-12-23): Run #123 (51194095649) on head 2944c9b456be7202dca3e17e54a0026e7456ddb7 passed the Linux build, Android instrumentation APK compilation, JVM unit tests and debug APK artifact upload. Its macOS instrumentation job was cancelled before runner startup (zero steps); no emulator tests executed. PR builds skip release signing, so this run did not produce a signed release APK.

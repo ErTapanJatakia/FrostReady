@@ -148,3 +148,20 @@ class ReminderDeliveryPolicyTest {
         assertEquals(false, ReminderRescheduleActions.shouldHandle(null))
     }
 }
+
+
+class ReminderNavigationPolicyTest {
+    @Test fun acceptsOnlyCanonicalPositiveTaskUris() {
+        assertEquals(42L, ReminderNavigationPolicy.taskIdFromUri("frostready://open/task/42"))
+        assertEquals(null, ReminderNavigationPolicy.taskIdFromUri(null))
+        assertEquals(null, ReminderNavigationPolicy.taskIdFromUri("https://example.com/task/42"))
+        assertEquals(null, ReminderNavigationPolicy.taskIdFromUri("frostready://reminder/task/42"))
+        assertEquals(null, ReminderNavigationPolicy.taskIdFromUri("frostready://open/task/0"))
+        assertEquals(null, ReminderNavigationPolicy.taskIdFromUri("frostready://open/task/-42"))
+        assertEquals(null, ReminderNavigationPolicy.taskIdFromUri("frostready://open/task/42/extra"))
+    }
+
+    @Test fun rejectsOverflowingTaskIds() {
+        assertEquals(null, ReminderNavigationPolicy.taskIdFromUri("frostready://open/task/999999999999999999999999999"))
+    }
+}
