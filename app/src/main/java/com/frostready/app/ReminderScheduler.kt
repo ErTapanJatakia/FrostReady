@@ -151,13 +151,16 @@ internal class LocalReminderScheduler(context: Context) {
             it.cancel()
         }
         // Also remove the pre-URI request-code identity created by earlier V1 builds.
-        val legacy = PendingIntent.getBroadcast(
-            appContext, id.toInt(), Intent(appContext, DueReminderReceiver::class.java),
-            PendingIntent.FLAG_NO_CREATE or PendingIntent.FLAG_IMMUTABLE
-        )
-        if (legacy != null) {
-            alarmManager.cancel(legacy)
-            legacy.cancel()
+        // Legacy request codes are Ints; do not truncate newer Long database IDs.
+        ReminderLegacyPendingIntentPolicy.requestCode(id)?.let { requestCode ->
+            val legacy = PendingIntent.getBroadcast(
+                appContext, requestCode, Intent(appContext, DueReminderReceiver::class.java),
+                PendingIntent.FLAG_NO_CREATE or PendingIntent.FLAG_IMMUTABLE
+            )
+            if (legacy != null) {
+                alarmManager.cancel(legacy)
+                legacy.cancel()
+            }
         }
     }
 
@@ -191,6 +194,12 @@ internal class LocalReminderScheduler(context: Context) {
  * 32-bit requestCode. Distinct records therefore retain distinct alarms even
  * when their low 32 bits happen to match.
  */
+/** Legacy PendingIntent request codes were 32-bit; never truncate a newer Long task ID. */
+internal object ReminderLegacyPendingIntentPolicy {
+    fun requestCode(taskId: Long): Int? =
+        taskId.takeIf { it in 1L..Int.MAX_VALUE.toLong() }?.toInt()
+}
+
 internal object ReminderPendingIntentFactory {
     const val EXTRA_TASK_ID = "frostready.extra.TASK_ID_LONG"
     const val LEGACY_EXTRA_TASK_ID = "frostready.extra.TASK_ID"
