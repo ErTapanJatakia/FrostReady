@@ -96,6 +96,7 @@ class FrostDatabaseMigrationTest {
             assertFailure<IllegalArgumentException> { database.addTask("Invalid category", "Other", null) }
             assertFailure<IllegalArgumentException> { database.addTask("Invalid date", "Safety", "2027-02-30") }
             assertFailure<IllegalArgumentException> { database.addSupply(" ", "2 bags") }
+            assertFailure<IllegalArgumentException> { database.addSupply("Valid title", "   ") }
             assertFailure<IllegalArgumentException> { database.addMaintenance("Invalid date", "2027-02-30", null) }
 
             assertEquals(initialTaskCount, database.tasks().size)
@@ -140,6 +141,8 @@ class FrostDatabaseMigrationTest {
             val supply = database.supplies().single { it.title == "Test salt" }
             assertEquals("2 bags", supply.quantity)
             database.updateSupply(supply.id, "Updated salt", "3 bags")
+            assertEquals("3 bags", database.supplies().single { it.id == supply.id }.quantity)
+            assertFailure<IllegalArgumentException> { database.updateSupply(supply.id, "Updated salt", "  ") }
             assertEquals("3 bags", database.supplies().single { it.id == supply.id }.quantity)
             database.deleteSupply(supply.id)
             assertFalse(database.supplies().any { it.id == supply.id })
