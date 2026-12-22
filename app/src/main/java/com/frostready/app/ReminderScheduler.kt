@@ -8,6 +8,7 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.os.Build
+import android.util.Log
 import java.time.LocalDate
 import java.time.ZoneId
 import java.time.ZonedDateTime
@@ -91,14 +92,21 @@ internal class LocalReminderScheduler(context: Context) {
 
     init { createNotificationChannel() }
 
-    @Synchronized
-    fun sync(tasks: List<ReminderTask>) {
+    fun sync(tasks: List<ReminderTask>) = synchronized(PROCESS_SYNC_LOCK) {
+        // Activity and lifecycle receivers can each own a scheduler instance.
+        // A process-wide lock prevents their read/plan/cancel/schedule/write
+        // sequences from interleaving and persisting an obsolete alarm set.
         val previousIds = preferences.getStringSet(SCHEDULED_IDS, emptySet()).orEmpty().toSet()
         val plan = ReminderReconciliation.plan(tasks, previousIds, ZonedDateTime.now())
 
         plan.cancelIds.forEach { id -> id.toLongOrNull()?.let(::cancel) }
         plan.scheduled.forEach { reminder -> schedule(reminder.task, reminder.triggerAtMillis) }
-        preferences.edit().putStringSet(SCHEDULED_IDS, plan.desiredIds).apply()
+
+        // Persist synchronously: if Android terminates the process immediately
+        // after scheduling, the next reconciliation must see the committed set.
+        if (!preferences.edit().putStringSet(SCHEDULED_IDS, plan.desiredIds).commit()) {
+            Log.w(TAG, "Unable to persist scheduled reminder IDs; a later sync will reconcile again")
+        }
     }
 
     private fun schedule(task: ReminderTask, triggerAt: Long) {
@@ -143,6 +151,8 @@ internal class LocalReminderScheduler(context: Context) {
         const val EXTRA_TASK_ID = ReminderPendingIntentFactory.EXTRA_TASK_ID
         const val EXTRA_TASK_TITLE = ReminderPendingIntentFactory.EXTRA_TASK_TITLE
         private const val PREFERENCES = "frostready_reminders"
+        private const val TAG = "FrostReadyReminderScheduler"
+        private val PROCESS_SYNC_LOCK = Any()
         private const val SCHEDULED_IDS = "scheduled_task_ids"
     }
 }
