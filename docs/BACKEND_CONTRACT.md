@@ -28,7 +28,7 @@ Use `SqliteFrostRepository(context)` on Android. Close it with the owning lifecy
 - Current schema version: 2.
 - Version 1 to 2 migration adds non-unique indexes for task due date, task category and maintenance date.
 - SQLite connections enable foreign-key enforcement and `secure_delete` as defence-in-depth; this does not encrypt the database.
-- Instrumentation coverage creates a representative V1 database, upgrades it, checks task/supply/maintenance row preservation and verifies all expected indexes.
+- Instrumentation coverage creates a representative V1 database, upgrades it, checks task/supply/maintenance row preservation and verifies all expected indexes. CI compiles this suite and runs it on an API 35 x86_64 emulator.
 - The migration does not recreate, clear or rewrite existing user tables or rows.
 - Future schema changes must increment the database version and provide a forward migration. Never use destructive migration for ordinary upgrades.
 
