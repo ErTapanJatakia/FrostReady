@@ -20,7 +20,7 @@ A redesigned UI should call repository operations and render domain models. It s
 Dates are nullable ISO-8601 calendar dates in `yyyy-MM-dd` format. Empty optional dates are represented as null in the domain layer.
 
 ## Repository contract
-`FrostRepository` exposes typed reads and writes for checklist tasks, supplies and maintenance records. Checklist tasks, supplies and maintenance records support add, update and delete; checklist tasks also support completion toggling. Implementations must remain local/offline and preserve the existing SQLite database and its user data.
+`FrostRepository` exposes typed reads and writes for checklist tasks, supplies and maintenance records. Checklist tasks, supplies and maintenance records support add, update and delete; checklist tasks also support completion toggling. Mutations require positive record IDs and fail explicitly when the target row no longer exists. Implementations must remain local/offline and preserve the existing SQLite database and its user data.
 
 Use `SqliteFrostRepository(context)` on Android. Close it with the owning lifecycle. Do not instantiate `FrostDatabase` from UI code.
 
