@@ -55,4 +55,7 @@
     <string name="reminder_opened_task">Задача из напоминания</string>
     <string name="reminder_task_unavailable">Эта задача больше не существует. Список обновлён из локальных данных.</string>
     <string name="dismiss">Закрыть</string>
+    <string name="notifications_disabled_title">Notifications are turned off</string>
+    <string name="notifications_disabled_message">FrostReady can still manage your local records, but Android is blocking due-date reminders. Enable notifications in system settings.</string>
+    <string name="open_notification_settings">Open notification settings</string>
 </resources>

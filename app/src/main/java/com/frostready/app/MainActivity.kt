@@ -42,6 +42,22 @@ class MainActivity : android.app.Activity() {
         }
     }
 
+    private fun openNotificationSettings() {
+        val appSettings = android.content.Intent(android.provider.Settings.ACTION_APP_NOTIFICATION_SETTINGS).apply {
+            putExtra(android.provider.Settings.EXTRA_APP_PACKAGE, packageName)
+        }
+        try {
+            startActivity(appSettings)
+        } catch (error: android.content.ActivityNotFoundException) {
+            val fallback = android.content.Intent(
+                android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                android.net.Uri.parse("package:$packageName")
+            )
+            runCatching { startActivity(fallback) }
+                .onFailure { Log.w(TAG, "Unable to open notification settings", it) }
+        }
+    }
+
     override fun onNewIntent(intent: android.content.Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
@@ -51,6 +67,7 @@ class MainActivity : android.app.Activity() {
 
     override fun onResume() {
         super.onResume()
+        if (::root.isInitialized && initializationFailure == null) render()
         if (initializationFailure == null && ::repository.isInitialized && ::reminderScheduler.isInitialized) {
             runCatching {
                 val tasks = repository.tasks()
@@ -165,6 +182,18 @@ class MainActivity : android.app.Activity() {
         }
         progress.addView(bar, LinearLayout.LayoutParams(-1, 12))
         content.addView(progress)
+
+        if (android.os.Build.VERSION.SDK_INT >= 33 &&
+            checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) != android.content.pm.PackageManager.PERMISSION_GRANTED
+        ) {
+            val permissionCard = card()
+            permissionCard.addView(text(getString(R.string.notifications_disabled_title), 16f, ink, true))
+            permissionCard.addView(text(getString(R.string.notifications_disabled_message), 13f, muted))
+            permissionCard.addView(button(getString(R.string.open_notification_settings)) {
+                openNotificationSettings()
+            })
+            content.addView(permissionCard)
+        }
 
         // Resolve notification navigation against current persisted state, not stale alarm text.
         deepLinkedTaskId?.let { requestedId ->

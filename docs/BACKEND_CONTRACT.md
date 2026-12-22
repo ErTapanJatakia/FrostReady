@@ -91,3 +91,6 @@ After Google AI Studio changes are imported, verify:
 - Activity refresh reads the task, maintenance and inventory collections as one guarded snapshot. If any local read fails, the screen presents a retry path instead of crashing or displaying a misleading partial dashboard; the recovery message is localized in Russian and English (India), and no records are modified by this recovery path.
 - Reminder reconciliation is guarded independently during render and resume. Alarm/preferences failures are logged and do not prevent local records from being displayed or edited; the next lifecycle/render sync retries reconciliation. Repository close failures are logged during activity teardown.
 - Notification permission denial must not block local record management. Inexact reminders may be delayed by the operating system; device verification remains required.
+
+
+Notification-permission recovery: on Android 13 and later, when POST_NOTIFICATIONS is not granted, the dashboard displays a localized status card and an action that opens this app's notification settings. The activity refreshes its state on resume so the card disappears after permission is enabled. Denial does not block local checklist, inventory or maintenance operations; reminders remain best-effort until permission is granted.
