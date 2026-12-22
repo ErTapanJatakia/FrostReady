@@ -10,9 +10,11 @@ on:
 permissions:
   contents: read
 
+# Keep a started validation run alive. Cancelling the macOS emulator job when
+# another commit is pushed hides whether instrumentation actually works.
 concurrency:
   group: frostready-android-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   build:
@@ -79,9 +81,8 @@ jobs:
 
   instrumentation:
     needs: build
-    # macOS hosted runners provide hardware virtualization; GitHub's Linux VM
-    # currently launches this emulator with -accel off, which this emulator
-    # build rejects instead of falling back to software CPU emulation.
+    # macOS hosted runners provide hardware virtualization; Linux hosted
+    # runners previously failed when the emulator was forced to -accel off.
     runs-on: macos-14
     steps:
       - name: Checkout
