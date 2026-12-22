@@ -5,7 +5,7 @@
 - [x] Corrected the missing `indexNames()` helper that caused Run #63's instrumentation-test Kotlin compilation failure.
 - [x] Run #64 build job passed on commit `c12c73754f3e10bb908c2c966b1db906c7d5c053`: debug build, instrumentation APK compilation and JVM tests completed successfully.
 - [ ] Run #64 emulator instrumentation job was cancelled before test execution; this is not an instrumentation pass.
-- [ ] Current branch head includes a CI concurrency change, expanded SQLite instrumentation coverage and documentation updates; these changes still require a fresh workflow run.
+- [ ] Current branch head includes expanded SQLite instrumentation coverage, URI-keyed 64-bit reminder identities and a CI workflow without a concurrency group; these changes still require a fresh workflow run.
 - [ ] API 35 x86_64 Android emulator executes `:app:connectedDebugAndroidTest` on the macOS 14 hosted runner.
 - [ ] Latest instrumentation run verifies V1-to-V2 migration preserves legacy task/supply/maintenance rows and creates expected indexes.
 - [ ] Latest instrumentation run verifies task/supply/maintenance CRUD, task completion, missing-row and invalid-ID rejection, invalid-write non-persistence, and SQLite PRAGMA configuration.
@@ -22,7 +22,8 @@
 - Root cause: `FrostDatabaseMigrationTest.kt` referenced a missing `indexNames()` helper, so `:app:compileDebugAndroidTestKotlin` failed. The helper was added in commit `c12c73754f3e10bb908c2c966b1db906c7d5c053`.
 - Run #64: https://github.com/ErTapanJatakia/FrostReady/actions/runs/51180163943
 - The build job passed; the instrumentation job was cancelled before execution. The reason for that cancellation is not established by the available job record, so it is not attributed to an emulator or code failure.
-- CI concurrency now uses `cancel-in-progress: false` so a newer commit should not automatically terminate an in-progress emulator validation. A fresh run must verify this behavior.
+- Runs #65–68 all completed with the Linux build job successful, while the macOS instrumentation job was cancelled before runner steps appeared. The available job records do not identify a cancellation actor or a specific emulator failure.
+- The previous concurrency setting did not produce a reliable instrumentation run. The workflow now removes concurrency grouping entirely, avoiding replacement of pending runs in a shared group; explicit job timeouts bound resource use.
 
 Prior successful pull-request verification:
 - Workflow run: https://github.com/ErTapanJatakia/FrostReady/actions/runs/51175654636

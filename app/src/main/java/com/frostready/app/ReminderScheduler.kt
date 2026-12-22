@@ -6,6 +6,7 @@ import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
+import android.net.Uri
 import android.os.Build
 import java.time.LocalDate
 import java.time.ZoneId
@@ -90,27 +91,24 @@ internal class LocalReminderScheduler(context: Context) {
     }
 
     private fun cancel(id: Long) {
-        val intent = Intent(appContext, DueReminderReceiver::class.java)
-        val pending = PendingIntent.getBroadcast(
-            appContext, id.toInt(), intent,
+        // Cancel the URI-keyed alarm used by current builds.
+        ReminderPendingIntentFactory.alarm(appContext, id, "", PendingIntent.FLAG_NO_CREATE)?.let {
+            alarmManager.cancel(it)
+            it.cancel()
+        }
+        // Also remove the pre-URI request-code identity created by earlier V1 builds.
+        val legacy = PendingIntent.getBroadcast(
+            appContext, id.toInt(), Intent(appContext, DueReminderReceiver::class.java),
             PendingIntent.FLAG_NO_CREATE or PendingIntent.FLAG_IMMUTABLE
         )
-        if (pending != null) {
-            alarmManager.cancel(pending)
-            pending.cancel()
+        if (legacy != null) {
+            alarmManager.cancel(legacy)
+            legacy.cancel()
         }
     }
 
-    private fun pendingIntent(task: ReminderTask): PendingIntent {
-        val intent = Intent(appContext, DueReminderReceiver::class.java).apply {
-            putExtra(EXTRA_TASK_ID, task.id.toInt())
-            putExtra(EXTRA_TASK_TITLE, task.title)
-        }
-        return PendingIntent.getBroadcast(
-            appContext, task.id.toInt(), intent,
-            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
-        )
-    }
+    private fun pendingIntent(task: ReminderTask): PendingIntent =
+        ReminderPendingIntentFactory.alarm(appContext, task.id, task.title, PendingIntent.FLAG_UPDATE_CURRENT)
 
     private fun createNotificationChannel() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
@@ -124,9 +122,47 @@ internal class LocalReminderScheduler(context: Context) {
 
     companion object {
         const val CHANNEL_ID = "frostready_due_reminders"
-        const val EXTRA_TASK_ID = "frostready.extra.TASK_ID"
-        const val EXTRA_TASK_TITLE = "frostready.extra.TASK_TITLE"
+        const val EXTRA_TASK_ID = ReminderPendingIntentFactory.EXTRA_TASK_ID
+        const val EXTRA_TASK_TITLE = ReminderPendingIntentFactory.EXTRA_TASK_TITLE
         private const val PREFERENCES = "frostready_reminders"
         private const val SCHEDULED_IDS = "scheduled_task_ids"
+    }
+}
+
+
+/**
+ * URI-keyed identities avoid truncating SQLite Long IDs into PendingIntent's
+ * 32-bit requestCode. Distinct records therefore retain distinct alarms even
+ * when their low 32 bits happen to match.
+ */
+internal object ReminderPendingIntentFactory {
+    const val EXTRA_TASK_ID = "frostready.extra.TASK_ID_LONG"
+    const val LEGACY_EXTRA_TASK_ID = "frostready.extra.TASK_ID"
+    const val EXTRA_TASK_TITLE = "frostready.extra.TASK_TITLE"
+
+    fun alarm(context: Context, taskId: Long, title: String, flags: Int): PendingIntent {
+        require(taskId > 0) { "Task ID must be positive" }
+        val appContext = context.applicationContext
+        val intent = Intent(appContext, DueReminderReceiver::class.java).apply {
+            data = Uri.parse("frostready://reminder/task/$taskId")
+            putExtra(EXTRA_TASK_ID, taskId)
+            putExtra(EXTRA_TASK_TITLE, title)
+        }
+        return PendingIntent.getBroadcast(
+            appContext, 0, intent, flags or PendingIntent.FLAG_IMMUTABLE
+        )
+    }
+
+    fun openApp(context: Context, taskId: Long): PendingIntent {
+        require(taskId > 0) { "Task ID must be positive" }
+        val appContext = context.applicationContext
+        val intent = Intent(appContext, MainActivity::class.java).apply {
+            addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
+            data = Uri.parse("frostready://open/task/$taskId")
+        }
+        return PendingIntent.getActivity(
+            appContext, 0, intent,
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+        )
     }
 }

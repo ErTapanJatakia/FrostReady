@@ -158,6 +158,29 @@ class FrostDatabaseMigrationTest {
         }
     }
 
+
+    @Test fun reminderPendingIntentsDistinguishLongIdsWithIdenticalLowBits() {
+        val firstId = 7L
+        val secondId = firstId + (1L shl 32)
+        val firstAlarm = ReminderPendingIntentFactory.alarm(
+            context, firstId, "First", android.app.PendingIntent.FLAG_UPDATE_CURRENT
+        )
+        val secondAlarm = ReminderPendingIntentFactory.alarm(
+            context, secondId, "Second", android.app.PendingIntent.FLAG_UPDATE_CURRENT
+        )
+        val firstOpen = ReminderPendingIntentFactory.openApp(context, firstId)
+        val secondOpen = ReminderPendingIntentFactory.openApp(context, secondId)
+        try {
+            assertFalse("Alarm PendingIntents must have distinct identities", firstAlarm == secondAlarm)
+            assertFalse("Open-app PendingIntents must have distinct identities", firstOpen == secondOpen)
+        } finally {
+            firstAlarm.cancel()
+            secondAlarm.cancel()
+            firstOpen.cancel()
+            secondOpen.cancel()
+        }
+    }
+
     private inline fun <reified T : Throwable> assertFailure(noinline action: () -> Unit) {
         var thrown: Throwable? = null
         try {

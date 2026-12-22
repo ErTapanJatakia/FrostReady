@@ -10,14 +10,9 @@ on:
 permissions:
   contents: read
 
-# Keep a started validation run alive. Cancelling the macOS emulator job when
-# another commit is pushed hides whether instrumentation actually works.
-concurrency:
-  group: frostready-android-${{ github.ref }}
-  cancel-in-progress: false
-
 jobs:
   build:
+    timeout-minutes: 35
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -80,6 +75,7 @@ jobs:
           retention-days: 14
 
   instrumentation:
+    timeout-minutes: 45
     needs: build
     # macOS hosted runners provide hardware virtualization; Linux hosted
     # runners previously failed when the emulator was forced to -accel off.

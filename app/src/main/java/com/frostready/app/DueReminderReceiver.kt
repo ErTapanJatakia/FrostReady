@@ -4,7 +4,6 @@ import android.Manifest
 import android.app.Notification
 import android.app.NotificationChannel
 import android.app.NotificationManager
-import android.app.PendingIntent
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
@@ -17,17 +16,15 @@ internal class DueReminderReceiver : BroadcastReceiver() {
             context.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
         ) return
 
-        val taskId = intent.getIntExtra(LocalReminderScheduler.EXTRA_TASK_ID, 0)
-        val taskTitle = intent.getStringExtra(LocalReminderScheduler.EXTRA_TASK_TITLE).orEmpty()
-        if (taskId == 0 || taskTitle.isBlank()) return
+        val taskId = intent.getLongExtra(
+            ReminderPendingIntentFactory.EXTRA_TASK_ID,
+            intent.getIntExtra(ReminderPendingIntentFactory.LEGACY_EXTRA_TASK_ID, 0).toLong()
+        )
+        val taskTitle = intent.getStringExtra(ReminderPendingIntentFactory.EXTRA_TASK_TITLE).orEmpty()
+        if (taskId <= 0L || taskTitle.isBlank()) return
 
         ensureChannel(context)
-        val openApp = PendingIntent.getActivity(
-            context,
-            taskId,
-            Intent(context, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP),
-            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
-        )
+        val openApp = ReminderPendingIntentFactory.openApp(context, taskId)
         val builder = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             Notification.Builder(context, LocalReminderScheduler.CHANNEL_ID)
         } else {
@@ -44,7 +41,7 @@ internal class DueReminderReceiver : BroadcastReceiver() {
         // Permission can be revoked between the explicit check above and notify().
         // Treat that race as a suppressed reminder rather than crashing the receiver.
         runCatching {
-            context.getSystemService(NotificationManager::class.java).notify(taskId, notification)
+            context.getSystemService(NotificationManager::class.java).notify(taskId.toString(), 0, notification)
         }.onFailure { error ->
             if (error !is SecurityException) throw error
         }

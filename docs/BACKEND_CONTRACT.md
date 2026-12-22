@@ -53,6 +53,7 @@ Android 13+ notification permission is runtime-controlled. If permission is revo
 - The separate API 35 x86_64 emulator job executes the instrumentation suite on macOS 14.
 - CI concurrency is configured not to cancel an in-progress emulator validation merely because a newer commit arrives; queued runs are allowed to finish in order.
 - A successful build job alone is not equivalent to a successful emulator instrumentation run. Both jobs must pass before the automated validation gate is green.
+- No workflow-level concurrency group is used: GitHub retains only one pending run per concurrency group, which can silently replace queued emulator validation when successive commits arrive. Runner timeouts bound stuck jobs instead.
 
 ## Non-negotiable product constraints
 - Package ID remains `com.frostready.app`.

@@ -33,6 +33,21 @@ class ReminderReconciliationTest {
         assertEquals(setOf("7", "8"), plan.cancelIds)
     }
 
+    @Test fun longTaskIdsRemainDistinctWithoutIntTruncation() {
+        val firstId = 7L
+        val secondId = firstId + (1L shl 32)
+        val plan = ReminderReconciliation.plan(
+            listOf(
+                ReminderTask(firstId, "First", "2026-12-24", false),
+                ReminderTask(secondId, "Second", "2026-12-24", false)
+            ),
+            emptySet(),
+            now
+        )
+        assertEquals(setOf(firstId.toString(), secondId.toString()), plan.desiredIds)
+        assertEquals(2, plan.scheduled.size)
+    }
+
     @Test fun invalidCurrentTaskIsCancelledEvenIfItWasNotInStoredIdSet() {
         val plan = ReminderReconciliation.plan(
             listOf(ReminderTask(42, "No date", "", false)), emptySet(), now
