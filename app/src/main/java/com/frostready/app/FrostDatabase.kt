@@ -93,9 +93,17 @@ internal class FrostDatabase(context: Context) : SQLiteOpenHelper(context.applic
         check(changed == 1) { "Task no longer exists" }
     }
     fun setTaskCompleted(id: Long, completed: Boolean) {
-        writableDatabase.update("tasks", ContentValues().apply { put("done", if (completed) 1 else 0) }, "id=?", arrayOf(id.toString()))
+        require(id > 0) { "Invalid task identifier" }
+        val changed = writableDatabase.update("tasks", ContentValues().apply {
+            put("done", if (completed) 1 else 0)
+        }, "id=?", arrayOf(id.toString()))
+        check(changed == 1) { "Task no longer exists" }
     }
-    fun deleteTask(id: Long) { writableDatabase.delete("tasks", "id=?", arrayOf(id.toString())) }
+    fun deleteTask(id: Long) {
+        require(id > 0) { "Invalid task identifier" }
+        val changed = writableDatabase.delete("tasks", "id=?", arrayOf(id.toString()))
+        check(changed == 1) { "Task no longer exists" }
+    }
     fun addSupply(title: String, quantity: String) {
         val safeTitle = requireNotNull(FrostValidation.requiredText(title)) { "Supply title is required" }
         writableDatabase.insertOrThrow("supplies", null, ContentValues().apply {
@@ -110,7 +118,11 @@ internal class FrostDatabase(context: Context) : SQLiteOpenHelper(context.applic
         }, "id=?", arrayOf(id.toString()))
         check(changed == 1) { "Supply item no longer exists" }
     }
-    fun deleteSupply(id: Long) { writableDatabase.delete("supplies", "id=?", arrayOf(id.toString())) }
+    fun deleteSupply(id: Long) {
+        require(id > 0) { "Invalid supply identifier" }
+        val changed = writableDatabase.delete("supplies", "id=?", arrayOf(id.toString()))
+        check(changed == 1) { "Supply item no longer exists" }
+    }
     fun addMaintenance(title: String, date: String?, notes: String?) {
         val safeTitle = requireNotNull(FrostValidation.requiredText(title)) { "Maintenance title is required" }
         val safeDate = date?.let { FrostValidation.optionalIsoDate(it) }
@@ -127,6 +139,10 @@ internal class FrostDatabase(context: Context) : SQLiteOpenHelper(context.applic
         }, "id=?", arrayOf(id.toString()))
         check(changed == 1) { "Maintenance record no longer exists" }
     }
-    fun deleteMaintenance(id: Long) { writableDatabase.delete("maintenance", "id=?", arrayOf(id.toString())) }
+    fun deleteMaintenance(id: Long) {
+        require(id > 0) { "Invalid maintenance identifier" }
+        val changed = writableDatabase.delete("maintenance", "id=?", arrayOf(id.toString()))
+        check(changed == 1) { "Maintenance record no longer exists" }
+    }
 
 }
