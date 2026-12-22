@@ -2,17 +2,22 @@
 
 ## Automated gates — latest verified CI
 - [x] Debug APK assembled.
-- [x] JVM unit-test suite passed, including validation, reminder reconciliation, local-time scheduling and daylight-saving boundary tests.
+- [x] JVM unit-test suite passed in the prior verified run, including validation, reminder reconciliation, local-time scheduling and daylight-saving boundary tests.
 - [x] Android instrumentation-test APK compilation included in CI.
-- [ ] Android emulator execution of `:app:connectedDebugAndroidTest` is now part of CI; awaiting first result.
-- [x] CI Run #53 completed successfully for PR head commit `8256e68f6ce2bee9db6fe33c2d524a870537ec64` (before instrumentation compilation was added).
-- CI Run #54 completed successfully for commit `be61cda035f511c57d6584875e321607e9e1f681`, including debug assembly, instrumentation APK compilation and JVM tests. Emulator execution is being added in this batch.
-- [ ] Latest emulator-backed CI run completes `:app:connectedDebugAndroidTest`; verify V1-to-V2 migration preserves all legacy rows and creates expected indexes.
+- [ ] Latest branch changes (emulator runner split, receiver resilience and SQLite CRUD instrumentation) are awaiting CI verification.
+- [ ] Android emulator executes `:app:connectedDebugAndroidTest` on the macOS 14 hosted runner.
+- [x] CI Run #54 completed successfully for commit `be61cda035f511c57d6584875e321607e9e1f681`, including debug assembly, instrumentation APK compilation and JVM tests.
+- [ ] Latest instrumentation run verifies V1-to-V2 migration preserves all legacy rows and creates expected indexes, and exercises task/supply/maintenance create, update and delete operations plus task completion.
 - [ ] Release APK assembles with configured signing secrets on a push/workflow-dispatch run.
 - [ ] APK signature verifies and signer SHA-256 equals the FrostReady release certificate fingerprint.
 - [ ] Debug and signed release APK artifacts uploaded by a non-PR release workflow run.
 
-Latest successful pull-request verification:
+### CI failure diagnosis and corrective action
+- Run #59: https://github.com/ErTapanJatakia/FrostReady/actions/runs/51176737920
+- The Linux build, instrumentation APK compilation and JVM tests passed. The emulator step failed before test execution because the GitHub Linux runner had no hardware acceleration; the emulator was launched with `-accel off` and exited with: `Software CPU emulation (-accel off) is not supported`.
+- The instrumentation job has therefore been separated from the Linux build and moved to a macOS 14 hosted runner with hardware virtualization. This is an infrastructure correction, not a change to app SDK or runtime requirements.
+
+Latest prior successful pull-request verification:
 - Workflow run: https://github.com/ErTapanJatakia/FrostReady/actions/runs/51175654636
 - Source commit: `8256e68f6ce2bee9db6fe33c2d524a870537ec64`
 - Result: success.
