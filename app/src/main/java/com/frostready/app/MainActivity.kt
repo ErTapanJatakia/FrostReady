@@ -20,7 +20,6 @@ import android.graphics.Typeface
 import android.graphics.Color
 import android.graphics.drawable.GradientDrawable
 import java.time.LocalDate
-import java.time.format.DateTimeParseException
 
 internal class FrostDatabase(context: Context) : SQLiteOpenHelper(context.applicationContext, "frostready.db", null, 1) {
     private val appContext = context.applicationContext
@@ -149,7 +148,7 @@ class MainActivity : android.app.Activity() {
 
     override fun onResume() {
         super.onResume()
-        if (::db.isInitialized && ::reminderScheduler.isInitialized) {
+        if (::repository.isInitialized && ::reminderScheduler.isInitialized) {
             reminderScheduler.sync(repository.tasks().map { ReminderTask(it.id, it.title, it.dueDate.orEmpty(), it.completed) })
         }
     }
