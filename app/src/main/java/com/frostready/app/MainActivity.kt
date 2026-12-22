@@ -88,7 +88,7 @@ class MainActivity : android.app.Activity() {
         content.addView(header)
 
         val tasks = repository.tasks()
-        reminderScheduler.sync(repository.tasks().map { ReminderTask(it.id, it.title, it.dueDate.orEmpty(), it.completed) })
+        reminderScheduler.sync(tasks.map { ReminderTask(it.id, it.title, it.dueDate.orEmpty(), it.completed) })
         val done = tasks.count { it.completed }
         val progress = card()
         progress.addView(text(getString(R.string.readiness), 20f, ink, true))
