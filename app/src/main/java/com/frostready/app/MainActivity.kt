@@ -86,6 +86,57 @@ internal class FrostDatabase(context: Context) : SQLiteOpenHelper(context.applic
         }
         return result
     }
+    fun tasks(): List<ChecklistTask> {
+        val result = mutableListOf<ChecklistTask>()
+        readableDatabase.rawQuery("SELECT id, title, category, due, done FROM tasks ORDER BY id DESC", null).use { cursor ->
+            while (cursor.moveToNext()) result.add(
+                ChecklistTask(
+                    id = cursor.getLong(0),
+                    title = cursor.getString(1),
+                    category = cursor.getString(2),
+                    dueDate = cursor.getString(3)?.takeIf { it.isNotBlank() },
+                    completed = cursor.getInt(4) == 1
+                )
+            )
+        }
+        return result
+    }
+    fun supplies(): List<SupplyItem> {
+        val result = mutableListOf<SupplyItem>()
+        readableDatabase.rawQuery("SELECT id, title, quantity FROM supplies ORDER BY id DESC", null).use { cursor ->
+            while (cursor.moveToNext()) result.add(SupplyItem(cursor.getLong(0), cursor.getString(1), cursor.getString(2)))
+        }
+        return result
+    }
+    fun maintenanceRecords(): List<MaintenanceRecord> {
+        val result = mutableListOf<MaintenanceRecord>()
+        readableDatabase.rawQuery("SELECT id, title, date, notes FROM maintenance ORDER BY id DESC", null).use { cursor ->
+            while (cursor.moveToNext()) result.add(
+                MaintenanceRecord(cursor.getLong(0), cursor.getString(1), cursor.getString(2), cursor.getString(3))
+            )
+        }
+        return result
+    }
+    fun addTask(title: String, category: String, dueDate: String?) {
+        writableDatabase.insertOrThrow("tasks", null, ContentValues().apply {
+            put("title", title); put("category", category); put("due", dueDate)
+        })
+    }
+    fun setTaskCompleted(id: Long, completed: Boolean) {
+        writableDatabase.update("tasks", ContentValues().apply { put("done", if (completed) 1 else 0) }, "id=?", arrayOf(id.toString()))
+    }
+    fun deleteTask(id: Long) { writableDatabase.delete("tasks", "id=?", arrayOf(id.toString())) }
+    fun addSupply(title: String, quantity: String) {
+        writableDatabase.insertOrThrow("supplies", null, ContentValues().apply { put("title", title); put("quantity", quantity) })
+    }
+    fun deleteSupply(id: Long) { writableDatabase.delete("supplies", "id=?", arrayOf(id.toString())) }
+    fun addMaintenance(title: String, date: String?, notes: String?) {
+        writableDatabase.insertOrThrow("maintenance", null, ContentValues().apply {
+            put("title", title); put("date", date); put("notes", notes)
+        })
+    }
+    fun deleteMaintenance(id: Long) { writableDatabase.delete("maintenance", "id=?", arrayOf(id.toString())) }
+
     fun add(table: String, values: ContentValues) { writableDatabase.insert(requireTable(table), null, values) }
     fun remove(table: String, id: String) { writableDatabase.delete(requireTable(table), "id=?", arrayOf(id)) }
 }
