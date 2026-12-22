@@ -7,7 +7,7 @@ This document is the integration boundary for the later Google AI Studio UI/UX t
 - `FrostRepository` is the application data contract.
 - `SqliteFrostRepository` is the local persistence adapter.
 - `FrostDatabase` owns SQLite schema, SQL and schema upgrades.
-- `FrostValidation` owns reusable input/domain validation.
+- `FrostValidation` owns reusable input/domain validation and is covered by JVM tests for ISO dates, normalization and category allow-listing.
 - `FrostDashboardSnapshot` is the pure dashboard projection for task totals, completion, overdue counts and date-sorted due items.
 - `LocalReminderScheduler` and its broadcast receivers own local reminder delivery.
 
