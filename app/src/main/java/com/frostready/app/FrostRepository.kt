@@ -14,6 +14,7 @@ internal data class MaintenanceRecord(val id: Long, val title: String, val date:
 
 internal interface FrostRepository : AutoCloseable {
     fun tasks(): List<ChecklistTask>
+    fun task(id: Long): ChecklistTask?
     fun supplies(): List<SupplyItem>
     fun maintenanceRecords(): List<MaintenanceRecord>
     fun addTask(title: String, category: String, dueDate: String?)
@@ -33,6 +34,7 @@ internal interface FrostRepository : AutoCloseable {
 internal class SqliteFrostRepository(context: android.content.Context) : FrostRepository {
     private val database = FrostDatabase(context)
     override fun tasks() = database.tasks()
+    override fun task(id: Long) = database.task(id)
     override fun supplies() = database.supplies()
     override fun maintenanceRecords() = database.maintenanceRecords()
     override fun addTask(title: String, category: String, dueDate: String?) = database.addTask(title, category, dueDate)
