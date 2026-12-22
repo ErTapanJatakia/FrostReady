@@ -108,6 +108,46 @@ class FrostDatabaseMigrationTest {
         }
     }
 
+    @Test fun targetedTaskLookupReturnsOnlyRequestedRowAndHandlesMissingIds() {
+        val database = FrostDatabase(context)
+        try {
+            database.addTask("Lookup target", "Safety", "2027-03-01")
+            database.addTask("Unrelated task", "Heating", null)
+            val target = database.tasks().single { it.title == "Lookup target" }
+
+            assertEquals(target, database.task(target.id))
+            assertEquals(null, database.task(999999L))
+            assertEquals(null, database.task(0L))
+            assertEquals(null, database.task(-1L))
+        } finally {
+            database.close()
+        }
+    }
+
+    @Test fun rejectedUpdatesLeaveExistingTaskAndMaintenanceRowsUnchanged() {
+        val database = FrostDatabase(context)
+        try {
+            database.addTask("Stable task", "Safety", "2027-03-02")
+            val task = database.tasks().single { it.title == "Stable task" }
+            assertFailure<IllegalArgumentException> {
+                database.updateTask(task.id, "Replacement", "Unknown", null)
+            }
+            assertFailure<IllegalArgumentException> {
+                database.updateTask(task.id, "Replacement", "Safety", "2027-02-30")
+            }
+            assertEquals(task, database.task(task.id))
+
+            database.addMaintenance("Stable maintenance", "2027-03-03", "Original note")
+            val record = database.maintenanceRecords().single { it.title == "Stable maintenance" }
+            assertFailure<IllegalArgumentException> {
+                database.updateMaintenance(record.id, "Replacement", "2027-02-30", "Changed")
+            }
+            assertEquals(record, database.maintenanceRecords().single { it.id == record.id })
+        } finally {
+            database.close()
+        }
+    }
+
     @Test fun sqliteConnectionEnablesConfiguredDefenceInDepthPragmas() {
         val database = FrostDatabase(context)
         try {
