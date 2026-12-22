@@ -5,7 +5,8 @@
 - [x] Reminder receiver now revalidates the task against SQLite immediately before notification, suppressing deleted, completed, changed-date, invalid-date and overdue/stale alarms; JVM policy tests cover these cases.
 - [x] Reminder restoration now also handles `MY_PACKAGE_REPLACED`, with a focused JVM test for boot, clock, timezone and package-update action filtering.
 - [x] Reminder delivery-policy and lifecycle action JVM tests pass in Run #74 (build job).
-- [x] Dashboard projection tests cover completion counts, overdue counts, invalid dates, empty dates, stable ordering and empty datasets; current-branch build verification pending.
+- [x] Dashboard projection tests cover completion counts, overdue counts, invalid dates, empty dates, stable ordering and empty datasets; latest source changes await CI.
+- [x] Expanded validation tests cover leap years, impossible dates, whitespace normalization, error messaging and all supported checklist categories; latest source changes await CI.
 
 - [x] Added emulator regression coverage for SQLite `PRAGMA integrity_check` after mixed writes and manifest assertions that Android backup is disabled and `INTERNET` is not requested (commit `8459f45fc91a94df5bee60897b6cedf603801bab`). These tests are compiled by the build job; emulator execution remains pending.
 - [x] Added the missing multi-row result helper for `PRAGMA integrity_check` in commit `576c0811e2ee472f63a816b4fb3e638d1dec9d74`; the check now asserts the complete result is exactly `ok`.
@@ -72,5 +73,7 @@ No physical-device or store-submission acceptance is implied by automated CI.
 ## Known V1 scope limitations
 - Local due-date reminders use inexact Android alarms and may be deferred by battery optimisation. Android 13+ requires notification permission.
 - Preloaded checklist labels are localized when the local database is first created. Existing seeded records are stored as text; changing the device language later does not automatically rewrite those existing records.
+
+Latest branch head at this update: `cceb55ca5a90d2c253ae9c5b60e17ec711a9290b`. No workflow run is currently returned for this exact head; do not treat the new dashboard/validation tests as CI-verified until a run completes.
 
 Version remains 1.0.0 / V1 until the owner confirms RuStore upload.
