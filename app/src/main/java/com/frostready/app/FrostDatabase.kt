@@ -114,15 +114,17 @@ internal class FrostDatabase(context: Context) : SQLiteOpenHelper(context.applic
     }
     fun addSupply(title: String, quantity: String) {
         val safeTitle = requireNotNull(FrostValidation.requiredText(title)) { "Supply title is required" }
+        val safeQuantity = requireNotNull(FrostValidation.requiredText(quantity)) { "Supply quantity is required" }
         writableDatabase.insertOrThrow("supplies", null, ContentValues().apply {
-            put("title", safeTitle); put("quantity", quantity.trim())
+            put("title", safeTitle); put("quantity", safeQuantity)
         })
     }
     fun updateSupply(id: Long, title: String, quantity: String) {
         require(id > 0) { "Invalid supply identifier" }
         val safeTitle = requireNotNull(FrostValidation.requiredText(title)) { "Supply title is required" }
+        val safeQuantity = requireNotNull(FrostValidation.requiredText(quantity)) { "Supply quantity is required" }
         val changed = writableDatabase.update("supplies", ContentValues().apply {
-            put("title", safeTitle); put("quantity", quantity.trim())
+            put("title", safeTitle); put("quantity", safeQuantity)
         }, "id=?", arrayOf(id.toString()))
         check(changed == 1) { "Supply item no longer exists" }
     }
