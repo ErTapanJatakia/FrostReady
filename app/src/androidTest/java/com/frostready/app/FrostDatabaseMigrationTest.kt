@@ -162,6 +162,29 @@ class FrostDatabaseMigrationTest {
     }
 
 
+    @Test fun databaseRemainsStructurallyHealthyAfterMixedMutations() {
+        val database = FrostDatabase(context)
+        try {
+            database.addTask("Integrity task", "Safety", "2027-02-01")
+            database.addSupply("Integrity salt", "1 bag")
+            database.addMaintenance("Integrity boiler", "2027-02-02", "Annual check")
+            assertEquals("ok", textValue(database.writableDatabase, "PRAGMA integrity_check"))
+        } finally {
+            database.close()
+        }
+    }
+
+    @Test fun appManifestKeepsLocalDataOutOfBackupAndDeclaresNoInternetPermission() {
+        val appInfo = context.packageManager.getApplicationInfo(context.packageName, 0)
+        assertEquals("allowBackup must remain disabled", 0, appInfo.flags and android.content.pm.ApplicationInfo.FLAG_ALLOW_BACKUP)
+
+        val requested = context.packageManager.getPackageInfo(
+            context.packageName,
+            android.content.pm.PackageManager.GET_PERMISSIONS
+        ).requestedPermissions.orEmpty().toSet()
+        assertFalse("Offline app must not request INTERNET", requested.contains(android.Manifest.permission.INTERNET))
+    }
+
     @Test fun reminderPendingIntentsDistinguishLongIdsWithIdenticalLowBits() {
         val firstId = 7L
         val secondId = firstId + (1L shl 32)
