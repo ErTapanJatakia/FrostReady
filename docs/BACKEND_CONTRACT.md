@@ -27,6 +27,8 @@ Use `SqliteFrostRepository(context)` on Android. Close it with the owning lifecy
 ## Database lifecycle
 - Current schema version: 2.
 - Version 1 to 2 migration adds non-unique indexes for task due date, task category and maintenance date.
+- SQLite connections enable foreign-key enforcement and `secure_delete` as defence-in-depth; this does not encrypt the database.
+- Instrumentation coverage creates a representative V1 database, upgrades it, checks task/supply/maintenance row preservation and verifies all expected indexes.
 - The migration does not recreate, clear or rewrite existing user tables or rows.
 - Future schema changes must increment the database version and provide a forward migration. Never use destructive migration for ordinary upgrades.
 
@@ -42,7 +44,7 @@ Do not silently coerce malformed dates into a different date.
 ## Reminders
 Incomplete tasks with valid due dates receive a local inexact reminder at 09:00 in the device's current time zone. A task due today is scheduled only if 09:00 is still in the future. Overdue, completed, invalid-date and deleted tasks have no pending reminder. The scheduler reconciles its previously scheduled task IDs to cancel stale alarms.
 
-Android 13+ notification permission is runtime-controlled. Do not add a network reminder service or exact-alarm dependency.
+Android 13+ notification permission is runtime-controlled. If permission is revoked between the permission check and notification delivery, the receiver suppresses the resulting `SecurityException` instead of crashing. Do not add a network reminder service or exact-alarm dependency.
 
 ## Non-negotiable product constraints
 - Package ID remains `com.frostready.app`.
