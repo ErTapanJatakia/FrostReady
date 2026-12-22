@@ -32,6 +32,22 @@ class ReminderTimeTest {
         assertNull(ReminderTime.nextTriggerAtMillis(LocalDate.parse("2026-12-22"), now, zone))
     }
 
+    @Test fun keepsNineAmWallClockTimeAcrossSpringDstTransition() {
+        val dstZone = ZoneId.of("America/New_York")
+        val now = ZonedDateTime.of(2027, 3, 13, 12, 0, 0, 0, dstZone)
+        val dueDate = LocalDate.parse("2027-03-14")
+        val expected = dueDate.atTime(9, 0).atZone(dstZone).toInstant().toEpochMilli()
+        assertEquals(expected, ReminderTime.nextTriggerAtMillis(dueDate, now, dstZone))
+    }
+
+    @Test fun keepsNineAmWallClockTimeAcrossAutumnDstTransition() {
+        val dstZone = ZoneId.of("America/New_York")
+        val now = ZonedDateTime.of(2027, 11, 6, 12, 0, 0, 0, dstZone)
+        val dueDate = LocalDate.parse("2027-11-07")
+        val expected = dueDate.atTime(9, 0).atZone(dstZone).toInstant().toEpochMilli()
+        assertEquals(expected, ReminderTime.nextTriggerAtMillis(dueDate, now, dstZone))
+    }
+
     @Test fun respectsTheSelectedTimezone() {
         val utc = ZoneId.of("UTC")
         val now = ZonedDateTime.of(2026, 12, 23, 10, 0, 0, 0, utc)
