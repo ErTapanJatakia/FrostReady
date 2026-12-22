@@ -92,20 +92,22 @@ internal class LocalReminderScheduler(context: Context) {
 
     init { createNotificationChannel() }
 
-    fun sync(tasks: List<ReminderTask>) = synchronized(PROCESS_SYNC_LOCK) {
-        // Activity and lifecycle receivers can each own a scheduler instance.
-        // A process-wide lock prevents their read/plan/cancel/schedule/write
-        // sequences from interleaving and persisting an obsolete alarm set.
-        val previousIds = preferences.getStringSet(SCHEDULED_IDS, emptySet()).orEmpty().toSet()
-        val plan = ReminderReconciliation.plan(tasks, previousIds, ZonedDateTime.now())
+    fun sync(tasks: List<ReminderTask>) {
+        synchronized(PROCESS_SYNC_LOCK) {
+            // Activity and lifecycle receivers can each own a scheduler instance.
+            // A process-wide lock prevents their read/plan/cancel/schedule/write
+            // sequences from interleaving and persisting an obsolete alarm set.
+            val previousIds = preferences.getStringSet(SCHEDULED_IDS, emptySet()).orEmpty().toSet()
+            val plan = ReminderReconciliation.plan(tasks, previousIds, ZonedDateTime.now())
 
-        plan.cancelIds.forEach { id -> id.toLongOrNull()?.let(::cancel) }
-        plan.scheduled.forEach { reminder -> schedule(reminder.task, reminder.triggerAtMillis) }
+            plan.cancelIds.forEach { id -> id.toLongOrNull()?.let(::cancel) }
+            plan.scheduled.forEach { reminder -> schedule(reminder.task, reminder.triggerAtMillis) }
 
-        // Persist synchronously: if Android terminates the process immediately
-        // after scheduling, the next reconciliation must see the committed set.
-        if (!preferences.edit().putStringSet(SCHEDULED_IDS, plan.desiredIds).commit()) {
-            Log.w(TAG, "Unable to persist scheduled reminder IDs; a later sync will reconcile again")
+            // Persist synchronously: if Android terminates the process immediately
+            // after scheduling, the next reconciliation must see the committed set.
+            if (!preferences.edit().putStringSet(SCHEDULED_IDS, plan.desiredIds).commit()) {
+                Log.w(TAG, "Unable to persist scheduled reminder IDs; a later sync will reconcile again")
+            }
         }
     }
 
