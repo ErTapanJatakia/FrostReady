@@ -27,6 +27,11 @@ class ReminderTimeTest {
         assertNull(ReminderTime.nextTriggerAtMillis(LocalDate.parse("2026-12-23"), now, zone))
     }
 
+    @Test fun doesNotScheduleDueTodayAtTheExactNineAmBoundary() {
+        val now = ZonedDateTime.of(2026, 12, 23, 9, 0, 0, 0, zone)
+        assertNull(ReminderTime.nextTriggerAtMillis(LocalDate.parse("2026-12-23"), now, zone))
+    }
+
     @Test fun doesNotScheduleOverdueItems() {
         val now = ZonedDateTime.of(2026, 12, 23, 8, 0, 0, 0, zone)
         assertNull(ReminderTime.nextTriggerAtMillis(LocalDate.parse("2026-12-22"), now, zone))
