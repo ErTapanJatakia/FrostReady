@@ -170,7 +170,12 @@ class MainActivity : android.app.Activity() {
         }
     }
 
-    override fun onDestroy() {\n        if (::repository.isInitialized) repository.close()\n        super.onDestroy()\n    }\n\n    private fun text(value: String, size: Float = 15f, color: Int = ink, bold: Boolean = false): TextView =
+    override fun onDestroy() {
+        if (::repository.isInitialized) repository.close()
+        super.onDestroy()
+    }
+
+    private fun text(value: String, size: Float = 15f, color: Int = ink, bold: Boolean = false): TextView =
         TextView(this).apply {
             this.text = value; textSize = size; setTextColor(color)
             if (bold) setTypeface(null, Typeface.BOLD)
@@ -207,7 +212,7 @@ class MainActivity : android.app.Activity() {
         content.addView(header)
 
         val tasks = repository.tasks()
-        reminderScheduler.sync(db.reminderTasks())
+        reminderScheduler.sync(repository.tasks().map { ReminderTask(it.id, it.title, it.dueDate.orEmpty(), it.completed) })
         val done = tasks.count { it.completed }
         val progress = card()
         progress.addView(text(getString(R.string.readiness), 20f, ink, true))
@@ -244,8 +249,8 @@ class MainActivity : android.app.Activity() {
             .sortedBy { it.dueDate }
         if (dueRows.isEmpty()) content.addView(text(getString(R.string.empty), 13f, muted))
         dueRows.forEach { row ->
-            val overdue = LocalDate.parse(row.dueDate).isBefore(today)
-            content.addView(text("${if (overdue) "⚠ " else "• "}${row.title} — ${row.dueDate}", 14f, if (overdue) Color.rgb(170, 75, 55) else ink))
+            val overdue = LocalDate.parse(row.dueDate!!).isBefore(today)
+            content.addView(text("${if (overdue) "⚠ " else "• "}${row.title} — ${row.dueDate!!}", 14f, if (overdue) Color.rgb(170, 75, 55) else ink))
         }
 
         section(getString(R.string.maintenance), getString(R.string.add_record)) { addMaintenance() }
