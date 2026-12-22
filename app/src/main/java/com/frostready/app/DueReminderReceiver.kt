@@ -70,4 +70,8 @@ internal class DueReminderReceiver : BroadcastReceiver() {
             context.getSystemService(NotificationManager::class.java).createNotificationChannel(channel)
         }
     }
+
+    private companion object {
+        const val TAG = "FrostReadyReminderDelivery"
+    }
 }
