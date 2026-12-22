@@ -1,10 +1,11 @@
 # FrostReady V1 release checklist
 
-## Automated gates — latest branch validation pending
+## Automated gates — latest Batch 4 validation pending
 - [x] Debug APK assembled on earlier successful feature-branch CI.
 - [x] Reminder timing tests compiled and passed in CI Run #26.
 - [x] Typed repository and validation implementation compiled in CI Run #26.
-- [ ] Latest database migration, reminder reconciliation and checklist editing changes pass CI.
+- [x] Batch 3 database migration, reminder reconciliation and checklist editing changes passed CI Run #47 (commit `705a45be`).
+- [ ] Batch 4 pure reminder-plan tests and strict database mutation checks pass CI.
 - [ ] Release APK assembles with configured signing secrets.
 - [ ] APK signature verifies.
 - [ ] Signer SHA-256 equals the FrostReady release certificate fingerprint.
@@ -20,6 +21,8 @@ Known CI regression and correction:
 - Updated that test to call `FrostValidation.isValidIsoDate`; latest CI must confirm the correction.
 
 ## Owner acceptance — still required
+
+No physical-device or store-submission acceptance is implied by automated CI.
 - [ ] Install and launch on a physical Android phone.
 - [ ] Verify Russian default and English (India) locale, including preloaded checklist labels.
 - [ ] Verify required-field and invalid-date feedback in both locales.
