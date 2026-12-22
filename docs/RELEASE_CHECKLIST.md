@@ -74,6 +74,6 @@ No physical-device or store-submission acceptance is implied by automated CI.
 - Local due-date reminders use inexact Android alarms and may be deferred by battery optimisation. Android 13+ requires notification permission.
 - Preloaded checklist labels are localized when the local database is first created. Existing seeded records are stored as text; changing the device language later does not automatically rewrite those existing records.
 
-Latest branch head at this update: `cceb55ca5a90d2c253ae9c5b60e17ec711a9290b`. No workflow run is currently returned for this exact head; do not treat the new dashboard/validation tests as CI-verified until a run completes.
+The dashboard and expanded validation tests were added after Run #81. No workflow run is currently returned for the branch head at the latest check; do not treat these additions as CI-verified until a run completes.
 
 Version remains 1.0.0 / V1 until the owner confirms RuStore upload.
