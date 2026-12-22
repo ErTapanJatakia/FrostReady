@@ -79,6 +79,10 @@ internal object ReminderReconciliation {
             cancelIds = (previouslyScheduledIds - desiredIds) + invalidOrInactiveIds
         )
     }
+
+    /** Retain stale IDs whose cancellation failed so a later sync retries them. */
+    fun idsToPersist(plan: ReminderSyncPlan, failedCancellationIds: Set<String>): Set<String> =
+        plan.desiredIds + failedCancellationIds
 }
 
 /**
@@ -126,7 +130,7 @@ internal class LocalReminderScheduler(context: Context) {
 
             // Keep failed stale IDs until a later cancellation succeeds. Scheduling
             // is retried on every sync because every desired task is re-submitted.
-            val idsToPersist = plan.desiredIds + failedCancellationIds
+            val idsToPersist = ReminderReconciliation.idsToPersist(plan, failedCancellationIds)
             if (!preferences.edit().putStringSet(SCHEDULED_IDS, idsToPersist).commit()) {
                 Log.w(TAG, "Unable to persist scheduled reminder IDs; a later sync will reconcile again")
             }
