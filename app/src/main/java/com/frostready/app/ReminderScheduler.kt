@@ -48,7 +48,10 @@ internal object ReminderReconciliation {
             // SQLite AUTOINCREMENT IDs are positive. Treat malformed repository
             // input as inactive rather than allowing an invalid PendingIntent ID
             // to abort reconciliation for every other task.
-            if (task.id <= 0L) return@forEach
+            if (task.id <= 0L) {
+                invalidOrInactiveIds.add(task.id.toString())
+                return@forEach
+            }
 
             val dueDate = runCatching { LocalDate.parse(task.dueDate) }.getOrNull()
             val triggerAt = if (!task.completed && dueDate != null) {
@@ -96,6 +99,9 @@ internal class LocalReminderScheduler(context: Context) {
     }
 
     private fun cancel(id: Long) {
+        // Invalid IDs cannot have a current URI-keyed PendingIntent. They are
+        // removed from persisted bookkeeping without constructing an invalid intent.
+        if (id <= 0L) return
         // Cancel the URI-keyed alarm used by current builds.
         ReminderPendingIntentFactory.alarm(appContext, id, "", PendingIntent.FLAG_NO_CREATE)?.let {
             alarmManager.cancel(it)

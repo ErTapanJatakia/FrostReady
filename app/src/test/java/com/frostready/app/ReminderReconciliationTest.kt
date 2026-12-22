@@ -67,7 +67,7 @@ class ReminderReconciliationTest {
         )
 
         assertEquals(setOf("9"), plan.desiredIds)
-        assertEquals(setOf("99"), plan.cancelIds)
+        assertEquals(setOf("0", "-1", "99"), plan.cancelIds)
         assertEquals(listOf(9L), plan.scheduled.map { it.task.id })
     }
 }

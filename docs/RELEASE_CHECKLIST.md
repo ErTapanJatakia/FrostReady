@@ -8,6 +8,7 @@
 - [x] Run #69 build job passed on commit `ba44b4429a7c19d17c1b6c5b09ee55da2cdd1a13`: debug APK assembly, instrumentation APK compilation and JVM unit tests passed.
 - [ ] Run #69 instrumentation job was cancelled before runner startup; GitHub returned no job steps or job logs, so no emulator test executed.
 - [ ] Current branch head includes expanded SQLite instrumentation coverage, URI-keyed 64-bit reminder identities and a CI workflow without a concurrency group; instrumentation still requires a completed emulator run.
+- Run #70 exposed a regression in the new malformed-ID test: non-positive IDs were omitted from desired scheduling but not included in the cancellation set. Corrected by adding them to inactive IDs and making scheduler cancellation safely ignore non-positive values. A fresh run is required.
 - [ ] API 35 x86_64 Android emulator executes `:app:connectedDebugAndroidTest` on the macOS 14 hosted runner.
 - [ ] Latest instrumentation run verifies V1-to-V2 migration preserves legacy task/supply/maintenance rows and creates expected indexes.
 - [ ] Latest instrumentation run verifies task/supply/maintenance CRUD, task completion, missing-row and invalid-ID rejection, invalid-write non-persistence, and SQLite PRAGMA configuration.
