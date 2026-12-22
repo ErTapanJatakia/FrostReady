@@ -8,7 +8,7 @@ import android.util.Log
 /** Restores local due-date alarms after device restart or a wall-clock/time-zone change. */
 internal class ReminderRescheduleReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
-        if (intent.action !in setOf(Intent.ACTION_BOOT_COMPLETED, Intent.ACTION_TIME_CHANGED, Intent.ACTION_TIMEZONE_CHANGED)) return
+        if (!ReminderRescheduleActions.shouldHandle(intent.action)) return
 
         val pendingResult = goAsync()
         Thread({
