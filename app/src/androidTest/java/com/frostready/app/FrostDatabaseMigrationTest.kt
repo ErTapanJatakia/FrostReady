@@ -168,7 +168,7 @@ class FrostDatabaseMigrationTest {
             database.addTask("Integrity task", "Safety", "2027-02-01")
             database.addSupply("Integrity salt", "1 bag")
             database.addMaintenance("Integrity boiler", "2027-02-02", "Annual check")
-            assertEquals("ok", textValue(database.writableDatabase, "PRAGMA integrity_check"))
+            assertEquals(listOf("ok"), textValues(database.writableDatabase, "PRAGMA integrity_check"))
         } finally {
             database.close()
         }
@@ -217,6 +217,13 @@ class FrostDatabaseMigrationTest {
         assertTrue("Expected ${T::class.java.simpleName}, got ${thrown?.javaClass?.simpleName ?: "no exception"}",
             thrown is T)
     }
+
+    private fun textValues(database: SQLiteDatabase, query: String): List<String> =
+        database.rawQuery(query, null).use { cursor ->
+            buildList {
+                while (cursor.moveToNext()) add(cursor.getString(0))
+            }
+        }
 
     private fun pragmaValue(database: SQLiteDatabase, pragma: String): Int =
         database.rawQuery(pragma, null).use { cursor ->
