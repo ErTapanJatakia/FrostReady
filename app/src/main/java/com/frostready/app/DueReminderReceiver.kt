@@ -41,7 +41,13 @@ internal class DueReminderReceiver : BroadcastReceiver() {
             .setContentIntent(openApp)
             .build()
 
-        context.getSystemService(NotificationManager::class.java).notify(taskId, notification)
+        // Permission can be revoked between the explicit check above and notify().
+        // Treat that race as a suppressed reminder rather than crashing the receiver.
+        runCatching {
+            context.getSystemService(NotificationManager::class.java).notify(taskId, notification)
+        }.onFailure { error ->
+            if (error !is SecurityException) throw error
+        }
     }
 
     private fun ensureChannel(context: Context) {
