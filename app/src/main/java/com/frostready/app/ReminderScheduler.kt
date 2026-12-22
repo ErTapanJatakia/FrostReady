@@ -184,3 +184,27 @@ internal object ReminderPendingIntentFactory {
         )
     }
 }
+
+/** Filters lifecycle broadcasts that invalidate Android's in-memory alarm registrations. */
+internal object ReminderRescheduleActions {
+    private val supported = setOf(
+        "android.intent.action.BOOT_COMPLETED",
+        "android.intent.action.TIME_SET",
+        "android.intent.action.TIMEZONE_CHANGED",
+        "android.intent.action.MY_PACKAGE_REPLACED"
+    )
+
+    fun shouldHandle(action: String?): Boolean = action in supported
+}
+
+/** Suppresses stale alarms after a task is edited, completed, deleted or becomes overdue. */
+internal object ReminderDeliveryPolicy {
+    fun notificationTitle(task: ChecklistTask?, expectedTaskId: Long, today: LocalDate): String? {
+        if (expectedTaskId <= 0L || task == null || task.id != expectedTaskId || task.completed) return null
+        val title = task.title.trim()
+        if (title.isEmpty()) return null
+        val dueDate = task.dueDate?.let { runCatching { LocalDate.parse(it) }.getOrNull() } ?: return null
+        if (dueDate != today) return null
+        return title
+    }
+}
