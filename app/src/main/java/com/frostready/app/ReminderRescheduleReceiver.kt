@@ -10,11 +10,15 @@ internal class ReminderRescheduleReceiver : BroadcastReceiver() {
         if (intent.action !in setOf(Intent.ACTION_BOOT_COMPLETED, Intent.ACTION_TIME_CHANGED, Intent.ACTION_TIMEZONE_CHANGED)) return
         val pendingResult = goAsync()
         Thread {
+            val repository = SqliteFrostRepository(context)
             try {
-                val database = FrostDatabase(context)
-                LocalReminderScheduler(context).sync(database.reminderTasks())
-                database.close()
+                LocalReminderScheduler(context).sync(
+                    repository.tasks().map {
+                        ReminderTask(it.id, it.title, it.dueDate.orEmpty(), it.completed)
+                    }
+                )
             } finally {
+                repository.close()
                 pendingResult.finish()
             }
         }.start()
