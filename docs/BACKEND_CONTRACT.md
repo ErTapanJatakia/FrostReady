@@ -1,0 +1,61 @@
+# FrostReady backend contract
+
+This document is the integration boundary for the later Google AI Studio UI/UX transformation.
+
+## Architecture ownership
+
+- `MainActivity` is the Android presentation layer.
+- `FrostRepository` is the application data contract.
+- `SqliteFrostRepository` is the local persistence adapter.
+- `FrostDatabase` owns SQLite schema and SQL.
+- `FrostValidation` owns reusable input/domain validation.
+- `LocalReminderScheduler` and its broadcast receivers own local reminder delivery.
+
+A redesigned UI should call repository operations and render domain models. It should not execute SQL, construct ContentValues, or duplicate date/category validation.
+
+## Domain models
+
+- `ChecklistTask(id, title, category, dueDate, completed)`
+- `SupplyItem(id, title, quantity)`
+- `MaintenanceRecord(id, title, date, notes)`
+
+Dates are nullable ISO-8601 calendar dates in `yyyy-MM-dd` format. Empty optional dates are represented as null in the domain layer.
+
+## Repository contract
+
+`FrostRepository` exposes typed reads and writes for checklist tasks, supplies and maintenance records. Implementations must remain local/offline and preserve the existing SQLite database and its user data.
+
+Use `SqliteFrostRepository(context)` on Android. Close it with the owning lifecycle. Do not instantiate `FrostDatabase` from UI code.
+
+## Validation
+
+Use `FrostValidation` for:
+- Real ISO calendar-date validation.
+- Normalizing optional dates.
+- Required text normalization.
+- Allow-listed checklist categories: Heating, Insulation, Safety, Supplies.
+
+Do not silently coerce malformed dates into a different date.
+
+## Reminders
+
+Future, incomplete checklist tasks with valid due dates receive a local inexact reminder at 09:00 in the device's current time zone. Android 13+ notification permission is runtime-controlled. Do not add a network reminder service or exact-alarm dependency.
+
+## Non-negotiable product constraints
+
+- Package ID remains `com.frostready.app`.
+- Preserve version 1.0.0 until release owner approval.
+- No accounts, backend servers, analytics, advertising, paid APIs or network dependency.
+- Keep SQLite records compatible; do not replace or reset the database during UI redesign.
+- Keep Russian and English (India) localization.
+- Keep phone and tablet layouts responsive.
+
+## UI transformation acceptance
+
+After Google AI Studio changes are imported, verify:
+1. All screens use the repository contract rather than direct SQL.
+2. Add, edit/completion and delete operations still persist after process restart.
+3. Reminder scheduling still reflects task changes.
+4. Date and category validation still use the shared rules.
+5. No new INTERNET permission, SDK, cloud service or paid dependency was introduced.
+6. Existing application ID, signing identity and version remain unchanged.
