@@ -6,6 +6,8 @@
 - [x] Typed repository and validation implementation compiled in CI Run #26.
 - [x] Batch 3 database migration, reminder reconciliation and checklist editing changes passed CI Run #47 (commit `705a45be`).
 - [ ] Batch 4 pure reminder-plan tests and strict database mutation checks pass CI.
+- [ ] Android instrumentation migration test runs on an available emulator/device and confirms V1 row preservation plus index creation.
+- [ ] Notification-permission revocation race handling compiles and is regression-checked.
 - [ ] Release APK assembles with configured signing secrets.
 - [ ] APK signature verifies.
 - [ ] Signer SHA-256 equals the FrostReady release certificate fingerprint.
@@ -36,6 +38,7 @@ No physical-device or store-submission acceptance is implied by automated CI.
 - [ ] Verify reminders are restored after device restart and time-zone changes.
 - [ ] Verify app remains usable when notification permission is denied.
 - [ ] Verify records persist after force-close/relaunch and after the V1-to-V2 database upgrade.
+- [ ] Verify notification permission can be denied or revoked without crashing the app or reminder receiver.
 - [ ] Check tablet layout and scrolling.
 - [ ] Review app listing and upload to RuStore.
 
