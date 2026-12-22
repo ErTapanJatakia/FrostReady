@@ -6,6 +6,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -81,12 +82,44 @@ class FrostDatabaseMigrationTest {
         }
     }
 
-    private fun indexNames(database: SQLiteDatabase, table: String): Set<String> {
-        val names = mutableSetOf<String>()
-        database.rawQuery("PRAGMA index_list('$table')", null).use { cursor ->
-            val nameColumn = cursor.getColumnIndexOrThrow("name")
-            while (cursor.moveToNext()) names.add(cursor.getString(nameColumn))
+    @Test fun taskSupplyAndMaintenanceMutationsRoundTripThroughSqlite() {
+        val database = FrostDatabase(context)
+        try {
+            database.addTask("  Test winter task  ", "Safety", "2027-01-10")
+            val task = database.tasks().single { it.title == "Test winter task" }
+            assertEquals("Safety", task.category)
+            assertEquals("2027-01-10", task.dueDate)
+            assertFalse(task.completed)
+
+            database.updateTask(task.id, "Updated winter task", "Heating", "2027-01-11")
+            database.setTaskCompleted(task.id, true)
+            val updatedTask = database.tasks().single { it.id == task.id }
+            assertEquals("Updated winter task", updatedTask.title)
+            assertEquals("Heating", updatedTask.category)
+            assertEquals("2027-01-11", updatedTask.dueDate)
+            assertTrue(updatedTask.completed)
+            database.deleteTask(task.id)
+            assertFalse(database.tasks().any { it.id == task.id })
+
+            database.addSupply("  Test salt  ", "  2 bags  ")
+            val supply = database.supplies().single { it.title == "Test salt" }
+            assertEquals("2 bags", supply.quantity)
+            database.updateSupply(supply.id, "Updated salt", "3 bags")
+            assertEquals("3 bags", database.supplies().single { it.id == supply.id }.quantity)
+            database.deleteSupply(supply.id)
+            assertFalse(database.supplies().any { it.id == supply.id })
+
+            database.addMaintenance("  Test boiler check  ", "2027-01-12", "  Keep notes  ")
+            val maintenance = database.maintenanceRecords().single { it.title == "Test boiler check" }
+            assertEquals("Keep notes", maintenance.notes)
+            database.updateMaintenance(maintenance.id, "Updated boiler check", "2027-01-13", "Updated notes")
+            val updatedMaintenance = database.maintenanceRecords().single { it.id == maintenance.id }
+            assertEquals("2027-01-13", updatedMaintenance.date)
+            assertEquals("Updated notes", updatedMaintenance.notes)
+            database.deleteMaintenance(maintenance.id)
+            assertFalse(database.maintenanceRecords().any { it.id == maintenance.id })
+        } finally {
+            database.close()
         }
-        return names
     }
 }
