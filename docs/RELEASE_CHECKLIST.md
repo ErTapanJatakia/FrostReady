@@ -2,6 +2,8 @@
 
 ## Latest implementation batch
 
+- [x] Isolated individual Android alarm cancellation/scheduling failures so one failing OS service call does not abort reconciliation or crash dashboard rendering. Operational exceptions are logged; subsequent syncs retry the full desired set and notification delivery revalidates current task state. CI/device verification pending.
+
 - [x] Inventory and maintenance editors retain input and remain open if persistence fails; dismiss only after successful save. Fresh CI and physical verification pending.
 - [x] Reviewed manifest: no INTERNET permission, backup disabled, reminder receivers not exported. Documented unencrypted SQLite residual risk in backend contract; no claim of encryption.
 
