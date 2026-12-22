@@ -23,6 +23,7 @@ class MainActivity : android.app.Activity() {
     private lateinit var reminderScheduler: LocalReminderScheduler
     private lateinit var root: LinearLayout
     private lateinit var content: LinearLayout
+    private var initializationFailure: Throwable? = null
     private val ink = Color.rgb(25, 43, 59)
     private val blue = Color.rgb(44, 104, 143)
     private val muted = Color.rgb(103, 119, 132)
@@ -30,8 +31,7 @@ class MainActivity : android.app.Activity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        repository = SqliteFrostRepository(this)
-        reminderScheduler = LocalReminderScheduler(this)
+        initializeLocalServices()
         render()
         if (android.os.Build.VERSION.SDK_INT >= 33 &&
             checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) != android.content.pm.PackageManager.PERMISSION_GRANTED
@@ -42,7 +42,7 @@ class MainActivity : android.app.Activity() {
 
     override fun onResume() {
         super.onResume()
-        if (::repository.isInitialized && ::reminderScheduler.isInitialized) {
+        if (initializationFailure == null && ::repository.isInitialized && ::reminderScheduler.isInitialized) {
             runCatching {
                 val tasks = repository.tasks()
                 reminderScheduler.sync(tasks.map { ReminderTask(it.id, it.title, it.dueDate.orEmpty(), it.completed) })
@@ -59,6 +59,24 @@ class MainActivity : android.app.Activity() {
                 .onFailure { Log.w(TAG, "Unable to close local repository cleanly", it) }
         }
         super.onDestroy()
+    }
+
+    /** Recreate local services as a recoverable unit if database/scheduler startup fails. */
+    private fun initializeLocalServices() {
+        runCatching {
+            if (::repository.isInitialized) runCatching { repository.close() }
+            repository = SqliteFrostRepository(this)
+            reminderScheduler = LocalReminderScheduler(this)
+        }.onSuccess {
+            initializationFailure = null
+        }.onFailure { error ->
+            initializationFailure = error
+            if (::repository.isInitialized) {
+                runCatching { repository.close() }
+                    .onFailure { closeError -> Log.w(TAG, "Unable to close partially initialized repository", closeError) }
+            }
+            Log.e(TAG, "Unable to initialize local FrostReady services", error)
+        }
     }
 
     private fun text(value: String, size: Float = 15f, color: Int = ink, bold: Boolean = false): TextView =
@@ -96,6 +114,19 @@ class MainActivity : android.app.Activity() {
         header.addView(text(getString(R.string.app_name), 29f, ink, true))
         header.addView(text(getString(R.string.tagline), 15f, muted))
         content.addView(header)
+
+        initializationFailure?.let { error ->
+            Log.e(TAG, "Local services are unavailable", error)
+            val failure = card()
+            failure.addView(text(getString(R.string.local_data_load_failed), 17f, ink, true))
+            failure.addView(text(getString(R.string.local_data_load_recovery), 13f, muted))
+            failure.addView(button(getString(R.string.retry)) {
+                initializeLocalServices()
+                render()
+            })
+            content.addView(failure)
+            return
+        }
 
         val loaded = runCatching {
             Triple(repository.tasks(), repository.maintenanceRecords(), repository.supplies())
