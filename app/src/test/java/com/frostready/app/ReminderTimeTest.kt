@@ -13,11 +13,17 @@ class ReminderTimeTest {
     @Test fun schedulesFutureDueDateAtNineLocalTime() {
         val now = ZonedDateTime.of(2026, 12, 23, 8, 0, 0, 0, zone)
         val expected = ZonedDateTime.of(2026, 12, 24, 9, 0, 0, 0, zone).toInstant().toEpochMilli()
-        assertEquals(expected, ReminderTime.nextTriggerAtMillis(LocalDate.parse("2026-12-24"), now, zone) ?: -1L)
+        assertEquals(expected, ReminderTime.nextTriggerAtMillis(LocalDate.parse("2026-12-24"), now, zone))
     }
 
-    @Test fun doesNotScheduleAnItemDueToday() {
+    @Test fun schedulesDueTodayWhenNineAmIsStillAhead() {
         val now = ZonedDateTime.of(2026, 12, 23, 8, 0, 0, 0, zone)
+        val expected = ZonedDateTime.of(2026, 12, 23, 9, 0, 0, 0, zone).toInstant().toEpochMilli()
+        assertEquals(expected, ReminderTime.nextTriggerAtMillis(LocalDate.parse("2026-12-23"), now, zone))
+    }
+
+    @Test fun doesNotScheduleDueTodayAfterNineAm() {
+        val now = ZonedDateTime.of(2026, 12, 23, 9, 0, 1, 0, zone)
         assertNull(ReminderTime.nextTriggerAtMillis(LocalDate.parse("2026-12-23"), now, zone))
     }
 
@@ -30,6 +36,6 @@ class ReminderTimeTest {
         val utc = ZoneId.of("UTC")
         val now = ZonedDateTime.of(2026, 12, 23, 10, 0, 0, 0, utc)
         val expected = ZonedDateTime.of(2026, 12, 24, 9, 0, 0, 0, utc).toInstant().toEpochMilli()
-        assertEquals(expected, ReminderTime.nextTriggerAtMillis(LocalDate.parse("2026-12-24"), now, utc) ?: -1L)
+        assertEquals(expected, ReminderTime.nextTriggerAtMillis(LocalDate.parse("2026-12-24"), now, utc))
     }
 }
