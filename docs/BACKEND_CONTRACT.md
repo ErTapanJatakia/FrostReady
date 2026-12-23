@@ -113,3 +113,9 @@ Notification-permission recovery: on Android 13 and later, when POST_NOTIFICATIO
 
 - The hosted Ubuntu instrumentation job uses Android Emulator TCG software CPU emulation by setting ANDROID_I_WANT_MY_TCG=yes. This is required on runners without KVM when using emulator versions that reject -accel off unless TCG is explicitly enabled.
 - The emulator job is a separate verification gate from JVM unit tests and APK compilation. A successful build job does not establish that Android instrumentation tests executed.
+
+## Instrumentation runner health checks
+
+- The hosted Ubuntu runner uses TCG software CPU emulation because KVM is unavailable. `ANDROID_I_WANT_MY_TCG=yes` is scoped to the instrumentation job.
+- The emulator is created and started explicitly rather than delegated to android-emulator-runner. CI waits for `sys.boot_completed=1`, then separately verifies that Android Package Manager responds before invoking `:app:connectedDebugAndroidTest`.
+- On failure, the workflow captures the emulator process log and a bounded logcat tail. Emulator boot completion is not considered a successful instrumentation run.
