@@ -173,6 +173,58 @@ class FrostDatabaseMigrationTest {
         }
     }
 
+
+    @Test fun repositoryContractSupportsCrudCompletionAndRejectsInvalidUpdates() {
+        context.deleteDatabase(databaseName)
+        val repository: FrostRepository = SqliteFrostRepository(context)
+        try {
+            repository.addTask("Contract task", "Safety", "2027-06-01")
+            val task = repository.tasks().single { it.title == "Contract task" }
+            repository.updateTask(task.id, "Updated contract task", "Heating", "2027-06-02")
+            repository.setTaskCompleted(task.id, true)
+            val updatedTask = repository.task(task.id)
+            assertEquals("Updated contract task", updatedTask?.title)
+            assertEquals("Heating", updatedTask?.category)
+            assertEquals("2027-06-02", updatedTask?.dueDate)
+            assertEquals(true, updatedTask?.completed)
+
+            assertFailure<IllegalArgumentException> {
+                repository.updateTask(task.id, "Must not persist", "Unsupported", null)
+            }
+            assertEquals(updatedTask, repository.task(task.id))
+
+            repository.addSupply("Contract supply", "2 boxes")
+            val supply = repository.supplies().single { it.title == "Contract supply" }
+            repository.updateSupply(supply.id, "Updated contract supply", "3 boxes")
+            assertEquals("3 boxes", repository.supplies().single { it.id == supply.id }.quantity)
+            assertFailure<IllegalArgumentException> {
+                repository.updateSupply(supply.id, "Must not persist", " ")
+            }
+            assertEquals("Updated contract supply", repository.supplies().single { it.id == supply.id }.title)
+            repository.deleteSupply(supply.id)
+            assertFalse(repository.supplies().any { it.id == supply.id })
+
+            repository.addMaintenance("Contract maintenance", "2027-06-03", "Original")
+            val maintenance = repository.maintenanceRecords().single { it.title == "Contract maintenance" }
+            repository.updateMaintenance(maintenance.id, "Updated contract maintenance", "2027-06-04", "Updated")
+            val updatedMaintenance = repository.maintenanceRecords().single { it.id == maintenance.id }
+            assertEquals("2027-06-04", updatedMaintenance.date)
+            assertEquals("Updated", updatedMaintenance.notes)
+            assertFailure<IllegalArgumentException> {
+                repository.updateMaintenance(maintenance.id, "Must not persist", "2027-02-30", null)
+            }
+            assertEquals(updatedMaintenance, repository.maintenanceRecords().single { it.id == maintenance.id })
+            repository.deleteMaintenance(maintenance.id)
+            assertFalse(repository.maintenanceRecords().any { it.id == maintenance.id })
+
+            repository.deleteTask(task.id)
+            assertEquals(null, repository.task(task.id))
+            assertEquals(listOf("ok"), textValues(FrostDatabase(context).writableDatabase, "PRAGMA integrity_check"))
+        } finally {
+            repository.close()
+        }
+    }
+
     @Test fun sqliteConnectionEnablesConfiguredDefenceInDepthPragmas() {
         val database = FrostDatabase(context)
         try {
