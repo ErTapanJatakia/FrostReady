@@ -147,7 +147,8 @@ jobs:
 
           "$ADB" start-server
           "$EMULATOR" -avd frostready-api35 -no-window -gpu swiftshader_indirect \
-            -no-snapshot -noaudio -no-boot-anim -accel off -no-metrics \
+            -no-snapshot -wipe-data -noaudio -no-boot-anim -accel off -no-metrics \
+            -cores 2 -memory 2048 \
             >"$EMULATOR_LOG" 2>&1 &
           echo $! > "$RUNNER_TEMP/frostready-emulator.pid"
 
