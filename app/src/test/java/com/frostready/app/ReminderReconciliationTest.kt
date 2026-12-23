@@ -7,6 +7,47 @@ import java.time.LocalDate
 import java.time.ZoneId
 import java.time.ZonedDateTime
 
+class ReminderNotificationPolicyTest {
+    private val enabled = ReminderNotificationState(
+        appNotificationsEnabled = true,
+        runtimePermissionGranted = true,
+        channelExists = true,
+        channelEnabled = true
+    )
+
+    @Test fun acceptsFullyEnabledNotificationConfiguration() {
+        assertEquals(true, ReminderNotificationPolicy.isAvailable(enabled))
+    }
+
+    @Test fun rejectsAppWideNotificationBlock() {
+        assertEquals(
+            false,
+            ReminderNotificationPolicy.isAvailable(enabled.copy(appNotificationsEnabled = false))
+        )
+    }
+
+    @Test fun rejectsMissingRuntimePermission() {
+        assertEquals(
+            false,
+            ReminderNotificationPolicy.isAvailable(enabled.copy(runtimePermissionGranted = false))
+        )
+    }
+
+    @Test fun rejectsMissingOrDisabledReminderChannel() {
+        assertEquals(false, ReminderNotificationPolicy.isAvailable(enabled.copy(channelExists = false)))
+        assertEquals(false, ReminderNotificationPolicy.isAvailable(enabled.copy(channelEnabled = false)))
+    }
+
+    @Test fun acceptsPreRuntimePermissionAndPreChannelPlatformStates() {
+        assertEquals(
+            true,
+            ReminderNotificationPolicy.isAvailable(
+                ReminderNotificationState(true, true, true, true)
+            )
+        )
+    }
+}
+
 class ReminderReconciliationTest {
     @Test fun legacyPendingIntentRequestCodesNeverTruncateLongTaskIds() {
         assertEquals(1, ReminderLegacyPendingIntentPolicy.requestCode(1L))
