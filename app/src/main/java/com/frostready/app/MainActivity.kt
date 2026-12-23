@@ -67,16 +67,9 @@ class MainActivity : android.app.Activity() {
 
     override fun onResume() {
         super.onResume()
+        // render() loads one consistent local snapshot and performs the guarded reminder
+        // reconciliation from that same task list. Do not issue a second DB read/sync here.
         if (::root.isInitialized && initializationFailure == null) render()
-        if (initializationFailure == null && ::repository.isInitialized && ::reminderScheduler.isInitialized) {
-            runCatching {
-                val tasks = repository.tasks()
-                reminderScheduler.sync(tasks.map { ReminderTask(it.id, it.title, it.dueDate.orEmpty(), it.completed) })
-            }.onFailure {
-                // Reminder infrastructure is best-effort; never make the screen unusable.
-                Log.w(TAG, "Unable to reconcile reminders while resuming", it)
-            }
-        }
     }
 
     override fun onDestroy() {
