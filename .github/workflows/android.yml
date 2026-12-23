@@ -106,13 +106,73 @@ jobs:
         run: |
           SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
           yes | "$SDKMANAGER" --licenses >/dev/null
-          "$SDKMANAGER" --install "platform-tools" "platforms;android-35" "build-tools;35.0.0"
-      - name: Run database migration instrumentation tests on Android emulator
-        uses: reactivecircus/android-emulator-runner@v2
-        with:
-          api-level: 35
-          arch: x86_64
-          profile: pixel_2
-          disable-animations: true
-          emulator-boot-timeout: 600
-          script: gradle --no-daemon :app:connectedDebugAndroidTest
+          "$SDKMANAGER" --install "platform-tools" "platforms;android-35" "build-tools;35.0.0" "emulator" "system-images;android-35;google_apis;x86_64"
+      - name: Create API 35 test device
+        run: |
+          echo "no" | "$ANDROID_HOME/cmdline-tools/latest/bin/avdmanager" create avd \
+            --force --name frostready-api35 \
+            --package "system-images;android-35;google_apis;x86_64" \
+            --device "pixel_2"
+      - name: Boot emulator, verify Android services and run instrumentation tests
+        timeout-minutes: 35
+        run: |
+          set -Eeuo pipefail
+          EMULATOR_LOG="$RUNNER_TEMP/frostready-emulator.log"
+          ADB="$ANDROID_HOME/platform-tools/adb"
+          EMULATOR="$ANDROID_HOME/emulator/emulator"
+          cleanup() {
+            status=$?
+            if [ "$status" -ne 0 ]; then
+              echo "::group::Emulator startup diagnostics"
+              tail -n 250 "$EMULATOR_LOG" || true
+              "$ADB" logcat -d -t 1500 || true
+              echo "::endgroup::"
+            fi
+            "$ADB" emu kill >/dev/null 2>&1 || true
+            exit "$status"
+          }
+          trap cleanup EXIT
+
+          "$ADB" start-server
+          "$EMULATOR" -avd frostready-api35 -no-window -gpu swiftshader_indirect \
+            -no-snapshot -noaudio -no-boot-anim -accel off -no-metrics \
+            >"$EMULATOR_LOG" 2>&1 &
+          echo $! > "$RUNNER_TEMP/frostready-emulator.pid"
+
+          deadline=$((SECONDS + 1200))
+          booted=false
+          while [ "$SECONDS" -lt "$deadline" ]; do
+            if "$ADB" devices | grep -q "emulator-5554[[:space:]]*device"; then
+              value=$("$ADB" -s emulator-5554 shell getprop sys.boot_completed 2>/dev/null | tr -d '\r' || true)
+              if [ "$value" = "1" ]; then
+                booted=true
+                break
+              fi
+            fi
+            if ! kill -0 "$(cat "$RUNNER_TEMP/frostready-emulator.pid")" 2>/dev/null; then
+              echo "Emulator process exited before Android boot completed."
+              exit 1
+            fi
+            sleep 5
+          done
+          if [ "$booted" != true ]; then
+            echo "Emulator did not reach sys.boot_completed=1 within 20 minutes."
+            exit 1
+          fi
+
+          # Boot completion alone is insufficient; confirm Package Manager responds.
+          services_ready=false
+          for attempt in $(seq 1 60); do
+            if "$ADB" -s emulator-5554 shell cmd package list packages >/dev/null 2>&1; then
+              services_ready=true
+              break
+            fi
+            sleep 5
+          done
+          if [ "$services_ready" != true ]; then
+            echo "Android Package Manager did not become responsive after boot."
+            exit 1
+          fi
+
+          "$ADB" devices
+          gradle --no-daemon :app:connectedDebugAndroidTest
