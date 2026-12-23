@@ -15,6 +15,22 @@ import java.time.ZonedDateTime
 
 internal data class ReminderTask(val id: Long, val title: String, val dueDate: String, val completed: Boolean)
 
+/** Pure notification availability policy; Android APIs are translated into this state by the Activity. */
+internal data class ReminderNotificationState(
+    val appNotificationsEnabled: Boolean,
+    val runtimePermissionGranted: Boolean,
+    val channelExists: Boolean,
+    val channelEnabled: Boolean
+)
+
+internal object ReminderNotificationPolicy {
+    fun isAvailable(state: ReminderNotificationState): Boolean =
+        state.appNotificationsEnabled &&
+            state.runtimePermissionGranted &&
+            state.channelExists &&
+            state.channelEnabled
+}
+
 /** Pure date calculation: a due-today task is reminded only if 09:00 has not passed. */
 internal object ReminderTime {
     const val REMINDER_HOUR = 9
