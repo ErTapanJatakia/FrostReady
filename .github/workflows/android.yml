@@ -77,9 +77,11 @@ jobs:
   instrumentation:
     timeout-minutes: 45
     needs: build
-    # macOS hosted runners provide hardware virtualization; Linux hosted
-    # runners previously failed when the emulator was forced to -accel off.
-    runs-on: macos-14
+    # Keep emulator execution on Ubuntu hosted infrastructure. The previous
+    # macOS jobs repeatedly cancelled before runner allocation (runner_id=0,
+    # zero steps); use the same runner class as the successful build job.
+    # The emulator action uses hardware acceleration by default.
+    runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4

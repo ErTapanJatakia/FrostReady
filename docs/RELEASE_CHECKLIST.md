@@ -158,3 +158,12 @@ Latest CI verification (2026-12-23): Run #123 (51194095649) on head 2944c9b456be
 - [x] Added Android instrumentation coverage exercising task, supply and maintenance CRUD through the `FrostRepository` interface and SQLite adapter, including task completion and targeted lookup.
 - [x] Verified invalid repository updates preserve the previously committed row values and do not partially overwrite valid records.
 - [ ] Emulator execution of the repository-contract test remains pending; compilation alone is not an execution pass.
+
+
+## CI runner architecture correction — 2026-12-23
+
+- [x] Runs #140–143: Linux build jobs completed successfully, including debug APK assembly, Android instrumentation APK compilation and JVM unit tests.
+- [ ] The paired macOS 14 instrumentation jobs in Runs #140–143 were cancelled before runner allocation (runner ID 0, empty runner name, zero steps). No emulator tests ran; the GitHub job metadata does not identify the cancellation actor or cause.
+- [x] Updated the instrumentation job to use `ubuntu-latest`, matching the runner class that successfully executes the build job. The Android emulator action retains its default hardware-acceleration behavior; the previous `-accel off` failure is not repeated.
+- [ ] Verify the Ubuntu runner exposes usable KVM and that API 35 emulator instrumentation completes. If KVM is unavailable, preserve the diagnostic output and choose a runner strategy based on that evidence rather than reverting to an unallocated macOS job.
+- [ ] This workflow change itself requires a fresh PR run. No emulator execution pass is claimed until `:app:connectedDebugAndroidTest` completes successfully.
