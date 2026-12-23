@@ -35,11 +35,22 @@ class MainActivity : android.app.Activity() {
         deepLinkedTaskId = ReminderNavigationPolicy.taskIdFromUri(intent?.dataString)
         initializeLocalServices()
         render()
-        if (android.os.Build.VERSION.SDK_INT >= 33 &&
-            checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) != android.content.pm.PackageManager.PERMISSION_GRANTED
-        ) {
+        if (notificationsUnavailable()) {
             requestPermissions(arrayOf(android.Manifest.permission.POST_NOTIFICATIONS), REQUEST_NOTIFICATIONS)
         }
+    }
+
+    private fun notificationsUnavailable(): Boolean {
+        val manager = getSystemService(android.app.NotificationManager::class.java) ?: return true
+        if (android.os.Build.VERSION.SDK_INT >= 24 && !manager.areNotificationsEnabled()) return true
+        if (android.os.Build.VERSION.SDK_INT >= 33 &&
+            checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) != android.content.pm.PackageManager.PERMISSION_GRANTED
+        ) return true
+        if (android.os.Build.VERSION.SDK_INT >= 26) {
+            val channel = manager.getNotificationChannel(LocalReminderScheduler.CHANNEL_ID)
+            return channel == null || channel.importance == android.app.NotificationManager.IMPORTANCE_NONE
+        }
+        return false
     }
 
     private fun openNotificationSettings() {
@@ -48,7 +59,8 @@ class MainActivity : android.app.Activity() {
         }
         try {
             startActivity(appSettings)
-        } catch (error: android.content.ActivityNotFoundException) {
+        } catch (error: Exception) {
+            Log.w(TAG, "Unable to open app notification settings; trying app details", error)
             val fallback = android.content.Intent(
                 android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
                 android.net.Uri.parse("package:$packageName")
