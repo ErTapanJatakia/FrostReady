@@ -22,6 +22,7 @@ internal interface FrostRepository : AutoCloseable {
     fun task(id: Long): ChecklistTask?
     fun supplies(): List<SupplyItem>
     fun maintenanceRecords(): List<MaintenanceRecord>
+    fun snapshot(): FrostDataSnapshot
     fun addTask(title: String, category: String, dueDate: String?)
     fun updateTask(id: Long, title: String, category: String, dueDate: String?)
     fun setTaskCompleted(id: Long, completed: Boolean)
@@ -42,6 +43,7 @@ internal class SqliteFrostRepository(context: android.content.Context) : FrostRe
     override fun task(id: Long) = database.task(id)
     override fun supplies() = database.supplies()
     override fun maintenanceRecords() = database.maintenanceRecords()
+    override fun snapshot() = database.snapshot()
     override fun addTask(title: String, category: String, dueDate: String?) = database.addTask(title, category, dueDate)
     override fun updateTask(id: Long, title: String, category: String, dueDate: String?) =
         database.updateTask(id, title, category, dueDate)
