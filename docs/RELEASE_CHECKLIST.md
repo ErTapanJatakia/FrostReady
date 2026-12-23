@@ -212,3 +212,12 @@ Latest CI verification (2026-12-23): Run #123 (51194095649) on head 2944c9b456be
 - Root cause: the AVD manager's configured storage location was not explicitly aligned with the emulator's lookup location.
 - Corrective action: explicitly export the same `ANDROID_USER_HOME=$HOME/.android` and `ANDROID_AVD_HOME=$ANDROID_USER_HOME/avd` in both creation and launch steps; assert the `.ini` and `.avd` directory exist and list the AVD before launch.
 - [ ] Fresh CI must confirm the emulator starts, Package Manager responds, and `:app:connectedDebugAndroidTest` executes and passes.
+
+
+## Android package-install verification timeout — 2026-12-23
+
+- Run #160 (https://github.com/ErTapanJatakia/FrostReady/actions/runs/51375923150), head `ceb11cebeeb7ba3a1c6454f177c43ecfee488ff7`: build, instrumentation APK compilation and JVM tests passed. AVD creation assertions passed; the API 35 emulator launched and Package Manager responded.
+- `:app:connectedDebugAndroidTest` then failed before executing any tests. Android Package Installer returned `INSTALL_FAILED_VERIFICATION_FAILURE: Integrity verification timed out` while installing `app-debug.apk`; the instrumentation report recorded zero tests started.
+- Root cause: package integrity verification on the first-boot Google APIs emulator exceeded its timeout under TCG software CPU emulation. This is a test-device provisioning/install failure, not an app assertion or database migration failure.
+- Corrective action: disable Android's package-verifier settings only on the disposable CI emulator before installing test APKs, and assert both settings are applied. Production app code, manifest and user-device verification remain unchanged.
+- [ ] Fresh CI must confirm test APK installation succeeds and the full migration/repository instrumentation suite executes and passes.

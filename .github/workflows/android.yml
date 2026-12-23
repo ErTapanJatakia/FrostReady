@@ -186,5 +186,13 @@ jobs:
             exit 1
           fi
 
+          # This disposable TCG emulator can be CPU-starved during first boot.
+          # Disable the OS package-verifier prompt/path for CI-only ADB installs;
+          # this does not alter the application manifest or production behaviour.
+          "$ADB" -s emulator-5554 shell settings put global package_verifier_enable 0
+          "$ADB" -s emulator-5554 shell settings put global verifier_verify_adb_installs 0
+          test "$("$ADB" -s emulator-5554 shell settings get global package_verifier_enable | tr -d '\r')" = "0"
+          test "$("$ADB" -s emulator-5554 shell settings get global verifier_verify_adb_installs | tr -d '\r')" = "0"
+
           "$ADB" devices
           gradle --no-daemon :app:connectedDebugAndroidTest
