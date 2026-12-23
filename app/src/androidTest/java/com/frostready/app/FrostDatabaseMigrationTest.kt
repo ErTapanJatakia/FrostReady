@@ -148,19 +148,28 @@ class FrostDatabaseMigrationTest {
         }
     }
 
-    @Test fun dashboardSnapshotReturnsAllCollectionsFromRepositoryRead() {
-        val database = FrostDatabase(context)
+    @Test fun dashboardSnapshotIsExposedThroughSqliteRepositoryContract() {
+        context.deleteDatabase(databaseName)
+        val repository: FrostRepository = SqliteFrostRepository(context)
         try {
-            database.addTask("Snapshot task", "Safety", "2027-05-01")
-            database.addSupply("Snapshot supply", "2 bags")
-            database.addMaintenance("Snapshot maintenance", "2027-05-02", "Snapshot note")
+            repository.addTask("Snapshot task", "Safety", "2027-05-01")
+            repository.addSupply("Snapshot supply", "2 bags")
+            repository.addMaintenance("Snapshot maintenance", "2027-05-02", "Snapshot note")
 
-            val snapshot = database.snapshot()
-            assertTrue(snapshot.tasks.any { it.title == "Snapshot task" })
-            assertTrue(snapshot.supplies.any { it.title == "Snapshot supply" })
-            assertTrue(snapshot.maintenanceRecords.any { it.title == "Snapshot maintenance" })
+            val snapshot = repository.snapshot()
+            assertTrue(snapshot.tasks.any {
+                it.title == "Snapshot task" && it.category == "Safety" && it.dueDate == "2027-05-01"
+            })
+            assertTrue(snapshot.supplies.any {
+                it.title == "Snapshot supply" && it.quantity == "2 bags"
+            })
+            assertTrue(snapshot.maintenanceRecords.any {
+                it.title == "Snapshot maintenance" &&
+                    it.date == "2027-05-02" &&
+                    it.notes == "Snapshot note"
+            })
         } finally {
-            database.close()
+            repository.close()
         }
     }
 
