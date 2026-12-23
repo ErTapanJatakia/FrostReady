@@ -51,7 +51,7 @@
 - [ ] Run #71 instrumentation job was cancelled before any runner step appeared. Retrying that exact job produced the same cancellation with no steps/logs. The available GitHub job record does not identify the cancellation actor or reason; no emulator test ran.
 - Run #70 exposed a regression in the malformed-ID test: non-positive IDs were omitted from desired scheduling but not included in the cancellation set. Corrected in commit `71b070ff0c85691309576511f1482de5ee2297b1` by adding them to inactive IDs and safely ignoring non-positive IDs during PendingIntent cancellation.
 - The next source hardening also rejects blank task titles during reminder planning, cancelling any prior alarm rather than leaving a scheduled notification that the receiver would silently suppress. A focused JVM regression test covers this case.
-- [ ] API 35 x86_64 Android emulator executes `:app:connectedDebugAndroidTest` on the macOS 14 hosted runner.
+- [ ] API 35 x86_64 Android emulator executes `:app:connectedDebugAndroidTest` on the Ubuntu hosted runner with usable KVM.
 - [ ] Latest instrumentation run verifies V1-to-V2 migration preserves legacy task/supply/maintenance rows and creates expected indexes.
 - [ ] Latest instrumentation run verifies task/supply/maintenance CRUD, task completion, missing-row and invalid-ID rejection, invalid-write non-persistence, and SQLite PRAGMA configuration.
 - [ ] Release APK assembles with configured signing secrets on a push/workflow-dispatch run.
@@ -167,3 +167,13 @@ Latest CI verification (2026-12-23): Run #123 (51194095649) on head 2944c9b456be
 - [x] Updated the instrumentation job to use `ubuntu-latest`, matching the runner class that successfully executes the build job. The Android emulator action retains its default hardware-acceleration behavior; the previous `-accel off` failure is not repeated.
 - [ ] Verify the Ubuntu runner exposes usable KVM and that API 35 emulator instrumentation completes. If KVM is unavailable, preserve the diagnostic output and choose a runner strategy based on that evidence rather than reverting to an unallocated macOS job.
 - [ ] This workflow change itself requires a fresh PR run. No emulator execution pass is claimed until `:app:connectedDebugAndroidTest` completes successfully.
+
+
+## Reminder safety regression expansion — 2026-12-23
+
+- [x] Added JVM tests for notification-delivery revalidation: only the matching, incomplete task due today with a valid date and nonblank title can produce a notification.
+- [x] Added strict deep-link parser tests for canonical positive task IDs and rejection of malformed, query-bearing, negative, zero, leading-zero and overflowing IDs.
+- [x] Added allow-list tests for boot, wall-clock, timezone and package-replacement reschedule broadcasts; unrelated broadcasts are rejected.
+- [x] Updated the backend contract to describe the Ubuntu emulator runner and the additional pure-policy test coverage.
+- [ ] Fresh CI verification of these tests is pending. Run #144 remains the first Ubuntu emulator execution attempt; do not treat the in-progress job as a pass.
+- [ ] Physical-device reminder delivery and notification settings verification remain owner acceptance items.
