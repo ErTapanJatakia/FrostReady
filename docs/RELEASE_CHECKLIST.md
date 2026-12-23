@@ -185,3 +185,11 @@ Latest CI verification (2026-12-23): Run #123 (51194095649) on head 2944c9b456be
 - Root cause from compiler diagnostics: `ReminderDeliveryPolicyTest` and `ReminderNavigationPolicyTest` were declared both in the newly added `ReminderDeliveryAndNavigationTest.kt` and the existing `ReminderReconciliationTest.kt`.
 - The new file now contains only the additional lifecycle broadcast policy test, under the unique class name `ReminderLifecycleBroadcastPolicyTest`. Existing delivery and navigation test coverage is retained in its original file.
 - [ ] Fresh-head CI must confirm Kotlin unit-test compilation, JVM test execution and instrumentation APK compilation. No pass is claimed until the new run completes.
+
+
+## Ubuntu emulator startup root cause and correction — 2026-12-23
+
+- Run #144 (https://github.com/ErTapanJatakia/FrostReady/actions/runs/51319867804) and latest-head Run #146 (https://github.com/ErTapanJatakia/FrostReady/actions/runs/51321952462) both passed the Linux build job, including debug APK assembly, instrumentation APK compilation, JVM unit tests and debug APK artifact upload. Both instrumentation jobs failed before executing tests.
+- Root cause from Run #146 instrumentation logs: the hosted Ubuntu 26.04 runner has no hardware acceleration; android-emulator-runner therefore launches the emulator with -accel off. Android Emulator 37.3.10 then exits with: Software CPU emulation (-accel off) is not supported. A hardware CPU accelerator is required (or set ANDROID_I_WANT_MY_TCG=yes to force TCG software emulation). ADB consequently reports device emulator-5554 not found until the 600-second boot timeout.
+- Corrective change: the instrumentation job now sets ANDROID_I_WANT_MY_TCG: yes, explicitly opting in to the emulator's supported TCG software CPU mode on this hosted runner. The setting is scoped to the instrumentation job; build and release jobs are unchanged.
+- [ ] Fresh CI must verify that the emulator boots under TCG and :app:connectedDebugAndroidTest actually executes and passes. No emulator pass is claimed until that run completes.
