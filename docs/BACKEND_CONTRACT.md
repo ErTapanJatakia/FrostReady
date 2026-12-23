@@ -91,6 +91,7 @@ After Google AI Studio changes are imported, verify:
 - Activity refresh reads the task, maintenance and inventory collections as one guarded snapshot. If any local read fails, the screen presents a retry path instead of crashing or displaying a misleading partial dashboard; the recovery message is localized in Russian and English (India), and no records are modified by this recovery path.
 - Reminder reconciliation is guarded independently during render and resume. Alarm/preferences failures are logged and do not prevent local records from being displayed or edited; the next lifecycle/render sync retries reconciliation. Repository close failures are logged during activity teardown.
 - `onResume()` delegates to the guarded render path instead of reading tasks and synchronizing reminders a second time. The render path uses the already-loaded task snapshot for one reconciliation attempt, avoiding duplicate SQLite reads and duplicate alarm submissions on every resume.
+- Notification availability checks cover Android's app-wide notification switch, Android 13+ runtime permission, and Android 8+ reminder-channel existence/importance. If the app or reminder channel is blocked, the dashboard exposes the notification-settings recovery action. Opening app notification settings falls back to app details settings when the platform cannot resolve the preferred settings screen.
 - Notification permission denial must not block local record management. Inexact reminders may be delayed by the operating system; device verification remains required.
 
 
