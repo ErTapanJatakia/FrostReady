@@ -129,6 +129,9 @@ Latest CI verification (2026-12-23): Run #123 (51194095649) on head 2944c9b456be
 ## Notification recovery hardening — 2026-12-23
 
 - [x] Dashboard notification recovery now detects app-wide notification blocking, Android 13+ runtime permission denial, and Android 8+ missing/disabled reminder channels. It offers the app notification-settings action for each detected state.
+- [x] Runtime permission prompting is now limited to a genuinely missing Android 13+ `POST_NOTIFICATIONS` grant. An app-wide or channel-level block with permission already granted displays the settings recovery card without issuing a redundant runtime-permission request.
+- [x] Extracted a pure notification-availability policy and added JVM coverage for app-wide, runtime-permission, missing-channel and disabled-channel states.
+- [ ] The latest permission-prompting separation and policy tests require a fresh CI result.
 - [x] Settings navigation now catches platform exceptions and falls back to the app details settings page.
 - [ ] This notification-channel detection batch requires a fresh Linux build/JVM test run and emulator/physical-device verification.
 - [x] Added Android instrumentation coverage that instantiates the local reminder scheduler and verifies the Android 8+ notification channel exists with the expected localized name and description. Fresh emulator execution pending.
