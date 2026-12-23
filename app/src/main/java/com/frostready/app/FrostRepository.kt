@@ -11,6 +11,11 @@ internal data class ChecklistTask(
 
 internal data class SupplyItem(val id: Long, val title: String, val quantity: String)
 internal data class MaintenanceRecord(val id: Long, val title: String, val date: String?, val notes: String?)
+internal data class FrostDataSnapshot(
+    val tasks: List<ChecklistTask>,
+    val maintenanceRecords: List<MaintenanceRecord>,
+    val supplies: List<SupplyItem>
+)
 
 internal interface FrostRepository : AutoCloseable {
     fun tasks(): List<ChecklistTask>

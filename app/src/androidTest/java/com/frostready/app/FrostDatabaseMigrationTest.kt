@@ -148,6 +148,22 @@ class FrostDatabaseMigrationTest {
         }
     }
 
+    @Test fun dashboardSnapshotReturnsAllCollectionsFromRepositoryRead() {
+        val database = FrostDatabase(context)
+        try {
+            database.addTask("Snapshot task", "Safety", "2027-05-01")
+            database.addSupply("Snapshot supply", "2 bags")
+            database.addMaintenance("Snapshot maintenance", "2027-05-02", "Snapshot note")
+
+            val snapshot = database.snapshot()
+            assertTrue(snapshot.tasks.any { it.title == "Snapshot task" })
+            assertTrue(snapshot.supplies.any { it.title == "Snapshot supply" })
+            assertTrue(snapshot.maintenanceRecords.any { it.title == "Snapshot maintenance" })
+        } finally {
+            database.close()
+        }
+    }
+
     @Test fun sqliteConnectionEnablesConfiguredDefenceInDepthPragmas() {
         val database = FrostDatabase(context)
         try {

@@ -98,3 +98,11 @@ After Google AI Studio changes are imported, verify:
 
 
 Notification-permission recovery: on Android 13 and later, when POST_NOTIFICATIONS is not granted, the dashboard displays a localized status card and an action that opens this app's notification settings. The activity refreshes its state on resume so the card disappears after permission is enabled. Denial does not block local checklist, inventory or maintenance operations; reminders remain best-effort until permission is granted.
+
+
+## Atomic dashboard read snapshot
+
+- The repository exposes a dashboard snapshot containing checklist tasks, maintenance records and inventory supplies.
+- SQLite reads all three collections inside one non-exclusive read transaction. This prevents the dashboard from mixing rows observed before and after a concurrent committed write.
+- The reminder reconciler consumes the task list from that same snapshot; it does not perform an additional checklist query during the render path.
+- The snapshot is read-only and does not alter persistence schema or database version.

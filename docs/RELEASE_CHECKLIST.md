@@ -136,3 +136,11 @@ Latest CI verification (2026-12-23): Run #123 (51194095649) on head 2944c9b456be
 - [ ] This notification-channel detection batch requires a fresh Linux build/JVM test run and emulator/physical-device verification.
 - [x] Added Android instrumentation coverage that instantiates the local reminder scheduler and verifies the Android 8+ notification channel exists with the expected localized name and description. Fresh emulator execution pending.
 
+
+
+## Atomic dashboard snapshot — 2026-12-23
+
+- [x] Added a repository-level dashboard snapshot that reads tasks, maintenance and inventory inside one SQLite read transaction.
+- [x] MainActivity now renders all three collections from that snapshot and passes the same task list to reminder reconciliation. This prevents cross-collection mixed-state rendering if a committed write occurs during refresh.
+- [x] Added Android instrumentation coverage for snapshot retrieval across all three record types. Emulator execution remains pending.
+- [ ] Fresh CI verification of the snapshot implementation is pending.

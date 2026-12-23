@@ -170,7 +170,7 @@ class MainActivity : android.app.Activity() {
         }
 
         val loaded = runCatching {
-            Triple(repository.tasks(), repository.maintenanceRecords(), repository.supplies())
+            repository.snapshot()
         }.getOrElse { error ->
             Log.e(TAG, "Unable to load local FrostReady records", error)
             val failure = card()

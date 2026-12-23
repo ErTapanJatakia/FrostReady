@@ -51,6 +51,28 @@ internal class FrostDatabase(context: Context) : SQLiteOpenHelper(context.applic
     companion object {
         private const val DATABASE_VERSION = 2
     }
+
+    /**
+     * Reads all dashboard collections inside one SQLite read transaction.
+     * The UI therefore cannot combine task, inventory and maintenance lists
+     * from different committed database states.
+     */
+    fun snapshot(): FrostDataSnapshot {
+        val database = readableDatabase
+        database.beginTransactionNonExclusive()
+        try {
+            val result = FrostDataSnapshot(
+                tasks = tasks(),
+                maintenanceRecords = maintenanceRecords(),
+                supplies = supplies()
+            )
+            database.setTransactionSuccessful()
+            return result
+        } finally {
+            database.endTransaction()
+        }
+    }
+
     /** Fetches one task without loading the full checklist; returns null when it was deleted. */
     fun task(id: Long): ChecklistTask? {
         if (id <= 0L) return null
