@@ -59,8 +59,9 @@ Android 13+ notification permission is runtime-controlled. If permission is revo
 
 ## CI validation contract
 - Linux CI builds the debug app, compiles the Android instrumentation APK and runs the JVM unit tests, including dashboard projection coverage.
-- The separate API 35 x86_64 emulator job executes the instrumentation suite on macOS 14.
+- The separate API 35 x86_64 emulator job executes the instrumentation suite on Ubuntu using `reactivecircus/android-emulator-runner`; runner allocation and actual emulator execution must be verified from the job result.
 - No workflow-level concurrency group is used. This avoids GitHub's single-pending-run replacement behaviour, while explicit job timeouts bound stuck jobs.
+- JVM coverage includes reminder delivery revalidation (missing, mismatched, completed, overdue, future-dated, malformed-date and blank-title tasks), strict deep-link parsing (canonical positive IDs only; malformed, query-bearing, negative, zero and overflowing IDs rejected), and allow-listed lifecycle broadcasts for reminder rescheduling.
 - A successful build job alone is not equivalent to a successful emulator instrumentation run. Both jobs must pass before the automated validation gate is green.
 
 ## Non-negotiable product constraints
