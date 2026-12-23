@@ -10,6 +10,12 @@ on:
 permissions:
   contents: read
 
+# Keep only the newest validation run for this PR/branch; older commits
+# are superseded as soon as a new commit is pushed.
+concurrency:
+  group: frostready-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build:
     timeout-minutes: 35
