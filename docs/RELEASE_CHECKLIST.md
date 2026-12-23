@@ -125,3 +125,9 @@ Latest CI verification (2026-12-23): Run #123 (51194095649) on head 2944c9b456be
 - [x] Removed a redundant second task query and reminder synchronization from `MainActivity.onResume()`. The guarded render path already uses its single loaded task snapshot for reminder reconciliation. This avoids duplicate database work and duplicate alarm submissions on each resume. Commit: `74f7f1d097a13dc72536a409e2615ed631e5bc2f`.
 - [ ] The resume-path cleanup commit and documentation commits are newer than Run #126 and therefore still need a fresh CI build. Emulator execution remains a separate outstanding gate.
 - [ ] Release signing remains unverified by PR runs; signed release APK generation and certificate fingerprint verification require a non-PR workflow run with the configured signing secrets.
+
+## Notification recovery hardening — 2026-12-23
+
+- [x] Dashboard notification recovery now detects app-wide notification blocking, Android 13+ runtime permission denial, and Android 8+ missing/disabled reminder channels. It offers the app notification-settings action for each detected state.
+- [x] Settings navigation now catches platform exceptions and falls back to the app details settings page.
+- [ ] This notification-channel detection batch requires a fresh Linux build/JVM test run and emulator/physical-device verification.
