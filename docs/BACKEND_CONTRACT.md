@@ -117,5 +117,5 @@ Notification-permission recovery: on Android 13 and later, when POST_NOTIFICATIO
 ## Instrumentation runner health checks
 
 - The hosted Ubuntu runner uses TCG software CPU emulation because KVM is unavailable. `ANDROID_I_WANT_MY_TCG=yes` is scoped to the instrumentation job.
-- The emulator is created and started explicitly rather than delegated to android-emulator-runner. CI waits for `sys.boot_completed=1`, then separately verifies that Android Package Manager responds before invoking `:app:connectedDebugAndroidTest`.
+- The emulator is created and started explicitly rather than delegated to android-emulator-runner. Both `avdmanager` and the emulator receive the same explicit `ANDROID_USER_HOME` and `ANDROID_AVD_HOME`; CI asserts the AVD configuration and data directory exist before launch. CI waits for `sys.boot_completed=1`, then separately verifies that Android Package Manager responds before invoking `:app:connectedDebugAndroidTest`.
 - On failure, the workflow captures the emulator process log and a bounded logcat tail. Emulator boot completion is not considered a successful instrumentation run.

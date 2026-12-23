@@ -203,3 +203,12 @@ Latest CI verification (2026-12-23): Run #123 (51194095649) on head 2944c9b456be
 - [ ] Verify exact-head build, JVM tests, instrumentation APK compilation and actual API 35 emulator test execution after the mirror change.
 - [ ] Verify release signing and APK certificate fingerprint on a non-PR run; PR validation does not execute release signing.
 - [ ] Physical-device acceptance and RuStore owner review remain separate release gates.
+
+
+## Emulator AVD path correction — 2026-12-23
+
+- Run #159 (https://github.com/ErTapanJatakia/FrostReady/actions/runs/51367531503), head `9d7f01c40b9587aaa697af2f6e86187422811510`: Linux build, instrumentation APK compilation and JVM tests passed; debug APK artifact uploaded.
+- Instrumentation failed before emulator boot or test execution. The emulator log explicitly reported `Unknown AVD name [frostready-api35]` and that `$HOME/.android/avd/frostready-api35.ini` did not exist, although `avdmanager create avd` had exited successfully. The step then timed out while waiting for the absent AVD.
+- Root cause: the AVD manager's configured storage location was not explicitly aligned with the emulator's lookup location.
+- Corrective action: explicitly export the same `ANDROID_USER_HOME=$HOME/.android` and `ANDROID_AVD_HOME=$ANDROID_USER_HOME/avd` in both creation and launch steps; assert the `.ini` and `.avd` directory exist and list the AVD before launch.
+- [ ] Fresh CI must confirm the emulator starts, Package Manager responds, and `:app:connectedDebugAndroidTest` executes and passes.
