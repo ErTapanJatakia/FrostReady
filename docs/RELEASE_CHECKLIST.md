@@ -151,3 +151,10 @@ Latest CI verification (2026-12-23): Run #123 (51194095649) on head 2944c9b456be
 - [x] Corrected the dashboard render path to consume `FrostDataSnapshot.tasks`, `maintenanceRecords` and `supplies` rather than the former Triple accessors.
 - [x] Root cause of Runs #138 and #139: Kotlin compile errors from stale `first`/`second`/`third` references after changing the repository snapshot return type. The resulting type inference errors were downstream diagnostics.
 - [ ] Fresh Linux build, instrumentation APK compilation and JVM tests for this correction are pending.
+
+
+## Repository contract regression coverage — 2026-12-23
+
+- [x] Added Android instrumentation coverage exercising task, supply and maintenance CRUD through the `FrostRepository` interface and SQLite adapter, including task completion and targeted lookup.
+- [x] Verified invalid repository updates preserve the previously committed row values and do not partially overwrite valid records.
+- [ ] Emulator execution of the repository-contract test remains pending; compilation alone is not an execution pass.
