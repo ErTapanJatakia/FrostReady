@@ -144,3 +144,10 @@ Latest CI verification (2026-12-23): Run #123 (51194095649) on head 2944c9b456be
 - [x] MainActivity now renders all three collections from that snapshot and passes the same task list to reminder reconciliation. This prevents cross-collection mixed-state rendering if a committed write occurs during refresh.
 - [x] Added Android instrumentation coverage for snapshot retrieval across all three record types. Emulator execution remains pending.
 - [ ] Fresh CI verification of the snapshot implementation is pending.
+
+
+## Snapshot compilation correction — 2026-12-23
+
+- [x] Corrected the dashboard render path to consume `FrostDataSnapshot.tasks`, `maintenanceRecords` and `supplies` rather than the former Triple accessors.
+- [x] Root cause of Runs #138 and #139: Kotlin compile errors from stale `first`/`second`/`third` references after changing the repository snapshot return type. The resulting type inference errors were downstream diagnostics.
+- [ ] Fresh Linux build, instrumentation APK compilation and JVM tests for this correction are pending.

@@ -180,9 +180,9 @@ class MainActivity : android.app.Activity() {
             content.addView(failure)
             return
         }
-        val tasks = loaded.first
-        val records = loaded.second
-        val supplies = loaded.third
+        val tasks = loaded.tasks
+        val records = loaded.maintenanceRecords
+        val supplies = loaded.supplies
         runCatching {
             reminderScheduler.sync(tasks.map { ReminderTask(it.id, it.title, it.dueDate.orEmpty(), it.completed) })
         }.onFailure { Log.w(TAG, "Unable to reconcile local reminders during render", it) }
