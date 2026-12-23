@@ -117,3 +117,11 @@ Latest CI verification (2026-12-23): Run #123 (51194095649) on head 2944c9b456be
 
 
 - [x] Android 13+ notification-denial recovery now shows a localized dashboard explanation and a direct app-notification-settings action. The card refreshes on resume after the user returns from Settings. Fresh CI/device verification pending.
+
+## Latest verification update — 2026-12-23
+
+- [x] Run #126 (https://github.com/ErTapanJatakia/FrostReady/actions/runs/51195472807), source head `487dd4d04b1e3307585dc491088edd9e6930cc07`: Linux build job passed debug APK assembly, Android instrumentation APK compilation, JVM unit tests and debug APK artifact upload.
+- [ ] Run #126 macOS instrumentation job was cancelled before runner startup: zero steps, runner ID 0 and no runner name. No emulator test executed. The available metadata does not establish who or what initiated the cancellation; do not attribute it to Kotlin, test assertions, emulator startup or a specific account-policy cause.
+- [x] Removed a redundant second task query and reminder synchronization from `MainActivity.onResume()`. The guarded render path already uses its single loaded task snapshot for reminder reconciliation. This avoids duplicate database work and duplicate alarm submissions on each resume. Commit: `74f7f1d097a13dc72536a409e2615ed631e5bc2f`.
+- [ ] The resume-path cleanup commit and documentation commits are newer than Run #126 and therefore still need a fresh CI build. Emulator execution remains a separate outstanding gate.
+- [ ] Release signing remains unverified by PR runs; signed release APK generation and certificate fingerprint verification require a non-PR workflow run with the configured signing secrets.
