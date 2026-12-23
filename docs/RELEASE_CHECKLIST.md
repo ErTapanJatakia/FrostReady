@@ -177,3 +177,11 @@ Latest CI verification (2026-12-23): Run #123 (51194095649) on head 2944c9b456be
 - [x] Updated the backend contract to describe the Ubuntu emulator runner and the additional pure-policy test coverage.
 - [ ] Fresh CI verification of these tests is pending. Run #144 remains the first Ubuntu emulator execution attempt; do not treat the in-progress job as a pass.
 - [ ] Physical-device reminder delivery and notification settings verification remain owner acceptance items.
+
+
+## Duplicate test declaration correction — 2026-12-23
+
+- Run #? (head `1d5e66dc3187c21ac730ba7012203db689a4470b`, workflow run `51321231157`) failed in `:app:compileDebugUnitTestKotlin`.
+- Root cause from compiler diagnostics: `ReminderDeliveryPolicyTest` and `ReminderNavigationPolicyTest` were declared both in the newly added `ReminderDeliveryAndNavigationTest.kt` and the existing `ReminderReconciliationTest.kt`.
+- The new file now contains only the additional lifecycle broadcast policy test, under the unique class name `ReminderLifecycleBroadcastPolicyTest`. Existing delivery and navigation test coverage is retained in its original file.
+- [ ] Fresh-head CI must confirm Kotlin unit-test compilation, JVM test execution and instrumentation APK compilation. No pass is claimed until the new run completes.
