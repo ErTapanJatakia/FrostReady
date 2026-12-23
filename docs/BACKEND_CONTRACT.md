@@ -107,3 +107,9 @@ Notification-permission recovery: on Android 13 and later, when POST_NOTIFICATIO
 - SQLite reads all three collections inside one non-exclusive read transaction. This prevents the dashboard from mixing rows observed before and after a concurrent committed write.
 - The reminder reconciler consumes the task list from that same snapshot; it does not perform an additional checklist query during the render path.
 - The snapshot is read-only and does not alter persistence schema or database version.
+
+
+## Emulator CI execution environment
+
+- The hosted Ubuntu instrumentation job uses Android Emulator TCG software CPU emulation by setting ANDROID_I_WANT_MY_TCG=yes. This is required on runners without KVM when using emulator versions that reject -accel off unless TCG is explicitly enabled.
+- The emulator job is a separate verification gate from JVM unit tests and APK compilation. A successful build job does not establish that Android instrumentation tests executed.
