@@ -194,3 +194,12 @@ Latest CI verification (2026-12-23): Run #123 (51194095649) on head 2944c9b456be
 - Run #155 (https://github.com/ErTapanJatakia/FrostReady/actions/runs/51334101447) confirmed the TCG opt-in allows the emulator to reach sys.boot_completed=1. However, it took approximately 489 seconds to boot; the emulator-runner action then encountered ADB Broken pipe errors during its post-boot input/settings commands and exited with code 224 before invoking Gradle. This is not an app test failure.
 - Corrective change: replaced the emulator-runner wrapper with explicit AVD creation/startup, a 20-minute boot wait, a Package Manager responsiveness check, and diagnostic log capture. The script runs connectedDebugAndroidTest only after the device and Android services respond. TCG remains enabled only for the instrumentation job.
 - [ ] Fresh CI must verify that this explicit startup path reaches Gradle and that instrumentation tests execute and pass. No emulator pass is claimed until then.
+
+## CI diagnosis and dependency resilience — 2026-12-23
+
+- Run #158 (https://github.com/ErTapanJatakia/FrostReady/actions/runs/51364790116), exact head `874f0acebbe12ee3ac40fa0d47f2074ba71792ab`, failed in `:app:checkDebugAndroidTestAarMetadata` while resolving transitive Android test dependencies. Maven Central returned HTTP 429 for Guava `listenablefuture:1.0` and Kotlin coroutines POMs. This was a dependency-host rate-limit failure, not a Kotlin compile error or failed test assertion.
+- Kotlin compilation completed; instrumentation was skipped because the build job failed.
+- Corrective action: add Google's Maven Central mirror before canonical Maven Central in dependency resolution, preserving Google Maven for AndroidX artifacts and Maven Central as fallback.
+- [ ] Verify exact-head build, JVM tests, instrumentation APK compilation and actual API 35 emulator test execution after the mirror change.
+- [ ] Verify release signing and APK certificate fingerprint on a non-PR run; PR validation does not execute release signing.
+- [ ] Physical-device acceptance and RuStore owner review remain separate release gates.

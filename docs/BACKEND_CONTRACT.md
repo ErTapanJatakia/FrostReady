@@ -58,9 +58,9 @@ Tapping a reminder opens the canonical frostready://open/task/{id} URI. MainActi
 Android 13+ notification permission is runtime-controlled. If permission is revoked between the permission check and notification delivery, the receiver suppresses the resulting `SecurityException` instead of crashing. Rescheduling work after boot or a clock/time-zone change runs asynchronously, closes its repository in a finally block, logs recoverable failures and always finishes the broadcast's pending result. Do not add a network reminder service or exact-alarm dependency.
 
 ## CI validation contract
-- Linux CI builds the debug app, compiles the Android instrumentation APK and runs the JVM unit tests, including dashboard projection coverage.
-- The separate API 35 x86_64 emulator job executes the instrumentation suite on Ubuntu using `reactivecircus/android-emulator-runner`; runner allocation and actual emulator execution must be verified from the job result.
-- No workflow-level concurrency group is used. This avoids GitHub's single-pending-run replacement behaviour, while explicit job timeouts bound stuck jobs.
+- Linux CI builds the debug app, compiles the Android instrumentation APK and runs JVM unit tests. Dependency resolution includes Google's Maven Central mirror before canonical Maven Central to reduce transient HTTP 429 failures.
+- The separate API 35 x86_64 emulator job creates and starts an AVD explicitly on Ubuntu with TCG software emulation, waits for Android boot and Package Manager readiness, then executes `:app:connectedDebugAndroidTest`. Actual test execution must be verified from the job result.
+- Workflow concurrency is grouped by PR/branch and cancels superseded runs. A cancelled run is not a test result; verify the newest commit run.
 - JVM coverage includes reminder delivery revalidation (missing, mismatched, completed, overdue, future-dated, malformed-date and blank-title tasks), strict deep-link parsing (canonical positive IDs only; malformed, query-bearing, negative, zero and overflowing IDs rejected), and allow-listed lifecycle broadcasts for reminder rescheduling.
 - A successful build job alone is not equivalent to a successful emulator instrumentation run. Both jobs must pass before the automated validation gate is green.
 
