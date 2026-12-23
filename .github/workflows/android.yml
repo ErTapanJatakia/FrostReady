@@ -106,7 +106,7 @@ jobs:
         run: |
           SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
           yes | "$SDKMANAGER" --licenses >/dev/null
-          "$SDKMANAGER" --install "platform-tools" "platforms;android-35" "build-tools;35.0.0" "emulator" "system-images;android-35;google_apis;x86_64"
+          "$SDKMANAGER" --install "platform-tools" "platforms;android-35" "build-tools;35.0.0" "emulator" "system-images;android-35;default;x86_64"
       - name: Create API 35 test device
         run: |
           # avdmanager and emulator must use the same explicit AVD home.
@@ -115,7 +115,7 @@ jobs:
           mkdir -p "$ANDROID_AVD_HOME"
           echo "no" | "$ANDROID_HOME/cmdline-tools/latest/bin/avdmanager" create avd \
             --force --name frostready-api35 \
-            --package "system-images;android-35;google_apis;x86_64" \
+            --package "system-images;android-35;default;x86_64" \
             --device "pixel_2"
           "$ANDROID_HOME/cmdline-tools/latest/bin/avdmanager" list avd
           test -f "$ANDROID_AVD_HOME/frostready-api35.ini"

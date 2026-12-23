@@ -221,3 +221,12 @@ Latest CI verification (2026-12-23): Run #123 (51194095649) on head 2944c9b456be
 - Root cause: package integrity verification on the first-boot Google APIs emulator exceeded its timeout under TCG software CPU emulation. This is a test-device provisioning/install failure, not an app assertion or database migration failure.
 - Corrective action: disable Android's package-verifier settings only on the disposable CI emulator before installing test APKs, and assert both settings are applied. Production app code, manifest and user-device verification remain unchanged.
 - [ ] Fresh CI must confirm test APK installation succeeds and the full migration/repository instrumentation suite executes and passes.
+
+
+## TCG emulator stability adjustment — 2026-12-23
+
+- Run #161 (https://github.com/ErTapanJatakia/FrostReady/actions/runs/51380114280), head `fabf1db1b83395508940bf9b1795c635a8555592`: build, JVM tests, instrumentation APK compilation, AVD creation and emulator boot passed. The ADB-install verifier settings were applied and verified.
+- The Google APIs emulator then became intermittently unresponsive during `:app:connectedDebugAndroidTest`; ddmlib reported `ShellCommandUnresponsiveException`, zero tests started, and Android reported the instrumentation process crashed. No app assertion ran.
+- Root cause: the Google APIs image's background Google services plus TCG software emulation overtaxed the hosted runner during test install/startup. FrostReady does not depend on Google Play Services.
+- Corrective action: switch the disposable test device to the API 35 AOSP (`default`) image, wipe its data for a clean start, and cap emulator resources at two cores / 2 GiB to leave host CPU/memory for Gradle and instrumentation.
+- [ ] Fresh CI must show the test APK installs, instrumentation launches, and the full suite executes with non-zero tests.
