@@ -164,7 +164,7 @@ Latest CI verification (2026-12-23): Run #123 (51194095649) on head 2944c9b456be
 
 - [x] Runs #140–143: Linux build jobs completed successfully, including debug APK assembly, Android instrumentation APK compilation and JVM unit tests.
 - [ ] The paired macOS 14 instrumentation jobs in Runs #140–143 were cancelled before runner allocation (runner ID 0, empty runner name, zero steps). No emulator tests ran; the GitHub job metadata does not identify the cancellation actor or cause.
-- [x] Updated the instrumentation job to use `ubuntu-latest`, matching the runner class that successfully executes the build job. Run #146 logs confirm this hosted image has no hardware acceleration; Android Emulator 37.3.10 rejects `-accel off` unless TCG software emulation is explicitly enabled.
+- [x] Updated the instrumentation job to use `ubuntu-latest`, matching the runner class that successfully executes the build job. Run #149 logs confirm this hosted image has no hardware acceleration; Android Emulator 37.3.10 rejects `-accel off` unless TCG software emulation is explicitly enabled.
 - [x] Instrumentation job now sets `ANDROID_I_WANT_MY_TCG: yes` to enable the emulator's supported TCG mode on the hosted Ubuntu runner.
 - [ ] Verify API 35 emulator boot and actual `:app:connectedDebugAndroidTest` execution under TCG. No emulator execution pass is claimed until that step completes successfully.
 
@@ -189,7 +189,7 @@ Latest CI verification (2026-12-23): Run #123 (51194095649) on head 2944c9b456be
 
 ## Ubuntu emulator startup root cause and correction — 2026-12-23
 
-- Run #144 (https://github.com/ErTapanJatakia/FrostReady/actions/runs/51319867804) and latest-head Run #146 (https://github.com/ErTapanJatakia/FrostReady/actions/runs/51321952462) both passed the Linux build job, including debug APK assembly, instrumentation APK compilation, JVM unit tests and debug APK artifact upload. Both instrumentation jobs failed before executing tests.
-- Root cause from Run #146 instrumentation logs: the hosted Ubuntu 26.04 runner has no hardware acceleration; android-emulator-runner therefore launches the emulator with -accel off. Android Emulator 37.3.10 then exits with: Software CPU emulation (-accel off) is not supported. A hardware CPU accelerator is required (or set ANDROID_I_WANT_MY_TCG=yes to force TCG software emulation). ADB consequently reports device emulator-5554 not found until the 600-second boot timeout.
+- Run #144 (https://github.com/ErTapanJatakia/FrostReady/actions/runs/51319867804) and latest-head Run #149 (https://github.com/ErTapanJatakia/FrostReady/actions/runs/51321952462) both passed the Linux build job, including debug APK assembly, instrumentation APK compilation, JVM unit tests and debug APK artifact upload. Both instrumentation jobs failed before executing tests.
+- Root cause from Run #149 instrumentation logs: the hosted Ubuntu 26.04 runner has no hardware acceleration; android-emulator-runner therefore launches the emulator with -accel off. Android Emulator 37.3.10 then exits with: Software CPU emulation (-accel off) is not supported. A hardware CPU accelerator is required (or set ANDROID_I_WANT_MY_TCG=yes to force TCG software emulation). ADB consequently reports device emulator-5554 not found until the 600-second boot timeout.
 - Corrective change: the instrumentation job now sets ANDROID_I_WANT_MY_TCG: yes, explicitly opting in to the emulator's supported TCG software CPU mode on this hosted runner. The setting is scoped to the instrumentation job; build and release jobs are unchanged.
 - [ ] Fresh CI must verify that the emulator boots under TCG and :app:connectedDebugAndroidTest actually executes and passes. No emulator pass is claimed until that run completes.
