@@ -35,22 +35,32 @@ class MainActivity : android.app.Activity() {
         deepLinkedTaskId = ReminderNavigationPolicy.taskIdFromUri(intent?.dataString)
         initializeLocalServices()
         render()
-        if (notificationsUnavailable()) {
+        // Request the runtime permission only when it is actually missing.
+        // App-wide and channel-level blocks are user-controlled in system settings;
+        // repeatedly requesting the already-granted runtime permission cannot fix them.
+        if (android.os.Build.VERSION.SDK_INT >= 33 &&
+            checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) != android.content.pm.PackageManager.PERMISSION_GRANTED
+        ) {
             requestPermissions(arrayOf(android.Manifest.permission.POST_NOTIFICATIONS), REQUEST_NOTIFICATIONS)
         }
     }
 
     private fun notificationsUnavailable(): Boolean {
-        val manager = getSystemService(android.app.NotificationManager::class.java) ?: return true
-        if (android.os.Build.VERSION.SDK_INT >= 24 && !manager.areNotificationsEnabled()) return true
-        if (android.os.Build.VERSION.SDK_INT >= 33 &&
-            checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) != android.content.pm.PackageManager.PERMISSION_GRANTED
-        ) return true
-        if (android.os.Build.VERSION.SDK_INT >= 26) {
-            val channel = manager.getNotificationChannel(LocalReminderScheduler.CHANNEL_ID)
-            return channel == null || channel.importance == android.app.NotificationManager.IMPORTANCE_NONE
-        }
-        return false
+        val manager = getSystemService(android.app.NotificationManager::class.java)
+        val appEnabled = if (android.os.Build.VERSION.SDK_INT >= 24) {
+            manager?.areNotificationsEnabled() == true
+        } else true
+        val runtimeGranted = android.os.Build.VERSION.SDK_INT < 33 ||
+            checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) == android.content.pm.PackageManager.PERMISSION_GRANTED
+        val channel = if (android.os.Build.VERSION.SDK_INT >= 26) {
+            manager?.getNotificationChannel(LocalReminderScheduler.CHANNEL_ID)
+        } else null
+        val channelExists = android.os.Build.VERSION.SDK_INT < 26 || channel != null
+        val channelEnabled = android.os.Build.VERSION.SDK_INT < 26 ||
+            channel?.importance != android.app.NotificationManager.IMPORTANCE_NONE
+        return !ReminderNotificationPolicy.isAvailable(
+            ReminderNotificationState(appEnabled, runtimeGranted, channelExists, channelEnabled)
+        )
     }
 
     private fun openNotificationSettings() {
@@ -188,9 +198,7 @@ class MainActivity : android.app.Activity() {
         progress.addView(bar, LinearLayout.LayoutParams(-1, 12))
         content.addView(progress)
 
-        if (android.os.Build.VERSION.SDK_INT >= 33 &&
-            checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) != android.content.pm.PackageManager.PERMISSION_GRANTED
-        ) {
+        if (notificationsUnavailable()) {
             val permissionCard = card()
             permissionCard.addView(text(getString(R.string.notifications_disabled_title), 16f, ink, true))
             permissionCard.addView(text(getString(R.string.notifications_disabled_message), 13f, muted))
