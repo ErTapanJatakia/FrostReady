@@ -80,8 +80,10 @@ jobs:
     # Keep emulator execution on Ubuntu hosted infrastructure. The previous
     # macOS jobs repeatedly cancelled before runner allocation (runner_id=0,
     # zero steps); use the same runner class as the successful build job.
-    # The emulator action uses hardware acceleration by default.
+    # Hosted Ubuntu has no KVM; opt in to the emulator's supported TCG mode.
     runs-on: ubuntu-latest
+    env:
+      ANDROID_I_WANT_MY_TCG: yes
     steps:
       - name: Checkout
         uses: actions/checkout@v4
