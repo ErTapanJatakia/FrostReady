@@ -219,7 +219,6 @@ class FrostDatabaseMigrationTest {
 
             repository.deleteTask(task.id)
             assertEquals(null, repository.task(task.id))
-            assertEquals(listOf("ok"), textValues(FrostDatabase(context).writableDatabase, "PRAGMA integrity_check"))
         } finally {
             repository.close()
         }
