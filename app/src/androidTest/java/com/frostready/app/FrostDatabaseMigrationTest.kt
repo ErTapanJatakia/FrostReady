@@ -307,6 +307,21 @@ class FrostDatabaseMigrationTest {
         }
     }
 
+    @Test fun localReminderSchedulerCreatesInspectableNotificationChannel() {
+        if (android.os.Build.VERSION.SDK_INT < android.os.Build.VERSION_CODES.O) return
+
+        LocalReminderScheduler(context)
+        val manager = context.getSystemService(android.app.NotificationManager::class.java)
+        val channel = manager.getNotificationChannel(LocalReminderScheduler.CHANNEL_ID)
+
+        assertTrue("Reminder notification channel must exist", channel != null)
+        assertEquals(context.getString(R.string.reminder_channel_name), channel?.name)
+        assertEquals(
+            context.getString(R.string.reminder_channel_description),
+            channel?.description
+        )
+    }
+
     private inline fun <reified T : Throwable> assertFailure(noinline action: () -> Unit) {
         var thrown: Throwable? = null
         try {
