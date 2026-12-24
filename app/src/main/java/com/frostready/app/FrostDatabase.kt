@@ -12,7 +12,7 @@ internal class FrostDatabase(context: Context) : SQLiteOpenHelper(context.applic
         db.setForeignKeyConstraintsEnabled(true)
         // Requests SQLite to overwrite deleted cell content where supported.
         // This is defence-in-depth, not database encryption.
-        db.execSQL("PRAGMA secure_delete=ON")
+        db.rawQuery("PRAGMA secure_delete=ON", null).use { cursor -> cursor.moveToFirst() }
     }
 
     override fun onCreate(db: SQLiteDatabase) {
