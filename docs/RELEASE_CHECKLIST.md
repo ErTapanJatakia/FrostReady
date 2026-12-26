@@ -2,7 +2,7 @@
 
 **Application:** FrostReady (`com.frostready.app`)  
 **Release line:** V1 / version 1.0.0  
-**Status:** API 35 migration instrumentation has passed on the merged source tree. Post-merge main CI is running; owner physical acceptance, accessibility hardware checks, PR #1 reconciliation and RuStore submission remain open.
+**Status:** API 35 migration instrumentation passed in PR CI. Post-merge main run #176 build, unit-test and production-signing steps passed; its emulator job is still running. PR #1 was closed as superseded after reconciliation. Owner physical acceptance, accessibility hardware checks and RuStore submission remain open.
 
 ## 1. Latest automated CI verification
 
@@ -12,7 +12,7 @@
 - **Branch:** `main`
 - **Workflow:** Android CI, run #176
 - **Run:** https://github.com/ErTapanJatakia/FrostReady/actions/runs/52012889499
-- **Status at checklist update:** `in_progress`
+- **Status at checklist update:** `in_progress` (build/signing job passed; API 35 emulator job still running)
 - **Scope:** debug build, instrumentation APK compilation, JVM unit tests, production-signed release APK build and signer fingerprint verification, plus API 35 emulator instrumentation.
 
 Do not treat the post-merge build/signing gate as passed until run #176 completes successfully.
@@ -46,9 +46,9 @@ The committed `docs/ACCESSIBILITY_TEST_RESULTS.md` reports **64 automated tests 
 
 ## 2. Test coverage and verification boundaries
 
-- [x] Unit-test task completed successfully in the previous main-branch build run #169; post-merge rerun is tracked in run #176.
-- [x] Debug and signed release APKs built and uploaded in run #169; post-merge rebuild/signature verification is tracked in run #176.
-- [x] Release APK signature and expected certificate fingerprint verified in run #169; post-merge verification is tracked in run #176.
+- [x] Unit-test task completed successfully in main run #169 and post-merge run #176.
+- [x] Debug and signed release APKs built and uploaded in main run #169 and post-merge run #176.
+- [x] Release APK signature and expected certificate fingerprint verified in main run #169 and post-merge run #176.
 - [x] Real Android SQLite migration instrumentation passed on an API 35 x86_64 emulator in PR workflow run #175: https://github.com/ErTapanJatakia/FrostReady/actions/runs/52008438205
   - Both instrumentation tests were started and the `:app:connectedDebugAndroidTest` task completed with `BUILD SUCCESSFUL`.
   - The suite creates a genuine V1 database and verifies migration to V3, preservation of original task/supply/maintenance records, backfilled fields, reminder schema, indexes, foreign-key enforcement, SQLite health and persistence after reopen.
@@ -78,7 +78,7 @@ Do not mark any owner acceptance item complete solely because a unit test or CI 
 ## 4. Repository and release hygiene
 
 - [x] Add and execute API 35 emulator-backed migration instrumentation. PR #2 (`engineering/migration-instrumentation`) is merged.
-- [ ] Reconcile or retire PR #1 (`backend/local-reminders`) only after its unique changes are compared with current `main`. Do not merge the branch blindly: its history remains divergent (210 commits ahead and 5 behind in the last recorded comparison), and GitHub currently reports it as non-mergeable/dirty.
+- [x] Reconciled and closed PR #1 (`backend/local-reminders`) as superseded, not merged. Its older V2 repository/reminder implementation is replaced by the current V3 database and reminder engine; current-main validation, repository, DST, backup/privacy and reminder tests cover its relevant test areas. The divergent branch was retained in Git history and not deleted.
 - [ ] Reconfirm production signing identity and artifact integrity immediately before store submission.
 - [ ] Complete RuStore listing, policy and upload checks in the release phase.
 
@@ -86,6 +86,6 @@ Do not mark any owner acceptance item complete solely because a unit test or CI 
 
 **Current decision: NOT READY FOR STORE SUBMISSION.**
 
-Reason: API 35 migration instrumentation is now green, but post-merge main CI run #176 must finish successfully; owner physical acceptance, accessibility hardware checks, PR #1 reconciliation and RuStore submission checks are still open.
+Reason: the API 35 migration instrumentation, post-merge main build/unit-test task and production signing checks are green. The post-merge API 35 emulator rerun in run #176 must finish; owner physical acceptance, accessibility hardware checks and RuStore submission checks remain open.
 
 Version remains **1.0.0 / V1** until the owner confirms publication.
