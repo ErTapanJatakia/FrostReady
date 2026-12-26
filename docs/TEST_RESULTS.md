@@ -12,7 +12,7 @@
 |---|---|---|---|---|---|---|---|
 | `AppExperienceAndNavigationTest` | 8 | 8 | 0 | 0 | 0 | 9.002s | Preferences, 20 themes distinctness & WCAG contrast (text/camo/status/`topBar`/non-text/HC), `ReadinessRingView`, `labelFor`, 48dp+ nav chrome, attribution/non-certification disclaimer, reduced-motion splash, `en-IN` default, localized dates/numbers/plurals. |
 | `BackupAndPrivacyTest` | 5 | 5 | 0 | 0 | 0 | 0.598s | JSON backup round-trip, invalid/empty/wrong-format/version/oversized rejection, `MERGE` restore (dedup + ID link remapping), `REPLACE` restore, atomic `clearAllData()`, 20-section Privacy Policy + exact publisher contacts in `en-IN`/`ru-RU`, `DataManagement` route serialization. |
-| `ComprehensiveAccessibilityTest` | 18 | 18 | 0 | 0 | 0 | 18.777s | 50%–200% text scaling (all 31 steps in 5% increments), non-compounding fontScale guard, layout bounds at 200%, `ReducedMotionMode`, Simplified Solid Canvas & Increased Readability, all 40 winter theme palettes + HC contrast, Theme draft preview + Apply/Cancel/Reset, 4 Accessibility entry points + slider/bounds/reset, dialog labels/required cues/validation focus jump & anchor restore, 200% reflow stacking & badge wrap, keyboard Enter/Space activation on chips/cards, Compose/Android semantics (roles, headings, required markers, live regions, nav semantics, WCAG badge, alternative gesture actions), corrupted preference recovery, readiness table & heating/insulation guidance, predictable focus restoration after toggle, locale-formatted notifications with explicit actions, and preference persistence without data leaks into backups or notifications. |
+| `ComprehensiveAccessibilityTest` | 18 | 18 | 0 | 0 | 0 | 18.777s | 50%–200% text scaling (all 31 steps in 5% increments), non-compounding fontScale guard, layout bounds at 200%, `ReducedMotionMode`, Simplified Solid Canvas & Increased Readability, all 40 winter theme palettes + HC contrast, Theme draft preview + Apply/Cancel/Reset, 4 Accessibility entry points + slider/bounds/reset, dialog labels/required cues/validation focus jump & anchor restore, 200% reflow stacking & badge wrap, keyboard Enter/Space activation on chips/cards, Android View accessibility semantics (roles, headings, required markers, live regions, navigation semantics, WCAG badge, alternative gesture actions), corrupted preference recovery, readiness table & heating/insulation guidance, predictable focus restoration after toggle, locale-formatted notifications with explicit actions, and preference persistence without data leaks into backups or notifications. |
 | `DateValidationTest` | 5 | 5 | 0 | 0 | 0 | 0.003s | Original V1 ISO date validation tests (preserved untouched). |
 | `FrostDatabaseMigrationAndRepositoryTest` | 3 | 3 | 0 | 0 | 0 | 0.235s | Real v1→v2 migration preserving user edits, CRUD/links/filters/recurring maintenance across reopen, exact `<string>` & `<plurals>` parity across `values/`, `values-en-rIN/`, `values-ru/`. |
 | `LaunchOnboardingInsetsTest` | 4 | 4 | 0 | 0 | 0 | 3.216s | Launch screen centered logo + direct `wcag_badge_blue` below, 5s auto-exit, tap-anywhere immediate exit, duplicate-nav guard, config-change deadline preservation; all 4 onboarding pages bottom-centered badge across 5 phone/tablet sizes × 200% font scale; gesture/3-button/cutout/IME `WindowInsets`, Light/Dark bar icons & zero double-padding. |
@@ -31,7 +31,7 @@
 
 - **Artifact path:** `app/build/outputs/apk/debug/app-debug.apk`
 - **File size:** `2,973,608` bytes (`~2.84 MB`; `output-metadata.json` generated alongside)
-- **Debug test APK:** **Not built / N/A** (no `androidTest/` instrumentation sources exist in repository).
+- **Instrumentation APK:** Built via `:app:assembleDebugAndroidTest`; both real-SQLite migration instrumentation tests passed on API 35 x86_64 emulators in PR CI run #175 and post-merge main CI run #176. Both `:app:connectedDebugAndroidTest` tasks completed with `BUILD SUCCESSFUL`; instrumentation reports were uploaded successfully and are retained until 9 January 2027.
 - **Package ID (`aapt2 dump badging`):** `com.frostready.app.debug` (base `defaultConfig.applicationId` remains `com.frostready.app`; debug build applies `applicationIdSuffix = ".debug"`).
 - **Version & SDK:** `versionCode='1'`, `versionName='1.0.0'`, `compileSdkVersion='35'`, `targetSdkVersion='35'` (`minSdk = 23` in `app/build.gradle.kts`).
 - **App labels:** `FrostReady` (default, `en-IN`, `ru`).
@@ -47,14 +47,14 @@
 
 ---
 
-## 3. Checks Explicitly Marked `NOT RUN` (No Emulator / ADB / Physical Device)
+## 3. Manual and physical-device checks explicitly marked `NOT RUN`
 
 | Check | Status | Reason |
 |---|---|---|
-| Android instrumentation tests (`connectedDebugAndroidTest`) | **NOT RUN** | No `androidTest/` sources and no Android emulator/ADB in this cloud container. |
+| Android instrumentation tests (`connectedDebugAndroidTest`) | **PASS in CI** | Both V1→V3 migration tests passed on API 35 x86_64 emulators in runs #175 and #176. |
 | Physical APK install, cold launch, splash exit & force-close persistence | **NOT RUN** | Requires physical Android device or emulator. |
 | Real `AlarmManager.setWindow` / reboot / Doze notification delivery | **NOT RUN** | Requires physical Android device. |
 | Manual SAF JSON export, restore, and `ACTION_SEND` share chooser | **NOT RUN** | Requires Android OS document picker UI & third-party apps. |
 | Manual TalkBack screen reader, Switch Access, hardware keyboard tab traversal | **NOT RUN** | Requires physical Android device and assistive services. |
 | Visual screenshot inspection for clipping/overlap at 200% font scale & tablets | **NOT RUN** | Requires rendered screen capture on device/emulator. |
-| Signed release APK build & RuStore upload | **NOT RUN in container** | Production keystore secrets live exclusively in GitHub Actions Secrets. |
+| Production-signed release APK build and certificate verification | **PASS in CI** | Run #169 and post-merge main run #176 built the signed APK and verified the pinned SHA-256 signer fingerprint. RuStore upload/submission has not been performed. |
