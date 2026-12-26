@@ -1,34 +1,75 @@
 # FrostReady V1 release checklist
 
-## Automated gates — verified on latest source commit
-- [x] Debug APK assembles.
-- [x] Unit-test task completes.
-- [x] Release APK assembles with configured signing secrets.
-- [x] APK signature verifies.
-- [x] Signer SHA-256 equals the FrostReady release certificate fingerprint.
-- [x] Debug and signed release APK artifacts uploaded.
-- [x] Task, supply and maintenance form validation compiles and passes the automated build/test workflow.
+**Application:** FrostReady (`com.frostready.app`)  
+**Release line:** V1 / version 1.0.0  
+**Status:** Automated build and signing gates pass on the latest recorded source commit. Owner acceptance, instrumentation execution and store submission remain separate gates.
 
-Latest successful verification:
-- Workflow run: https://github.com/ErTapanJatakia/FrostReady/actions/runs/48347063435
-- Source commit: 884074c95316e13927f1fd149483dc85384a7215
-- Completed: 2026-12-09
-- Workflow result: success
+## 1. Latest automated CI verification
 
-## Owner acceptance — still required
-- [ ] Install and launch on a physical Android phone.
-- [ ] Verify Russian default and English (India) locale, including preloaded checklist labels.
-- [ ] Verify required-field and invalid-date feedback in both locales.
-- [ ] Add, complete and reopen checklist items.
-- [ ] Add and delete inventory records.
-- [ ] Add and delete maintenance records.
-- [ ] Verify due-date sorting and overdue indication.
-- [ ] Verify records persist after force-close/relaunch.
-- [ ] Check tablet layout and scrolling.
-- [ ] Review app listing and upload to RuStore.
+<badge>Not applicable in source file</badge>
 
-## Known V1 scope limitation
-- Due dates appear in the dashboard; scheduled local notifications are not implemented.
-- Preloaded checklist labels are localized when the local database is first created. Existing seeded records are stored as text; changing the device language later does not automatically rewrite those existing records.
+- **Workflow:** Android CI, run #169
+- **Run:** https://github.com/ErTapanJatakia/FrostReady/actions/runs/52001110775
+- **Source commit:** `86495c4247ab4a649ce0f707fd9765920548da90` (`86495c4`)
+- **Branch:** `main`
+- **Result:** `success`
+- **Job:** `build` — completed successfully
 
-Version remains 1.0.0 / V1 until the owner confirms RuStore upload.
+Verified successful workflow steps:
+- [x] Checkout and Java/Gradle setup.
+- [x] Android SDK installation.
+- [x] `:app:assembleDebug` and `:app:testDebugUnitTest`.
+- [x] Decode configured production release keystore.
+- [x] Assemble signed release APK.
+- [x] Verify APK signature with `apksigner`.
+- [x] Compare APK signer SHA-256 against the pinned FrostReady release certificate fingerprint in the workflow.
+- [x] Upload debug APK, signed release APK and unit-test reports.
+
+Artifacts from this run (retention expiry: **9 January 2027**):
+- `FrostReady-debug`
+- `FrostReady-release-signed`
+- `FrostReady-unit-test-reports`
+
+The committed `docs/ACCESSIBILITY_TEST_RESULTS.md` reports **64 automated tests passed, 0 failed and 0 skipped**. Treat that count as the committed test report's claim; the CI job record independently confirms that the unit-test task completed successfully, but this checklist does not claim that the assistant independently reran those tests.
+
+## 2. Test coverage and verification boundaries
+
+- [x] Main-branch unit-test task completed successfully in the latest CI run.
+- [x] Debug and signed release APKs built and uploaded.
+- [x] Release APK signature and expected certificate fingerprint verified.
+- [ ] Android instrumentation tests under `app/src/androidTest/` have not been shown as executed by the current workflow. The current workflow runs `:app:testDebugUnitTest`; it does **not** run `:app:connectedDebugAndroidTest` or start an emulator. Migration instrumentation coverage therefore remains an outstanding automated gate.
+- [ ] Physical-device acceptance remains outstanding unless separately recorded by the owner. Robolectric/JVM success is not a substitute for hardware validation.
+- [ ] Accessibility physical checks remain outstanding: TalkBack spoken-output review, hardware Switch Access, external keyboard traversal, real-screen clipping/contrast/glare and device rotation/split-screen checks.
+
+The accessibility target is a **WCAG 2.2 AA engineering design target / owner self-assessment**, not independent certification or a claim of externally verified conformance. Refer to `docs/ACCESSIBILITY_WCAG_2_2_AA_MATRIX.md` for criterion-level statuses.
+
+## 3. Owner physical acceptance — pending
+
+- [ ] Install and launch the current signed APK on a physical Android phone.
+- [ ] Verify Russian (`ru-RU`) and English (India) (`en-IN`) locale presentation.
+- [ ] Verify onboarding, splash behaviour, system bars, cutouts and gesture/three-button navigation.
+- [ ] Verify checklist creation, editing/completion, reopening and persistence after force-close/relaunch.
+- [ ] Verify inventory and maintenance CRUD, validation and persistence.
+- [ ] Verify readiness calculations, due/overdue states and dashboard summaries against representative data.
+- [ ] Verify local reminder scheduling, delivery, cancellation and restoration after reboot/time/time-zone changes; record Android notification permission behaviour.
+- [ ] Verify accessibility settings, 50%–200% text scaling, 5% increments, high contrast, increased readability and Reduced Motion.
+- [ ] Complete TalkBack and Switch Access review; test external keyboard navigation.
+- [ ] Verify tablet layout, landscape, scrolling and 200% text scale on physical hardware.
+- [ ] Review app listing assets and RuStore submission package.
+
+Do not mark any owner acceptance item complete solely because a unit test or CI build passed.
+
+## 4. Repository and release hygiene
+
+- [ ] Reconcile or retire PR #1 (`backend/local-reminders`) only after its unique changes are compared with current `main`. Do not merge the branch blindly: the current comparison reports a diverged history (210 commits ahead and 5 behind).
+- [ ] Add an emulator-backed instrumentation job or explicitly document the decision to defer it, including impact and next trigger.
+- [ ] Reconfirm production signing identity and artifact integrity immediately before store submission.
+- [ ] Complete RuStore listing, policy and upload checks in the release phase.
+
+## 5. Release decision
+
+**Current decision: NOT READY FOR STORE SUBMISSION.**
+
+Reason: automated main-branch build and signing are green, but instrumentation execution, owner physical acceptance/accessibility checks, PR history reconciliation and RuStore submission checks are not yet closed.
+
+Version remains **1.0.0 / V1** until the owner confirms publication.
