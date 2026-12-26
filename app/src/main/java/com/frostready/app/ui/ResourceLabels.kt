@@ -74,6 +74,41 @@ object ResourceLabels {
         }
     )
 
+    fun categoryGuidance(context: Context, category: ReadinessCategory): String = context.getString(
+        when (category) {
+            ReadinessCategory.HOME_PREP -> R.string.cat_guide_home_prep
+            ReadinessCategory.HEATING -> R.string.cat_guide_heating
+            ReadinessCategory.INSULATION -> R.string.cat_guide_insulation
+            ReadinessCategory.WINDOWS_DOORS -> R.string.cat_guide_windows_doors
+            ReadinessCategory.PLUMBING -> R.string.cat_guide_plumbing
+            ReadinessCategory.ELECTRICAL -> R.string.cat_guide_electrical
+            ReadinessCategory.SUPPLIES -> R.string.cat_guide_supplies
+            ReadinessCategory.CLOTHING -> R.string.cat_guide_clothing
+            ReadinessCategory.VEHICLE -> R.string.cat_guide_vehicle
+            ReadinessCategory.OUTDOOR -> R.string.cat_guide_outdoor
+            ReadinessCategory.FOOD_WATER -> R.string.cat_guide_food_water
+            ReadinessCategory.SAFETY -> R.string.cat_guide_safety
+        }
+    )
+
+    fun readinessLevel(context: Context, percent: Int, hasActiveData: Boolean = true): String = context.getString(
+        when {
+            !hasActiveData -> R.string.readiness_level_empty
+            percent >= 80 -> R.string.readiness_level_strong
+            percent >= 40 -> R.string.readiness_level_moderate
+            else -> R.string.readiness_level_attention
+        }
+    )
+
+    fun readinessDescription(context: Context, percent: Int, hasActiveData: Boolean = true): String = context.getString(
+        when {
+            !hasActiveData -> R.string.readiness_level_empty_desc
+            percent >= 80 -> R.string.readiness_level_strong_desc
+            percent >= 40 -> R.string.readiness_level_moderate_desc
+            else -> R.string.readiness_level_attention_desc
+        }
+    )
+
     fun validationError(context: Context, error: ValidationError?): String = context.getString(
         when (error) {
             ValidationError.TITLE_REQUIRED -> R.string.required_field

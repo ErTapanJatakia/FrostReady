@@ -7,16 +7,16 @@
 
 ---
 
-## 1. Module & Package Architecture (`36` Source Files)
+## 1. Module & Package Architecture (`37` Source Files)
 
 ```text
 app/src/main/java/com/frostready/app/
-├── MainActivity.kt                        // Edge-to-edge host Activity, SAF backup picker, dialogs & state coordination
+├── MainActivity.kt                        // Edge-to-edge host Activity, live font-scale & accessibility context wrapper, SAF backup picker, dialogs & state coordination
 ├── core/
 │   ├── DateValidation.kt                  // Preserves internal fun isValidIsoDate() contract + DateUtils
 │   ├── AppExecutors.kt                    // Background single-thread executor + main-thread Handler callbacks
-│   ├── AppPreferencesStore.kt             // SharedPreferences (`frostready_prefs`): theme mode, 20-theme ID, locale, onboarding
-│   └── LocaleHelper.kt                    // Runtime en-IN/ru-RU/System wrapping, dynamic seed_key labels, localized dates/numbers
+│   ├── AppPreferencesStore.kt             // SharedPreferences (`frostready_prefs`): theme, locale, text scale (50–200%), readability/focus/canvas/motion prefs
+│   └── LocaleHelper.kt                    // Runtime en-IN/ru-RU/System wrapping, single-pass fontScale override, dynamic seed_key labels, localized dates/numbers
 ├── domain/
 │   ├── model/Models.kt                    // ReadinessCategory (12), MaintenanceCategory (8), TaskPriority, SupplyUnit (11), WinterTask, SupplyItem, MaintenanceRecord, AppResult, DashboardSnapshot
 │   ├── validation/FormValidators.kt       // Pure validation helpers (title/date/numeric/comma-decimal/recurrence/duplicate checks)
@@ -38,23 +38,24 @@ app/src/main/java/com/frostready/app/
     ├── FormDialogs.kt                     // Theme-aware CRUD dialogs with assertive top errorBanner & field focus jumps
     ├── ResourceLabels.kt                  // Localized category/priority/unit/status/plural helpers
     ├── accessibility/A11yHelper.kt        // Reduced motion, headings, polite/assertive live regions, labelFor, button/selected semantics
-    ├── navigation/ScreenRoute.kt          // 22 type-safe ScreenRoute destinations + back-stack state serialization
+    ├── navigation/ScreenRoute.kt          // 23 type-safe ScreenRoute destinations + back-stack state serialization
     ├── theme/
-    │   ├── FrostTheme.kt                  // ThemeMode (System/Light/Dark/HighContrast) tokens & high-visibility focus drawables
+    │   ├── FrostTheme.kt                  // ThemeMode + FrostVisualConfig tokens, high-visibility focus drawables
     │   ├── WinterThemeCatalog.kt          // 20 distinct Russian winter themes with verified contrast tokens
     │   └── CamoPatternDrawable.kt         // Subtle geometric camo canvas backgrounds for 4 camo themes
     ├── components/
-    │   ├── FrostUi.kt                     // 48dp+ cards, buttons, chips, progress bars & accessible builders
-    │   ├── NavigationChrome.kt            // TopBar, compact BottomNav (<600dp), tablet NavigationRail (>=600dp)
+    │   ├── FrostUi.kt                     // 48dp+ cards, buttons, chips, progress bars, responsive pair stacking & WrapLayout
+    │   ├── NavigationChrome.kt            // TopBar (with A11Y shortcut), compact BottomNav (<600dp), tablet NavigationRail (>=600dp)
+    │   ├── WindowInsetsHelper.kt          // System bars, display cutouts & IME single-layer edge-to-edge padding
     │   └── ReadinessRingView.kt           // Custom Canvas circular gauge with explicit percentage accessibility description
     └── screens/
         ├── ScreenContext.kt               // AppScreenState, ScreenActions, ScreenRenderContext
-        ├── EntryScreens.kt                // Splash (5s max cap, early exit, reduced-motion text) & 4-step Onboarding
+        ├── EntryScreens.kt                // Splash (5s max cap, early exit, reduced-motion text) & 4-step Onboarding (bottom badge)
         ├── DashboardAndOverviewScreens.kt // Dashboard, ReadinessOverview, Categories (12), ProgressStats
         ├── ChecklistAndTaskScreens.kt     // Checklist filters/search + TaskDetail
         ├── InventoryAndMaintenanceScreens.kt // Inventory/Detail + Maintenance/Detail
         ├── SearchScreen.kt                // Cross-entity global Search with polite live result count
-        └── SettingsAndInfoScreens.kt      // Settings, Reminders, 20-Theme Gallery, Language, 20-Section Privacy Policy, Data Management, Accessibility Statement, About, Help
+        └── SettingsAndInfoScreens.kt      // Settings, Accessibility Settings, Reminders, 20-Theme Gallery (live preview), Language, 20-Section Privacy Policy, Data Management, Accessibility Statement, About, Help
 ```
 
 ---
@@ -80,10 +81,10 @@ app/src/main/java/com/frostready/app/
 
 ## 4. UI, Localization & Accessibility Architecture
 
-- **22 screens** rendered declaratively in modular Kotlin View hierarchies with a centered `720dp` tablet reading column (`NavigationRail` at `≥600dp`), API 35 `WindowInsets` padding, and `OnBackInvokedCallback` + `onBackPressed` back handling.
-- **20 distinct winter themes** in Light, Dark, and High-Contrast modes (`FrostTheme` + `WinterThemeCatalog`).
+- **23 screens** rendered declaratively in modular Kotlin View hierarchies with a centered `720dp` tablet reading column (`NavigationRail` at `≥600dp`), API 35 `WindowInsets` padding, and `OnBackInvokedCallback` + `onBackPressed` back handling.
+- **20 distinct winter themes** in Light, Dark, and High-Contrast modes (`FrostTheme` + `WinterThemeCatalog`), with live interactive draft preview (**Apply**, **Cancel**, **Reset to default**).
 - **`en-IN` default** across `values/strings.xml`, `values-en-rIN/strings.xml`, and `AppPreferencesStore`, with complete **`ru-RU`** translation (`values-ru/strings.xml`) and `<plurals>` parity enforced by automated tests.
-- **WCAG 2.2 AA self-assessment architecture** (`A11yHelper`, `>=48dp` interactive targets, `labelFor`, headings, live regions, explicit contrast checks across all 20 themes) by owner **Er. Tapan Jatakia — WCAG Auditor** (non-certification disclaimer included).
+- **WCAG 2.2 AA self-assessment architecture** (`ScreenRoute.AccessibilitySettings`, `A11yHelper`, `50%–200%` text scaling, `>=48dp` interactive targets, `labelFor`, `(Required)`/`(Optional)`, headings, pane titles, live regions, explicit contrast checks across all 20 themes) by owner **Er. Tapan Jatakia — WCAG Auditor** (non-certification disclaimer included).
 
 ---
 

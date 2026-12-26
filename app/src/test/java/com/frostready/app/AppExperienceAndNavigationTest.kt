@@ -157,6 +157,8 @@ class AppExperienceAndNavigationTest {
             ScreenRoute.ThemeSettings,
             ScreenRoute.LanguageSettings,
             ScreenRoute.PrivacyPolicy,
+            ScreenRoute.DataManagement,
+            ScreenRoute.AccessibilitySettings,
             ScreenRoute.AccessibilityStatement,
             ScreenRoute.About,
             ScreenRoute.Help,

@@ -13,6 +13,8 @@ import android.os.Build
 import android.provider.Settings
 import com.frostready.app.MainActivity
 import com.frostready.app.R
+import com.frostready.app.core.AppPreferencesStore
+import com.frostready.app.core.LocaleHelper
 
 /**
  * Manages offline notification channels, permission checks, safe deep-link intents,
@@ -24,23 +26,27 @@ open class NotificationHelper(private val context: Context) {
     private val manager: NotificationManager? =
         appContext.getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager
 
+    private fun localizedContext(): Context =
+        LocaleHelper.wrapContext(appContext, AppPreferencesStore(appContext).getLocaleMode())
+
     fun ensureChannels() {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
         val nm = manager ?: return
+        val resCtx = localizedContext()
         val dueChannel = NotificationChannel(
             CHANNEL_DUE,
-            appContext.getString(R.string.notif_channel_due_name),
+            resCtx.getString(R.string.notif_channel_due_name),
             NotificationManager.IMPORTANCE_DEFAULT
         ).apply {
-            description = appContext.getString(R.string.notif_channel_due_desc)
+            description = resCtx.getString(R.string.notif_channel_due_desc)
             enableLights(true)
         }
         val overdueChannel = NotificationChannel(
             CHANNEL_OVERDUE,
-            appContext.getString(R.string.notif_channel_overdue_name),
+            resCtx.getString(R.string.notif_channel_overdue_name),
             NotificationManager.IMPORTANCE_HIGH
         ).apply {
-            description = appContext.getString(R.string.notif_channel_overdue_desc)
+            description = resCtx.getString(R.string.notif_channel_overdue_desc)
             enableLights(true)
             enableVibration(true)
         }
@@ -67,22 +73,37 @@ open class NotificationHelper(private val context: Context) {
     open fun notifyItem(item: ReminderItem): Boolean {
         if (!areNotificationsAllowed()) return false
         val nm = manager ?: return false
+        val resCtx = localizedContext()
         ensureChannels()
 
         val title = when (item.kind) {
-            ReminderKind.UPCOMING -> appContext.getString(R.string.notif_upcoming_title, item.title)
-            ReminderKind.DUE_TODAY -> appContext.getString(R.string.notif_due_today_title, item.title)
-            ReminderKind.OVERDUE -> appContext.getString(R.string.notif_overdue_title, item.title)
-            ReminderKind.EXPIRING_SOON -> appContext.getString(R.string.notif_expiring_title, item.title)
-            ReminderKind.EXPIRED -> appContext.getString(R.string.notif_expired_title, item.title)
+            ReminderKind.UPCOMING -> resCtx.getString(R.string.notif_upcoming_title, item.title)
+            ReminderKind.DUE_TODAY -> resCtx.getString(R.string.notif_due_today_title, item.title)
+            ReminderKind.OVERDUE -> resCtx.getString(R.string.notif_overdue_title, item.title)
+            ReminderKind.EXPIRING_SOON -> resCtx.getString(R.string.notif_expiring_title, item.title)
+            ReminderKind.EXPIRED -> resCtx.getString(R.string.notif_expired_title, item.title)
         }
-        val body = appContext.getString(R.string.notif_body_due, item.dateIso)
+        val formattedDate = LocaleHelper.formatDisplayDate(resCtx, item.dateIso)
+        val destinationLabel = when (item.targetType) {
+            ReminderTargetType.TASK -> resCtx.getString(R.string.tab_checklist)
+            ReminderTargetType.SUPPLY -> resCtx.getString(R.string.tab_inventory)
+            ReminderTargetType.MAINTENANCE -> resCtx.getString(R.string.tab_maintenance)
+        }
+        val body = resCtx.getString(R.string.notif_body_due, formattedDate, destinationLabel)
         val channelId = if (item.kind.isUrgent) CHANNEL_OVERDUE else CHANNEL_DUE
         val priority = if (item.kind.isUrgent) Notification.PRIORITY_HIGH else Notification.PRIORITY_DEFAULT
+        val deepLinkIntent = createSafeDeepLinkIntent(item.targetType.navTabKey, item.entityId, item.reminderKey)
 
         return try {
             val builder = buildBaseNotification(channelId, title, body, priority)
-                .setContentIntent(createSafeDeepLinkIntent(item.targetType.navTabKey, item.entityId, item.reminderKey))
+                .setContentIntent(deepLinkIntent)
+                .addAction(
+                    Notification.Action.Builder(
+                        null,
+                        resCtx.getString(R.string.notif_open_section_action, destinationLabel),
+                        deepLinkIntent
+                    ).build()
+                )
             nm.notify(notificationIdFor(item.reminderKey), builder.build())
             true
         } catch (_: Throwable) {
@@ -93,12 +114,27 @@ open class NotificationHelper(private val context: Context) {
     open fun notifySummary(count: Int, primaryTabKey: String): Boolean {
         if (count <= 0 || !areNotificationsAllowed()) return false
         val nm = manager ?: return false
+        val resCtx = localizedContext()
         ensureChannels()
+        val destLabel = when (primaryTabKey) {
+            "checklist" -> resCtx.getString(R.string.tab_checklist)
+            "supplies", "inventory" -> resCtx.getString(R.string.tab_inventory)
+            "maintenance" -> resCtx.getString(R.string.tab_maintenance)
+            else -> resCtx.getString(R.string.tab_dashboard)
+        }
+        val deepLinkIntent = createSafeDeepLinkIntent(primaryTabKey, null, SUMMARY_KEY)
         return try {
-            val title = appContext.getString(R.string.notif_summary_title, count)
-            val body = appContext.getString(R.string.notif_summary_body)
+            val title = resCtx.getString(R.string.notif_summary_title, count)
+            val body = resCtx.getString(R.string.notif_summary_body)
             val builder = buildBaseNotification(CHANNEL_OVERDUE, title, body, Notification.PRIORITY_DEFAULT)
-                .setContentIntent(createSafeDeepLinkIntent(primaryTabKey, null, SUMMARY_KEY))
+                .setContentIntent(deepLinkIntent)
+                .addAction(
+                    Notification.Action.Builder(
+                        null,
+                        resCtx.getString(R.string.notif_open_section_action, destLabel),
+                        deepLinkIntent
+                    ).build()
+                )
             nm.notify(SUMMARY_NOTIFICATION_ID, builder.build())
             true
         } catch (_: Throwable) {

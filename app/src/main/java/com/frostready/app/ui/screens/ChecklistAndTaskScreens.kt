@@ -26,23 +26,39 @@ import com.frostready.app.ui.theme.FrostTheme
 
 object ChecklistAndTaskScreens {
 
+    const val TAG_CHECKLIST_COUNT = "checklist_count_summary"
+    const val TAG_TASK_DETAIL_TOGGLE = "task_detail_toggle_btn"
+
     fun renderChecklist(rc: ScreenRenderContext, container: LinearLayout) {
+        container.removeAllViews()
         val ctx = rc.context
         val p = rc.palette
         val st = rc.state
 
+        val stacked = FrostUi.shouldStackPairs(ctx)
         val headerRow = LinearLayout(ctx).apply {
-            orientation = LinearLayout.HORIZONTAL
-            gravity = Gravity.CENTER_VERTICAL
+            orientation = if (stacked) LinearLayout.VERTICAL else LinearLayout.HORIZONTAL
+            gravity = if (stacked) Gravity.START else Gravity.CENTER_VERTICAL
             layoutParams = LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT
             ).apply { bottomMargin = FrostUi.dp(ctx, 10) }
         }
         headerRow.addView(FrostUi.bodyText(ctx, p, ctx.getString(R.string.checklist), sizeSp = 17f, bold = true).apply {
-            layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
+            A11yHelper.setHeading(this)
+            layoutParams = if (stacked) {
+                LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply {
+                    bottomMargin = FrostUi.dp(ctx, 6)
+                }
+            } else {
+                LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
+            }
         })
         headerRow.addView(FrostUi.primaryButton(ctx, p, ctx.getString(R.string.add_task)) {
             rc.actions.showAddTaskDialog(st.taskCategoryFilter)
+        }.apply {
+            if (stacked) {
+                layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
+            }
         })
         container.addView(headerRow)
 
@@ -50,16 +66,51 @@ object ChecklistAndTaskScreens {
         var currentQuery = st.taskQuery
         var currentCategory = st.taskCategoryFilter
         var currentStatus = st.taskStatusFilter
+        val guidanceCard = FrostUi.card(
+            ctx, p,
+            fillColor = p.primaryContainer,
+            strokeColor = if (p.isHighContrast) p.primary else p.primaryContainer,
+            paddingDp = 12,
+            marginBottomDp = 8
+        )
+        val guidanceText = FrostUi.labelText(ctx, p, "", color = p.onPrimaryContainer, sizeSp = 13f)
+        guidanceCard.addView(guidanceText)
+
+        val progressBanner = FrostUi.labelText(ctx, p, "", color = p.textPrimary, sizeSp = 13f).apply {
+            setTypeface(typeface, android.graphics.Typeface.BOLD)
+            setPadding(0, 0, 0, FrostUi.dp(ctx, 4))
+            A11yHelper.setPoliteLiveRegion(this)
+        }
+
         val resultsContainer = LinearLayout(ctx).apply { orientation = LinearLayout.VERTICAL }
-        val countLabel = FrostUi.labelText(ctx, p, "", sizeSp = 13f).apply {
+        val countLabel = FrostUi.labelText(ctx, p, "", sizeSp = 13f)
+        val countContainer = LinearLayout(ctx).apply {
+            tag = TAG_CHECKLIST_COUNT
+            isFocusable = true
+            isFocusableInTouchMode = true
+            orientation = LinearLayout.VERTICAL
             setPadding(0, 0, 0, FrostUi.dp(ctx, 8))
             A11yHelper.setPoliteLiveRegion(this)
+            addView(countLabel)
         }
 
         fun populateResults() {
             resultsContainer.removeAllViews()
             val today = DateUtils.today()
             val q = currentQuery.trim().lowercase()
+            val scopeTasks = st.tasks.filter { currentCategory == null || it.category == currentCategory }
+            val scopeCompleted = scopeTasks.count { it.done }
+            val scopeOverdue = scopeTasks.count { DateUtils.isOverdue(it.dueDate, it.done, today) }
+            val scopePct = if (scopeTasks.isEmpty()) 0 else (scopeCompleted * 100) / scopeTasks.size
+            progressBanner.text = ctx.getString(R.string.checklist_progress_summary, scopeCompleted, scopeTasks.size, scopePct, scopeOverdue)
+            val catSelected = currentCategory
+            if (catSelected != null) {
+                guidanceText.text = "${ResourceLabels.category(ctx, catSelected)}: ${ResourceLabels.categoryGuidance(ctx, catSelected)}"
+                guidanceCard.visibility = View.VISIBLE
+            } else {
+                guidanceCard.visibility = View.GONE
+            }
+
             val filtered = st.tasks.filter { task ->
                 val catOk = currentCategory == null || task.category == currentCategory
                 val statusOk = when (currentStatus) {
@@ -164,6 +215,9 @@ object ChecklistAndTaskScreens {
         chipScroll.addView(chipRow)
         container.addView(chipScroll)
 
+        container.addView(guidanceCard)
+        container.addView(progressBanner)
+        (countLabel.parent as? ViewGroup)?.removeView(countLabel)
         container.addView(countLabel)
         container.addView(resultsContainer)
         populateResults()
@@ -175,6 +229,10 @@ object ChecklistAndTaskScreens {
         val today = DateUtils.today()
         val overdue = DateUtils.isOverdue(task.dueDate, task.done, today)
         val displayTitle = LocaleHelper.displayTaskTitle(ctx, task)
+        val catLabel = ResourceLabels.category(ctx, task.category)
+        val prioLabel = ResourceLabels.priority(ctx, task.priority)
+        val dueLabel = task.dueDate?.let { "${ctx.getString(R.string.due)}: ${LocaleHelper.formatDisplayDate(ctx, it)}" } ?: ctx.getString(R.string.no_date)
+        val stateLabel = ctx.getString(if (task.done) R.string.filter_completed else R.string.filter_pending)
 
         return FrostUi.card(
             ctx, p,
@@ -184,18 +242,26 @@ object ChecklistAndTaskScreens {
             marginBottomDp = 8,
             onClick = { rc.actions.navigate(ScreenRoute.TaskDetail(task.id)) }
         ).apply {
+            tag = "task_card_${task.id}"
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
+            contentDescription = buildString {
+                append(displayTitle).append(". ")
+                append(stateLabel).append(". ")
+                append(prioLabel).append(". ")
+                if (overdue) append(ctx.getString(R.string.overdue_badge)).append(". ")
+                append(catLabel).append(". ")
+                append(dueLabel).append(". ")
+                append(ctx.getString(R.string.a11y_detail_tap_hint))
+            }
 
             val check = CheckBox(ctx).apply {
+                tag = "task_check_${task.id}"
                 isChecked = task.done
                 minimumWidth = FrostUi.dp(ctx, 48)
                 minimumHeight = FrostUi.dp(ctx, 48)
-                contentDescription = if (task.done) {
-                    "${ctx.getString(R.string.reopen)}: $displayTitle"
-                } else {
-                    "${ctx.getString(R.string.mark_done)}: $displayTitle"
-                }
+                val actionLabel = ctx.getString(if (task.done) R.string.reopen else R.string.mark_done)
+                contentDescription = "$actionLabel: $displayTitle. $catLabel. $prioLabel. $dueLabel"
                 setOnCheckedChangeListener { _, _ -> rc.actions.toggleTaskDone(task) }
             }
             addView(check)
@@ -208,11 +274,9 @@ object ChecklistAndTaskScreens {
                     color = if (task.done) p.textSecondary else p.textPrimary,
                     sizeSp = 15f, bold = !task.done
                 ))
-                val dueLabel = task.dueDate?.let { "${ctx.getString(R.string.due)}: ${LocaleHelper.formatDisplayDate(ctx, it)}" } ?: ctx.getString(R.string.no_date)
-                addView(FrostUi.labelText(ctx, p, "${ResourceLabels.category(ctx, task.category)} • $dueLabel", sizeSp = 13f))
+                addView(FrostUi.labelText(ctx, p, "$catLabel • $dueLabel", sizeSp = 13f))
 
-                val badges = LinearLayout(ctx).apply {
-                    orientation = LinearLayout.HORIZONTAL
+                val badges = FrostUi.wrappingBadgeRow(ctx).apply {
                     setPadding(0, FrostUi.dp(ctx, 6), 0, 0)
                 }
                 val prioBg = when (task.priority) {
@@ -225,7 +289,7 @@ object ChecklistAndTaskScreens {
                     TaskPriority.MEDIUM -> p.onWarningContainer
                     TaskPriority.LOW -> p.onPrimaryContainer
                 }
-                badges.addView(FrostUi.badge(ctx, p, ResourceLabels.priority(ctx, task.priority), prioBg, prioFg))
+                badges.addView(FrostUi.badge(ctx, p, prioLabel, prioBg, prioFg))
                 if (overdue) {
                     badges.addView(FrostUi.badge(ctx, p, ctx.getString(R.string.overdue_badge), p.errorContainer, p.onErrorContainer))
                 } else if (task.done) {
@@ -252,7 +316,7 @@ object ChecklistAndTaskScreens {
         container.addView(FrostUi.card(ctx, p, paddingDp = 18).apply {
             addView(FrostUi.bodyText(ctx, p, displayTitle, sizeSp = 21f, bold = true, bottomPaddingDp = 8))
 
-            val badges = LinearLayout(ctx).apply { orientation = LinearLayout.HORIZONTAL }
+            val badges = FrostUi.wrappingBadgeRow(ctx)
             badges.addView(FrostUi.badge(
                 ctx, p, ResourceLabels.priority(ctx, task.priority),
                 p.primaryContainer, p.onPrimaryContainer
@@ -303,21 +367,18 @@ object ChecklistAndTaskScreens {
             ) { rc.actions.navigate(ScreenRoute.MaintenanceDetail(linkedMaint.id)) })
         }
 
-        // Actions
-        val btnRow = FrostUi.rowWrap(ctx, 8)
-        btnRow.addView(FrostUi.primaryButton(
+        // Actions (stack vertically at 200% text scaling on compact widths)
+        val toggleBtn = FrostUi.primaryButton(
             ctx, p, ctx.getString(if (task.done) R.string.reopen else R.string.mark_done)
         ) { rc.actions.toggleTaskDone(task) }.apply {
-            layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f).apply {
-                marginEnd = FrostUi.dp(ctx, 8)
-            }
-        })
-        btnRow.addView(FrostUi.secondaryButton(ctx, p, ctx.getString(R.string.edit)) {
+            tag = TAG_TASK_DETAIL_TOGGLE
+        }
+        val editBtn = FrostUi.secondaryButton(ctx, p, ctx.getString(R.string.edit)) {
             rc.actions.showEditTaskDialog(task)
-        }.apply {
-            layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
+        }
+        container.addView(FrostUi.responsivePair(ctx, toggleBtn, editBtn, gapDp = 8, bottomMarginDp = 2).apply {
+            (layoutParams as LinearLayout.LayoutParams).topMargin = FrostUi.dp(ctx, 8)
         })
-        container.addView(btnRow)
 
         container.addView(FrostUi.dangerButton(ctx, p, ctx.getString(R.string.delete)) {
             rc.actions.deleteTask(task)

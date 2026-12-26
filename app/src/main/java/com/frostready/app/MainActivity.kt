@@ -18,6 +18,8 @@ import android.view.View
 import android.view.ViewGroup
 import android.view.WindowInsetsController
 import android.view.WindowManager
+import android.view.accessibility.AccessibilityEvent
+import android.view.accessibility.AccessibilityNodeInfo
 import android.widget.FrameLayout
 import android.widget.LinearLayout
 import android.widget.ScrollView
@@ -28,6 +30,7 @@ import com.frostready.app.core.AppExecutors
 import com.frostready.app.core.AppPreferencesStore
 import com.frostready.app.core.LocaleHelper
 import com.frostready.app.core.LocaleMode
+import com.frostready.app.core.ReducedMotionMode
 import com.frostready.app.core.ThemeMode
 import com.frostready.app.data.backup.BackupParseResult
 import com.frostready.app.data.backup.BackupPreferences
@@ -55,6 +58,7 @@ import com.frostready.app.reminders.ReminderLedgerDao
 import com.frostready.app.reminders.ReminderPreferences
 import com.frostready.app.reminders.ReminderReconciler
 import com.frostready.app.ui.FormDialogs
+import com.frostready.app.ui.accessibility.A11yHelper
 import com.frostready.app.ui.components.FrostUi
 import com.frostready.app.ui.components.NavigationChrome
 import com.frostready.app.ui.components.WindowInsetsHelper
@@ -71,7 +75,9 @@ import com.frostready.app.ui.screens.SearchScreen
 import com.frostready.app.ui.screens.SettingsAndInfoScreens
 import com.frostready.app.ui.theme.FrostPalette
 import com.frostready.app.ui.theme.FrostTheme
+import com.frostready.app.ui.theme.FrostVisualConfig
 import com.frostready.app.ui.theme.WinterThemeId
+import kotlin.math.roundToInt
 
 class MainActivity : Activity(), ScreenActions {
 
@@ -98,10 +104,15 @@ class MainActivity : Activity(), ScreenActions {
     private var rootFrame: FrameLayout? = null
     private var activeScrollView: ScrollView? = null
     private var pendingDeepLink: Pair<String, Long?>? = null
+    private var systemBaseFontScale: Float = 1.0f
+    private var lastFocusedBeforeDialog: View? = null
+    private var pendingFocusViewTag: String? = null
+    private var pendingFallbackFocusViewTag: String? = null
 
     override fun attachBaseContext(newBase: Context) {
-        val storedLocale = AppPreferencesStore(newBase).getLocaleMode()
-        super.attachBaseContext(LocaleHelper.wrapContext(newBase, storedLocale))
+        systemBaseFontScale = newBase.resources.configuration.fontScale
+            .takeIf { it.isFinite() && it > 0f } ?: 1.0f
+        super.attachBaseContext(LocaleHelper.wrapWithStoredPreferences(newBase))
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -125,6 +136,13 @@ class MainActivity : Activity(), ScreenActions {
             themeMode = prefs.getThemeMode(),
             winterThemeId = prefs.getWinterThemeId(),
             localeMode = prefs.getLocaleMode(),
+            customTextScalePercent = prefs.getCustomTextScalePercent(),
+            systemTextScalePercent = (systemBaseFontScale * 100f).roundToInt(),
+            respectSystemLargerText = prefs.isRespectSystemLargerText(),
+            increasedReadability = prefs.isIncreasedReadability(),
+            enhancedFocusIndicators = prefs.isEnhancedFocusIndicators(),
+            simplifiedLayout = prefs.isSimplifiedLayout(),
+            reducedMotionMode = prefs.getReducedMotionMode(),
             reminderSettings = reminderPrefs.load(),
             hasNotificationPermission = notificationHelper.hasRuntimePermission(),
             notificationsAllowed = notificationHelper.areNotificationsAllowed()
@@ -225,6 +243,7 @@ class MainActivity : Activity(), ScreenActions {
             return
         }
         if (nav.popBack()) {
+            state = state.copy(draftThemeMode = null, draftWinterThemeId = null, liveStatusMessage = null)
             renderCurrentScreen()
         } else {
             super.onBackPressed()
@@ -374,18 +393,41 @@ class MainActivity : Activity(), ScreenActions {
             notificationsAllowed = notificationHelper.areNotificationsAllowed(),
             themeMode = prefs.getThemeMode(),
             winterThemeId = prefs.getWinterThemeId(),
-            localeMode = prefs.getLocaleMode()
+            localeMode = prefs.getLocaleMode(),
+            customTextScalePercent = prefs.getCustomTextScalePercent(),
+            systemTextScalePercent = (systemBaseFontScale * 100f).roundToInt(),
+            respectSystemLargerText = prefs.isRespectSystemLargerText(),
+            increasedReadability = prefs.isIncreasedReadability(),
+            enhancedFocusIndicators = prefs.isEnhancedFocusIndicators(),
+            simplifiedLayout = prefs.isSimplifiedLayout(),
+            reducedMotionMode = prefs.getReducedMotionMode()
         )
     } catch (_: Throwable) {
         state.copy(dbHealthWarning = true)
     }
 
+    private fun currentVisualConfig(): FrostVisualConfig = FrostVisualConfig(
+        increasedReadability = state.increasedReadability,
+        enhancedFocusIndicators = state.enhancedFocusIndicators,
+        simplifiedLayout = state.simplifiedLayout
+    )
+
+    private fun currentUiContext(): Context {
+        val targetScale = LocaleHelper.resolveEffectiveFontScale(
+            systemFontScale = systemBaseFontScale,
+            customPercent = state.customTextScalePercent,
+            respectLargerSystem = state.respectSystemLargerText
+        )
+        return LocaleHelper.wrapContext(this, state.localeMode, targetScale)
+    }
+
     private fun renderCurrentScreen() {
         val frame = rootFrame ?: return
-        val palette = FrostTheme.resolve(this, state.themeMode, state.winterThemeId)
+        val uiCtx = currentUiContext()
+        val palette = FrostTheme.resolve(uiCtx, state.themeMode, state.winterThemeId, currentVisualConfig())
         val route = nav.current
-        val isWide = resources.configuration.smallestScreenWidthDp >= 600 ||
-            resources.configuration.screenWidthDp >= 600
+        val isWide = uiCtx.resources.configuration.smallestScreenWidthDp >= 600 ||
+            uiCtx.resources.configuration.screenWidthDp >= 600
         applySystemBarAppearance(palette, route, isWide)
 
         val prevScrollY = activeScrollView?.scrollY ?: 0
@@ -393,7 +435,8 @@ class MainActivity : Activity(), ScreenActions {
         frame.background = FrostTheme.canvasBackground(palette)
 
         if (route is ScreenRoute.Splash) {
-            val splashView = EntryScreens.buildSplash(this, palette) { onSplashTap() }
+            val splashView = EntryScreens.buildSplash(uiCtx, palette) { onSplashTap() }
+            A11yHelper.setPaneTitle(splashView, uiCtx.getString(R.string.app_name))
             frame.addView(splashView)
             WindowInsetsHelper.attach(splashView) { insets ->
                 EntryScreens.applySplashInsets(splashView, insets)
@@ -402,7 +445,7 @@ class MainActivity : Activity(), ScreenActions {
         }
         if (route is ScreenRoute.Onboarding) {
             val view = EntryScreens.buildOnboarding(
-                context = this,
+                context = uiCtx,
                 palette = palette,
                 pageIndex = onboardingPageIndex,
                 fromSettings = route.fromSettings,
@@ -410,8 +453,11 @@ class MainActivity : Activity(), ScreenActions {
                     onboardingPageIndex = idx
                     renderCurrentScreen()
                 },
-                onFinish = { fromSettings -> finishOnboarding(fromSettings) }
+                onFinish = { fromSettings -> finishOnboarding(fromSettings) },
+                onOpenAccessibility = { navigate(ScreenRoute.AccessibilitySettings) },
+                onOpenAccessibilityStatement = { navigate(ScreenRoute.AccessibilityStatement) }
             )
+            A11yHelper.setPaneTitle(view, uiCtx.getString(R.string.replay_onboarding))
             frame.addView(view)
             WindowInsetsHelper.attach(view) { insets ->
                 EntryScreens.applyOnboardingInsets(view, insets)
@@ -419,68 +465,74 @@ class MainActivity : Activity(), ScreenActions {
             return
         }
 
-        val shell = LinearLayout(this).apply {
+        val shell = LinearLayout(uiCtx).apply {
             orientation = LinearLayout.VERTICAL
             background = FrostTheme.canvasBackground(palette)
         }
+        A11yHelper.setPaneTitle(shell, screenTitleFor(route, uiCtx))
 
         val showBack = !route.isTopLevel || nav.canGoBack() && route != ScreenRoute.Dashboard
         val topBar = NavigationChrome.topBar(
-            context = this,
+            context = uiCtx,
             palette = palette,
-            title = screenTitleFor(route),
-            subtitle = if (route is ScreenRoute.Dashboard) getString(R.string.tagline) else null,
+            title = screenTitleFor(route, uiCtx),
+            subtitle = if (route is ScreenRoute.Dashboard) uiCtx.getString(R.string.tagline) else null,
             showBack = showBack,
             showSearchAction = route !is ScreenRoute.Search,
             showSettingsAction = route !is ScreenRoute.Settings,
             onBack = {
-                if (nav.popBack()) renderCurrentScreen()
+                if (nav.popBack()) {
+                    state = state.copy(draftThemeMode = null, draftWinterThemeId = null, liveStatusMessage = null)
+                    renderCurrentScreen()
+                }
             },
             onSearch = { navigate(ScreenRoute.Search) },
-            onSettings = { navigate(ScreenRoute.Settings) }
+            onSettings = { navigate(ScreenRoute.Settings) },
+            showAccessibilityAction = route !is ScreenRoute.AccessibilitySettings,
+            onAccessibility = { navigate(ScreenRoute.AccessibilitySettings) }
         )
         shell.addView(topBar)
 
-        val bodyRow = LinearLayout(this).apply {
+        val bodyRow = LinearLayout(uiCtx).apply {
             orientation = LinearLayout.HORIZONTAL
             layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f)
         }
         var navRail: LinearLayout? = null
         if (isWide) {
-            navRail = NavigationChrome.navigationRail(this, palette, route.activeTabIndex) { dest ->
+            navRail = NavigationChrome.navigationRail(uiCtx, palette, route.activeTabIndex) { dest ->
                 navigate(dest)
             }
             bodyRow.addView(navRail)
-            bodyRow.addView(View(this).apply {
+            bodyRow.addView(View(uiCtx).apply {
                 setBackgroundColor(palette.divider)
-                layoutParams = LinearLayout.LayoutParams(FrostTheme.dp(this@MainActivity, 1), ViewGroup.LayoutParams.MATCH_PARENT)
+                layoutParams = LinearLayout.LayoutParams(FrostTheme.dp(uiCtx, 1), ViewGroup.LayoutParams.MATCH_PARENT)
             })
         }
 
-        val scroll = ScrollView(this).apply {
+        val scroll = ScrollView(uiCtx).apply {
             isFillViewport = true
             layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f)
         }
         activeScrollView = scroll
 
-        val centerWrap = LinearLayout(this).apply {
+        val centerWrap = LinearLayout(uiCtx).apply {
             orientation = LinearLayout.VERTICAL
             gravity = Gravity.CENTER_HORIZONTAL
-            val pad = FrostTheme.dp(this@MainActivity, 16)
-            setPadding(pad, pad, pad, pad + FrostTheme.dp(this@MainActivity, 12))
+            val pad = FrostTheme.dp(uiCtx, 16)
+            setPadding(pad, pad, pad, pad + FrostTheme.dp(uiCtx, 12))
         }
-        val contentCol = LinearLayout(this).apply {
+        val contentCol = LinearLayout(uiCtx).apply {
             orientation = LinearLayout.VERTICAL
             layoutParams = LinearLayout.LayoutParams(
-                if (isWide) FrostTheme.dp(this@MainActivity, 720) else ViewGroup.LayoutParams.MATCH_PARENT,
+                if (isWide) FrostTheme.dp(uiCtx, 720) else ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT
             )
         }
 
         if (state.snapshot == null) {
-            contentCol.addView(FrostUi.emptyCard(this, palette, getString(R.string.loading)))
+            contentCol.addView(FrostUi.emptyCard(uiCtx, palette, uiCtx.getString(R.string.loading)))
         } else {
-            val rc = ScreenRenderContext(this, palette, state, this)
+            val rc = ScreenRenderContext(uiCtx, palette, state, this)
             when (route) {
                 ScreenRoute.Dashboard -> DashboardAndOverviewScreens.renderDashboard(rc, contentCol)
                 ScreenRoute.ReadinessOverview -> DashboardAndOverviewScreens.renderReadinessOverview(rc, contentCol)
@@ -499,6 +551,7 @@ class MainActivity : Activity(), ScreenActions {
                 ScreenRoute.LanguageSettings -> SettingsAndInfoScreens.renderLanguageSettings(rc, contentCol)
                 ScreenRoute.PrivacyPolicy -> SettingsAndInfoScreens.renderPrivacyPolicy(rc, contentCol)
                 ScreenRoute.DataManagement -> SettingsAndInfoScreens.renderDataManagement(rc, contentCol)
+                ScreenRoute.AccessibilitySettings -> SettingsAndInfoScreens.renderAccessibilitySettings(rc, contentCol)
                 ScreenRoute.AccessibilityStatement -> SettingsAndInfoScreens.renderAccessibilityStatement(rc, contentCol)
                 ScreenRoute.About -> SettingsAndInfoScreens.renderAbout(rc, contentCol)
                 ScreenRoute.Help -> SettingsAndInfoScreens.renderHelp(rc, contentCol)
@@ -513,7 +566,7 @@ class MainActivity : Activity(), ScreenActions {
 
         var bottomNav: LinearLayout? = null
         if (!isWide) {
-            bottomNav = NavigationChrome.bottomNavBar(this, palette, route.activeTabIndex) { dest ->
+            bottomNav = NavigationChrome.bottomNavBar(uiCtx, palette, route.activeTabIndex) { dest ->
                 navigate(dest)
             }
             shell.addView(bottomNav)
@@ -522,8 +575,8 @@ class MainActivity : Activity(), ScreenActions {
         frame.addView(shell)
         WindowInsetsHelper.attach(shell) { insets ->
             NavigationChrome.applyTopBarInsets(topBar, insets.left, insets.top, insets.right)
-            val basePad = FrostTheme.dp(this@MainActivity, 16)
-            val baseBottomExtra = FrostTheme.dp(this@MainActivity, 12)
+            val basePad = FrostTheme.dp(uiCtx, 16)
+            val baseBottomExtra = FrostTheme.dp(uiCtx, 12)
             val imeActive = insets.imeBottom > insets.bottom
             shell.setPadding(0, 0, 0, if (imeActive) insets.imeBottom else 0)
             if (bottomNav != null) {
@@ -553,43 +606,79 @@ class MainActivity : Activity(), ScreenActions {
         if (prevScrollY > 0) {
             scroll.post { scroll.scrollTo(0, prevScrollY) }
         }
+        val focusTag = pendingFocusViewTag
+        val fallbackTag = pendingFallbackFocusViewTag
+        pendingFocusViewTag = null
+        pendingFallbackFocusViewTag = null
+        if (focusTag != null || fallbackTag != null) {
+            val target = (focusTag?.let { shell.findViewWithTag<View>(it) })
+                ?: (fallbackTag?.let { shell.findViewWithTag<View>(it) })
+            if (target != null) {
+                target.isFocusable = true
+                target.isFocusableInTouchMode = true
+                target.requestFocus()
+                target.requestFocusFromTouch()
+            }
+            shell.post {
+                if (target != null && target.isAttachedToWindow) {
+                    target.isFocusable = true
+                    target.isFocusableInTouchMode = true
+                    target.requestFocus()
+                    target.requestFocusFromTouch()
+                    target.performAccessibilityAction(AccessibilityNodeInfo.ACTION_ACCESSIBILITY_FOCUS, null)
+                    target.sendAccessibilityEvent(AccessibilityEvent.TYPE_VIEW_FOCUSED)
+                }
+            }
+        }
     }
 
-    private fun screenTitleFor(route: ScreenRoute): String = when (route) {
-        ScreenRoute.Dashboard -> getString(R.string.app_name)
-        ScreenRoute.Checklist -> getString(R.string.tab_checklist)
-        ScreenRoute.Inventory -> getString(R.string.tab_inventory)
-        ScreenRoute.Maintenance -> getString(R.string.tab_maintenance)
-        ScreenRoute.Categories -> getString(R.string.tab_categories)
-        ScreenRoute.ReadinessOverview -> getString(R.string.readiness)
-        is ScreenRoute.TaskDetail -> getString(R.string.task_detail_title)
-        is ScreenRoute.InventoryDetail -> getString(R.string.inventory_detail_title)
-        is ScreenRoute.MaintenanceDetail -> getString(R.string.maintenance_detail_title)
-        ScreenRoute.ProgressStats -> getString(R.string.stats_screen_title)
-        ScreenRoute.Search -> getString(R.string.nav_search)
-        ScreenRoute.Settings -> getString(R.string.nav_settings)
-        ScreenRoute.ReminderSettings -> getString(R.string.reminders_title)
-        ScreenRoute.ThemeSettings -> getString(R.string.theme_screen_title)
-        ScreenRoute.LanguageSettings -> getString(R.string.language_screen_title)
-        ScreenRoute.PrivacyPolicy -> getString(R.string.privacy_policy_title)
-        ScreenRoute.DataManagement -> getString(R.string.data_mgmt_title)
-        ScreenRoute.AccessibilityStatement -> getString(R.string.accessibility_title)
-        ScreenRoute.About -> getString(R.string.about_title)
-        ScreenRoute.Help -> getString(R.string.help_screen_title)
-        else -> getString(R.string.app_name)
+    private fun screenTitleFor(route: ScreenRoute, ctx: Context = this): String = when (route) {
+        ScreenRoute.Dashboard -> ctx.getString(R.string.app_name)
+        ScreenRoute.Checklist -> ctx.getString(R.string.tab_checklist)
+        ScreenRoute.Inventory -> ctx.getString(R.string.tab_inventory)
+        ScreenRoute.Maintenance -> ctx.getString(R.string.tab_maintenance)
+        ScreenRoute.Categories -> ctx.getString(R.string.tab_categories)
+        ScreenRoute.ReadinessOverview -> ctx.getString(R.string.readiness)
+        is ScreenRoute.TaskDetail -> ctx.getString(R.string.task_detail_title)
+        is ScreenRoute.InventoryDetail -> ctx.getString(R.string.inventory_detail_title)
+        is ScreenRoute.MaintenanceDetail -> ctx.getString(R.string.maintenance_detail_title)
+        ScreenRoute.ProgressStats -> ctx.getString(R.string.stats_screen_title)
+        ScreenRoute.Search -> ctx.getString(R.string.nav_search)
+        ScreenRoute.Settings -> ctx.getString(R.string.nav_settings)
+        ScreenRoute.ReminderSettings -> ctx.getString(R.string.reminders_title)
+        ScreenRoute.ThemeSettings -> ctx.getString(R.string.theme_screen_title)
+        ScreenRoute.LanguageSettings -> ctx.getString(R.string.language_screen_title)
+        ScreenRoute.PrivacyPolicy -> ctx.getString(R.string.privacy_policy_title)
+        ScreenRoute.DataManagement -> ctx.getString(R.string.data_mgmt_title)
+        ScreenRoute.AccessibilitySettings -> ctx.getString(R.string.a11y_settings_title)
+        ScreenRoute.AccessibilityStatement -> ctx.getString(R.string.accessibility_title)
+        ScreenRoute.About -> ctx.getString(R.string.about_title)
+        ScreenRoute.Help -> ctx.getString(R.string.help_screen_title)
+        else -> ctx.getString(R.string.app_name)
     }
 
     // --- ScreenActions ---
 
     override fun navigate(route: ScreenRoute) {
         if (route is ScreenRoute.Onboarding) onboardingPageIndex = 0
+        state = state.copy(
+            draftThemeMode = null,
+            draftWinterThemeId = null,
+            liveStatusMessage = null
+        )
         nav.navigateTo(route)
         activeScrollView?.scrollTo(0, 0)
         renderCurrentScreen()
     }
 
     override fun openCategoryChecklist(category: ReadinessCategory) {
-        state = state.copy(taskCategoryFilter = category, taskStatusFilter = TaskStatusFilter.ALL)
+        state = state.copy(
+            taskCategoryFilter = category,
+            taskStatusFilter = TaskStatusFilter.ALL,
+            draftThemeMode = null,
+            draftWinterThemeId = null,
+            liveStatusMessage = null
+        )
         nav.navigateTo(ScreenRoute.Checklist)
         renderCurrentScreen()
     }
@@ -609,50 +698,101 @@ class MainActivity : Activity(), ScreenActions {
         state = state.copy(taskQuery = query, taskCategoryFilter = category, taskStatusFilter = status)
     }
 
-    private fun isDarkPalette(): Boolean = FrostTheme.resolve(this, state.themeMode, state.winterThemeId).isDark
+    private fun isDarkPalette(ctx: Context = currentUiContext()): Boolean =
+        FrostTheme.resolve(ctx, state.themeMode, state.winterThemeId, currentVisualConfig()).isDark
+
+    private fun captureDialogAnchor() {
+        lastFocusedBeforeDialog = currentFocus ?: window?.decorView?.findFocus()
+    }
+
+    private fun restoreDialogAnchor() {
+        val anchor = lastFocusedBeforeDialog
+        lastFocusedBeforeDialog = null
+        if (anchor != null && anchor.isAttachedToWindow && anchor.isFocusable) {
+            anchor.post { anchor.requestFocus() }
+        }
+    }
+
+    private fun announcePolite(message: String) {
+        if (message.isBlank()) return
+        rootFrame?.let { A11yHelper.announcePolite(it, message) }
+    }
 
     override fun showAddTaskDialog(defaultCategory: ReadinessCategory?) {
+        val uiCtx = currentUiContext()
+        captureDialogAnchor()
         FormDialogs.showTaskDialog(
-            context = this,
+            context = uiCtx,
             existing = null,
             supplies = state.supplies,
             maintenance = state.maintenance,
             submit = { draft, _, cb -> saveTaskAsync(draft, null, cb) },
             onSaved = { loadAllDataAsync(reconcileReminders = true) },
             initialCategory = defaultCategory,
-            isDarkTheme = isDarkPalette()
+            isDarkTheme = isDarkPalette(uiCtx),
+            onDismiss = { restoreDialogAnchor() }
         )
     }
 
     override fun showEditTaskDialog(task: WinterTask) {
+        val uiCtx = currentUiContext()
+        captureDialogAnchor()
         FormDialogs.showTaskDialog(
-            context = this,
+            context = uiCtx,
             existing = task,
             supplies = state.supplies,
             maintenance = state.maintenance,
             submit = { draft, id, cb -> saveTaskAsync(draft, id, cb) },
             onSaved = { loadAllDataAsync(reconcileReminders = true) },
-            isDarkTheme = isDarkPalette()
+            isDarkTheme = isDarkPalette(uiCtx),
+            onDismiss = { restoreDialogAnchor() }
         )
     }
 
     private fun saveTaskAsync(draft: TaskDraft, editingId: Long?, cb: (AppResult<WinterTask>) -> Unit) {
+        val uiCtx = currentUiContext()
         executors.runIo(
             task = { repository.saveTask(draft, editingId) },
             onSuccess = { res -> cb(res) },
-            onError = { cb(AppResult.Failure(getString(R.string.db_error_message))) }
+            onError = { cb(AppResult.Failure(uiCtx.getString(R.string.db_error_message))) }
         )
     }
 
     override fun toggleTaskDone(task: WinterTask) {
+        val uiCtx = currentUiContext()
+        val nextDone = !task.done
+        if (nav.current is ScreenRoute.TaskDetail) {
+            pendingFocusViewTag = ChecklistAndTaskScreens.TAG_TASK_DETAIL_TOGGLE
+            pendingFallbackFocusViewTag = null
+        } else {
+            pendingFocusViewTag = "task_check_${task.id}"
+            pendingFallbackFocusViewTag = ChecklistAndTaskScreens.TAG_CHECKLIST_COUNT
+        }
         executors.runIo(
-            task = { repository.setTaskDone(task.id, !task.done) },
-            onSuccess = { loadAllDataAsync(reconcileReminders = true) }
+            task = { repository.setTaskDone(task.id, nextDone) },
+            onSuccess = { res ->
+                if (res is AppResult.Success) {
+                    val label = LocaleHelper.displayTaskTitle(uiCtx, res.value)
+                    val msg = uiCtx.getString(
+                        if (res.value.done) R.string.a11y_task_completed_announce else R.string.a11y_task_reopened_announce,
+                        label
+                    )
+                    announcePolite(msg)
+                }
+                loadAllDataAsync(reconcileReminders = true)
+            }
         )
     }
 
     override fun deleteTask(task: WinterTask) {
-        FormDialogs.confirmDelete(this, LocaleHelper.displayTaskTitle(this, task), isDarkPalette()) {
+        val uiCtx = currentUiContext()
+        captureDialogAnchor()
+        FormDialogs.confirmDelete(
+            context = uiCtx,
+            itemTitle = LocaleHelper.displayTaskTitle(uiCtx, task),
+            isDarkTheme = isDarkPalette(uiCtx),
+            onDismiss = { restoreDialogAnchor() }
+        ) {
             executors.runIo(
                 task = { repository.deleteTask(task.id) },
                 onSuccess = {
@@ -668,35 +808,49 @@ class MainActivity : Activity(), ScreenActions {
     }
 
     override fun showAddSupplyDialog() {
+        val uiCtx = currentUiContext()
+        captureDialogAnchor()
         FormDialogs.showSupplyDialog(
-            context = this,
+            context = uiCtx,
             existing = null,
             submit = { draft, _, cb -> saveSupplyAsync(draft, null, cb) },
             onSaved = { loadAllDataAsync(reconcileReminders = true) },
-            isDarkTheme = isDarkPalette()
+            isDarkTheme = isDarkPalette(uiCtx),
+            onDismiss = { restoreDialogAnchor() }
         )
     }
 
     override fun showEditSupplyDialog(item: SupplyItem) {
+        val uiCtx = currentUiContext()
+        captureDialogAnchor()
         FormDialogs.showSupplyDialog(
-            context = this,
+            context = uiCtx,
             existing = item,
             submit = { draft, id, cb -> saveSupplyAsync(draft, id, cb) },
             onSaved = { loadAllDataAsync(reconcileReminders = true) },
-            isDarkTheme = isDarkPalette()
+            isDarkTheme = isDarkPalette(uiCtx),
+            onDismiss = { restoreDialogAnchor() }
         )
     }
 
     private fun saveSupplyAsync(draft: SupplyDraft, editingId: Long?, cb: (AppResult<SupplyItem>) -> Unit) {
+        val uiCtx = currentUiContext()
         executors.runIo(
             task = { repository.saveSupply(draft, editingId) },
             onSuccess = { res -> cb(res) },
-            onError = { cb(AppResult.Failure(getString(R.string.db_error_message))) }
+            onError = { cb(AppResult.Failure(uiCtx.getString(R.string.db_error_message))) }
         )
     }
 
     override fun deleteSupply(item: SupplyItem) {
-        FormDialogs.confirmDelete(this, item.title, isDarkPalette()) {
+        val uiCtx = currentUiContext()
+        captureDialogAnchor()
+        FormDialogs.confirmDelete(
+            context = uiCtx,
+            itemTitle = item.title,
+            isDarkTheme = isDarkPalette(uiCtx),
+            onDismiss = { restoreDialogAnchor() }
+        ) {
             executors.runIo(
                 task = { repository.deleteSupply(item.id) },
                 onSuccess = {
@@ -712,44 +866,78 @@ class MainActivity : Activity(), ScreenActions {
     }
 
     override fun showAddMaintenanceDialog() {
+        val uiCtx = currentUiContext()
+        captureDialogAnchor()
         FormDialogs.showMaintenanceDialog(
-            context = this,
+            context = uiCtx,
             existing = null,
             submit = { draft, _, cb -> saveMaintAsync(draft, null, cb) },
             onSaved = { loadAllDataAsync(reconcileReminders = true) },
-            isDarkTheme = isDarkPalette()
+            isDarkTheme = isDarkPalette(uiCtx),
+            onDismiss = { restoreDialogAnchor() }
         )
     }
 
     override fun showEditMaintenanceDialog(record: MaintenanceRecord) {
+        val uiCtx = currentUiContext()
+        captureDialogAnchor()
         FormDialogs.showMaintenanceDialog(
-            context = this,
+            context = uiCtx,
             existing = record,
             submit = { draft, id, cb -> saveMaintAsync(draft, id, cb) },
             onSaved = { loadAllDataAsync(reconcileReminders = true) },
-            isDarkTheme = isDarkPalette()
+            isDarkTheme = isDarkPalette(uiCtx),
+            onDismiss = { restoreDialogAnchor() }
         )
     }
 
     private fun saveMaintAsync(draft: MaintenanceDraft, editingId: Long?, cb: (AppResult<MaintenanceRecord>) -> Unit) {
+        val uiCtx = currentUiContext()
         executors.runIo(
             task = { repository.saveMaintenance(draft, editingId) },
             onSuccess = { res -> cb(res) },
-            onError = { cb(AppResult.Failure(getString(R.string.db_error_message))) }
+            onError = { cb(AppResult.Failure(uiCtx.getString(R.string.db_error_message))) }
         )
     }
 
     override fun toggleMaintenanceDone(record: MaintenanceRecord) {
+        val uiCtx = currentUiContext()
+        val nextDone = !record.done
+        if (nav.current is ScreenRoute.MaintenanceDetail) {
+            pendingFocusViewTag = InventoryAndMaintenanceScreens.TAG_MAINT_DETAIL_TOGGLE
+            pendingFallbackFocusViewTag = null
+        } else {
+            val leaves = when (state.maintenanceFilter) {
+                MaintenanceFilter.PENDING -> nextDone
+                MaintenanceFilter.COMPLETED -> !nextDone
+                MaintenanceFilter.OVERDUE -> nextDone
+                MaintenanceFilter.ALL -> false
+            }
+            if (leaves) {
+                pendingFocusViewTag = InventoryAndMaintenanceScreens.TAG_MAINT_COUNT
+                pendingFallbackFocusViewTag = null
+            } else {
+                pendingFocusViewTag = "maint_check_${record.id}"
+                pendingFallbackFocusViewTag = InventoryAndMaintenanceScreens.TAG_MAINT_COUNT
+            }
+        }
         executors.runIo(
-            task = { repository.setMaintenanceDone(record.id, !record.done) },
+            task = { repository.setMaintenanceDone(record.id, nextDone) },
             onSuccess = { res ->
-                if (res is AppResult.Success && res.value.nextScheduled?.dueDate != null) {
-                    val formatted = LocaleHelper.formatDisplayDate(this, res.value.nextScheduled.dueDate)
-                    Toast.makeText(
-                        this,
-                        getString(R.string.next_scheduled, formatted),
-                        Toast.LENGTH_LONG
-                    ).show()
+                if (res is AppResult.Success) {
+                    val toggledMsg = uiCtx.getString(
+                        if (res.value.updated.done) R.string.a11y_maint_completed_announce else R.string.a11y_maint_reopened_announce,
+                        res.value.updated.title
+                    )
+                    announcePolite(toggledMsg)
+                    if (res.value.nextScheduled?.dueDate != null) {
+                        val formatted = LocaleHelper.formatDisplayDate(uiCtx, res.value.nextScheduled.dueDate)
+                        Toast.makeText(
+                            this,
+                            uiCtx.getString(R.string.next_scheduled, formatted),
+                            Toast.LENGTH_LONG
+                        ).show()
+                    }
                 }
                 loadAllDataAsync(reconcileReminders = true)
             }
@@ -757,7 +945,14 @@ class MainActivity : Activity(), ScreenActions {
     }
 
     override fun deleteMaintenance(record: MaintenanceRecord) {
-        FormDialogs.confirmDelete(this, record.title, isDarkPalette()) {
+        val uiCtx = currentUiContext()
+        captureDialogAnchor()
+        FormDialogs.confirmDelete(
+            context = uiCtx,
+            itemTitle = record.title,
+            isDarkTheme = isDarkPalette(uiCtx),
+            onDismiss = { restoreDialogAnchor() }
+        ) {
             executors.runIo(
                 task = { repository.deleteMaintenance(record.id) },
                 onSuccess = {
@@ -818,20 +1013,153 @@ class MainActivity : Activity(), ScreenActions {
 
     override fun setThemeMode(mode: ThemeMode) {
         prefs.setThemeMode(mode)
-        state = state.copy(themeMode = mode)
+        state = state.copy(themeMode = mode, draftThemeMode = null)
         renderCurrentScreen()
     }
 
     override fun setWinterTheme(id: WinterThemeId) {
         prefs.setWinterThemeId(id)
-        state = state.copy(winterThemeId = id)
+        state = state.copy(winterThemeId = id, draftWinterThemeId = null)
         renderCurrentScreen()
+    }
+
+    override fun setDraftThemeMode(mode: ThemeMode) {
+        state = state.copy(draftThemeMode = mode, liveStatusMessage = null)
+        renderCurrentScreen()
+    }
+
+    override fun setDraftWinterTheme(id: WinterThemeId) {
+        state = state.copy(draftWinterThemeId = id, liveStatusMessage = null)
+        renderCurrentScreen()
+    }
+
+    override fun applyDraftTheme() {
+        val uiCtx = currentUiContext()
+        val nextMode = state.draftThemeMode ?: state.themeMode
+        val nextTheme = state.draftWinterThemeId ?: state.winterThemeId
+        prefs.setThemeMode(nextMode)
+        prefs.setWinterThemeId(nextTheme)
+        val modeLabel = uiCtx.getString(
+            when (nextMode) {
+                ThemeMode.SYSTEM -> R.string.theme_system
+                ThemeMode.LIGHT -> R.string.theme_light
+                ThemeMode.DARK -> R.string.theme_dark
+                ThemeMode.HIGH_CONTRAST -> R.string.theme_high_contrast
+            }
+        )
+        val msg = uiCtx.getString(
+            R.string.theme_applied_announce,
+            uiCtx.getString(nextTheme.titleRes),
+            modeLabel
+        )
+        state = state.copy(
+            themeMode = nextMode,
+            winterThemeId = nextTheme,
+            draftThemeMode = null,
+            draftWinterThemeId = null,
+            liveStatusMessage = msg
+        )
+        renderCurrentScreen()
+        announcePolite(msg)
+    }
+
+    override fun cancelDraftTheme() {
+        val uiCtx = currentUiContext()
+        val msg = uiCtx.getString(R.string.theme_cancelled_announce)
+        state = state.copy(
+            draftThemeMode = null,
+            draftWinterThemeId = null,
+            liveStatusMessage = msg
+        )
+        renderCurrentScreen()
+        announcePolite(msg)
+    }
+
+    override fun resetThemeToDefault() {
+        val uiCtx = currentUiContext()
+        prefs.setThemeMode(ThemeMode.SYSTEM)
+        prefs.setWinterThemeId(WinterThemeId.RUSSIAN_WINTER_CLASSIC)
+        val msg = uiCtx.getString(R.string.theme_reset_announce)
+        state = state.copy(
+            themeMode = ThemeMode.SYSTEM,
+            winterThemeId = WinterThemeId.RUSSIAN_WINTER_CLASSIC,
+            draftThemeMode = null,
+            draftWinterThemeId = null,
+            liveStatusMessage = msg
+        )
+        renderCurrentScreen()
+        announcePolite(msg)
     }
 
     override fun setLocaleMode(mode: LocaleMode) {
         if (prefs.getLocaleMode() == mode) return
         prefs.setLocaleMode(mode)
         recreate()
+    }
+
+    override fun setCustomTextScalePercent(percent: Int?) {
+        prefs.setCustomTextScalePercent(percent)
+        val stored = prefs.getCustomTextScalePercent()
+        val effectivePct = LocaleHelper.resolveEffectiveFontScalePercent(
+            systemFontScale = systemBaseFontScale,
+            customPercent = stored,
+            respectLargerSystem = state.respectSystemLargerText
+        )
+        state = state.copy(customTextScalePercent = stored)
+        val updatedCtx = currentUiContext()
+        val msg = updatedCtx.getString(R.string.a11y_scale_updated_announce, effectivePct)
+        state = state.copy(liveStatusMessage = msg)
+        renderCurrentScreen()
+        announcePolite(msg)
+    }
+
+    override fun setRespectSystemLargerText(respect: Boolean) {
+        prefs.setRespectSystemLargerText(respect)
+        state = state.copy(respectSystemLargerText = respect, liveStatusMessage = null)
+        renderCurrentScreen()
+    }
+
+    override fun setIncreasedReadability(enabled: Boolean) {
+        prefs.setIncreasedReadability(enabled)
+        state = state.copy(increasedReadability = enabled, liveStatusMessage = null)
+        renderCurrentScreen()
+    }
+
+    override fun setEnhancedFocusIndicators(enabled: Boolean) {
+        prefs.setEnhancedFocusIndicators(enabled)
+        state = state.copy(enhancedFocusIndicators = enabled, liveStatusMessage = null)
+        renderCurrentScreen()
+    }
+
+    override fun setSimplifiedLayout(enabled: Boolean) {
+        prefs.setSimplifiedLayout(enabled)
+        state = state.copy(simplifiedLayout = enabled, liveStatusMessage = null)
+        renderCurrentScreen()
+    }
+
+    override fun setReducedMotionMode(mode: ReducedMotionMode) {
+        prefs.setReducedMotionMode(mode)
+        state = state.copy(reducedMotionMode = mode, liveStatusMessage = null)
+        renderCurrentScreen()
+    }
+
+    override fun resetAccessibilitySettings() {
+        prefs.resetAccessibilityPreferences()
+        state = state.copy(
+            themeMode = prefs.getThemeMode(),
+            draftThemeMode = null,
+            customTextScalePercent = prefs.getCustomTextScalePercent(),
+            respectSystemLargerText = prefs.isRespectSystemLargerText(),
+            increasedReadability = prefs.isIncreasedReadability(),
+            enhancedFocusIndicators = prefs.isEnhancedFocusIndicators(),
+            simplifiedLayout = prefs.isSimplifiedLayout(),
+            reducedMotionMode = prefs.getReducedMotionMode()
+        )
+        val updatedCtx = currentUiContext()
+        val msg = updatedCtx.getString(R.string.a11y_reset_done)
+        state = state.copy(liveStatusMessage = msg)
+        renderCurrentScreen()
+        announcePolite(msg)
     }
 
     // --- Data Management (SAF JSON export, validated restore, double-confirmed clear) ---
@@ -1179,6 +1507,7 @@ class MainActivity : Activity(), ScreenActions {
                     onboardingPageIndex -= 1
                     renderCurrentScreen()
                 } else if (nav.popBack()) {
+                    state = state.copy(draftThemeMode = null, draftWinterThemeId = null, liveStatusMessage = null)
                     renderCurrentScreen()
                 } else {
                     finish()
@@ -1202,7 +1531,7 @@ class MainActivity : Activity(), ScreenActions {
         pendingDeepLink = null
         val target = when (tab) {
             "checklist" -> if (entityId != null) ScreenRoute.TaskDetail(entityId) else ScreenRoute.Checklist
-            "supplies" -> if (entityId != null) ScreenRoute.InventoryDetail(entityId) else ScreenRoute.Inventory
+            "supplies", "inventory" -> if (entityId != null) ScreenRoute.InventoryDetail(entityId) else ScreenRoute.Inventory
             "maintenance" -> if (entityId != null) ScreenRoute.MaintenanceDetail(entityId) else ScreenRoute.Maintenance
             else -> ScreenRoute.Dashboard
         }

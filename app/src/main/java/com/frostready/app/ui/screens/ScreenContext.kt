@@ -2,6 +2,7 @@ package com.frostready.app.ui.screens
 
 import android.content.Context
 import com.frostready.app.core.LocaleMode
+import com.frostready.app.core.ReducedMotionMode
 import com.frostready.app.core.ThemeMode
 import com.frostready.app.domain.model.DashboardSnapshot
 import com.frostready.app.domain.model.MaintenanceCategory
@@ -40,7 +41,17 @@ data class AppScreenState(
     val hasNotificationPermission: Boolean = true,
     val themeMode: ThemeMode = ThemeMode.SYSTEM,
     val winterThemeId: WinterThemeId = WinterThemeId.RUSSIAN_WINTER_CLASSIC,
+    val draftThemeMode: ThemeMode? = null,
+    val draftWinterThemeId: WinterThemeId? = null,
     val localeMode: LocaleMode = LocaleMode.EN_IN,
+    val customTextScalePercent: Int? = null,
+    val systemTextScalePercent: Int = 100,
+    val respectSystemLargerText: Boolean = true,
+    val increasedReadability: Boolean = false,
+    val enhancedFocusIndicators: Boolean = true,
+    val simplifiedLayout: Boolean = false,
+    val reducedMotionMode: ReducedMotionMode = ReducedMotionMode.FOLLOW_SYSTEM,
+    val liveStatusMessage: String? = null,
     val dbHealthWarning: Boolean = false,
     val reminderBannerError: String? = null,
     val activityCount: Int = 0
@@ -84,10 +95,24 @@ interface ScreenActions {
     fun openSystemNotificationSettings()
     fun refreshRemindersNow()
 
-    // Preferences
+    // Theme & Language preferences
     fun setThemeMode(mode: ThemeMode)
     fun setWinterTheme(id: WinterThemeId)
+    fun setDraftThemeMode(mode: ThemeMode) = setThemeMode(mode)
+    fun setDraftWinterTheme(id: WinterThemeId) = setWinterTheme(id)
+    fun applyDraftTheme() = Unit
+    fun cancelDraftTheme() = Unit
+    fun resetThemeToDefault() = Unit
     fun setLocaleMode(mode: LocaleMode)
+
+    // Accessibility settings
+    fun setCustomTextScalePercent(percent: Int?) = Unit
+    fun setRespectSystemLargerText(respect: Boolean) = Unit
+    fun setIncreasedReadability(enabled: Boolean) = Unit
+    fun setEnhancedFocusIndicators(enabled: Boolean) = Unit
+    fun setSimplifiedLayout(enabled: Boolean) = Unit
+    fun setReducedMotionMode(mode: ReducedMotionMode) = Unit
+    fun resetAccessibilitySettings() = Unit
 
     // Data management & publisher links
     fun exportBackup()

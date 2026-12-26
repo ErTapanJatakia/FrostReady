@@ -211,7 +211,7 @@ class RegressionAndDstTest {
     }
 
     @Test
-    fun all22Screens_renderPopulatedAndEmptyStatesInBothLocalesWithA11yChecks() {
+    fun all23Screens_renderPopulatedAndEmptyStatesInBothLocalesWithA11yChecks() {
         val base = ApplicationProvider.getApplicationContext<Context>()
         val locales = listOf(Locale("en", "IN"), Locale("ru", "RU"))
         val dbName = "ui_regression_${System.nanoTime()}.db"
@@ -308,6 +308,7 @@ class RegressionAndDstTest {
                         "LanguageSettings" to { SettingsAndInfoScreens.renderLanguageSettings(rc, it) },
                         "PrivacyPolicy" to { SettingsAndInfoScreens.renderPrivacyPolicy(rc, it) },
                         "DataManagement" to { SettingsAndInfoScreens.renderDataManagement(rc, it) },
+                        "AccessibilitySettings" to { SettingsAndInfoScreens.renderAccessibilitySettings(rc, it) },
                         "AccessibilityStatement" to { SettingsAndInfoScreens.renderAccessibilityStatement(rc, it) },
                         "About" to { SettingsAndInfoScreens.renderAbout(rc, it) },
                         "Help" to { SettingsAndInfoScreens.renderHelp(rc, it) }

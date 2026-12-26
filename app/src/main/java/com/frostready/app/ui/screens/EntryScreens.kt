@@ -33,6 +33,7 @@ object EntryScreens {
     const val TAG_ONBOARDING_WCAG_BADGE = "onboarding_wcag_badge"
     const val TAG_ONBOARDING_DOTS = "onboarding_dots"
     const val TAG_ONBOARDING_BOTTOM_BAR = "onboarding_bottom_bar"
+    const val TAG_ONBOARDING_STATEMENT_BTN = "onboarding_statement_btn"
 
     fun buildSplash(
         context: Context,
@@ -250,7 +251,9 @@ object EntryScreens {
         pageIndex: Int,
         fromSettings: Boolean,
         onPageChanged: (Int) -> Unit,
-        onFinish: (Boolean) -> Unit
+        onFinish: (Boolean) -> Unit,
+        onOpenAccessibility: (() -> Unit)? = null,
+        onOpenAccessibilityStatement: (() -> Unit)? = null
     ): View {
         val index = pageIndex.coerceIn(0, pages.lastIndex)
         val page = pages[index]
@@ -277,6 +280,17 @@ object EntryScreens {
                 layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
                 A11yHelper.setPoliteLiveRegion(this)
             })
+            if (onOpenAccessibility != null) {
+                addView(FrostUi.outlinedButton(context, palette, context.getString(R.string.onb_accessibility_btn)) {
+                    onOpenAccessibility()
+                }.apply {
+                    contentDescription = context.getString(R.string.nav_accessibility)
+                    layoutParams = LinearLayout.LayoutParams(
+                        ViewGroup.LayoutParams.WRAP_CONTENT,
+                        ViewGroup.LayoutParams.WRAP_CONTENT
+                    ).apply { marginEnd = FrostTheme.dp(context, 8) }
+                })
+            }
             addView(FrostUi.outlinedButton(context, palette, context.getString(R.string.onb_skip)) {
                 onFinish(fromSettings)
             })
@@ -379,6 +393,16 @@ object EntryScreens {
                         layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
                     })
                 })
+                if (onOpenAccessibilityStatement != null) {
+                    addView(FrostUi.outlinedButton(context, palette, context.getString(R.string.onb_statement_btn)) {
+                        onOpenAccessibilityStatement()
+                    }.apply {
+                        tag = TAG_ONBOARDING_STATEMENT_BTN
+                        layoutParams = LinearLayout.LayoutParams(
+                            ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT
+                        ).apply { topMargin = FrostTheme.dp(context, 8) }
+                    })
+                }
             }
             addView(contentCol)
 

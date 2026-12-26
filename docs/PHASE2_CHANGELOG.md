@@ -6,6 +6,25 @@ All notable changes during the Phase 2 transformation of FrostReady (`com.frostr
 
 ## [Unreleased — Phase 2]
 
+### Comprehensive Accessibility Implementation (2026-12-26)
+- **Accessibility Settings Centre (`ScreenRoute.AccessibilitySettings`, `SettingsAndInfoScreens.renderAccessibilitySettings`):**
+  - Added dedicated **Accessibility** route reachable from **all 4 places**: Settings, Onboarding Step 1, global Top Bar action (`A11Y`), and Accessibility Statement.
+  - Added **50%–200% app-wide text scaling** in `5%` increments via SeekBar + `48dp+` `-5%` / `+5%` buttons, **Reset to system default**, live typography preview, and **Respect larger system text size** switch (`default ON`). `LocaleHelper.applyLocaleAndFontScale` applies a single-pass `Configuration.fontScale` override without Activity recreation or double-scaling against `systemBaseFontScale`.
+  - Added **High-Contrast Mode**, **Increased Text Readability** (wider line spacing & stronger strokes), **Enhanced Focus Indicators** (default `ON`), **Simplified Solid Canvas** (suppresses camouflage texture drawables behind text), **Reduced Motion Mode** (`Follow system`, `Always reduce animations`, `Standard animations`), and **Reset all accessibility settings**.
+- **Interactive Theme Preview & Draft Safety (`SettingsAndInfoScreens.renderThemeSettings`, `MainActivity`):**
+  - Upgraded **Themes** to edit draft selections (`draftThemeMode`, `draftWinterThemeId`) reflected live in an interactive preview card (sample text, `ReadinessRingView`, `ProgressBar`, status badges, simulated validation error input, enabled & disabled buttons) with explicit **Apply**, **Cancel**, and **Reset to default** (`Russian Winter Classic` + `Follow system`).
+- **Semantic, Keyboard & 200% Reflow Hardening (`A11yHelper`, `FrostUi`, `FormDialogs`, `MainActivity`):**
+  - Added pane titles (`A11yHelper.setPaneTitle`), semantic headings, `Button` role semantics + Enter/NumpadEnter/Space/DPAD_CENTER activation on chips/cards/nav items, `(Required)` / `(Optional)` cues and persistent format helpers on form fields, first-invalid-field focus jumps, dialog focus capture/restore (`captureDialogAnchor`/`restoreDialogAnchor`), polite task/maintenance toggle announcements, vertical pair stacking (`FrostUi.shouldStackPairs`), and `WrapLayout` multi-line badge wrapping at `200%` text scaling.
+- **Automated Verification & Documentation Package (`ComprehensiveAccessibilityTest.kt`, docs):**
+  - Expanded `ComprehensiveAccessibilityTest` to **18 tests** covering exhaustive 5% text scaling (50%–200%, all 31 steps), `ReducedMotionMode`, Simplified Solid Canvas & Increased Readability, all 40 winter theme palettes + High-Contrast contrast targets, Theme Settings preview/Apply/Cancel/Reset, all 4 Accessibility entry points + slider/bounds/reset, dialog labels/helpers/validation focus/anchor restoration, `200%` reflow across phone/tablet widths, attached-window keyboard Enter/Space card/chip activation, Compose/Android semantics (roles, headings, required markers, live regions, nav semantics, WCAG badge, alternative gesture actions), and preference persistence without data leaks into backups or notifications.
+  - Total verified test suite: **64 / 64 PASS** across all 9 test files (`0` failures, `0` errors, `0` skipped in ~46s).
+  - Delivered complete accessibility audit documentation package:
+    - `docs/ACCESSIBILITY_WCAG_2_2_AA_MATRIX.md`: Complete 55-criteria matrix with 10 required columns and strictly 6 allowed status categories.
+    - `docs/ACCESSIBILITY_MANUAL_TEST_MATRIX.md`: Exhaustive 12-test specification covering all 16 verification areas on reference hardware, transparently designating physical tests as `NOT RUN / PENDING PHYSICAL DEVICE`.
+    - `docs/ACCESSIBILITY_IMPLEMENTATION.md`: Complete engineering architecture guide covering all subsystems, typography scaling pipeline, contrast math, and screen-by-screen coverage across all 23 screens.
+    - `docs/ACCESSIBILITY_TEST_RESULTS.md`: Detailed test results report documenting 100% automated pass rate across all 64 tests and criteria status breakdown.
+    - `docs/ACCESSIBILITY_KNOWN_LIMITATIONS.md`: Comprehensive disclosure of headless container boundaries and physical reference device verification checklist assigned to Er. Tapan Jatakia.
+
 ### Mandatory Launch Screen, 4-Step Onboarding & System-Bar Insets Hardening (2026-12-26)
 - **Launch Screen (`EntryScreens.buildSplash`, `MainActivity`):**
   - Placed the undistorted `wcag_badge_blue` (`WCAG 2.2 AA`) asset directly beneath the centered `FrostReady` Warm Hearth Shield logo, wrapped in a vertically centered `ScrollView` (`isFillViewport = true`) with bilingual `splash_tap_to_continue` hint (`48dp+` button semantics) and full-screen tap-anywhere navigation.

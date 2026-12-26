@@ -28,28 +28,61 @@ import com.frostready.app.ui.theme.FrostTheme
 
 object InventoryAndMaintenanceScreens {
 
+    const val TAG_MAINT_COUNT = "maint_count_summary"
+    const val TAG_MAINT_DETAIL_TOGGLE = "maint_detail_toggle_btn"
+
     fun renderInventory(rc: ScreenRenderContext, container: LinearLayout) {
         val ctx = rc.context
         val p = rc.palette
         val st = rc.state
 
+        val stacked = FrostUi.shouldStackPairs(ctx)
         val headerRow = LinearLayout(ctx).apply {
-            orientation = LinearLayout.HORIZONTAL
-            gravity = Gravity.CENTER_VERTICAL
+            orientation = if (stacked) LinearLayout.VERTICAL else LinearLayout.HORIZONTAL
+            gravity = if (stacked) Gravity.START else Gravity.CENTER_VERTICAL
             layoutParams = LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT
             ).apply { bottomMargin = FrostUi.dp(ctx, 10) }
         }
         headerRow.addView(FrostUi.bodyText(ctx, p, ctx.getString(R.string.inventory), sizeSp = 17f, bold = true).apply {
-            layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
+            A11yHelper.setHeading(this)
+            layoutParams = if (stacked) {
+                LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply {
+                    bottomMargin = FrostUi.dp(ctx, 6)
+                }
+            } else {
+                LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
+            }
         })
         headerRow.addView(FrostUi.primaryButton(ctx, p, ctx.getString(R.string.add_supply)) {
             rc.actions.showAddSupplyDialog()
+        }.apply {
+            if (stacked) {
+                layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
+            }
         })
         container.addView(headerRow)
 
         var currentQuery = st.supplyQuery
         var currentFilter = st.supplyFilter
+        val invSummary = st.snapshot?.inventorySummary
+        if (invSummary != null) {
+            container.addView(FrostUi.labelText(
+                ctx, p,
+                ctx.getString(
+                    R.string.inventory_progress_summary,
+                    invSummary.totalItems,
+                    invSummary.lowStockCount + invSummary.outOfStockCount,
+                    invSummary.expiringSoonCount + invSummary.expiredCount
+                ),
+                color = p.textPrimary,
+                sizeSp = 13f
+            ).apply {
+                setTypeface(typeface, android.graphics.Typeface.BOLD)
+                setPadding(0, 0, 0, FrostUi.dp(ctx, 6))
+                A11yHelper.setPoliteLiveRegion(this)
+            })
+        }
         val resultsContainer = LinearLayout(ctx).apply { orientation = LinearLayout.VERTICAL }
         val countLabel = FrostUi.labelText(ctx, p, "", sizeSp = 13f).apply {
             setPadding(0, 0, 0, FrostUi.dp(ctx, 8))
@@ -85,23 +118,43 @@ object InventoryAndMaintenanceScreens {
             }
             for (item in filtered) {
                 val status = item.status(today)
+                val statusText = ResourceLabels.supplyStatus(ctx, status)
                 val (bg, fg) = statusColors(rc, status)
+                val qty = "${LocaleHelper.formatQuantity(ctx, item.quantityValue, item.quantityLabel)} ${ResourceLabels.unit(ctx, item.unit)}"
+                val catName = ResourceLabels.category(ctx, item.category)
+                val expiryText = item.expiryDate?.takeIf { it.isNotBlank() }?.let {
+                    ctx.getString(R.string.expires_on, LocaleHelper.formatDisplayDate(ctx, it))
+                }
                 resultsContainer.addView(FrostUi.card(
                     ctx, p, paddingDp = 14, marginBottomDp = 8,
                     onClick = { rc.actions.navigate(ScreenRoute.InventoryDetail(item.id)) }
                 ).apply {
                     addView(LinearLayout(ctx).apply {
-                        orientation = LinearLayout.HORIZONTAL
-                        gravity = Gravity.CENTER_VERTICAL
+                        val stackTitle = FrostUi.shouldStackPairs(ctx)
+                        orientation = if (stackTitle) LinearLayout.VERTICAL else LinearLayout.HORIZONTAL
+                        gravity = if (stackTitle) Gravity.START else Gravity.CENTER_VERTICAL
                         addView(FrostUi.bodyText(ctx, p, item.title, sizeSp = 16f, bold = true).apply {
-                            layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
+                            layoutParams = if (stackTitle) {
+                                LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply {
+                                    bottomMargin = FrostUi.dp(ctx, 4)
+                                }
+                            } else {
+                                LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
+                            }
                         })
-                        addView(FrostUi.badge(ctx, p, ResourceLabels.supplyStatus(ctx, status), bg, fg))
+                        addView(FrostUi.badge(ctx, p, statusText, bg, fg))
                     })
-                    val qty = "${LocaleHelper.formatQuantity(ctx, item.quantityValue, item.quantityLabel)} ${ResourceLabels.unit(ctx, item.unit)}"
-                    addView(FrostUi.labelText(ctx, p, "$qty • ${ResourceLabels.category(ctx, item.category)}"))
-                    if (!item.expiryDate.isNullOrBlank()) {
-                        addView(FrostUi.labelText(ctx, p, ctx.getString(R.string.expires_on, LocaleHelper.formatDisplayDate(ctx, item.expiryDate))))
+                    addView(FrostUi.labelText(ctx, p, "$qty • $catName"))
+                    if (expiryText != null) {
+                        addView(FrostUi.labelText(ctx, p, expiryText))
+                    }
+                    contentDescription = buildString {
+                        append(item.title).append(". ")
+                        append(statusText).append(". ")
+                        append(qty).append(". ")
+                        append(catName).append(". ")
+                        if (expiryText != null) append(expiryText).append(". ")
+                        append(ctx.getString(R.string.a11y_detail_tap_hint))
                     }
                 })
             }
@@ -172,7 +225,14 @@ object InventoryAndMaintenanceScreens {
             addView(FrostUi.divider(ctx, p))
             addView(detailRow(rc, ctx.getString(R.string.quantity_hint), qtyDisplay))
             if (item.minQuantity > 0.0) {
-                addView(detailRow(rc, ctx.getString(R.string.min_stock_hint), "${LocaleHelper.formatNumber(ctx, item.minQuantity)} $unitLabel"))
+                val minDisplay = "${LocaleHelper.formatNumber(ctx, item.minQuantity)} $unitLabel"
+                addView(detailRow(rc, ctx.getString(R.string.min_stock_hint), minDisplay))
+                val minNoteRes = if (item.quantityValue <= item.minQuantity) R.string.inv_min_below_note else R.string.inv_min_ok_note
+                addView(FrostUi.labelText(
+                    ctx, p, ctx.getString(minNoteRes, minDisplay),
+                    color = if (item.quantityValue <= item.minQuantity) p.warning else p.success,
+                    sizeSp = 13f
+                ).apply { setPadding(0, 0, 0, FrostUi.dp(ctx, 6)) })
             }
             addView(detailRow(rc, ctx.getString(R.string.category_label), ResourceLabels.category(ctx, item.category)))
             addView(detailRow(rc, ctx.getString(R.string.expiry_hint), item.expiryDate?.let { LocaleHelper.formatDisplayDate(ctx, it) } ?: ctx.getString(R.string.no_date)))
@@ -181,49 +241,75 @@ object InventoryAndMaintenanceScreens {
             }
         })
 
-        val btnRow = FrostUi.rowWrap(ctx, 8)
-        btnRow.addView(FrostUi.primaryButton(ctx, p, ctx.getString(R.string.edit)) {
+        val editBtn = FrostUi.primaryButton(ctx, p, ctx.getString(R.string.edit)) {
             rc.actions.showEditSupplyDialog(item)
-        }.apply {
-            layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f).apply {
-                marginEnd = FrostUi.dp(ctx, 8)
-            }
-        })
-        btnRow.addView(FrostUi.dangerButton(ctx, p, ctx.getString(R.string.delete)) {
+        }
+        val deleteBtn = FrostUi.dangerButton(ctx, p, ctx.getString(R.string.delete)) {
             rc.actions.deleteSupply(item)
-        }.apply {
-            layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
+        }
+        container.addView(FrostUi.responsivePair(ctx, editBtn, deleteBtn, gapDp = 8, bottomMarginDp = 4).apply {
+            (layoutParams as LinearLayout.LayoutParams).topMargin = FrostUi.dp(ctx, 8)
         })
-        container.addView(btnRow)
     }
 
     fun renderMaintenance(rc: ScreenRenderContext, container: LinearLayout) {
+        container.removeAllViews()
         val ctx = rc.context
         val p = rc.palette
         val st = rc.state
 
+        val stacked = FrostUi.shouldStackPairs(ctx)
         val headerRow = LinearLayout(ctx).apply {
-            orientation = LinearLayout.HORIZONTAL
-            gravity = Gravity.CENTER_VERTICAL
+            orientation = if (stacked) LinearLayout.VERTICAL else LinearLayout.HORIZONTAL
+            gravity = if (stacked) Gravity.START else Gravity.CENTER_VERTICAL
             layoutParams = LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT
             ).apply { bottomMargin = FrostUi.dp(ctx, 10) }
         }
         headerRow.addView(FrostUi.bodyText(ctx, p, ctx.getString(R.string.maintenance), sizeSp = 17f, bold = true).apply {
-            layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
+            A11yHelper.setHeading(this)
+            layoutParams = if (stacked) {
+                LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply {
+                    bottomMargin = FrostUi.dp(ctx, 6)
+                }
+            } else {
+                LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
+            }
         })
         headerRow.addView(FrostUi.primaryButton(ctx, p, ctx.getString(R.string.add_record)) {
             rc.actions.showAddMaintenanceDialog()
+        }.apply {
+            if (stacked) {
+                layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
+            }
         })
         container.addView(headerRow)
 
         var currentQuery = st.maintenanceQuery
         var currentCategory = st.maintenanceCategoryFilter
         var currentFilter = st.maintenanceFilter
+        val maintDoneCount = st.maintenance.count { it.done }
+        val maintOverdueCount = st.maintenance.count { DateUtils.isOverdue(it.dueDate, it.done, DateUtils.today()) }
+        container.addView(FrostUi.labelText(
+            ctx, p,
+            ctx.getString(R.string.maint_progress_summary, maintDoneCount, st.maintenance.size, maintOverdueCount),
+            color = p.textPrimary,
+            sizeSp = 13f
+        ).apply {
+            setTypeface(typeface, android.graphics.Typeface.BOLD)
+            setPadding(0, 0, 0, FrostUi.dp(ctx, 6))
+            A11yHelper.setPoliteLiveRegion(this)
+        })
         val resultsContainer = LinearLayout(ctx).apply { orientation = LinearLayout.VERTICAL }
-        val countLabel = FrostUi.labelText(ctx, p, "", sizeSp = 13f).apply {
+        val countLabel = FrostUi.labelText(ctx, p, "", sizeSp = 13f)
+        val countContainer = LinearLayout(ctx).apply {
+            tag = TAG_MAINT_COUNT
+            isFocusable = true
+            isFocusableInTouchMode = true
+            orientation = LinearLayout.VERTICAL
             setPadding(0, 0, 0, FrostUi.dp(ctx, 8))
             A11yHelper.setPoliteLiveRegion(this)
+            addView(countLabel)
         }
 
         fun populateResults() {
@@ -252,6 +338,10 @@ object InventoryAndMaintenanceScreens {
             }
             for (record in filtered) {
                 val overdue = DateUtils.isOverdue(record.dueDate, record.done, today)
+                val catLabel = ResourceLabels.maintenanceCategory(ctx, record.category)
+                val dueText = record.dueDate?.let { "${ctx.getString(R.string.due)}: ${LocaleHelper.formatDisplayDate(ctx, it)}" } ?: ctx.getString(R.string.no_date)
+                val statusLabel = ctx.getString(if (record.done) R.string.filter_completed else R.string.filter_pending)
+                val recurrenceSummary = record.recurrenceDays?.let { ctx.getString(R.string.recurrence_summary, it) }
                 resultsContainer.addView(FrostUi.card(
                     ctx, p,
                     strokeColor = if (overdue) p.error else p.outline,
@@ -259,21 +349,32 @@ object InventoryAndMaintenanceScreens {
                     marginBottomDp = 8,
                     onClick = { rc.actions.navigate(ScreenRoute.MaintenanceDetail(record.id)) }
                 ).apply {
+                    tag = "maint_card_${record.id}"
                     orientation = LinearLayout.HORIZONTAL
                     gravity = Gravity.CENTER_VERTICAL
+                    contentDescription = buildString {
+                        append(record.title).append(". ")
+                        append(statusLabel).append(". ")
+                        if (overdue) append(ctx.getString(R.string.overdue_badge)).append(". ")
+                        append(catLabel).append(". ")
+                        append(dueText).append(". ")
+                        if (recurrenceSummary != null) append(recurrenceSummary).append(". ")
+                        append(ctx.getString(R.string.a11y_detail_tap_hint))
+                    }
                     addView(CheckBox(ctx).apply {
+                        tag = "maint_check_${record.id}"
                         isChecked = record.done
                         minimumWidth = FrostUi.dp(ctx, 48)
                         minimumHeight = FrostUi.dp(ctx, 48)
-                        contentDescription = record.title
+                        val actionLabel = ctx.getString(if (record.done) R.string.reopen else R.string.mark_done)
+                        contentDescription = "$actionLabel: ${record.title}. $catLabel. $dueText"
                         setOnCheckedChangeListener { _, _ -> rc.actions.toggleMaintenanceDone(record) }
                     })
                     addView(LinearLayout(ctx).apply {
                         orientation = LinearLayout.VERTICAL
                         layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
                         addView(FrostUi.bodyText(ctx, p, record.title, sizeSp = 15f, bold = true))
-                        val dueText = record.dueDate?.let { "${ctx.getString(R.string.due)}: ${LocaleHelper.formatDisplayDate(ctx, it)}" } ?: ctx.getString(R.string.no_date)
-                        addView(FrostUi.labelText(ctx, p, "${ResourceLabels.maintenanceCategory(ctx, record.category)} • $dueText"))
+                        addView(FrostUi.labelText(ctx, p, "$catLabel • $dueText"))
                         if (overdue) {
                             addView(FrostUi.badge(ctx, p, ctx.getString(R.string.overdue_badge), p.errorContainer, p.onErrorContainer))
                         } else if (record.recurrenceDays != null) {
@@ -354,7 +455,7 @@ object InventoryAndMaintenanceScreens {
         rebuildChips()
         chipScroll.addView(chipRow)
         container.addView(chipScroll)
-        container.addView(countLabel)
+        container.addView(countContainer)
         container.addView(resultsContainer)
         populateResults()
     }
@@ -371,7 +472,7 @@ object InventoryAndMaintenanceScreens {
 
         container.addView(FrostUi.card(ctx, p, paddingDp = 18).apply {
             addView(FrostUi.bodyText(ctx, p, record.title, sizeSp = 21f, bold = true, bottomPaddingDp = 8))
-            val badges = LinearLayout(ctx).apply { orientation = LinearLayout.HORIZONTAL }
+            val badges = FrostUi.wrappingBadgeRow(ctx)
             badges.addView(FrostUi.badge(
                 ctx, p,
                 ctx.getString(if (record.done) R.string.filter_completed else R.string.filter_pending),
@@ -394,22 +495,22 @@ object InventoryAndMaintenanceScreens {
             if (record.notes.isNotBlank()) {
                 addView(detailRow(rc, ctx.getString(R.string.notes_label), record.notes))
             }
-        })
-
-        val btnRow = FrostUi.rowWrap(ctx, 8)
-        btnRow.addView(FrostUi.primaryButton(
-            ctx, p, ctx.getString(if (record.done) R.string.reopen else R.string.mark_done)
-        ) { rc.actions.toggleMaintenanceDone(record) }.apply {
-            layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f).apply {
-                marginEnd = FrostUi.dp(ctx, 8)
+            if (!record.done && !record.dueDate.isNullOrBlank()) {
+                addView(FrostUi.labelText(ctx, p, ctx.getString(R.string.maint_reminder_tracked), sizeSp = 12f))
             }
         })
-        btnRow.addView(FrostUi.secondaryButton(ctx, p, ctx.getString(R.string.edit)) {
+
+        val toggleBtn = FrostUi.primaryButton(
+            ctx, p, ctx.getString(if (record.done) R.string.reopen else R.string.mark_done)
+        ) { rc.actions.toggleMaintenanceDone(record) }.apply {
+            tag = TAG_MAINT_DETAIL_TOGGLE
+        }
+        val editBtn = FrostUi.secondaryButton(ctx, p, ctx.getString(R.string.edit)) {
             rc.actions.showEditMaintenanceDialog(record)
-        }.apply {
-            layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
+        }
+        container.addView(FrostUi.responsivePair(ctx, toggleBtn, editBtn, gapDp = 8, bottomMarginDp = 2).apply {
+            (layoutParams as LinearLayout.LayoutParams).topMargin = FrostUi.dp(ctx, 8)
         })
-        container.addView(btnRow)
 
         container.addView(FrostUi.dangerButton(ctx, p, ctx.getString(R.string.delete)) {
             rc.actions.deleteMaintenance(record)

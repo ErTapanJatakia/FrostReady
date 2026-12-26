@@ -80,7 +80,7 @@ object WinterThemeCatalog {
 
     private fun spec(id: WinterThemeId): ThemeSpec = when (id) {
         WinterThemeId.ARCTIC_BLUE -> ThemeSpec(
-            lightPrimary = "#005E8A", lightSecondary = "#0284C7", lightBg = "#EEF7FC",
+            lightPrimary = "#005E8A", lightSecondary = "#026AA1", lightBg = "#EEF7FC",
             lightSurface = "#FFFFFF", lightSurfaceVar = "#DCEDF7", lightContainer = "#D3ECFA",
             lightOnContainer = "#003B57", lightTopBar = "#004D73", lightOutline = "#B9D6E8",
             lightInk = "#0B2230", lightInkMuted = "#3B596B",
@@ -143,7 +143,7 @@ object WinterThemeCatalog {
             darkContainer = "#253B20", darkOnContainer = "#DCEFD3", darkTopBar = "#131C11", darkOutline = "#394D33"
         )
         WinterThemeId.FROZEN_LAKE -> ThemeSpec(
-            lightPrimary = "#2E5A78", lightSecondary = "#4E7B96", lightBg = "#EEF4F8",
+            lightPrimary = "#2E5A78", lightSecondary = "#3B6882", lightBg = "#EEF4F8",
             lightSurface = "#FFFFFF", lightSurfaceVar = "#DBE7F0", lightContainer = "#CEE0EC",
             lightOnContainer = "#1A3A50", lightTopBar = "#264B66", lightOutline = "#B5C9D7",
             lightInk = "#142633", lightInkMuted = "#425C6E",
@@ -287,7 +287,7 @@ object WinterThemeCatalog {
                 onSecondary = Color.parseColor("#0A1219"),
                 textPrimary = Color.parseColor("#F1F5F9"),
                 textSecondary = Color.parseColor("#B6C4D4"),
-                disabledText = Color.parseColor("#738294"),
+                disabledText = Color.parseColor("#9BA9B8"),
                 disabledContainer = Color.parseColor("#1E2833"),
                 outline = Color.parseColor(s.darkOutline),
                 focusStroke = Color.parseColor(s.darkPrimary),
@@ -330,8 +330,8 @@ object WinterThemeCatalog {
                 onSecondary = Color.parseColor("#FFFFFF"),
                 textPrimary = Color.parseColor(s.lightInk),
                 textSecondary = Color.parseColor(s.lightInkMuted),
-                disabledText = Color.parseColor("#7B8894"),
-                disabledContainer = Color.parseColor("#E3E8ED"),
+                disabledText = Color.parseColor("#57626D"),
+                disabledContainer = Color.parseColor("#E6EBEF"),
                 outline = Color.parseColor(s.lightOutline),
                 focusStroke = Color.parseColor(s.lightPrimary),
                 divider = Color.parseColor(s.lightSurfaceVar),

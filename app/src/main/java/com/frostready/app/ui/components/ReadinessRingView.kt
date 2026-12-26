@@ -15,7 +15,8 @@ import com.frostready.app.ui.theme.FrostTheme
 class ReadinessRingView(
     context: Context,
     private val palette: FrostPalette,
-    private val percent: Int
+    private val percent: Int,
+    private val hasActiveData: Boolean = true
 ) : View(context) {
 
     private val clamped = percent.coerceIn(0, 100)
@@ -48,7 +49,12 @@ class ReadinessRingView(
         minimumWidth = size
         minimumHeight = size
         importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_YES
-        contentDescription = context.getString(com.frostready.app.R.string.a11y_readiness_chart_desc, clamped)
+        val levelLabel = com.frostready.app.ui.ResourceLabels.readinessLevel(context, clamped, hasActiveData)
+        contentDescription = context.getString(
+            com.frostready.app.R.string.a11y_readiness_chart_full,
+            clamped,
+            levelLabel
+        )
     }
 
     override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {

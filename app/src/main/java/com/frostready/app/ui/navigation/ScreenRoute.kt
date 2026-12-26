@@ -32,6 +32,7 @@ sealed class ScreenRoute {
     data object LanguageSettings : ScreenRoute()
     data object PrivacyPolicy : ScreenRoute()
     data object DataManagement : ScreenRoute()
+    data object AccessibilitySettings : ScreenRoute()
     data object AccessibilityStatement : ScreenRoute()
     data object About : ScreenRoute()
     data object Help : ScreenRoute()
@@ -110,6 +111,7 @@ class NavigationState {
         ScreenRoute.LanguageSettings -> "language_settings"
         ScreenRoute.PrivacyPolicy -> "privacy_policy"
         ScreenRoute.DataManagement -> "data_management"
+        ScreenRoute.AccessibilitySettings -> "accessibility_settings"
         ScreenRoute.AccessibilityStatement -> "accessibility_statement"
         ScreenRoute.About -> "about"
         ScreenRoute.Help -> "help"
@@ -139,6 +141,7 @@ class NavigationState {
             key == "language_settings" -> ScreenRoute.LanguageSettings
             key == "privacy_policy" -> ScreenRoute.PrivacyPolicy
             key == "data_management" -> ScreenRoute.DataManagement
+            key == "accessibility_settings" -> ScreenRoute.AccessibilitySettings
             key == "accessibility_statement" -> ScreenRoute.AccessibilityStatement
             key == "about" -> ScreenRoute.About
             key == "help" -> ScreenRoute.Help

@@ -10,18 +10,23 @@ import android.widget.ArrayAdapter
 import android.widget.EditText
 import android.widget.ImageView
 import android.widget.LinearLayout
+import android.widget.SeekBar
 import android.widget.Spinner
 import android.widget.Switch
 import android.widget.TextView
 import com.frostready.app.R
+import com.frostready.app.core.AppPreferencesStore
 import com.frostready.app.core.LocaleHelper
 import com.frostready.app.core.LocaleMode
+import com.frostready.app.core.ReducedMotionMode
 import com.frostready.app.core.ThemeMode
 import com.frostready.app.ui.accessibility.A11yHelper
 import com.frostready.app.ui.components.FrostUi
+import com.frostready.app.ui.components.ReadinessRingView
 import com.frostready.app.ui.navigation.ScreenRoute
 import com.frostready.app.ui.theme.CanvasPatternStyle
 import com.frostready.app.ui.theme.FrostTheme
+import com.frostready.app.ui.theme.FrostVisualConfig
 import com.frostready.app.ui.theme.WinterThemeCatalog
 import com.frostready.app.ui.theme.WinterThemeId
 import java.util.Locale
@@ -34,6 +39,21 @@ object SettingsAndInfoScreens {
         val st = rc.state
 
         container.addView(FrostUi.sectionTitle(ctx, p, ctx.getString(R.string.settings_section_preferences)))
+        val effectivePct = LocaleHelper.resolveEffectiveFontScalePercent(
+            st.systemTextScalePercent / 100f,
+            st.customTextScalePercent,
+            st.respectSystemLargerText
+        )
+        container.addView(FrostUi.settingsRow(
+            ctx, p, R.drawable.ic_action_accessibility,
+            ctx.getString(R.string.a11y_settings_title),
+            ctx.getString(
+                R.string.a11y_settings_row_summary,
+                effectivePct,
+                themeModeLabel(rc, st.themeMode)
+            )
+        ) { rc.actions.navigate(ScreenRoute.AccessibilitySettings) })
+
         container.addView(FrostUi.settingsRow(
             ctx, p, R.drawable.ic_info,
             ctx.getString(R.string.theme_screen_title),
@@ -136,6 +156,9 @@ object SettingsAndInfoScreens {
             addView(FrostUi.labelText(ctx, p, ctx.getString(R.string.reminders_offline_note)).apply {
                 setPadding(0, FrostUi.dp(ctx, 8), 0, 0)
             })
+            addView(FrostUi.labelText(ctx, p, ctx.getString(R.string.reminders_permission_explain), sizeSp = 12f).apply {
+                setPadding(0, FrostUi.dp(ctx, 4), 0, 0)
+            })
         })
 
         // Permission action buttons
@@ -146,7 +169,12 @@ object SettingsAndInfoScreens {
                     ctx.getString(
                         if (!st.hasNotificationPermission) R.string.reminders_permission_needed else R.string.reminders_blocked
                     ),
-                    color = p.onWarningContainer, sizeSp = 14f, bold = true, bottomPaddingDp = 8
+                    color = p.onWarningContainer, sizeSp = 14f, bold = true, bottomPaddingDp = 4
+                ))
+                addView(FrostUi.bodyText(
+                    ctx, p,
+                    ctx.getString(R.string.reminders_permission_explain),
+                    color = p.onWarningContainer, sizeSp = 13f, bottomPaddingDp = 8
                 ))
                 val actionsRow = LinearLayout(ctx).apply { orientation = LinearLayout.HORIZONTAL }
                 if (!st.hasNotificationPermission) {
@@ -176,10 +204,22 @@ object SettingsAndInfoScreens {
         // Timing configuration card
         container.addView(FrostUi.sectionTitle(ctx, p, ctx.getString(R.string.reminder_timing_title)))
         val timingCard = FrostUi.card(ctx, p, paddingDp = 16)
-        val upcomingInput = numberField(rc, timingCard, ctx.getString(R.string.reminder_days_before_label), settings.upcomingDaysBefore)
-        val expiryInput = numberField(rc, timingCard, ctx.getString(R.string.reminder_expiry_days_label), settings.expiryDaysBefore)
-        val hourInput = numberField(rc, timingCard, ctx.getString(R.string.reminder_check_hour_label), settings.dailyCheckHour)
-        val minuteInput = numberField(rc, timingCard, ctx.getString(R.string.reminder_check_minute_label), settings.dailyCheckMinute)
+        val upcomingInput = numberField(
+            rc, timingCard, ctx.getString(R.string.reminder_days_before_label),
+            settings.upcomingDaysBefore, ctx.getString(R.string.reminder_bounds_days_upcoming)
+        )
+        val expiryInput = numberField(
+            rc, timingCard, ctx.getString(R.string.reminder_expiry_days_label),
+            settings.expiryDaysBefore, ctx.getString(R.string.reminder_bounds_days_expiry)
+        )
+        val hourInput = numberField(
+            rc, timingCard, ctx.getString(R.string.reminder_check_hour_label),
+            settings.dailyCheckHour, ctx.getString(R.string.reminder_bounds_hour)
+        )
+        val minuteInput = numberField(
+            rc, timingCard, ctx.getString(R.string.reminder_check_minute_label),
+            settings.dailyCheckMinute, ctx.getString(R.string.reminder_bounds_minute)
+        )
 
         val saveFeedback = FrostUi.labelText(ctx, p, "", color = p.success).apply {
             A11yHelper.setPoliteLiveRegion(this)
@@ -218,14 +258,33 @@ object SettingsAndInfoScreens {
         val p = rc.palette
         val st = rc.state
         val themes = WinterThemeId.entries
+        val activeTheme = st.draftWinterThemeId ?: st.winterThemeId
+        val activeMode = st.draftThemeMode ?: st.themeMode
+        val hasDraftChanges = activeTheme != st.winterThemeId || activeMode != st.themeMode
+
+        val visualConfig = FrostVisualConfig(
+            increasedReadability = st.increasedReadability,
+            enhancedFocusIndicators = st.enhancedFocusIndicators,
+            simplifiedLayout = st.simplifiedLayout
+        )
+        val previewPalette = FrostTheme.resolve(ctx, activeMode, activeTheme, visualConfig)
 
         container.addView(FrostUi.bodyText(ctx, p, ctx.getString(R.string.theme_intro), color = p.textSecondary, sizeSp = 14f, bottomPaddingDp = 12))
 
-        // 1. Native dropdown selector for all 20 winter themes
-        container.addView(FrostUi.labelText(ctx, p, ctx.getString(R.string.theme_select_label), sizeSp = 13f).apply {
+        if (!st.liveStatusMessage.isNullOrBlank()) {
+            container.addView(FrostUi.card(ctx, p, fillColor = p.successContainer, strokeColor = p.success, paddingDp = 12, marginBottomDp = 10).apply {
+                addView(FrostUi.labelText(ctx, p, st.liveStatusMessage, color = p.onSuccessContainer, sizeSp = 13f).apply {
+                    A11yHelper.setPoliteLiveRegion(this)
+                })
+            })
+        }
+
+        // 1. Native dropdown selector for all 20 winter themes (updates draft preview)
+        val themeDropdownLabel = FrostUi.labelText(ctx, p, ctx.getString(R.string.theme_select_label), sizeSp = 13f).apply {
             setTypeface(typeface, android.graphics.Typeface.BOLD)
             setPadding(0, 0, 0, FrostUi.dp(ctx, 4))
-        })
+        }
+        container.addView(themeDropdownLabel)
         val spinner = Spinner(ctx).apply {
             minimumHeight = FrostUi.dp(ctx, 48)
             contentDescription = ctx.getString(R.string.theme_select_label)
@@ -242,12 +301,13 @@ object SettingsAndInfoScreens {
                         }
                     }
             }
-            setSelection(themes.indexOf(st.winterThemeId).coerceAtLeast(0))
+            setSelection(themes.indexOf(activeTheme).coerceAtLeast(0))
             background = FrostTheme.focusableInputDrawable(ctx, p, p.surface, 12)
             layoutParams = LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT
             ).apply { bottomMargin = FrostUi.dp(ctx, 12) }
         }
+        A11yHelper.linkLabelToControl(themeDropdownLabel, spinner)
         var spinnerReady = false
         spinner.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
             override fun onItemSelected(parent: AdapterView<*>?, view: View?, position: Int, id: Long) {
@@ -256,60 +316,121 @@ object SettingsAndInfoScreens {
                     return
                 }
                 val chosen = themes.getOrNull(position) ?: return
-                if (chosen != st.winterThemeId) {
-                    rc.actions.setWinterTheme(chosen)
+                if (chosen != activeTheme) {
+                    rc.actions.setDraftWinterTheme(chosen)
                 }
             }
             override fun onNothingSelected(parent: AdapterView<*>?) = Unit
         }
         container.addView(spinner)
 
-        // 2. Live preview card using the active resolved palette
+        // 2. Comprehensive Live Preview card using draft previewPalette
         container.addView(FrostUi.sectionTitle(ctx, p, ctx.getString(R.string.theme_preview_label), topMarginDp = 4, bottomMarginDp = 6))
-        container.addView(FrostUi.card(ctx, p, fillColor = p.surface, strokeColor = p.primary, paddingDp = 16, marginBottomDp = 12).apply {
+        container.addView(FrostUi.card(
+            ctx, previewPalette,
+            fillColor = previewPalette.surface,
+            strokeColor = previewPalette.primary,
+            paddingDp = 16,
+            marginBottomDp = 12
+        ).apply {
+            if (hasDraftChanges) {
+                addView(FrostUi.badge(
+                    ctx, previewPalette,
+                    ctx.getString(R.string.theme_pending_badge),
+                    previewPalette.warningContainer,
+                    previewPalette.onWarningContainer
+                ))
+            }
             addView(FrostUi.bodyText(
-                ctx, p,
-                ctx.getString(st.winterThemeId.titleRes),
-                color = p.textPrimary, sizeSp = 17f, bold = true, bottomPaddingDp = 4
+                ctx, previewPalette,
+                ctx.getString(activeTheme.titleRes) + " • " + themeModeLabel(rc, activeMode),
+                color = previewPalette.textPrimary, sizeSp = 17f, bold = true, bottomPaddingDp = 4
             ))
             addView(FrostUi.bodyText(
-                ctx, p,
+                ctx, previewPalette,
                 ctx.getString(R.string.theme_preview_sample_card),
-                color = p.textSecondary, sizeSp = 13f, bottomPaddingDp = 8
+                color = previewPalette.textSecondary, sizeSp = 13f, bottomPaddingDp = 8
             ))
-            addView(FrostUi.progressBar(ctx, p, 64, p.chartFill, label = ctx.getString(R.string.theme_preview_label)))
+
+            val miniRow = LinearLayout(ctx).apply {
+                orientation = if (FrostUi.shouldStackPairs(ctx)) LinearLayout.VERTICAL else LinearLayout.HORIZONTAL
+                gravity = Gravity.CENTER_VERTICAL
+                layoutParams = LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT
+                ).apply { bottomMargin = FrostUi.dp(ctx, 8) }
+            }
+            miniRow.addView(ReadinessRingView(ctx, previewPalette, 78).apply {
+                val ringPx = FrostUi.dp(ctx, 76)
+                layoutParams = LinearLayout.LayoutParams(ringPx, ringPx).apply {
+                    marginEnd = FrostUi.dp(ctx, 12)
+                    bottomMargin = if (FrostUi.shouldStackPairs(ctx)) FrostUi.dp(ctx, 8) else 0
+                }
+            })
+            miniRow.addView(LinearLayout(ctx).apply {
+                orientation = LinearLayout.VERTICAL
+                layoutParams = if (FrostUi.shouldStackPairs(ctx)) {
+                    LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
+                } else {
+                    LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
+                }
+                addView(FrostUi.progressBar(ctx, previewPalette, 78, previewPalette.chartFill, label = ctx.getString(R.string.theme_preview_label)))
+                val previewBadges = FrostUi.wrappingBadgeRow(ctx)
+                previewBadges.addView(FrostUi.badge(
+                    ctx, previewPalette,
+                    ctx.getString(R.string.status_in_stock),
+                    previewPalette.successContainer, previewPalette.onSuccessContainer
+                ))
+                previewBadges.addView(FrostUi.badge(
+                    ctx, previewPalette,
+                    ctx.getString(R.string.overdue_badge),
+                    previewPalette.warningContainer, previewPalette.onWarningContainer
+                ))
+                addView(previewBadges)
+            })
+            addView(miniRow)
+
+            // Sample input & simulated validation error text to verify readable error states
             addView(TextView(ctx).apply {
                 text = ctx.getString(R.string.theme_preview_sample_input)
                 textSize = 13f
-                setTextColor(p.textSecondary)
+                setTextColor(previewPalette.textPrimary)
                 setPadding(FrostUi.dp(ctx, 12), FrostUi.dp(ctx, 10), FrostUi.dp(ctx, 12), FrostUi.dp(ctx, 10))
-                background = FrostTheme.roundedSurface(ctx, p.background, p.outline, p.borderWidthDp, 10)
+                background = FrostTheme.roundedSurface(ctx, previewPalette.background, previewPalette.outline, previewPalette.borderWidthDp, 10)
                 layoutParams = LinearLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT
-                ).apply {
-                    topMargin = FrostUi.dp(ctx, 6)
-                    bottomMargin = FrostUi.dp(ctx, 10)
-                }
+                ).apply { bottomMargin = FrostUi.dp(ctx, 6) }
             })
-            val previewActions = LinearLayout(ctx).apply {
-                orientation = LinearLayout.HORIZONTAL
-                gravity = Gravity.CENTER_VERTICAL
-            }
-            previewActions.addView(FrostUi.badge(
-                ctx, p,
-                ctx.getString(R.string.selected_badge),
-                p.primaryContainer, p.onPrimaryContainer
-            ))
-            previewActions.addView(FrostUi.spacer(ctx, widthDp = 8))
-            previewActions.addView(TextView(ctx).apply {
-                text = ctx.getString(R.string.theme_preview_sample_btn)
-                textSize = 13f
+            addView(FrostUi.labelText(
+                ctx, previewPalette,
+                ctx.getString(R.string.theme_preview_error_sample),
+                color = previewPalette.error,
+                sizeSp = 12f
+            ).apply {
                 setTypeface(typeface, android.graphics.Typeface.BOLD)
-                setTextColor(p.onPrimary)
-                setPadding(FrostUi.dp(ctx, 14), FrostUi.dp(ctx, 8), FrostUi.dp(ctx, 14), FrostUi.dp(ctx, 8))
-                background = FrostTheme.roundedSurface(ctx, p.primary, null, 0, 12)
+                setPadding(0, 0, 0, FrostUi.dp(ctx, 8))
             })
-            addView(previewActions)
+
+            // Sample primary enabled button + disabled state button + selected badge
+            val previewBtnPrimary = FrostUi.primaryButton(ctx, previewPalette, ctx.getString(R.string.theme_preview_sample_btn)) {}
+            val previewBtnDisabled = FrostUi.disabledButton(ctx, previewPalette, ctx.getString(R.string.theme_preview_disabled_btn))
+            addView(FrostUi.responsivePair(ctx, previewBtnPrimary, previewBtnDisabled, gapDp = 8, bottomMarginDp = 4))
+        })
+
+        // Apply / Cancel / Reset controls
+        val applyBtn = FrostUi.primaryButton(ctx, p, ctx.getString(R.string.theme_apply_btn)) {
+            rc.actions.applyDraftTheme()
+        }
+        val cancelBtn = FrostUi.outlinedButton(ctx, p, ctx.getString(R.string.theme_cancel_btn)) {
+            rc.actions.cancelDraftTheme()
+        }
+        container.addView(FrostUi.responsivePair(ctx, applyBtn, cancelBtn, gapDp = 8, bottomMarginDp = 8))
+
+        container.addView(FrostUi.secondaryButton(ctx, p, ctx.getString(R.string.theme_reset_btn)) {
+            rc.actions.resetThemeToDefault()
+        }.apply {
+            layoutParams = LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT
+            ).apply { bottomMargin = FrostUi.dp(ctx, 12) }
         })
 
         // 3. Appearance mode selector (System / Light / Dark / High Contrast)
@@ -321,14 +442,14 @@ object SettingsAndInfoScreens {
             ThemeMode.HIGH_CONTRAST to R.string.theme_high_contrast_desc
         )
         for ((mode, descRes) in modeOptions) {
-            val selected = st.themeMode == mode
+            val selected = activeMode == mode
             container.addView(FrostUi.card(
                 ctx, p,
                 fillColor = if (selected) p.primaryContainer else p.surface,
                 strokeColor = if (selected) p.primary else p.outline,
                 paddingDp = 14,
                 marginBottomDp = 8,
-                onClick = { rc.actions.setThemeMode(mode) }
+                onClick = { rc.actions.setDraftThemeMode(mode) }
             ).apply {
                 addView(LinearLayout(ctx).apply {
                     orientation = LinearLayout.HORIZONTAL
@@ -349,7 +470,7 @@ object SettingsAndInfoScreens {
             })
         }
 
-        if (st.themeMode == ThemeMode.HIGH_CONTRAST) {
+        if (activeMode == ThemeMode.HIGH_CONTRAST) {
             container.addView(FrostUi.card(ctx, p, fillColor = p.warningContainer, strokeColor = p.warning, paddingDp = 12, marginBottomDp = 10).apply {
                 addView(FrostUi.labelText(ctx, p, ctx.getString(R.string.theme_high_contrast_note), color = p.onWarningContainer, sizeSp = 13f).apply {
                     A11yHelper.setPoliteLiveRegion(this)
@@ -360,10 +481,10 @@ object SettingsAndInfoScreens {
         // 4. Visual swatch gallery of all 20 winter themes
         container.addView(FrostUi.sectionTitle(ctx, p, ctx.getString(R.string.theme_gallery_title), topMarginDp = 10, bottomMarginDp = 6))
         for (themeId in themes) {
-            val selected = st.winterThemeId == themeId
-            val previewPalette = WinterThemeCatalog.buildPalette(
+            val selected = activeTheme == themeId
+            val swatchPalette = WinterThemeCatalog.buildPalette(
                 id = themeId,
-                isDark = if (st.themeMode == ThemeMode.DARK) true else if (st.themeMode == ThemeMode.LIGHT) false else themeId.prefersDark,
+                isDark = if (activeMode == ThemeMode.DARK) true else if (activeMode == ThemeMode.LIGHT) false else themeId.prefersDark,
                 isHighContrast = false
             )
             container.addView(FrostUi.card(
@@ -372,7 +493,7 @@ object SettingsAndInfoScreens {
                 strokeColor = if (selected) p.primary else p.outline,
                 paddingDp = 14,
                 marginBottomDp = 8,
-                onClick = { rc.actions.setWinterTheme(themeId) }
+                onClick = { rc.actions.setDraftWinterTheme(themeId) }
             ).apply {
                 val title = ctx.getString(themeId.titleRes)
                 val desc = ctx.getString(themeId.descRes)
@@ -392,17 +513,17 @@ object SettingsAndInfoScreens {
                     orientation = LinearLayout.HORIZONTAL
                     gravity = Gravity.CENTER_VERTICAL
                 }
-                topRow.addView(swatchCluster(ctx, previewPalette.primary, previewPalette.secondary, previewPalette.background, previewPalette.surface, p.outline))
+                topRow.addView(swatchCluster(ctx, swatchPalette.primary, swatchPalette.secondary, swatchPalette.background, swatchPalette.surface, p.outline))
                 topRow.addView(LinearLayout(ctx).apply {
                     orientation = LinearLayout.VERTICAL
                     layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
                     addView(FrostUi.bodyText(
-                        ctx, p, ctx.getString(themeId.titleRes),
+                        ctx, p, title,
                         color = if (selected) p.onPrimaryContainer else p.textPrimary,
                         sizeSp = 15f, bold = true
                     ))
                     addView(FrostUi.labelText(
-                        ctx, p, ctx.getString(themeId.descRes),
+                        ctx, p, desc,
                         color = if (selected) p.onPrimaryContainer else p.textSecondary,
                         sizeSp = 12f
                     ))
@@ -413,8 +534,7 @@ object SettingsAndInfoScreens {
                 addView(topRow)
 
                 if (themeId.patternStyle != CanvasPatternStyle.NONE || themeId.prefersDark) {
-                    val tags = LinearLayout(ctx).apply {
-                        orientation = LinearLayout.HORIZONTAL
+                    val tags = FrostUi.wrappingBadgeRow(ctx).apply {
                         setPadding(0, FrostUi.dp(ctx, 6), 0, 0)
                     }
                     if (themeId.patternStyle != CanvasPatternStyle.NONE) {
@@ -681,23 +801,333 @@ object SettingsAndInfoScreens {
         ) { rc.actions.navigate(ScreenRoute.PrivacyPolicy) })
     }
 
+    fun renderAccessibilitySettings(rc: ScreenRenderContext, container: LinearLayout) {
+        val ctx = rc.context
+        val p = rc.palette
+        val st = rc.state
+
+        val minPct = AppPreferencesStore.MIN_TEXT_SCALE_PERCENT
+        val maxPct = AppPreferencesStore.MAX_TEXT_SCALE_PERCENT
+        val stepPct = AppPreferencesStore.TEXT_SCALE_STEP_PERCENT
+        val maxProgress = (maxPct - minPct) / stepPct // 30
+
+        val currentPercent = st.customTextScalePercent ?: st.systemTextScalePercent.coerceIn(minPct, maxPct)
+        val effectivePercent = LocaleHelper.resolveEffectiveFontScalePercent(
+            st.systemTextScalePercent / 100f,
+            st.customTextScalePercent,
+            st.respectSystemLargerText
+        )
+
+        container.addView(FrostUi.bodyText(
+            ctx, p,
+            ctx.getString(R.string.a11y_settings_intro),
+            color = p.textSecondary, sizeSp = 14f, bottomPaddingDp = 10
+        ))
+
+        if (!st.liveStatusMessage.isNullOrBlank()) {
+            container.addView(FrostUi.card(ctx, p, fillColor = p.primaryContainer, strokeColor = p.primary, paddingDp = 12, marginBottomDp = 10).apply {
+                addView(FrostUi.labelText(ctx, p, st.liveStatusMessage, color = p.onPrimaryContainer, sizeSp = 13f).apply {
+                    A11yHelper.setPoliteLiveRegion(this)
+                })
+            })
+        }
+
+        // 1. Custom Application-Wide Text Scaling (50% - 200%, 5% increments)
+        container.addView(FrostUi.sectionTitle(ctx, p, ctx.getString(R.string.a11y_text_scale_title), topMarginDp = 4, bottomMarginDp = 6))
+        container.addView(FrostUi.card(ctx, p, paddingDp = 16, marginBottomDp = 12).apply {
+            val scaleStatusView = FrostUi.bodyText(
+                ctx, p,
+                if (st.customTextScalePercent == null) {
+                    ctx.getString(R.string.a11y_text_scale_following_system, effectivePercent)
+                } else {
+                    ctx.getString(R.string.a11y_text_scale_custom_value, effectivePercent, currentPercent)
+                },
+                sizeSp = 16f, bold = true, bottomPaddingDp = 4
+            ).apply {
+                A11yHelper.setPoliteLiveRegion(this)
+            }
+            addView(scaleStatusView)
+            addView(FrostUi.labelText(
+                ctx, p,
+                ctx.getString(R.string.a11y_system_scale_note, st.systemTextScalePercent)
+            ).apply { setPadding(0, 0, 0, FrostUi.dp(ctx, 10)) })
+
+            val seekProgress = ((AppPreferencesStore.snapTextScalePercent(currentPercent) - minPct) / stepPct)
+                .coerceIn(0, maxProgress)
+            val sliderLabel = FrostUi.labelText(
+                ctx, p,
+                ctx.getString(R.string.a11y_text_scale_slider_label, minPct, maxPct),
+                sizeSp = 13f
+            )
+            addView(sliderLabel)
+
+            val seekBar = SeekBar(ctx).apply {
+                max = maxProgress
+                progress = seekProgress
+                minimumHeight = FrostUi.dp(ctx, 48)
+                contentDescription = ctx.getString(R.string.a11y_text_scale_slider_desc, minPct, maxPct, currentPercent)
+                if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.R) {
+                    stateDescription = "$currentPercent%"
+                }
+                layoutParams = LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT
+                ).apply {
+                    topMargin = FrostUi.dp(ctx, 4)
+                    bottomMargin = FrostUi.dp(ctx, 8)
+                }
+            }
+            A11yHelper.linkLabelToControl(sliderLabel, seekBar)
+
+            // Preview box inside card that updates live even while sliding
+            val previewHeading = FrostUi.bodyText(
+                ctx, p,
+                ctx.getString(R.string.a11y_text_preview_heading),
+                sizeSp = 17f, bold = true, bottomPaddingDp = 4
+            )
+            val previewBody = FrostUi.bodyText(
+                ctx, p,
+                ctx.getString(R.string.a11y_text_preview_body),
+                color = p.textSecondary, sizeSp = 14f
+            )
+
+            seekBar.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
+                override fun onProgressChanged(sb: SeekBar?, prog: Int, fromUser: Boolean) {
+                    val chosen = minPct + prog * stepPct
+                    if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.R) {
+                        sb?.stateDescription = "$chosen%"
+                    }
+                    scaleStatusView.text = ctx.getString(
+                        R.string.a11y_text_scale_custom_value,
+                        LocaleHelper.resolveEffectiveFontScalePercent(
+                            st.systemTextScalePercent / 100f,
+                            chosen,
+                            st.respectSystemLargerText
+                        ),
+                        chosen
+                    )
+                }
+                override fun onStartTrackingTouch(sb: SeekBar?) = Unit
+                override fun onStopTrackingTouch(sb: SeekBar?) {
+                    val chosen = minPct + (sb?.progress ?: seekProgress) * stepPct
+                    rc.actions.setCustomTextScalePercent(chosen)
+                }
+            })
+            addView(seekBar)
+
+            // -5% / +5% stepper buttons with accessible disabled bounds
+            val minusBtn = if (currentPercent <= minPct) {
+                FrostUi.disabledButton(ctx, p, ctx.getString(R.string.a11y_scale_decrease))
+            } else {
+                FrostUi.outlinedButton(ctx, p, ctx.getString(R.string.a11y_scale_decrease)) {
+                    rc.actions.setCustomTextScalePercent((currentPercent - stepPct).coerceAtLeast(minPct))
+                }
+            }.apply {
+                contentDescription = ctx.getString(R.string.a11y_scale_decrease_desc, stepPct)
+            }
+            val plusBtn = if (currentPercent >= maxPct) {
+                FrostUi.disabledButton(ctx, p, ctx.getString(R.string.a11y_scale_increase))
+            } else {
+                FrostUi.outlinedButton(ctx, p, ctx.getString(R.string.a11y_scale_increase)) {
+                    rc.actions.setCustomTextScalePercent((currentPercent + stepPct).coerceAtMost(maxPct))
+                }
+            }.apply {
+                contentDescription = ctx.getString(R.string.a11y_scale_increase_desc, stepPct)
+            }
+            addView(FrostUi.responsivePair(ctx, minusBtn, plusBtn, gapDp = 8, bottomMarginDp = 8))
+
+            addView(FrostUi.outlinedButton(ctx, p, ctx.getString(R.string.a11y_scale_reset_system)) {
+                rc.actions.setCustomTextScalePercent(null)
+            }.apply {
+                layoutParams = LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT
+                ).apply { bottomMargin = FrostUi.dp(ctx, 10) }
+            })
+
+            addView(FrostUi.divider(ctx, p))
+            addView(FrostUi.labelText(ctx, p, ctx.getString(R.string.a11y_text_preview_title)).apply {
+                setTypeface(typeface, android.graphics.Typeface.BOLD)
+                setPadding(0, FrostUi.dp(ctx, 4), 0, FrostUi.dp(ctx, 6))
+            })
+            addView(previewHeading)
+            addView(previewBody)
+        })
+
+        // Respect larger OS system font size toggle
+        addSwitchPreferenceCard(
+            rc = rc,
+            container = container,
+            title = ctx.getString(R.string.a11y_respect_system_larger_title),
+            subtitle = ctx.getString(R.string.a11y_respect_system_larger_desc),
+            checked = st.respectSystemLargerText
+        ) { rc.actions.setRespectSystemLargerText(it) }
+
+        // 2. Display & Readability Controls
+        container.addView(FrostUi.sectionTitle(ctx, p, ctx.getString(R.string.a11y_display_section_title), topMarginDp = 6, bottomMarginDp = 6))
+
+        addSwitchPreferenceCard(
+            rc = rc,
+            container = container,
+            title = ctx.getString(R.string.theme_high_contrast),
+            subtitle = ctx.getString(R.string.theme_high_contrast_desc),
+            checked = st.themeMode == ThemeMode.HIGH_CONTRAST
+        ) { enabled ->
+            rc.actions.setThemeMode(if (enabled) ThemeMode.HIGH_CONTRAST else ThemeMode.SYSTEM)
+        }
+
+        addSwitchPreferenceCard(
+            rc = rc,
+            container = container,
+            title = ctx.getString(R.string.a11y_increased_readability_title),
+            subtitle = ctx.getString(R.string.a11y_increased_readability_desc),
+            checked = st.increasedReadability
+        ) { rc.actions.setIncreasedReadability(it) }
+
+        addSwitchPreferenceCard(
+            rc = rc,
+            container = container,
+            title = ctx.getString(R.string.a11y_enhanced_focus_title),
+            subtitle = ctx.getString(R.string.a11y_enhanced_focus_desc),
+            checked = st.enhancedFocusIndicators
+        ) { rc.actions.setEnhancedFocusIndicators(it) }
+
+        addSwitchPreferenceCard(
+            rc = rc,
+            container = container,
+            title = ctx.getString(R.string.a11y_simplified_layout_title),
+            subtitle = ctx.getString(R.string.a11y_simplified_layout_desc),
+            checked = st.simplifiedLayout
+        ) { rc.actions.setSimplifiedLayout(it) }
+
+        // 3. Motion & Animations Controls
+        container.addView(FrostUi.sectionTitle(ctx, p, ctx.getString(R.string.a11y_motion_section_title), topMarginDp = 6, bottomMarginDp = 6))
+        val systemReduced = A11yHelper.systemPrefersReducedMotion(ctx)
+        container.addView(FrostUi.labelText(
+            ctx, p,
+            ctx.getString(if (systemReduced) R.string.a11y_system_motion_off else R.string.a11y_system_motion_on)
+        ).apply { setPadding(0, 0, 0, FrostUi.dp(ctx, 8)) })
+
+        val motionOptions = listOf(
+            Triple(ReducedMotionMode.FOLLOW_SYSTEM, R.string.a11y_motion_follow_system, R.string.a11y_motion_follow_system_desc),
+            Triple(ReducedMotionMode.ALWAYS_REDUCE, R.string.a11y_motion_always_reduce, R.string.a11y_motion_always_reduce_desc),
+            Triple(ReducedMotionMode.STANDARD, R.string.a11y_motion_standard, R.string.a11y_motion_standard_desc)
+        )
+        for ((mode, labelRes, descRes) in motionOptions) {
+            val selected = st.reducedMotionMode == mode
+            container.addView(FrostUi.card(
+                ctx, p,
+                fillColor = if (selected) p.primaryContainer else p.surface,
+                strokeColor = if (selected) p.primary else p.outline,
+                paddingDp = 14,
+                marginBottomDp = 8,
+                onClick = { rc.actions.setReducedMotionMode(mode) }
+            ).apply {
+                addView(LinearLayout(ctx).apply {
+                    orientation = LinearLayout.HORIZONTAL
+                    gravity = Gravity.CENTER_VERTICAL
+                    addView(FrostUi.bodyText(
+                        ctx, p, ctx.getString(labelRes),
+                        color = if (selected) p.onPrimaryContainer else p.textPrimary,
+                        sizeSp = 15f, bold = true
+                    ).apply { layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f) })
+                    if (selected) {
+                        addView(FrostUi.badge(ctx, p, ctx.getString(R.string.selected_badge), p.primary, p.onPrimary))
+                    }
+                })
+                addView(FrostUi.labelText(
+                    ctx, p, ctx.getString(descRes),
+                    color = if (selected) p.onPrimaryContainer else p.textSecondary
+                ))
+            })
+        }
+
+        // 4. Interaction protections, Statement link & Reset all
+        infoSection(rc, container, ctx.getString(R.string.a11y_touch_support_title), ctx.getString(R.string.a11y_touch_support_body))
+
+        container.addView(FrostUi.settingsRow(
+            ctx, p, R.drawable.ic_info,
+            ctx.getString(R.string.accessibility_title),
+            ctx.getString(R.string.accessibility_subtitle)
+        ) { rc.actions.navigate(ScreenRoute.AccessibilityStatement) })
+
+        container.addView(FrostUi.dangerButton(ctx, p, ctx.getString(R.string.a11y_reset_all_btn)) {
+            rc.actions.resetAccessibilitySettings()
+        }.apply {
+            layoutParams = LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT
+            ).apply { topMargin = FrostUi.dp(ctx, 8) }
+        })
+    }
+
+    private fun addSwitchPreferenceCard(
+        rc: ScreenRenderContext,
+        container: LinearLayout,
+        title: String,
+        subtitle: String,
+        checked: Boolean,
+        onToggle: (Boolean) -> Unit
+    ) {
+        val ctx = rc.context
+        val p = rc.palette
+        container.addView(FrostUi.card(ctx, p, paddingDp = 14, marginBottomDp = 8).apply {
+            val row = LinearLayout(ctx).apply {
+                orientation = LinearLayout.HORIZONTAL
+                gravity = Gravity.CENTER_VERTICAL
+            }
+            val textCol = LinearLayout(ctx).apply {
+                orientation = LinearLayout.VERTICAL
+                layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f).apply {
+                    marginEnd = FrostUi.dp(ctx, 10)
+                }
+                addView(FrostUi.bodyText(ctx, p, title, sizeSp = 15f, bold = true))
+                addView(FrostUi.labelText(ctx, p, subtitle, sizeSp = 13f))
+            }
+            row.addView(textCol)
+            row.addView(Switch(ctx).apply {
+                isChecked = checked
+                minimumWidth = FrostUi.dp(ctx, 48)
+                minimumHeight = FrostUi.dp(ctx, 48)
+                contentDescription = "$title. $subtitle"
+                setOnCheckedChangeListener { _, isNowChecked -> onToggle(isNowChecked) }
+            })
+            addView(row)
+        })
+    }
+
     fun renderAccessibilityStatement(rc: ScreenRenderContext, container: LinearLayout) {
         val ctx = rc.context
         val p = rc.palette
         container.addView(FrostUi.card(ctx, p, paddingDp = 16).apply {
             gravity = Gravity.CENTER_HORIZONTAL
-            addView(ImageView(ctx).apply {
-                setImageResource(R.drawable.wcag_badge_blue)
-                contentDescription = ctx.getString(R.string.wcag_badge_desc)
-                adjustViewBounds = true
+            val badgeHolder = LinearLayout(ctx).apply {
+                gravity = Gravity.CENTER
+                if (p.isDark) {
+                    val pad = FrostTheme.dp(ctx, 4)
+                    setPadding(pad, pad, pad, pad)
+                    background = FrostTheme.roundedSurface(ctx, 0xFFF3F8FD.toInt(), p.outline, 1, 8)
+                }
                 layoutParams = LinearLayout.LayoutParams(
-                    FrostTheme.dp(ctx, 180), ViewGroup.LayoutParams.WRAP_CONTENT
+                    ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT
                 ).apply { bottomMargin = FrostTheme.dp(ctx, 8) }
-            })
+                addView(ImageView(ctx).apply {
+                    setImageResource(R.drawable.wcag_badge_blue)
+                    contentDescription = ctx.getString(R.string.wcag_badge_desc)
+                    adjustViewBounds = true
+                    scaleType = ImageView.ScaleType.FIT_CENTER
+                    layoutParams = LinearLayout.LayoutParams(
+                        FrostTheme.dp(ctx, 180), ViewGroup.LayoutParams.WRAP_CONTENT
+                    )
+                })
+            }
+            addView(badgeHolder)
             addView(FrostUi.labelText(ctx, p, ctx.getString(R.string.a11y_self_assessment_note)).apply {
                 gravity = Gravity.CENTER
             })
         })
+        container.addView(FrostUi.settingsRow(
+            ctx, p, R.drawable.ic_action_accessibility,
+            ctx.getString(R.string.a11y_settings_title),
+            ctx.getString(R.string.a11y_settings_intro)
+        ) { rc.actions.navigate(ScreenRoute.AccessibilitySettings) })
         infoSection(rc, container, ctx.getString(R.string.a11y_h1), ctx.getString(R.string.a11y_p1))
         infoSection(rc, container, ctx.getString(R.string.a11y_h2), ctx.getString(R.string.a11y_p2))
         infoSection(rc, container, ctx.getString(R.string.a11y_h3), ctx.getString(R.string.a11y_p3))
@@ -705,6 +1135,8 @@ object SettingsAndInfoScreens {
         infoSection(rc, container, ctx.getString(R.string.a11y_h5), ctx.getString(R.string.a11y_p5))
         infoSection(rc, container, ctx.getString(R.string.a11y_h6), ctx.getString(R.string.a11y_p6))
         infoSection(rc, container, ctx.getString(R.string.a11y_h7), ctx.getString(R.string.a11y_p7))
+        infoSection(rc, container, ctx.getString(R.string.a11y_h8), ctx.getString(R.string.a11y_p8))
+        addPublisherContactButtons(rc, container)
     }
 
     fun renderAbout(rc: ScreenRenderContext, container: LinearLayout) {
@@ -761,6 +1193,18 @@ object SettingsAndInfoScreens {
         infoSection(rc, container, ctx.getString(R.string.help_h3), ctx.getString(R.string.help_p3))
         infoSection(rc, container, ctx.getString(R.string.help_h4), ctx.getString(R.string.help_p4))
 
+        container.addView(FrostUi.settingsRow(
+            ctx, p, R.drawable.ic_action_accessibility,
+            ctx.getString(R.string.a11y_settings_title),
+            ctx.getString(R.string.a11y_settings_intro)
+        ) { rc.actions.navigate(ScreenRoute.AccessibilitySettings) })
+
+        container.addView(FrostUi.settingsRow(
+            ctx, p, R.drawable.ic_info,
+            ctx.getString(R.string.accessibility_title),
+            ctx.getString(R.string.accessibility_subtitle)
+        ) { rc.actions.navigate(ScreenRoute.AccessibilityStatement) })
+
         container.addView(FrostUi.primaryButton(ctx, p, ctx.getString(R.string.replay_onboarding)) {
             rc.actions.navigate(ScreenRoute.Onboarding(fromSettings = true))
         }.apply {
@@ -808,7 +1252,8 @@ object SettingsAndInfoScreens {
         rc: ScreenRenderContext,
         parent: LinearLayout,
         label: String,
-        initial: Int
+        initial: Int,
+        helperText: String? = null
     ): EditText {
         val ctx = rc.context
         val p = rc.palette
@@ -816,7 +1261,7 @@ object SettingsAndInfoScreens {
             setPadding(0, FrostUi.dp(ctx, 8), 0, FrostUi.dp(ctx, 2))
         }
         parent.addView(labelView)
-        return EditText(ctx).apply {
+        val input = EditText(ctx).apply {
             inputType = InputType.TYPE_CLASS_NUMBER
             setText(initial.toString())
             setTextColor(p.textPrimary)
@@ -824,10 +1269,16 @@ object SettingsAndInfoScreens {
             minimumHeight = FrostUi.dp(ctx, 48)
             setPadding(FrostUi.dp(ctx, 12), FrostUi.dp(ctx, 8), FrostUi.dp(ctx, 12), FrostUi.dp(ctx, 8))
             background = FrostTheme.focusableInputDrawable(ctx, p, p.background, 10)
-            contentDescription = label
+            contentDescription = if (helperText != null) "$label. $helperText" else label
             A11yHelper.linkLabelToControl(labelView, this)
             parent.addView(this)
         }
+        if (!helperText.isNullOrBlank()) {
+            parent.addView(FrostUi.labelText(ctx, p, helperText, sizeSp = 12f).apply {
+                setPadding(0, FrostUi.dp(ctx, 2), 0, FrostUi.dp(ctx, 4))
+            })
+        }
+        return input
     }
 
     private fun themeModeLabel(rc: ScreenRenderContext, mode: ThemeMode): String = rc.context.getString(

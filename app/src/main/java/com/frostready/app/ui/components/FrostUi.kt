@@ -5,7 +5,6 @@ import android.content.res.ColorStateList
 import android.graphics.Color
 import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
-import android.text.TextUtils
 import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup
@@ -22,11 +21,59 @@ import com.frostready.app.ui.theme.FrostTheme
 
 /**
  * Reusable accessible UI building blocks styled via [FrostPalette].
- * All interactive elements respect 48dp minimum touch targets.
+ * All interactive elements respect 48dp minimum touch targets and adaptive 200% font-scale reflow.
  */
 object FrostUi {
 
     fun dp(context: Context, value: Int): Int = FrostTheme.dp(context, value)
+
+    /** True when text scaling >= 145% on a compact handheld width (<520dp). */
+    fun shouldStackPairs(context: Context): Boolean {
+        val cfg = context.resources.configuration
+        return cfg.fontScale >= 1.45f && cfg.screenWidthDp < 520
+    }
+
+    /** Multi-line wrapping container for status badges and pills so badges never clip off-screen at 200% scale. */
+    fun wrappingBadgeRow(context: Context, hGapDp: Int = 6, vGapDp: Int = 4): ViewGroup =
+        WrapLayout(context, dp(context, hGapDp), dp(context, vGapDp))
+
+    /** Renders two sibling tiles/buttons side-by-side normally, stacking cleanly at large font scales. */
+    fun responsivePair(
+        context: Context,
+        first: View,
+        second: View,
+        gapDp: Int = 8,
+        bottomMarginDp: Int = 8
+    ): LinearLayout {
+        val stacked = shouldStackPairs(context)
+        val gapPx = dp(context, gapDp)
+        return LinearLayout(context).apply {
+            orientation = if (stacked) LinearLayout.VERTICAL else LinearLayout.HORIZONTAL
+            layoutParams = LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT
+            ).apply { bottomMargin = dp(context, bottomMarginDp) }
+
+            first.layoutParams = if (stacked) {
+                LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply {
+                    bottomMargin = gapPx
+                }
+            } else {
+                LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f).apply {
+                    marginEnd = gapPx / 2
+                }
+            }
+            second.layoutParams = if (stacked) {
+                LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
+            } else {
+                LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f).apply {
+                    marginStart = gapPx / 2
+                }
+            }
+            addView(first)
+            addView(second)
+        }
+    }
 
     fun card(
         context: Context,
@@ -73,6 +120,7 @@ object FrostUi {
         setTextColor(palette.textPrimary)
         isAllCaps = false
         setPadding(0, dp(context, topMarginDp), 0, dp(context, bottomMarginDp))
+        setLineSpacing(0f, if (palette.visualConfig.increasedReadability) 1.32f else 1.15f)
         A11yHelper.setHeading(this)
     }
 
@@ -87,9 +135,11 @@ object FrostUi {
     ): TextView = TextView(context).apply {
         this.text = text
         textSize = sizeSp
-        if (bold) setTypeface(typeface, Typeface.BOLD)
+        if (bold || palette.visualConfig.increasedReadability && sizeSp >= 15f && color == palette.textPrimary) {
+            if (bold) setTypeface(typeface, Typeface.BOLD)
+        }
         setTextColor(color)
-        setLineSpacing(0f, 1.25f)
+        setLineSpacing(0f, if (palette.visualConfig.increasedReadability) 1.38f else 1.25f)
         if (bottomPaddingDp > 0) setPadding(0, 0, 0, dp(context, bottomPaddingDp))
     }
 
@@ -103,7 +153,7 @@ object FrostUi {
         this.text = text
         textSize = sizeSp
         setTextColor(color)
-        setLineSpacing(0f, 1.2f)
+        setLineSpacing(0f, if (palette.visualConfig.increasedReadability) 1.35f else 1.2f)
     }
 
     fun badge(
@@ -121,8 +171,8 @@ object FrostUi {
         background = FrostTheme.roundedSurface(
             context,
             bgColor,
-            if (palette.isHighContrast) fgColor else null,
-            if (palette.isHighContrast) 1 else 0,
+            if (palette.isHighContrast || palette.visualConfig.increasedReadability) fgColor else null,
+            if (palette.isHighContrast || palette.visualConfig.increasedReadability) 1 else 0,
             10
         )
         layoutParams = LinearLayout.LayoutParams(
@@ -172,7 +222,7 @@ object FrostUi {
             context,
             palette,
             palette.primaryContainer,
-            if (palette.isHighContrast) palette.outline else null,
+            if (palette.isHighContrast || palette.visualConfig.increasedReadability) palette.outline else null,
             12
         )
         setOnClickListener { onClick() }
@@ -219,6 +269,26 @@ object FrostUi {
         onClick = onClick
     )
 
+    fun disabledButton(
+        context: Context,
+        palette: FrostPalette,
+        text: String
+    ): Button = Button(context).apply {
+        this.text = text
+        isAllCaps = false
+        textSize = 14f
+        setTypeface(typeface, Typeface.BOLD)
+        setTextColor(palette.disabledText)
+        minimumHeight = dp(context, 48)
+        setPadding(dp(context, 14), dp(context, 10), dp(context, 14), dp(context, 10))
+        background = FrostTheme.focusableButtonDrawable(context, palette, palette.primary, palette.outline, 12)
+        A11yHelper.applyDisabledSemantics(this, context.getString(R.string.a11y_disabled_state))
+        layoutParams = LinearLayout.LayoutParams(
+            ViewGroup.LayoutParams.WRAP_CONTENT,
+            ViewGroup.LayoutParams.WRAP_CONTENT
+        )
+    }
+
     fun chip(
         context: Context,
         palette: FrostPalette,
@@ -240,10 +310,11 @@ object FrostUi {
             if (selected) palette.primary else palette.outline,
             24
         )
-        isClickable = true
-        isFocusable = true
-        isSelected = selected
-        contentDescription = if (selected) "$text, ${context.getString(R.string.selected_badge)}" else text
+        contentDescription = if (selected && android.os.Build.VERSION.SDK_INT < android.os.Build.VERSION_CODES.R) {
+            "$text, ${context.getString(R.string.selected_badge)}"
+        } else {
+            text
+        }
         A11yHelper.applyButtonSemantics(
             this,
             roleStateDescription = if (selected) context.getString(R.string.selected_badge) else null,
@@ -264,7 +335,8 @@ object FrostUi {
         palette: FrostPalette,
         progress: Int,
         tintColor: Int = palette.primary,
-        label: String? = null
+        label: String? = null,
+        detailSummary: String? = null
     ): ProgressBar = ProgressBar(context, null, android.R.attr.progressBarStyleHorizontal).apply {
         val clamped = progress.coerceIn(0, 100)
         max = 100
@@ -274,10 +346,15 @@ object FrostUi {
             if (palette.isHighContrast) palette.divider else palette.chartTrack
         )
         importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_YES
-        contentDescription = if (!label.isNullOrBlank()) {
-            "$label: $clamped%"
-        } else {
-            context.getString(R.string.a11y_progress_desc, clamped)
+        contentDescription = when {
+            !label.isNullOrBlank() && !detailSummary.isNullOrBlank() ->
+                "$label: $clamped%. $detailSummary"
+            !label.isNullOrBlank() -> context.getString(
+                if (clamped >= 80) R.string.a11y_progress_target_met else R.string.a11y_progress_below_target,
+                label,
+                clamped
+            )
+            else -> context.getString(R.string.a11y_progress_desc, clamped)
         }
         layoutParams = LinearLayout.LayoutParams(
             ViewGroup.LayoutParams.MATCH_PARENT,
@@ -322,8 +399,7 @@ object FrostUi {
             text = label
             textSize = 12f
             setTextColor(palette.textSecondary)
-            maxLines = 3
-            ellipsize = TextUtils.TruncateAt.END
+            setLineSpacing(0f, if (palette.visualConfig.increasedReadability) 1.3f else 1.15f)
         })
     }
 
@@ -346,8 +422,6 @@ object FrostUi {
             palette.outline,
             14
         )
-        isClickable = true
-        isFocusable = true
         A11yHelper.applyButtonSemantics(this)
         setOnClickListener { onClick() }
         layoutParams = LinearLayout.LayoutParams(
@@ -398,7 +472,10 @@ object FrostUi {
 
     fun divider(context: Context, palette: FrostPalette): View = View(context).apply {
         setBackgroundColor(palette.divider)
-        layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(context, 1)).apply {
+        layoutParams = LinearLayout.LayoutParams(
+            ViewGroup.LayoutParams.MATCH_PARENT,
+            dp(context, if (palette.isHighContrast || palette.visualConfig.increasedReadability) 2 else 1)
+        ).apply {
             topMargin = dp(context, 8)
             bottomMargin = dp(context, 8)
         }
@@ -457,8 +534,80 @@ object FrostUi {
         layoutParams = LinearLayout.LayoutParams(dp(context, widthDp), dp(context, heightDp))
     }
 
-    private fun stateColorList(enabledColor: Int, disabledColor: Int): ColorStateList = ColorStateList(
+    fun stateColorList(enabledColor: Int, disabledColor: Int): ColorStateList = ColorStateList(
         arrayOf(intArrayOf(-android.R.attr.state_enabled), intArrayOf()),
         intArrayOf(disabledColor, enabledColor)
     )
+}
+
+private class WrapLayout(
+    context: Context,
+    private val hGap: Int,
+    private val vGap: Int
+) : ViewGroup(context) {
+
+    override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
+        val maxWidth = MeasureSpec.getSize(widthMeasureSpec) - paddingLeft - paddingRight
+        val widthMode = MeasureSpec.getMode(widthMeasureSpec)
+        val hasBoundedWidth = widthMode != MeasureSpec.UNSPECIFIED && maxWidth > 0
+
+        var lineWidth = 0
+        var lineHeight = 0
+        var totalHeight = paddingTop + paddingBottom
+        var maxLineWidth = 0
+
+        for (i in 0 until childCount) {
+            val child = getChildAt(i)
+            if (child.visibility == View.GONE) continue
+            measureChild(child, widthMeasureSpec, heightMeasureSpec)
+            val cw = child.measuredWidth
+            val ch = child.measuredHeight
+
+            val needed = if (lineWidth == 0) cw else lineWidth + hGap + cw
+            if (hasBoundedWidth && needed > maxWidth && lineWidth > 0) {
+                totalHeight += lineHeight + vGap
+                maxLineWidth = maxOf(maxLineWidth, lineWidth)
+                lineWidth = cw
+                lineHeight = ch
+            } else {
+                lineWidth = needed
+                lineHeight = maxOf(lineHeight, ch)
+            }
+        }
+        if (lineHeight > 0) {
+            totalHeight += lineHeight
+            maxLineWidth = maxOf(maxLineWidth, lineWidth)
+        }
+
+        val resolvedWidth = if (widthMode == MeasureSpec.EXACTLY) {
+            MeasureSpec.getSize(widthMeasureSpec)
+        } else {
+            resolveSize(maxLineWidth + paddingLeft + paddingRight, widthMeasureSpec)
+        }
+        val resolvedHeight = resolveSize(totalHeight, heightMeasureSpec)
+        setMeasuredDimension(resolvedWidth, resolvedHeight)
+    }
+
+    override fun onLayout(changed: Boolean, l: Int, t: Int, r: Int, b: Int) {
+        val maxWidth = (r - l) - paddingLeft - paddingRight
+        var x = paddingLeft
+        var y = paddingTop
+        var lineHeight = 0
+
+        for (i in 0 until childCount) {
+            val child = getChildAt(i)
+            if (child.visibility == View.GONE) continue
+            val cw = child.measuredWidth
+            val ch = child.measuredHeight
+
+            if (x > paddingLeft && x - paddingLeft + cw > maxWidth) {
+                x = paddingLeft
+                y += lineHeight + vGap
+                lineHeight = 0
+            }
+            child.layout(x, y, x + cw, y + ch)
+            x += cw + hGap
+            lineHeight = maxOf(lineHeight, ch)
+        }
+    }
 }

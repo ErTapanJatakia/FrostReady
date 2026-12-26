@@ -62,11 +62,14 @@ object SearchScreen {
             if (matchedTasks.isNotEmpty()) {
                 resultsContainer.addView(FrostUi.sectionTitle(ctx, p, "${ctx.getString(R.string.tab_checklist)} (${matchedTasks.size})"))
                 for (task in matchedTasks) {
+                    val title = LocaleHelper.displayTaskTitle(ctx, task)
+                    val catName = ResourceLabels.category(ctx, task.category)
                     resultsContainer.addView(FrostUi.card(ctx, p, paddingDp = 12, marginBottomDp = 8) {
                         rc.actions.navigate(ScreenRoute.TaskDetail(task.id))
                     }.apply {
-                        addView(FrostUi.bodyText(ctx, p, LocaleHelper.displayTaskTitle(ctx, task), sizeSp = 15f, bold = true))
-                        addView(FrostUi.labelText(ctx, p, ResourceLabels.category(ctx, task.category)))
+                        addView(FrostUi.bodyText(ctx, p, title, sizeSp = 15f, bold = true))
+                        addView(FrostUi.labelText(ctx, p, catName))
+                        contentDescription = "$title. ${ctx.getString(R.string.tab_checklist)}: $catName. ${ctx.getString(R.string.a11y_detail_tap_hint)}"
                     })
                 }
             }
@@ -74,22 +77,26 @@ object SearchScreen {
                 resultsContainer.addView(FrostUi.sectionTitle(ctx, p, "${ctx.getString(R.string.tab_inventory)} (${matchedSupplies.size})"))
                 for (item in matchedSupplies) {
                     val qty = LocaleHelper.formatQuantity(ctx, item.quantityValue, item.quantityLabel)
+                    val unitLabel = ResourceLabels.unit(ctx, item.unit)
                     resultsContainer.addView(FrostUi.card(ctx, p, paddingDp = 12, marginBottomDp = 8) {
                         rc.actions.navigate(ScreenRoute.InventoryDetail(item.id))
                     }.apply {
                         addView(FrostUi.bodyText(ctx, p, item.title, sizeSp = 15f, bold = true))
-                        addView(FrostUi.labelText(ctx, p, "$qty ${ResourceLabels.unit(ctx, item.unit)}"))
+                        addView(FrostUi.labelText(ctx, p, "$qty $unitLabel"))
+                        contentDescription = "${item.title}. ${ctx.getString(R.string.tab_inventory)}: $qty $unitLabel. ${ctx.getString(R.string.a11y_detail_tap_hint)}"
                     })
                 }
             }
             if (matchedMaint.isNotEmpty()) {
                 resultsContainer.addView(FrostUi.sectionTitle(ctx, p, "${ctx.getString(R.string.tab_maintenance)} (${matchedMaint.size})"))
                 for (record in matchedMaint) {
+                    val catLabel = ResourceLabels.maintenanceCategory(ctx, record.category)
                     resultsContainer.addView(FrostUi.card(ctx, p, paddingDp = 12, marginBottomDp = 8) {
                         rc.actions.navigate(ScreenRoute.MaintenanceDetail(record.id))
                     }.apply {
                         addView(FrostUi.bodyText(ctx, p, record.title, sizeSp = 15f, bold = true))
-                        addView(FrostUi.labelText(ctx, p, ResourceLabels.maintenanceCategory(ctx, record.category)))
+                        addView(FrostUi.labelText(ctx, p, catLabel))
+                        contentDescription = "${record.title}. ${ctx.getString(R.string.tab_maintenance)}: $catLabel. ${ctx.getString(R.string.a11y_detail_tap_hint)}"
                     })
                 }
             }

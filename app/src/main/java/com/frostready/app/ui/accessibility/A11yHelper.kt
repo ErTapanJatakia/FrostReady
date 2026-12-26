@@ -3,20 +3,23 @@ package com.frostready.app.ui.accessibility
 import android.content.Context
 import android.os.Build
 import android.provider.Settings
+import android.view.KeyEvent
 import android.view.View
 import android.view.accessibility.AccessibilityNodeInfo
 import android.widget.Button
 import android.widget.TextView
+import com.frostready.app.core.AppPreferencesStore
+import com.frostready.app.core.ReducedMotionMode
 
 /**
  * Centralized Android accessibility helpers supporting TalkBack, keyboard/D-Pad,
- * Switch Access, state descriptions, form labels, live announcements, and
- * reduced-motion detection (API 23-35+).
+ * Switch Access, pane titles, state descriptions, disabled state semantics, form labels,
+ * live announcements, and reduced-motion detection (API 23-35+).
  */
 object A11yHelper {
 
-    /** True when the user enabled "Remove animations" / zero animator scale in system settings. */
-    fun prefersReducedMotion(context: Context): Boolean = try {
+    /** True when system ANIMATOR_DURATION_SCALE == 0f. */
+    fun systemPrefersReducedMotion(context: Context): Boolean = try {
         val scale = Settings.Global.getFloat(
             context.contentResolver,
             Settings.Global.ANIMATOR_DURATION_SCALE,
@@ -25,6 +28,26 @@ object A11yHelper {
         scale == 0f
     } catch (_: Throwable) {
         false
+    }
+
+    /**
+     * Resolves reduced motion using the app override ([ReducedMotionMode]) first, falling back
+     * to OS "Remove animations" (`ANIMATOR_DURATION_SCALE == 0f`) when [ReducedMotionMode.FOLLOW_SYSTEM].
+     */
+    fun prefersReducedMotion(
+        context: Context,
+        mode: ReducedMotionMode = AppPreferencesStore(context).getReducedMotionMode()
+    ): Boolean = when (mode) {
+        ReducedMotionMode.ALWAYS_REDUCE -> true
+        ReducedMotionMode.STANDARD -> false
+        ReducedMotionMode.FOLLOW_SYSTEM -> systemPrefersReducedMotion(context)
+    }
+
+    /** Sets an accessibility pane title on screen changes for TalkBack navigation context (API 28+). */
+    fun setPaneTitle(view: View, title: CharSequence) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P && title.isNotBlank()) {
+            view.accessibilityPaneTitle = title
+        }
     }
 
     /** Marks a TextView as a semantic heading for TalkBack heading navigation. */
@@ -55,23 +78,58 @@ object A11yHelper {
         }
     }
 
-    /** Sets button role semantics and optional state description on custom clickable layouts. */
+    /**
+     * Sets button role semantics, selected/enabled state description, and Enter/Space keyboard
+     * activation support on custom clickable layouts for keyboard and Switch Access users.
+     */
     fun applyButtonSemantics(
         view: View,
         roleStateDescription: String? = null,
-        selected: Boolean? = null
+        selected: Boolean? = null,
+        enabled: Boolean = view.isEnabled
     ) {
-        view.isClickable = true
-        view.isFocusable = true
+        view.isClickable = enabled
+        view.isFocusable = enabled
+        view.isEnabled = enabled
         view.accessibilityDelegate = object : View.AccessibilityDelegate() {
             override fun onInitializeAccessibilityNodeInfo(host: View, info: AccessibilityNodeInfo) {
                 super.onInitializeAccessibilityNodeInfo(host, info)
                 info.className = Button::class.java.name
+                info.isEnabled = host.isEnabled
                 if (selected != null) {
                     info.isSelected = selected
                 }
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R && !roleStateDescription.isNullOrBlank()) {
                     info.stateDescription = roleStateDescription
+                }
+            }
+        }
+        if (enabled && view !is android.widget.Button) {
+            view.setOnKeyListener { v, keyCode, event ->
+                if (event.action == KeyEvent.ACTION_UP &&
+                    (keyCode == KeyEvent.KEYCODE_ENTER ||
+                        keyCode == KeyEvent.KEYCODE_NUMPAD_ENTER ||
+                        keyCode == KeyEvent.KEYCODE_SPACE ||
+                        keyCode == KeyEvent.KEYCODE_DPAD_CENTER)
+                ) {
+                    v.performClick()
+                    true
+                } else {
+                    false
+                }
+            }
+        }
+    }
+
+    /** Marks a disabled button/control with an explicit stateDescription (API 30+) and disabled flag. */
+    fun applyDisabledSemantics(view: View, disabledDescription: String) {
+        view.isEnabled = false
+        view.accessibilityDelegate = object : View.AccessibilityDelegate() {
+            override fun onInitializeAccessibilityNodeInfo(host: View, info: AccessibilityNodeInfo) {
+                super.onInitializeAccessibilityNodeInfo(host, info)
+                info.isEnabled = false
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R && disabledDescription.isNotBlank()) {
+                    info.stateDescription = disabledDescription
                 }
             }
         }

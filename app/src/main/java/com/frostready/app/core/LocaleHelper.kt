@@ -10,23 +10,79 @@ import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 import java.util.Locale
+import kotlin.math.roundToInt
 
 /**
- * Applies the selected in-app locale (en-IN default, ru-RU, or System) across API 23-35+,
- * formats display dates and numbers according to the active locale (keeping ISO YYYY-MM-DD
- * intact in SQLite and edit forms), and dynamically renders untouched seeded task titles
- * without ever modifying user-edited titles stored in SQLite.
+ * Applies the selected in-app locale (en-IN default, ru-RU, or System) and optional
+ * non-double-counted application text scale across API 23-35+, formats display dates
+ * and numbers according to the active locale (keeping ISO YYYY-MM-DD intact in SQLite
+ * and edit forms), and dynamically renders untouched seeded task titles without ever
+ * modifying user-edited titles stored in SQLite.
  */
 object LocaleHelper {
 
-    fun wrapContext(base: Context, mode: LocaleMode): Context {
-        val tag = mode.languageTag ?: return base
-        val locale = Locale.forLanguageTag(tag)
-        Locale.setDefault(locale)
+    /**
+     * Resolves the effective Configuration fontScale once without multiplying OS and app scales.
+     * When [customPercent] is null, respects [systemFontScale]. When [respectLargerSystem] is true,
+     * a custom scale smaller than an elevated [systemFontScale] (> 1.0f) will not shrink text
+     * below the OS setting.
+     */
+    fun resolveEffectiveFontScale(
+        systemFontScale: Float,
+        customPercent: Int?,
+        respectLargerSystem: Boolean
+    ): Float {
+        val safeSystem = if (systemFontScale.isFinite() && systemFontScale > 0f) systemFontScale else 1.0f
+        if (customPercent == null) return safeSystem
+        val customScale = AppPreferencesStore.snapTextScalePercent(customPercent) / 100f
+        return if (respectLargerSystem && safeSystem > 1.0f) {
+            maxOf(customScale, safeSystem)
+        } else {
+            customScale
+        }
+    }
+
+    fun resolveEffectiveFontScalePercent(
+        systemFontScale: Float,
+        customPercent: Int?,
+        respectLargerSystem: Boolean
+    ): Int = (resolveEffectiveFontScale(systemFontScale, customPercent, respectLargerSystem) * 100f).roundToInt()
+
+    fun wrapContext(
+        base: Context,
+        mode: LocaleMode,
+        fontScaleOverride: Float? = null
+    ): Context {
+        val tag = mode.languageTag
+        val needsFontScale = fontScaleOverride != null &&
+            fontScaleOverride.isFinite() &&
+            fontScaleOverride > 0f &&
+            kotlin.math.abs(base.resources.configuration.fontScale - fontScaleOverride) > 0.001f
+
+        if (tag == null && !needsFontScale) return base
+
         val config = Configuration(base.resources.configuration)
-        config.setLocale(locale)
-        config.setLayoutDirection(locale)
+        if (tag != null) {
+            val locale = Locale.forLanguageTag(tag)
+            Locale.setDefault(locale)
+            config.setLocale(locale)
+            config.setLayoutDirection(locale)
+        }
+        if (fontScaleOverride != null && fontScaleOverride.isFinite() && fontScaleOverride > 0f) {
+            config.fontScale = fontScaleOverride
+        }
         return base.createConfigurationContext(config)
+    }
+
+    fun wrapWithStoredPreferences(base: Context): Context {
+        val store = AppPreferencesStore(base)
+        val systemScale = base.resources.configuration.fontScale
+        val targetScale = resolveEffectiveFontScale(
+            systemFontScale = systemScale,
+            customPercent = store.getCustomTextScalePercent(),
+            respectLargerSystem = store.isRespectSystemLargerText()
+        )
+        return wrapContext(base, store.getLocaleMode(), targetScale)
     }
 
     fun activeLocale(context: Context): Locale {
@@ -89,7 +145,6 @@ object LocaleHelper {
         if (key.isEmpty()) return task.title
         val seed = StarterCatalog.tasks.firstOrNull { it.seedKey == key } ?: return task.title
 
-        // Only translate if stored title matches one of the known starter strings for this seed key
         val currentTitle = task.title.trim()
         val localizedSeedTitle = context.getString(seed.titleRes)
         if (currentTitle.equals(localizedSeedTitle, ignoreCase = true)) return localizedSeedTitle

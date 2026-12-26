@@ -3,7 +3,7 @@ package com.frostready.app.ui.components
 import android.content.Context
 import android.content.res.ColorStateList
 import android.graphics.Typeface
-import android.text.TextUtils
+import android.os.Build
 import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup
@@ -24,8 +24,8 @@ data class NavDestination(
 )
 
 /**
- * Responsive navigation chrome: Top App Bar, compact Bottom Navigation Bar,
- * and wide-screen (>=600dp) NavigationRail.
+ * Responsive navigation chrome: Top App Bar (with quick Search, Accessibility Settings,
+ * and Settings actions), compact Bottom Navigation Bar, and wide-screen (>=600dp) NavigationRail.
  */
 object NavigationChrome {
 
@@ -47,10 +47,13 @@ object NavigationChrome {
         showSettingsAction: Boolean,
         onBack: () -> Unit,
         onSearch: () -> Unit,
-        onSettings: () -> Unit
+        onSettings: () -> Unit,
+        showAccessibilityAction: Boolean = false,
+        onAccessibility: (() -> Unit)? = null
     ): LinearLayout {
         val barInk = if (palette.isHighContrast) palette.textPrimary else if (palette.isDark) palette.textPrimary else palette.onPrimary
         val barSub = if (palette.isHighContrast) palette.textSecondary else if (palette.isDark) palette.textSecondary else 0xFFD9ECFC.toInt()
+        val largeScale = context.resources.configuration.fontScale >= 1.45f
 
         return LinearLayout(context).apply {
             orientation = LinearLayout.HORIZONTAL
@@ -91,11 +94,10 @@ object NavigationChrome {
                 }
                 addView(TextView(context).apply {
                     text = title
-                    textSize = 19f
+                    textSize = if (largeScale && showAccessibilityAction) 17f else 19f
                     setTypeface(typeface, Typeface.BOLD)
                     setTextColor(barInk)
-                    maxLines = 2
-                    ellipsize = TextUtils.TruncateAt.END
+                    maxLines = if (largeScale) 4 else 2
                     A11yHelper.setHeading(this)
                 })
                 if (!subtitle.isNullOrBlank()) {
@@ -103,14 +105,16 @@ object NavigationChrome {
                         text = subtitle
                         textSize = 12f
                         setTextColor(barSub)
-                        maxLines = 2
-                        ellipsize = TextUtils.TruncateAt.END
+                        maxLines = if (largeScale) 4 else 2
                     })
                 }
             })
 
             if (showSearchAction) {
                 addView(iconActionButton(context, palette, R.drawable.ic_action_search, barInk, context.getString(R.string.nav_search), onSearch))
+            }
+            if (showAccessibilityAction && onAccessibility != null) {
+                addView(iconActionButton(context, palette, R.drawable.ic_action_accessibility, barInk, context.getString(R.string.nav_accessibility), onAccessibility))
             }
             if (showSettingsAction) {
                 addView(iconActionButton(context, palette, R.drawable.ic_action_settings, barInk, context.getString(R.string.nav_settings), onSettings))
@@ -129,14 +133,12 @@ object NavigationChrome {
         gravity = Gravity.CENTER
         val size = FrostTheme.dp(context, 48)
         layoutParams = LinearLayout.LayoutParams(size, size)
-        isClickable = true
-        isFocusable = true
         contentDescription = description
         background = FrostTheme.focusableButtonDrawable(
             context, palette, 0x00000000, null, 24, focusStrokeOverride = tintColor
         )
-        setOnClickListener { onClick() }
         A11yHelper.applyButtonSemantics(this)
+        setOnClickListener { onClick() }
         addView(ImageView(context).apply {
             setImageResource(iconRes)
             imageTintList = ColorStateList.valueOf(tintColor)
@@ -157,7 +159,10 @@ object NavigationChrome {
         }
         outer.addView(View(context).apply {
             setBackgroundColor(palette.divider)
-            layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, FrostTheme.dp(context, if (palette.isHighContrast) 2 else 1))
+            layoutParams = LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                FrostTheme.dp(context, if (palette.isHighContrast || palette.visualConfig.increasedReadability) 2 else 1)
+            )
         })
         val row = LinearLayout(context).apply {
             orientation = LinearLayout.HORIZONTAL
@@ -196,7 +201,7 @@ object NavigationChrome {
             gravity = Gravity.TOP or Gravity.CENTER_HORIZONTAL
             setBackgroundColor(palette.navBar)
             setPadding(FrostTheme.dp(context, 8), FrostTheme.dp(context, 12), FrostTheme.dp(context, 8), FrostTheme.dp(context, 12))
-            layoutParams = LinearLayout.LayoutParams(FrostTheme.dp(context, 88), ViewGroup.LayoutParams.MATCH_PARENT)
+            layoutParams = LinearLayout.LayoutParams(FrostTheme.dp(context, 96), ViewGroup.LayoutParams.MATCH_PARENT)
         }
         for (dest in destinations) {
             val selected = dest.index == activeIndex
@@ -215,7 +220,7 @@ object NavigationChrome {
         val v = FrostTheme.dp(ctx, 12)
         rail.setPadding(h + left, v, h, v + bottom)
         val lp = rail.layoutParams
-        val targetWidth = FrostTheme.dp(ctx, 88) + left
+        val targetWidth = FrostTheme.dp(ctx, 96) + left
         if (lp != null && lp.width != targetWidth) {
             lp.width = targetWidth
             rail.layoutParams = lp
@@ -246,10 +251,8 @@ object NavigationChrome {
             minimumWidth = FrostTheme.dp(context, 48)
             minimumHeight = FrostTheme.dp(context, if (compact) 56 else 64)
             setPadding(FrostTheme.dp(context, 4), FrostTheme.dp(context, 6), FrostTheme.dp(context, 4), FrostTheme.dp(context, 6))
-            isClickable = true
-            isFocusable = true
             isSelected = selected
-            contentDescription = if (selected) {
+            contentDescription = if (selected && Build.VERSION.SDK_INT < Build.VERSION_CODES.R) {
                 "$label, ${context.getString(R.string.selected_badge)}"
             } else {
                 label
@@ -282,8 +285,7 @@ object NavigationChrome {
                 textSize = 11f
                 setTypeface(typeface, if (selected) Typeface.BOLD else Typeface.NORMAL)
                 setTextColor(textColor)
-                maxLines = 2
-                ellipsize = TextUtils.TruncateAt.END
+                maxLines = 3
                 gravity = Gravity.CENTER
                 importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
                 setPadding(0, FrostTheme.dp(context, 3), 0, 0)

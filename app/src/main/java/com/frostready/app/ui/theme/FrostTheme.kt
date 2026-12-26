@@ -13,6 +13,17 @@ import com.frostready.app.core.ThemeMode
 import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.pow
+import kotlin.math.roundToInt
+
+/**
+ * Runtime accessibility display options affecting typography, outlines, focus stroke width,
+ * and decorative pattern suppression.
+ */
+data class FrostVisualConfig(
+    val increasedReadability: Boolean = false,
+    val enhancedFocusIndicators: Boolean = true,
+    val simplifiedLayout: Boolean = false
+)
 
 /**
  * Complete theme design system tokens covering primary, secondary, surfaces,
@@ -59,7 +70,8 @@ data class FrostPalette(
     val borderWidthDp: Int,
     val patternStyle: CanvasPatternStyle = CanvasPatternStyle.NONE,
     val camoColorA: Int = Color.TRANSPARENT,
-    val camoColorB: Int = Color.TRANSPARENT
+    val camoColorB: Int = Color.TRANSPARENT,
+    val visualConfig: FrostVisualConfig = FrostVisualConfig()
 )
 
 object FrostTheme {
@@ -82,7 +94,7 @@ object FrostTheme {
         onSecondary = Color.parseColor("#000000"),
         textPrimary = Color.parseColor("#FFFFFF"),
         textSecondary = Color.parseColor("#F0F0F0"),
-        disabledText = Color.parseColor("#A3A3A3"),
+        disabledText = Color.parseColor("#B5B5B5"),
         disabledContainer = Color.parseColor("#1C1C1C"),
         outline = Color.parseColor("#FFFFFF"),
         focusStroke = Color.parseColor("#4CE0FF"),
@@ -107,9 +119,15 @@ object FrostTheme {
     fun resolve(
         context: Context,
         mode: ThemeMode,
-        themeId: WinterThemeId = WinterThemeId.RUSSIAN_WINTER_CLASSIC
+        themeId: WinterThemeId = WinterThemeId.RUSSIAN_WINTER_CLASSIC,
+        visualConfig: FrostVisualConfig = FrostVisualConfig()
     ): FrostPalette {
-        if (mode == ThemeMode.HIGH_CONTRAST) return HighContrast
+        if (mode == ThemeMode.HIGH_CONTRAST) {
+            return HighContrast.copy(
+                borderWidthDp = if (visualConfig.increasedReadability) 3 else HighContrast.borderWidthDp,
+                visualConfig = visualConfig
+            )
+        }
         val isDark = when (mode) {
             ThemeMode.LIGHT -> false
             ThemeMode.DARK -> true
@@ -119,11 +137,50 @@ object FrostTheme {
                 nightMask == Configuration.UI_MODE_NIGHT_YES
             }
         }
-        return WinterThemeCatalog.buildPalette(themeId, isDark, isHighContrast = false)
+        val base = WinterThemeCatalog.buildPalette(themeId, isDark, isHighContrast = false)
+        return applyVisualConfig(base, visualConfig)
+    }
+
+    fun applyVisualConfig(palette: FrostPalette, visualConfig: FrostVisualConfig): FrostPalette {
+        if (palette.isHighContrast) {
+            return palette.copy(
+                borderWidthDp = if (visualConfig.increasedReadability) 3 else palette.borderWidthDp,
+                visualConfig = visualConfig
+            )
+        }
+        var updated = palette.copy(
+            patternStyle = if (visualConfig.simplifiedLayout) CanvasPatternStyle.NONE else palette.patternStyle,
+            visualConfig = visualConfig
+        )
+        if (visualConfig.increasedReadability) {
+            val strengthenedSecondary = mixColor(updated.textSecondary, updated.textPrimary, 0.45f)
+            val strengthenedOutline = if (updated.isDark) {
+                mixColor(updated.outline, updated.textSecondary, 0.45f)
+            } else {
+                mixColor(updated.outline, updated.textPrimary, 0.38f)
+            }
+            updated = updated.copy(
+                textSecondary = strengthenedSecondary,
+                outline = strengthenedOutline,
+                divider = strengthenedOutline,
+                borderWidthDp = maxOf(updated.borderWidthDp, 2)
+            )
+        }
+        return updated
+    }
+
+    fun focusStrokeWidthDp(palette: FrostPalette): Int = when {
+        palette.isHighContrast && palette.visualConfig.enhancedFocusIndicators -> 4
+        palette.isHighContrast -> 3
+        palette.visualConfig.enhancedFocusIndicators -> 3
+        else -> 2
     }
 
     fun canvasBackground(palette: FrostPalette): Drawable =
-        if (palette.patternStyle != CanvasPatternStyle.NONE && !palette.isHighContrast) {
+        if (palette.patternStyle != CanvasPatternStyle.NONE &&
+            !palette.isHighContrast &&
+            !palette.visualConfig.simplifiedLayout
+        ) {
             CamoPatternDrawable(palette.background, palette.camoColorA, palette.camoColorB, palette.patternStyle)
         } else {
             ColorDrawable(palette.background)
@@ -168,11 +225,16 @@ object FrostTheme {
         focusStrokeOverride: Int? = null
     ): StateListDrawable = StateListDrawable().apply {
         val disabled = roundedSurface(context, palette.disabledContainer, palette.outline, 1, radiusDp)
+        val focusedFill = if (palette.visualConfig.enhancedFocusIndicators && fillColor == Color.TRANSPARENT) {
+            palette.ripple
+        } else {
+            fillColor
+        }
         val focused = roundedSurface(
             context,
-            fillColor,
+            focusedFill,
             focusStrokeOverride ?: palette.focusStroke,
-            if (palette.isHighContrast) 3 else 2,
+            focusStrokeWidthDp(palette),
             radiusDp
         )
         val normal = rippleRounded(
@@ -199,7 +261,7 @@ object FrostTheme {
             context,
             fillColor,
             palette.focusStroke,
-            if (palette.isHighContrast) 3 else 2,
+            focusStrokeWidthDp(palette),
             radiusDp
         )
         val normal = roundedSurface(
@@ -232,5 +294,14 @@ object FrostTheme {
         return 0.2126 * channel(Color.red(color)) +
             0.7152 * channel(Color.green(color)) +
             0.0722 * channel(Color.blue(color))
+    }
+
+    private fun mixColor(from: Int, to: Int, fraction: Float): Int {
+        val f = fraction.coerceIn(0f, 1f)
+        val inv = 1f - f
+        val r = (Color.red(from) * inv + Color.red(to) * f).roundToInt().coerceIn(0, 255)
+        val g = (Color.green(from) * inv + Color.green(to) * f).roundToInt().coerceIn(0, 255)
+        val b = (Color.blue(from) * inv + Color.blue(to) * f).roundToInt().coerceIn(0, 255)
+        return Color.rgb(r, g, b)
     }
 }
