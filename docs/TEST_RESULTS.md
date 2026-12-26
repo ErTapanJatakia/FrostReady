@@ -31,7 +31,7 @@
 
 - **Artifact path:** `app/build/outputs/apk/debug/app-debug.apk`
 - **File size:** `2,973,608` bytes (`~2.84 MB`; `output-metadata.json` generated alongside)
-- **Instrumentation APK:** Built via `:app:assembleDebugAndroidTest`; the two real-SQLite migration instrumentation tests executed successfully on an API 35 x86_64 emulator in CI run #175. `:app:connectedDebugAndroidTest` completed with `BUILD SUCCESSFUL`; report artifact `FrostReady-instrumentation-reports` is retained until 9 January 2027.
+- **Instrumentation APK:** Built via `:app:assembleDebugAndroidTest`; both real-SQLite migration instrumentation tests passed on API 35 x86_64 emulators in PR CI run #175 and post-merge main CI run #176. Both `:app:connectedDebugAndroidTest` tasks completed with `BUILD SUCCESSFUL`; instrumentation reports were uploaded successfully and are retained until 9 January 2027.
 - **Package ID (`aapt2 dump badging`):** `com.frostready.app.debug` (base `defaultConfig.applicationId` remains `com.frostready.app`; debug build applies `applicationIdSuffix = ".debug"`).
 - **Version & SDK:** `versionCode='1'`, `versionName='1.0.0'`, `compileSdkVersion='35'`, `targetSdkVersion='35'` (`minSdk = 23` in `app/build.gradle.kts`).
 - **App labels:** `FrostReady` (default, `en-IN`, `ru`).
@@ -51,7 +51,7 @@
 
 | Check | Status | Reason |
 |---|---|---|
-| Android instrumentation tests (`connectedDebugAndroidTest`) | **PASS in CI** | API 35 x86_64 emulator run #175 executed both V1→V3 migration tests successfully. Post-merge main run #176 repeats this gate; see `RELEASE_CHECKLIST.md` for its current status. |
+| Android instrumentation tests (`connectedDebugAndroidTest`) | **PASS in CI** | Both V1→V3 migration tests passed on API 35 x86_64 emulators in runs #175 and #176. |
 | Physical APK install, cold launch, splash exit & force-close persistence | **NOT RUN** | Requires physical Android device or emulator. |
 | Real `AlarmManager.setWindow` / reboot / Doze notification delivery | **NOT RUN** | Requires physical Android device. |
 | Manual SAF JSON export, restore, and `ACTION_SEND` share chooser | **NOT RUN** | Requires Android OS document picker UI & third-party apps. |
