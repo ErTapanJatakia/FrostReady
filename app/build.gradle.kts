@@ -17,6 +17,15 @@ android {
     }
 
     signingConfigs {
+        val debugKeystore = file("${rootDir}/debug.keystore")
+        if (debugKeystore.exists()) {
+            create("debugConfig") {
+                storeFile = debugKeystore
+                storePassword = "android"
+                keyAlias = "androiddebugkey"
+                keyPassword = "android"
+            }
+        }
         create("release") {
             val storePath = System.getenv("ANDROID_KEYSTORE_PATH")
             if (!storePath.isNullOrBlank()) {
@@ -29,7 +38,10 @@ android {
     }
 
     buildTypes {
-        debug { applicationIdSuffix = ".debug" }
+        debug {
+            applicationIdSuffix = ".debug"
+            signingConfigs.findByName("debugConfig")?.let { signingConfig = it }
+        }
         release {
             isMinifyEnabled = false
             if (!System.getenv("ANDROID_KEYSTORE_PATH").isNullOrBlank()) {
@@ -44,9 +56,15 @@ android {
         isCoreLibraryDesugaringEnabled = true
     }
     kotlinOptions { jvmTarget = "17" }
+
+    testOptions {
+        unitTests.isIncludeAndroidResources = true
+    }
 }
 
 dependencies {
     coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.5")
     testImplementation("junit:junit:4.13.2")
+    testImplementation("androidx.test:core:1.6.1")
+    testImplementation("org.robolectric:robolectric:4.14.1")
 }

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Official FrostReady Brand Palette sampled from app/branding/FrostReady_Logo.png -->
+    <color name="ic_launcher_background">#EAF3FA</color>
+    <color name="frost_brand_primary">#0A3558</color>
+    <color name="frost_brand_ice">#A5D7F2</color>
+    <color name="frost_brand_hearth">#ECA436</color>
+    <color name="frost_brand_slate">#4F708F</color>
+    <color name="frost_surface_light">#F3F7FB</color>
+    <color name="frost_surface_dark">#0B1622</color>
+</resources>

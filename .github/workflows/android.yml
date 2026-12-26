@@ -12,7 +12,7 @@ permissions:
 
 concurrency:
   group: frostready-android-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   build:
@@ -63,6 +63,13 @@ jobs:
           ACTUAL="$(keytool -printcert -jarfile "$APK" | awk -F': ' '/SHA256:/{print $2; exit}' | tr -d ':')"
           EXPECTED="20D6108C9BA3CAB48A433DCD4B1C907BB25CD6885B6CAAE3CD2697EBAB163A3B"
           test "$ACTUAL" = "$EXPECTED"
+      - name: Upload unit test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: FrostReady-unit-test-reports
+          path: app/build/test-results/testDebugUnitTest/
+          retention-days: 14
       - name: Upload debug APK
         uses: actions/upload-artifact@v4
         with:

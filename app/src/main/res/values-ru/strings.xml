@@ -1,3 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">FrostReady</string>
     <string name="tagline">Подготовьте дом к зиме.</string>
@@ -11,7 +12,7 @@
     <string name="task_hint">Задача или обслуживание</string>
     <string name="required_field">Заполните это поле.</string>
     <string name="supply_hint">Название запаса</string>
-    <string name="quantity_hint">Количество / заметки</string>
+    <string name="quantity_hint">Количество</string>
     <string name="date_hint">Срок (ГГГГ-ММ-ДД, необязательно)</string>
     <string name="note_hint">Заметки (необязательно)</string>
     <string name="save">Сохранить</string>
@@ -42,4 +43,455 @@
     <string name="default_task_7">Проверьте датчики дыма и угарного газа</string>
     <string name="default_task_8">Подготовьте аварийное освещение и батарейки</string>
     <string name="default_task_9">Проверьте аптечку и зимние принадлежности</string>
+
+    <!-- Phase 2: Navigation & footer -->
+    <string name="tab_dashboard">Обзор</string>
+    <string name="tab_checklist">Задачи</string>
+    <string name="tab_inventory">Запасы</string>
+    <string name="tab_maintenance">Сервис</string>
+    <string name="footer_offline">FrostReady • Работает офлайн • Все данные хранятся только на этом устройстве</string>
+
+    <!-- Phase 2: 12 readiness categories -->
+    <string name="cat_home_prep">Подготовка дома</string>
+    <string name="cat_heating">Отопление</string>
+    <string name="cat_insulation">Утепление и защита от сквозняков</string>
+    <string name="cat_windows_doors">Окна и двери</string>
+    <string name="cat_plumbing">Водопровод и защита от замерзания</string>
+    <string name="cat_electrical">Электричество и связь</string>
+    <string name="cat_supplies">Аварийные запасы</string>
+    <string name="cat_clothing">Зимняя одежда и личные вещи</string>
+    <string name="cat_vehicle">Подготовка автомобиля</string>
+    <string name="cat_outdoor">Двор и уличное оборудование</string>
+    <string name="cat_food_water">Еда и питьевая вода</string>
+    <string name="cat_safety">Безопасность и план действий</string>
+
+    <!-- Phase 2: Priorities -->
+    <string name="priority_label">Приоритет</string>
+    <string name="priority_high">Высокий</string>
+    <string name="priority_medium">Средний</string>
+    <string name="priority_low">Низкий</string>
+
+    <!-- Phase 2: Maintenance categories -->
+    <string name="maint_heating">Обслуживание отопления</string>
+    <string name="maint_equipment">Осмотр оборудования</string>
+    <string name="maint_filter">Замена фильтров</string>
+    <string name="maint_insulation">Проверка утепления</string>
+    <string name="maint_plumbing">Проверка водопровода</string>
+    <string name="maint_emergency">Проверка аварийных средств</string>
+    <string name="maint_vehicle">Обслуживание автомобиля</string>
+    <string name="maint_custom">Другая запись</string>
+
+    <!-- Phase 2: Supply units & statuses -->
+    <string name="unit_pcs">шт.</string>
+    <string name="unit_l">л</string>
+    <string name="unit_kg">кг</string>
+    <string name="unit_g">г</string>
+    <string name="unit_pack">уп.</string>
+    <string name="unit_box">кор.</string>
+    <string name="unit_set">компл.</string>
+    <string name="unit_roll">рул.</string>
+    <string name="unit_bottle">бут.</string>
+    <string name="unit_m">м</string>
+    <string name="unit_other">др.</string>
+    <string name="status_in_stock">В наличии</string>
+    <string name="status_low_stock">Мало</string>
+    <string name="status_out_of_stock">Нет в наличии</string>
+    <string name="status_expiring_soon">Скоро истечёт</string>
+    <string name="status_expired">Просрочен</string>
+
+    <!-- Phase 2: Dashboard metrics & formula -->
+    <string name="overall_readiness">Общая готовность</string>
+    <string name="readiness_formula_note" formatted="false">Расчёт по сохранённым данным: задачи (60% с учётом приоритета), обслуживание (20%), запасы (20%). Пустые разделы исключаются.</string>
+    <string name="metric_completed">Выполнено</string>
+    <string name="metric_pending">В работе</string>
+    <string name="metric_overdue">Просрочено</string>
+    <string name="metric_high_priority">С высоким приоритетом</string>
+    <string name="metric_due_soon">Скоро срок (7 дн.)</string>
+    <string name="metric_tasks_score">Задачи</string>
+    <string name="metric_maintenance_score">Обслуживание</string>
+    <string name="metric_inventory_score">Запасы</string>
+    <string name="category_progress">Прогресс по категориям</string>
+    <string name="inventory_status_title">Состояние запасов</string>
+    <string name="upcoming_maintenance_title">Ближайшее обслуживание</string>
+    <string name="recent_activity">Недавние действия</string>
+    <string name="overdue_badge">Просрочено</string>
+    <string name="due_soon_badge">Скоро</string>
+    <string name="loading">Загрузка данных…</string>
+    <string name="load_error">Не удалось загрузить данные. Попробуйте снова.</string>
+    <string name="retry">Повторить</string>
+
+    <!-- Phase 2: CRUD, filters, dialogs -->
+    <string name="edit">Изменить</string>
+    <string name="edit_task">Редактировать задачу</string>
+    <string name="edit_supply">Редактировать запас</string>
+    <string name="edit_record">Редактировать запись</string>
+    <string name="mark_done">Выполнено</string>
+    <string name="reopen">Вернуть</string>
+    <string name="confirm_delete_title">Удалить запись?</string>
+    <string name="confirm_delete_message">Действие нельзя отменить. Удалить «%1$s»?</string>
+    <string name="search_hint">Поиск по названию или заметкам…</string>
+    <string name="filter_all">Все</string>
+    <string name="filter_pending">В работе</string>
+    <string name="filter_completed">Выполненные</string>
+    <string name="filter_overdue">Просроченные</string>
+    <string name="filter_high_priority">Высокий приоритет</string>
+    <string name="filter_attention">Требуют внимания</string>
+    <string name="filter_expiring">С истекающим сроком</string>
+    <string name="description_hint">Описание (необязательно)</string>
+    <string name="subcategory_hint">Подкатегория (необязательно)</string>
+    <string name="min_stock_hint">Минимальный остаток (необязательно)</string>
+    <string name="expiry_hint">Срок годности / замены (ГГГГ-ММ-ДД)</string>
+    <string name="completed_date_hint">Дата выполнения (ГГГГ-ММ-ДД)</string>
+    <string name="recurrence_hint">Повторять каждые (дней, необязательно)</string>
+    <string name="recurrence_summary">Повтор: каждые %1$d дн.</string>
+    <string name="next_scheduled">Запланирована следующая проверка на %1$s</string>
+    <string name="completed_on">Выполнено: %1$s</string>
+    <string name="expires_on">Годен до: %1$s</string>
+    <string name="min_level">Минимум: %1$s</string>
+    <string name="no_filter_results">По заданным фильтрам ничего не найдено.</string>
+    <string name="linked_supply">Связанный запас</string>
+    <string name="linked_maintenance">Связанное обслуживание</string>
+    <string name="link_none">Без связи</string>
+    <string name="category_label">Категория</string>
+    <string name="unit_label">Единица измерения</string>
+
+    <!-- Phase 2: Validation errors -->
+    <string name="err_title_too_long">Название не должно превышать 120 символов.</string>
+    <string name="err_desc_too_long">Описание не должно превышать 400 символов.</string>
+    <string name="err_notes_too_long">Заметки не должны превышать 600 символов.</string>
+    <string name="err_invalid_quantity">Введите неотрицательное число (например, 2 или 1,5).</string>
+    <string name="err_invalid_min_stock">Укажите корректный минимальный остаток или оставьте пустым.</string>
+    <string name="err_invalid_recurrence">Введите целое число дней от 1 до 3650.</string>
+    <string name="err_duplicate_task">Такая задача уже есть в этой категории.</string>
+    <string name="err_duplicate_supply">Запас с таким названием уже добавлен.</string>
+    <string name="err_duplicate_maintenance">Такая запись с теми же датами уже существует.</string>
+
+    <!-- Phase 2: Expanded starter tasks (12 categories) -->
+    <string name="default_task_10">Утеплить входную дверь и проверить пороги</string>
+    <string name="default_task_11">Проверить уплотнители и фурнитуру окон</string>
+    <string name="default_task_12">Перекрыть и слить уличные краны и шланги</string>
+    <string name="default_task_13">Утеплить открытые трубы в холодных помещениях</string>
+    <string name="default_task_14">Проверить щиток, розетки и защитные отключения</string>
+    <string name="default_task_15">Зарядить пауэрбанки и подготовить запасные кабели</string>
+    <string name="default_task_16">Подготовить тёплую одежду, обувь и термобельё</string>
+    <string name="default_task_17">Собрать перчатки, шапки и сменные носки для семьи</string>
+    <string name="default_task_18">Проверить зимние шины, аккумулятор и незамерзайку</string>
+    <string name="default_task_19">Положить в машину скребок, лопату и тёплое одеяло</string>
+    <string name="default_task_20">Убрать садовую мебель и подготовить лопату для снега</string>
+    <string name="default_task_21">Подготовить запас питьевой воды минимум на 3 дня</string>
+    <string name="default_task_22">Пополнить запас продуктов длительного хранения</string>
+    <string name="default_task_23">Обновить список экстренных контактов и план семьи</string>
+    <string name="default_task_24">Собрать тёплую палатку/пледы и свечи на случай отключения</string>
+
+    <!-- Phase 3: Reminders, notifications & recovery -->
+    <string name="reminders_title">Локальные напоминания</string>
+    <string name="reminders_enabled">Напоминания включены</string>
+    <string name="reminders_disabled">Напоминания выключены</string>
+    <string name="reminders_permission_needed">Требуется разрешение на уведомления</string>
+    <string name="reminders_blocked">Уведомления отключены в настройках системы</string>
+    <string name="reminders_enable_btn">Включить</string>
+    <string name="reminders_disable_btn">Выключить</string>
+    <string name="reminders_open_settings">Открыть настройки уведомлений</string>
+    <string name="reminders_status_active">Активных пунктов к напоминанию: %1$d (работает офлайн)</string>
+    <string name="reminders_offline_note">Напоминания планируются только на этом устройстве без точных будильников и без интернета.</string>
+    <string name="reminders_failed">Не удалось обновить уведомления. Данные сохранены.</string>
+    <string name="notif_channel_due_name">Сроки и подготовка</string>
+    <string name="notif_channel_due_desc">Напоминания о предстоящих задачах, обслуживании и сроке годности запасов</string>
+    <string name="notif_channel_overdue_name">Просроченные пункты</string>
+    <string name="notif_channel_overdue_desc">Важные уведомления о просроченных задачах, обслуживании и истёкших запасах</string>
+    <string name="notif_upcoming_title">Скоро срок: %1$s</string>
+    <string name="notif_due_today_title">Срок сегодня: %1$s</string>
+    <string name="notif_overdue_title">Просрочено: %1$s</string>
+    <string name="notif_expiring_title">Скоро истекает: %1$s</string>
+    <string name="notif_expired_title">Срок истёк: %1$s</string>
+    <string name="notif_body_due">Дата: %1$s. Нажмите, чтобы открыть раздел.</string>
+    <string name="notif_summary_title">FrostReady: требуют внимания (%1$d)</string>
+    <string name="notif_summary_body">Есть предстоящие или просроченные задачи, обслуживание или запасы.</string>
+    <string name="db_error_message">Не удалось выполнить операцию с локальной базой данных. Существующие записи не удалены.</string>
+    <string name="db_health_warning">Обнаружены повреждённые поля в сохранённых данных; проблемные значения пропущены безопасно.</string>
+
+    <!-- Phase 4: Navigation, splash & onboarding -->
+    <string name="tab_categories">Категории</string>
+    <string name="nav_back">Назад</string>
+    <string name="nav_search">Поиск</string>
+    <string name="nav_settings">Настройки</string>
+    <string name="splash_offline_badge">Офлайн • Все данные хранятся на этом устройстве</string>
+    <string name="splash_tap_to_continue">Нажмите в любом месте, чтобы продолжить</string>
+    <string name="onb_step_indicator">Шаг %1$d из %2$d</string>
+    <string name="onb_skip">Пропустить</string>
+    <string name="onb_back">Назад</string>
+    <string name="onb_next">Далее</string>
+    <string name="onb_get_started">Начать</string>
+    <string name="onb_no_account_note">Аккаунт, регистрация и интернет не нужны. Все записи остаются локально на вашем устройстве.</string>
+    <string name="onb_title_1">Добро пожаловать в FrostReady</string>
+    <string name="onb_body_1">Удобное и понятное приложение для подготовки дома к зиме для всей семьи (10–80 лет): отопление, утепление, водопровод, одежда, автомобиль и план безопасности в одном месте.</string>
+    <string name="onb_title_2">Понятные задачи и обслуживание</string>
+    <string name="onb_body_2">Изучайте 12 категорий, задавайте приоритеты и сроки, отмечайте выполненное, добавляйте заметки и ведите историю регулярного обслуживания.</string>
+    <string name="onb_title_3">Учёт зимних запасов</string>
+    <string name="onb_body_3">Записывайте количество, единицы измерения, минимальный остаток и сроки годности, чтобы вовремя замечать нехватку до наступления холодов.</string>
+    <string name="onb_title_4">Приватные напоминания и темы</string>
+    <string name="onb_body_4">Включайте офлайн-напоминания, переключайте английский (Индия) и русский языки и выбирайте любую из 20 зимних тем со светлым, тёмным или высококонтрастным режимом в настройках.</string>
+
+    <!-- Phase 4: Dashboard, categories, stats & details -->
+    <string name="dashboard_completed_summary">Выполнено задач: %1$d из %2$d</string>
+    <string name="tap_for_breakdown">Нажмите для подробного расчёта готовности</string>
+    <string name="quick_actions">Быстрые действия</string>
+    <string name="readiness_pillars_title">Составляющие готовности</string>
+    <string name="pillar_empty">Пока нет записей</string>
+    <string name="categories_intro">Выберите любую из 12 категорий подготовки к зиме, чтобы посмотреть или добавить задачи.</string>
+    <string name="category_counts">Выполнено %1$d из %2$d • просрочено: %3$d</string>
+    <string name="stats_screen_title">Прогресс и статистика</string>
+    <string name="stats_screen_subtitle">Показатели, категории и недавние действия</string>
+    <string name="inv_stats_line_1">Всего позиций: %1$d • В наличии: %2$d</string>
+    <string name="inv_stats_line_2">Мало: %1$d • Нет в наличии: %2$d</string>
+    <string name="inv_stats_line_3">Скоро истечёт: %1$d • Просрочено: %2$d</string>
+    <string name="task_detail_title">Подробности задачи</string>
+    <string name="inventory_detail_title">Подробности запаса</string>
+    <string name="maintenance_detail_title">Подробности обслуживания</string>
+    <string name="item_not_found">Эта запись больше недоступна.</string>
+    <string name="subcategory_label">Подкатегория</string>
+    <string name="description_label">Описание</string>
+    <string name="notes_label">Заметки</string>
+    <string name="global_search_hint">Поиск задач, запасов или обслуживания…</string>
+    <string name="search_empty_prompt">Введите слово для поиска по задачам, запасам и истории обслуживания.</string>
+
+    <!-- Phase 4: Settings, reminders, theme & language -->
+    <string name="settings_section_preferences">Предпочтения</string>
+    <string name="settings_section_guidance">Подсказки</string>
+    <string name="settings_section_legal">Конфиденциальность, доступность и о программе</string>
+    <string name="replay_onboarding">Обзор возможностей</string>
+    <string name="replay_onboarding_subtitle">Повторно открыть краткое знакомство с FrostReady</string>
+    <string name="reminder_timing_title">Расписание напоминаний</string>
+    <string name="reminder_days_before_label">Напоминать до срока (дней, 0–30)</string>
+    <string name="reminder_expiry_days_label">Напоминать до истечения срока запаса (дней, 1–90)</string>
+    <string name="reminder_check_hour_label">Час ежедневной проверки (0–23)</string>
+    <string name="reminder_check_minute_label">Минута ежедневной проверки (0–59)</string>
+    <string name="reminder_timing_saved">Сохранено: за %1$d дн. до срока, за %2$d дн. до окончания запаса, проверка около %3$s.</string>
+    <string name="reminder_reconcile_now">Проверить и обновить расписание</string>
+    <string name="theme_screen_title">Темы оформления</string>
+    <string name="theme_intro">Выберите одну из 20 зимних тем и удобный режим экрана. Изменения применяются сразу без перезапуска приложения.</string>
+    <string name="theme_system">Как в системе</string>
+    <string name="theme_system_desc">Автоматически повторять светлый или тёмный режим устройства</string>
+    <string name="theme_light">Светлая</string>
+    <string name="theme_light_desc">Светлый фон и глубокие синие акценты</string>
+    <string name="theme_dark">Тёмная</string>
+    <string name="theme_dark_desc">Спокойные тёмные тона для чтения вечером</string>
+    <string name="theme_high_contrast">Высокий контраст</string>
+    <string name="theme_high_contrast_desc">Чисто чёрный фон, толстые рамки и яркий текст</string>
+    <string name="selected_badge">Выбрано</string>
+    <string name="language_screen_title">Язык</string>
+    <string name="language_intro">Меняйте язык в любой момент. Неизменённые стартовые задачи переводятся автоматически, а ваши собственные названия сохраняются как есть.</string>
+    <string name="lang_system">Как в системе</string>
+    <string name="lang_system_desc">Использовать язык устройства, если он поддерживается</string>
+    <string name="lang_en_in">English (India)</string>
+    <string name="lang_en_in_desc">Интерфейс и стартовые задачи на английском (Индия)</string>
+    <string name="lang_ru_ru">Русский</string>
+    <string name="lang_ru_ru_desc">Интерфейс и стартовые задачи на русском языке</string>
+
+    <!-- Phase 4: Privacy, Accessibility, About & Help -->
+    <string name="privacy_policy_title">Политика конфиденциальности</string>
+    <string name="privacy_policy_subtitle">Как FrostReady хранит, обрабатывает и передаёт ваши данные</string>
+    <string name="privacy_effective_date">Дата вступления в силу: 26 декабря 2026 г. • Версия 1.0.0</string>
+    <string name="privacy_question_title">Как FrostReady хранит, обрабатывает и передаёт ваши данные?</string>
+    <string name="privacy_question_answer">Короткий ответ: FrostReady хранит все данные исключительно в закрытой локальной папке на вашем устройстве, обрабатывает их локально и не передаёт записи через интернет.</string>
+    <string name="privacy_h1">1. Введение</string>
+    <string name="privacy_p1">Эта политика честно объясняет, как FrostReady (пакет com.frostready.app) работает с информацией на основе реального исходного кода и настроек Android. Текст написан простым языком для пользователей 10–80 лет.</string>
+    <string name="privacy_h2">2. Назначение приложения</string>
+    <string name="privacy_p2">FrostReady помогает семье планировать, отслеживать и обслуживать всё необходимое для зимы полностью офлайн — без аккаунтов и облачных серверов.</string>
+    <string name="privacy_h3">3. Какие данные вводит пользователь</string>
+    <string name="privacy_p3">FrostReady не собирает личные профили, адреса почты, номера телефонов, геолокацию, контакты или фото. Сохраняются только записи, которые вы сами вводите: названия задач, описания, категории, подкатегории, приоритеты, сроки, заметки, отметки выполнения, связи, запасы, количество, единицы, минимальный остаток, сроки годности, записи обслуживания, периодичность и настройки напоминаний.</string>
+    <string name="privacy_h4">4. Какие данные хранятся локально</string>
+    <string name="privacy_p4">Все данные находятся в закрытой памяти приложения: (а) база SQLite frostready.db (версия 3) с таблицами tasks, supplies, maintenance, activity_log, meta и reminder_state; (б) локальные файлы настроек SharedPreferences: frostready_prefs и frostready_reminders. Внешние файлы, фотографии и вложения автоматически не создаются.</string>
+    <string name="privacy_h5">5. Как данные обрабатываются</string>
+    <string name="privacy_p5" formatted="false">Вся обработка выполняется на вашем устройстве: расчёт индекса готовности (задачи 60%, обслуживание 20%, запасы 20%), проверка просрочки и нехватки, поиск и фильтры, планирование повторного обслуживания и форматирование дат/чисел. Удалённые серверы не используются.</string>
+    <string name="privacy_h6">6. Как работают напоминания и уведомления</string>
+    <string name="privacy_p6">При включении FrostReady планирует энергоэффективные неточные 30-минутные окна через системный AlarmManager (без разрешения на точные будильники). Расписание обновляется после перезагрузки, смены даты/времени/часового пояса, обновления приложения и правок. Уведомления используют VISIBILITY_PRIVATE и явные внутренние ссылки; их отображает системная служба уведомлений Android.</string>
+    <string name="privacy_h7">7. Как хранятся настройки приложения</string>
+    <string name="privacy_p7">Режим экрана, выбранная зимняя тема (20 вариантов), язык (английский Индия, русский или системный) и статус ознакомления хранятся в frostready_prefs. Состояние напоминаний, дни предупреждения, время ежедневной проверки и флаг запроса разрешения хранятся в frostready_reminders.</string>
+    <string name="privacy_h8">8. Передаются ли данные</string>
+    <string name="privacy_p8">FrostReady не запрашивает разрешение INTERNET и не содержит сетевого кода, серверов или удалённых баз. Приложение никогда не отправляет записи автоматически. Отличие от работы ОС Android: стандартные системные службы (будильники, уведомления, магазин приложений) работают независимо от FrostReady.</string>
+    <string name="privacy_h9">9. Получают ли данные третьи стороны</string>
+    <string name="privacy_p9">Никакие сторонние SDK, серверы или партнёры не получают данные от FrostReady. Другие приложения получают файл только если вы сами экспортировали резервную копию и решили сохранить или отправить её через стороннее приложение.</string>
+    <string name="privacy_h10">10. Аналитика и реклама</string>
+    <string name="privacy_p10">В FrostReady нет рекламы, рекламных идентификаторов, аналитики, трекеров сбоев, телеметрии и профилирования поведения.</string>
+    <string name="privacy_h11">11. Разрешения устройства</string>
+    <string name="privacy_p11">В AndroidManifest.xml объявлены только два разрешения: POST_NOTIFICATIONS (необязательное разрешение уведомлений на Android 13+) и RECEIVE_BOOT_COMPLETED (восстановление локальных напоминаний после перезагрузки). Разрешений INTERNET, памяти/медиа, геолокации, камеры, контактов и точных будильников нет.</string>
+    <string name="privacy_h12">12. Экспорт данных и обмен</string>
+    <string name="privacy_p12">В разделе «Управление данными» можно вручную сохранить резервную копию в читаемый незашифрованный JSON-файл (UTF-8) через системный выбор папки Android (ACTION_CREATE_DOCUMENT). Вы сами выбираете место сохранения. Файлы не отправляются автоматически. Если вы делитесь файлом с другим приложением, оно обрабатывает его по своим правилам.</string>
+    <string name="privacy_h13">13. Резервное копирование и восстановление</string>
+    <string name="privacy_p13">Автоматическое облачное копирование и перенос данных Android отключены (android:allowBackup=false; data_extraction_rules.xml исключает database, sharedpref и file). Ручное восстановление проверяет JSON-файл, показывает количество записей и никогда не перезаписывает данные молча — вы сами выбираете «Объединить» или двойное подтверждение замены.</string>
+    <string name="privacy_h14">14. Удаление данных</string>
+    <string name="privacy_p14">Вы можете удалять отдельные записи или выполнить полную очистку в «Управление данными → Очистить все данные» с двойным подтверждением (удаляются таблицы базы, журнал, состояние напоминаний и активные уведомления). Очистка или удаление приложения НЕ удаляет ранее экспортированные или отправленные копии файлов.</string>
+    <string name="privacy_h15">15. Срок хранения данных</string>
+    <string name="privacy_p15">Записи хранятся на устройстве до тех пор, пока вы их не измените, не удалите, не очистите данные или не удалите приложение. Таблица activity_log автоматически ограничивается последними 200 записями.</string>
+    <string name="privacy_h16">16. Меры безопасности</string>
+    <string name="privacy_p16">Честное уведомление: frostready.db хранится в обычной закрытой базе данных Android SQLite, защищённой изоляцией системы — приложение НЕ применяет отдельное шифрование файла базы. Меры защиты: allowBackup=false, неэкспортируемый ReminderReceiver, строгий список действий в ReminderBootAndTimeReceiver, явные Intent с FLAG_IMMUTABLE, отсутствие логов пользовательских текстов и параметризованные запросы. Включите блокировку экрана устройства.</string>
+    <string name="privacy_h17">17. Конфиденциальность детей</string>
+    <string name="privacy_p17">FrostReady понятен и подходит для пользователей 10–80 лет. Поскольку нет аккаунтов, интернета, соцсетей и онлайн-сбора данных, личные сведения детей и взрослых никогда не покидают устройство.</string>
+    <string name="privacy_h18">18. Права и контроль пользователя</string>
+    <string name="privacy_p18">Вы полностью контролируете свои данные локально: можете просматривать, редактировать, экспортировать, восстанавливать, отключать напоминания, менять темы и языки или полностью удалять записи без обращения на серверы.</string>
+    <string name="privacy_h19">19. Изменения политики</string>
+    <string name="privacy_p19">При изменении работы приложения с данными эта политика и её дата будут обновлены в соответствующей версии FrostReady.</string>
+    <string name="privacy_h20">20. Издатель и контакты</string>
+    <string name="privacy_p20">Издатель: Er. Tapan Jatakia\nEmail: cyber.litigation.advisor@gmail.com\nТелефон: +91 9664332984\nСайт / профиль: https://linktr.ee/ertapanjatakia</string>
+    <string name="privacy_storage_note">Примечание: удаление FrostReady стирает только внутренние данные приложения, но не удаляет копии резервных файлов, сохранённые или отправленные вами ранее.</string>
+
+    <!-- Phase 8: Управление данными (SAF JSON экспорт, восстановление, очистка) -->
+    <string name="data_mgmt_title">Управление данными</string>
+    <string name="data_mgmt_subtitle">Локальный экспорт JSON, восстановление и очистка</string>
+    <string name="data_mgmt_summary_title">Сводка локального хранилища</string>
+    <string name="data_mgmt_summary_body">Задач: %1$d • Запасов: %2$d • Обслуживание: %3$d • Событий журнала: %4$d\nХранится локально в закрытой незашифрованной SQLite (frostready.db v3).</string>
+    <string name="data_mgmt_export_title">Экспорт резервной копии (JSON)</string>
+    <string name="data_mgmt_export_body">Сохраните читаемую незашифрованную копию UTF-8 JSON (задачи, запасы, обслуживание, журнал, тема, язык и напоминания) в выбранную папку. Автоматической отправки нет.</string>
+    <string name="data_mgmt_export_btn">Экспортировать</string>
+    <string name="data_mgmt_export_warning_title">Незашифрованная копия</string>
+    <string name="data_mgmt_export_warning_body">Экспортируемый JSON-файл хранится в открытом виде и НЕ зашифрован. Любой, у кого есть доступ к файлу, сможет прочитать записи. Продолжить выбор места сохранения?</string>
+    <string name="data_mgmt_export_success">Копия сохранена локально. Хотите дополнительно отправить этот файл через другое приложение?</string>
+    <string name="data_mgmt_share_btn">Поделиться</string>
+    <string name="data_mgmt_share_chooser">Отправить резервную копию FrostReady</string>
+    <string name="data_mgmt_share_warning">При отправке читаемый файл передаётся другому приложению вне контроля FrostReady.</string>
+    <string name="data_mgmt_export_failed">Не удалось сохранить файл. Ваши данные не изменились.</string>
+    <string name="data_mgmt_restore_title">Восстановление из копии (JSON)</string>
+    <string name="data_mgmt_restore_body">Выберите ранее сохранённый JSON-файл FrostReady. Приложение проверит файл и покажет количество записей до внесения изменений. Существующие записи никогда не заменяются молча.</string>
+    <string name="data_mgmt_restore_btn">Восстановить</string>
+    <string name="data_mgmt_restore_preview_title">Проверка перед восстановлением</string>
+    <string name="data_mgmt_restore_preview_body">В файле:\n• Задач: %1$d\n• Запасов: %2$d\n• Обслуживание: %3$d\n• Событий журнала: %4$d\n\nВыберите «Объединить», чтобы сохранить текущие записи, или «Заменить всё», чтобы полностью перезаписать данные.</string>
+    <string name="data_mgmt_restore_merge">Объединить</string>
+    <string name="data_mgmt_restore_replace">Заменить всё</string>
+    <string name="data_mgmt_restore_replace_confirm_title">Подтвердить полную замену?</string>
+    <string name="data_mgmt_restore_replace_confirm_body">Все текущие задачи, запасы, записи обслуживания и настройки внутри FrostReady будут безвозвратно заменены содержимым выбранного файла.</string>
+    <string name="data_mgmt_restore_success">Восстановлено: задач %1$d, запасов %2$d, обслуживания %3$d (дубликатов пропущено: %4$d).</string>
+    <string name="data_mgmt_restore_failed">Не удалось восстановить копию (%1$s). Текущие данные не изменены.</string>
+    <string name="data_mgmt_backup_disabled_note">Автоматическое облачное копирование и перенос данных Android отключены (allowBackup=false).</string>
+    <string name="data_mgmt_clear_title">Очистить все локальные данные</string>
+    <string name="data_mgmt_clear_body">Безвозвратно удалить все задачи, запасы, историю обслуживания, журнал, состояние напоминаний и активные уведомления с этого устройства. Ранее экспортированные копии НЕ удаляются.</string>
+    <string name="data_mgmt_clear_btn">Очистить все данные</string>
+    <string name="data_mgmt_clear_confirm_1_title">Очистить все данные FrostReady?</string>
+    <string name="data_mgmt_clear_confirm_1_body">Будут удалены все задачи, запасы, записи обслуживания, журнал и состояние напоминаний внутри приложения. Ранее сохранённые или отправленные копии останутся нетронутыми вне FrostReady.</string>
+    <string name="data_mgmt_clear_confirm_2_title">Окончательное подтверждение</string>
+    <string name="data_mgmt_clear_confirm_2_body">Отменить действие можно только при наличии локальной копии. Удалить все записи в приложении сейчас?</string>
+    <string name="data_mgmt_clear_confirm_btn">Удалить всё</string>
+    <string name="data_mgmt_clear_done">Все локальные данные FrostReady и активные напоминания удалены.</string>
+    <string name="data_mgmt_continue">Продолжить</string>
+    <string name="data_mgmt_done">Готово</string>
+    <string name="publisher_email_btn">Написать издателю</string>
+    <string name="publisher_call_btn">Позвонить</string>
+    <string name="publisher_web_btn">Открыть профиль</string>
+    <string name="open_link_failed">На устройстве не найдено подходящее приложение.</string>
+    <string name="accessibility_title">Заявление о доступности</string>
+    <string name="accessibility_subtitle">Целевой уровень WCAG 2.2 AA и самооценка</string>
+    <string name="wcag_badge_desc">Синий знак WCAG 2.2 AA, обозначающий только цель самооценки, а не независимую сертификацию</string>
+    <string name="a11y_self_assessment_note">Самооценка целевого уровня WCAG 2.2 AA выполнена владельцем приложения Er. Tapan Jatakia — WCAG Auditor. Независимая сертификация или внешняя проверка не заявляются.</string>
+    <string name="a11y_readiness_chart_desc">Диаграмма общей готовности: %1$d процентов</string>
+    <string name="a11y_progress_desc">Прогресс: %1$d процентов</string>
+    <string name="a11y_filter_category_label">Фильтр по категории</string>
+    <string name="a11y_h1">Приверженность доступности</string>
+    <string name="a11y_p1">FrostReady разработан для пользователей 10–80 лет. Мы опираемся на ясную структуру, удобные отступы, простой язык, предсказуемую навигацию и масштабирование шрифта (sp) до 200%.</string>
+    <string name="a11y_h2">Управление, семантика и скринридеры</string>
+    <string name="a11y_p2">Интерактивные элементы имеют область нажатия не менее 48dp, видимый фокус, роли заголовков и кнопок, связанные подписи полей, объявление ошибок, живые области уведомлений и текстовые описания диаграмм и шкал прогресса.</string>
+    <string name="a11y_h3">Комфорт зрения и контрастность</string>
+    <string name="a11y_p3">Доступно 20 зимних тем (включая 4 деликатных камуфляжных узора), а также светлый, тёмный и высококонтрастный режимы. Автопроверки палитр проверяют целевые контрасты WCAG 2.2 AA (4,5:1 для текста, 3:1 для элементов интерфейса), а статус не передаётся только цветом.</string>
+    <string name="a11y_h4">Поддерживаемые вспомогательные технологии и ввод</string>
+    <string name="a11y_p4">Приложение построено на стандартных компонентах Android View, рассчитанных на работу с TalkBack, аппаратной клавиатурой и D-pad, Switch Access, системным масштабированием шрифтов и настройкой уменьшения анимации.</string>
+    <string name="a11y_h5">Известные ограничения</string>
+    <string name="a11y_p5">Автоматические тесты JVM/Robolectric проверяют контрастность, семантику, фокус, минимальные размеры областей нажатия и логику уменьшения анимации. Ручные проверки TalkBack, Switch Access, клавиатуры и визуальный обзор при 200% шрифте на реальных устройствах ещё не проводились и имеют статус NOT RUN.</string>
+    <string name="a11y_h6">Применяемый стандарт и область охвата</string>
+    <string name="a11y_p6">Целевой стандарт: WCAG 2.2 уровня AA с учётом практик доступности Android. Охват включает все 22 экрана FrostReady, диалоги, настройки напоминаний и все 20 зимних тем в светлом, тёмном и высококонтрастном режимах для английского (Индия) и русского языков.</string>
+    <string name="a11y_h7">Ответственный за оценку и отказ от претензии на сертификацию</string>
+    <string name="a11y_p7">Владелец и автор самооценки: Er. Tapan Jatakia — WCAG Auditor. FrostReady не заявляет независимую сертификацию, стороннюю аккредитацию или внешнюю проверку. Синий знак WCAG 2.2 AA на заставке и в этом разделе служит исключительно индикатором цели самооценки.</string>
+    <string name="about_title">О приложении</string>
+    <string name="about_version_label">Версия %1$s</string>
+    <string name="about_purpose">FrostReady помогает семье планировать, отслеживать и поддерживать всё необходимое для безопасной и тёплой зимы полностью офлайн.</string>
+    <string name="about_publisher_title">Издатель и авторство</string>
+    <string name="about_publisher_body">Издатель и автор самооценки WCAG: Er. Tapan Jatakia\nЭлектронная почта: cyber.litigation.advisor@gmail.com\nТелефон: +91 9664332984\nСайт / профиль: https://linktr.ee/ertapanjatakia\nПакет: com.frostready.app\nОсновные языки: английский (Индия) и русский</string>
+    <string name="about_offline_title">Офлайн-гарантия</string>
+    <string name="about_offline_body">Без интернета, облачных аккаунтов, рекламы и сторонних трекеров. Вся информация остаётся локально на вашем устройстве.</string>
+    <string name="about_oss_title">Уведомления об открытом ПО</string>
+    <string name="about_oss_body">Создано с использованием Kotlin (Apache 2.0) и desugar_jdk_libs (GPL-2.0 с Classpath Exception). Локальные тесты используют JUnit 4 (EPL 1.0), AndroidX Test Core (Apache 2.0) и Robolectric (MIT).</string>
+    <string name="help_screen_title">Помощь и устранение проблем</string>
+    <string name="help_screen_subtitle">Краткое руководство по функциям и напоминаниям</string>
+    <string name="help_h1">Как работать с задачами</string>
+    <string name="help_p1">Откройте «Категории» для просмотра всех 12 зимних разделов или вкладку «Задачи». Нажмите на задачу, чтобы открыть заметки, изменить её или отметить выполненной. Процент готовности пересчитывается автоматически.</string>
+    <string name="help_h2">Запасы и обслуживание</string>
+    <string name="help_p2">В разделе «Запасы» отслеживайте количество и сроки годности — дефицит отображается в фильтре «Требуют внимания». В разделе «Сервис» ведите проверки отопления, фильтров и автомобиля; повторяющиеся записи сами планируют следующую дату.</string>
+    <string name="help_h3">Если напоминания не приходят</string>
+    <string name="help_p3">(1) В Настройках откройте «Локальные напоминания» и убедитесь, что они включены; (2) разрешите уведомления; (3) проверьте настройки экономии батареи для FrostReady; (4) напоминания используют гибкое неточное окно для бережного расхода заряда.</string>
+    <string name="help_h4">Смена языка и темы</string>
+    <string name="help_p4">Откройте Настройки → Темы оформления для выбора одной из 20 зимних тем и режима: системный, светлый, тёмный или высокий контраст. Откройте Настройки → Язык для переключения между английским (Индия), русским и системным.</string>
+
+    <!-- Phase 6: 20 Winter Themes & Selector UI -->
+    <string name="theme_select_label">Выберите зимнюю тему</string>
+    <string name="theme_appearance_title">Режим оформления</string>
+    <string name="theme_gallery_title">Все 20 зимних тем</string>
+    <string name="theme_camo_badge">Узор</string>
+    <string name="theme_dark_hint">Лучше в тёмном режиме</string>
+    <string name="theme_preview_label">Предпросмотр</string>
+    <string name="theme_preview_sample_card">Пример карточки с читаемым контрастом и чёткой рамкой.</string>
+    <string name="theme_preview_sample_btn">Основное действие</string>
+    <string name="theme_preview_sample_input">Пример поля ввода</string>
+    <string name="theme_active_summary">%1$s • %2$s</string>
+    <string name="theme_high_contrast_note">Высококонтрастный режим заменяет палитру на чисто чёрный фон, толстые рамки и яркий жёлто-белый текст для максимальной читаемости.</string>
+    <string name="lang_default_badge">По умолчанию</string>
+    <string name="lang_format_preview_title">Формат дат и чисел</string>
+    <string name="lang_format_preview_body">Дата: %1$s • Число: %2$s</string>
+
+    <string name="theme_arctic_blue">Арктический синий</string>
+    <string name="theme_arctic_blue_desc">Ледяной голубой и чистые снежно-белые поверхности</string>
+    <string name="theme_siberian_midnight">Сибирская полночь</string>
+    <string name="theme_siberian_midnight_desc">Глубокий тёмно-синий в сочетании с холодным серебром</string>
+    <string name="theme_aurora_borealis">Северное сияние</string>
+    <string name="theme_aurora_borealis_desc">Бирюзовые акценты сияния на тёмно-зелёном фоне</string>
+    <string name="theme_snowfield_white">Снежное поле</string>
+    <string name="theme_snowfield_white_desc">Спокойный снежно-белый минимализм и сдержанный графит</string>
+    <string name="theme_frosted_silver">Морозное серебро</string>
+    <string name="theme_frosted_silver_desc">Холодный металлический серый и чистые нейтральные тона</string>
+    <string name="theme_winter_pine">Зимняя сосна</string>
+    <string name="theme_winter_pine_desc">Хвойный зелёный на мягком зимнем снегу</string>
+    <string name="theme_taiga_forest">Тайга</string>
+    <string name="theme_taiga_forest_desc">Глубокий таёжный зелёный с тёплыми древесными оттенками</string>
+    <string name="theme_frozen_lake">Замёрзшее озеро</string>
+    <string name="theme_frozen_lake_desc">Сине-серый лёд и спокойные зимние горизонты</string>
+    <string name="theme_polar_dawn">Полярный рассвет</string>
+    <string name="theme_polar_dawn_desc">Приглушённый рассветный розовый и ледяной синий</string>
+    <string name="theme_russian_winter_classic">Русская зима</string>
+    <string name="theme_russian_winter_classic_desc">Фирменная палитра FrostReady: тёмно-синий, лёд и белый</string>
+    <string name="theme_birch_forest">Берёзовая роща</string>
+    <string name="theme_birch_forest_desc">Тёплый берёзовый светлый тон и чёткий угольный контраст</string>
+    <string name="theme_kremlin_winter">Зимний Кремль</string>
+    <string name="theme_kremlin_winter_desc">Архитектурный бордовый, белый и сдержанное золото</string>
+    <string name="theme_snowstorm">Метель</string>
+    <string name="theme_snowstorm_desc">Выразительный штормовой серый и светлый снежный туман</string>
+    <string name="theme_ice_crystal">Ледяной кристалл</string>
+    <string name="theme_ice_crystal_desc">Кристальный циан и насыщенный ледниковый синий</string>
+    <string name="theme_midnight_aurora">Полуночное сияние</string>
+    <string name="theme_midnight_aurora_desc">Сумеречный индиго и мягкие оттенки полярного сияния</string>
+    <string name="theme_winter_expedition">Зимняя экспедиция</string>
+    <string name="theme_winter_expedition_desc">Тёплая терракота в сочетании со спокойным сланцево-синим</string>
+    <string name="theme_snow_camouflage">Снежный камуфляж</string>
+    <string name="theme_snow_camouflage_desc">Деликатный бело-серый зимний узор на фоне</string>
+    <string name="theme_arctic_digital_camo">Арктический пиксель</string>
+    <string name="theme_arctic_digital_camo_desc">Сдержанный цифровой узор в белых, серых и ледяных тонах</string>
+    <string name="theme_woodland_winter_camo">Лесной зимний узор</string>
+    <string name="theme_woodland_winter_camo_desc">Мягкое сочетание хвои, серого и зимнего снега</string>
+    <string name="theme_military_arctic_camo">Полярный камуфляж</string>
+    <string name="theme_military_arctic_camo_desc">Строгие сланцево-стальные оттенки и спокойный зимний узор</string>
+
+    <plurals name="tasks_count">
+        <item quantity="one">%1$d задача</item>
+        <item quantity="few">%1$d задачи</item>
+        <item quantity="many">%1$d задач</item>
+        <item quantity="other">%1$d задачи</item>
+    </plurals>
+    <plurals name="days_count">
+        <item quantity="one">%1$d день</item>
+        <item quantity="few">%1$d дня</item>
+        <item quantity="many">%1$d дней</item>
+        <item quantity="other">%1$d дня</item>
+    </plurals>
+    <plurals name="items_count">
+        <item quantity="one">%1$d запись</item>
+        <item quantity="few">%1$d записи</item>
+        <item quantity="many">%1$d записей</item>
+        <item quantity="other">%1$d записи</item>
+    </plurals>
 </resources>
