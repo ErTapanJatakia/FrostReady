@@ -35,7 +35,7 @@ The committed `docs/ACCESSIBILITY_TEST_RESULTS.md` reports **64 automated tests 
 - [x] Main-branch unit-test task completed successfully in the latest CI run.
 - [x] Debug and signed release APKs built and uploaded.
 - [x] Release APK signature and expected certificate fingerprint verified.
-- [ ] Android instrumentation tests under `app/src/androidTest/` have not been shown as executed by the current workflow. The current workflow runs `:app:testDebugUnitTest`; it does **not** run `:app:connectedDebugAndroidTest` or start an emulator. Migration instrumentation coverage therefore remains an outstanding automated gate.
+- [ ] The current `main` branch does not contain the migration instrumentation source. A 437-line `FrostDatabaseMigrationTest.kt` exists only on the divergent `backend/local-reminders` PR branch; it is not part of the successful `main` build. The current workflow runs `:app:testDebugUnitTest` and does **not** run `:app:connectedDebugAndroidTest` or start an emulator. Migration instrumentation coverage therefore remains an outstanding gate and must be ported/re-authored against the current `main` architecture before it can be run.
 - [ ] Physical-device acceptance remains outstanding unless separately recorded by the owner. Robolectric/JVM success is not a substitute for hardware validation.
 - [ ] Accessibility physical checks remain outstanding: TalkBack spoken-output review, hardware Switch Access, external keyboard traversal, real-screen clipping/contrast/glare and device rotation/split-screen checks.
 
