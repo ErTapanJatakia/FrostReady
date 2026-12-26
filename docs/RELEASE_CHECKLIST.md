@@ -15,7 +15,7 @@
 - **Status at checklist update:** `in_progress` (build/signing job passed; API 35 emulator job still running)
 - **Scope:** debug build, instrumentation APK compilation, JVM unit tests, production-signed release APK build and signer fingerprint verification, plus API 35 emulator instrumentation.
 
-Do not treat the post-merge build/signing gate as passed until run #176 completes successfully.
+The post-merge build/signing job has passed. Do not treat the full post-merge workflow as green until run #176's API 35 emulator job completes successfully.
 
 ### Last completed main-branch build and signing verification
 
