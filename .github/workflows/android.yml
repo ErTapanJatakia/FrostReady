@@ -16,6 +16,7 @@ concurrency:
 
 jobs:
   build:
+    timeout-minutes: 35
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -27,15 +28,13 @@ jobs:
           java-version: '17'
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: '8.13'
       - name: Install Android SDK
         run: |
           SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
           yes | "$SDKMANAGER" --licenses >/dev/null
           "$SDKMANAGER" --install "platform-tools" "platforms;android-35" "build-tools;35.0.0"
-      - name: Build debug and run unit tests
-        run: gradle --no-daemon :app:assembleDebug :app:testDebugUnitTest
+      - name: Build debug, compile instrumentation tests and run unit tests
+        run: ./gradlew --no-daemon :app:assembleDebug :app:assembleDebugAndroidTest :app:testDebugUnitTest
       - name: Decode release keystore
         if: github.event_name != 'pull_request'
         env:
@@ -54,7 +53,7 @@ jobs:
           test -n "$ANDROID_KEYSTORE_PASSWORD"
           test -n "$ANDROID_KEY_ALIAS"
           test -n "$ANDROID_KEY_PASSWORD"
-          gradle --no-daemon :app:assembleRelease
+          ./gradlew --no-daemon :app:assembleRelease
       - name: Verify APK signature
         if: github.event_name != 'pull_request'
         run: |
@@ -63,13 +62,16 @@ jobs:
           ACTUAL="$(keytool -printcert -jarfile "$APK" | awk -F': ' '/SHA256:/{print $2; exit}' | tr -d ':')"
           EXPECTED="20D6108C9BA3CAB48A433DCD4B1C907BB25CD6885B6CAAE3CD2697EBAB163A3B"
           test "$ACTUAL" = "$EXPECTED"
-      - name: Upload unit test reports
+      - name: Upload unit and instrumentation compile reports
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: FrostReady-unit-test-reports
-          path: app/build/test-results/testDebugUnitTest/
+          name: FrostReady-build-test-reports
+          path: |
+            app/build/test-results/testDebugUnitTest/
+            app/build/outputs/androidTest-results/
           retention-days: 14
+          if-no-files-found: ignore
       - name: Upload debug APK
         uses: actions/upload-artifact@v4
         with:
@@ -83,3 +85,38 @@ jobs:
           name: FrostReady-release-signed
           path: app/build/outputs/apk/release/app-release.apk
           retention-days: 14
+
+  instrumentation:
+    needs: build
+    timeout-minutes: 40
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+      - name: Run API 35 emulator instrumentation tests
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: default
+          arch: x86_64
+          profile: pixel_2
+          disable-animations: true
+          emulator-options: -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect
+          script: ./gradlew --no-daemon :app:connectedDebugAndroidTest
+      - name: Upload instrumentation test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: FrostReady-instrumentation-reports
+          path: |
+            app/build/outputs/androidTest-results/connected/
+            app/build/reports/androidTests/connected/
+          retention-days: 14
+          if-no-files-found: ignore
