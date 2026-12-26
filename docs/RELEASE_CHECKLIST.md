@@ -30,14 +30,14 @@ Artifacts from this run (retention expiry: **9 January 2027**):
 
 The committed `docs/ACCESSIBILITY_TEST_RESULTS.md` reports **64 automated tests passed, 0 failed and 0 skipped**. Treat that count as the committed test report's claim; the CI job record independently confirms that the unit-test task completed successfully, but this checklist does not claim that the assistant independently reran those tests.
 
-**Environment metadata discrepancy to reconcile:** `ACCESSIBILITY_TEST_RESULTS.md` names Gradle 9.3.1, while the workflow used for run #169 explicitly configures Gradle 8.13. The CI result is green, but the report's environment label must be corrected or supported by a separate matching test execution before it is used as precise reproducibility evidence.
+**Toolchain alignment change in this PR:** the repository Gradle wrapper is aligned to Gradle 8.13, matching the previously successful CI toolchain and the AGP 8.9.2 build. The accessibility report's Gradle 9.3.1 / JDK 21 header remains an owner-reported test environment, not the CI environment; this PR will make that distinction explicit.
 
 ## 2. Test coverage and verification boundaries
 
 - [x] Main-branch unit-test task completed successfully in the latest CI run.
 - [x] Debug and signed release APKs built and uploaded.
 - [x] Release APK signature and expected certificate fingerprint verified.
-- [ ] The current `main` branch does not contain the migration instrumentation source. A 437-line `FrostDatabaseMigrationTest.kt` exists only on the divergent `backend/local-reminders` PR branch; it is not part of the successful `main` build. The current workflow runs `:app:testDebugUnitTest` and does **not** run `:app:connectedDebugAndroidTest` or start an emulator. Migration instrumentation coverage therefore remains an outstanding gate and must be ported/re-authored against the current `main` architecture before it can be run.
+- [ ] Current main has no executed emulator migration test yet. A new architecture-aligned Android instrumentation suite has been added on `engineering/migration-instrumentation`; it creates a genuine V1 database and validates the current V3 migration, retained user rows, additive columns/indexes, reminder schema, SQLite health and reopen persistence. The branch also adds instrumentation APK compilation and an API 35 emulator job. Its outcome remains pending until the PR workflow completes.
 - [ ] Physical-device acceptance remains outstanding unless separately recorded by the owner. Robolectric/JVM success is not a substitute for hardware validation.
 - [ ] Accessibility physical checks remain outstanding: TalkBack spoken-output review, hardware Switch Access, external keyboard traversal, real-screen clipping/contrast/glare and device rotation/split-screen checks.
 
