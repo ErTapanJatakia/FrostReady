@@ -4,7 +4,8 @@
 **Target Standard:** W3C Web Content Accessibility Guidelines (WCAG) 2.2 Level AA (Engineering Design Target)  
 **Owner & Self-Assessor:** **Er. Tapan Jatakia — WCAG Auditor**  
 *Email:* [cyber.litigation.advisor@gmail.com](mailto:cyber.litigation.advisor@gmail.com) | *Phone:* [+91 9664332984](tel:+919664332984) | *Portfolio:* [https://linktr.ee/ertapanjatakia](https://linktr.ee/ertapanjatakia)  
-**Test Execution Environment:** Android Robolectric SDK 35, OpenJDK 21, Gradle 9.3.1  
+**Reported Test Execution Environment:** Android Robolectric SDK 35, OpenJDK 21, Gradle 9.3.1 (owner-provided test report).  
+**CI Build Environment:** Android SDK 35, Temurin OpenJDK 17, Gradle 8.13 via the repository wrapper.  
 **Build & Test Command:** `./gradlew :app:testDebugUnitTest :app:assembleDebug --no-daemon`  
 **Overall Test Result:** **ALL 64 TESTS PASSED (100% SUCCESS RATE, 0 FAILURES, 0 SKIPPED)**  
 
@@ -21,6 +22,8 @@ This document records the complete, evidence-based results of automated and manu
 ---
 
 ## 2. Automated Test Suite Execution Summary
+
+**Verification boundary:** The 64-test count below is the result recorded in the committed owner-provided test report. CI independently confirms completion of the unit-test task; the new API 35 emulator instrumentation job is tracked separately and must pass before migration instrumentation is marked complete.
 
 ```
 Total Test Suites Executed:     9
