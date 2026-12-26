@@ -30,6 +30,8 @@ Artifacts from this run (retention expiry: **9 January 2027**):
 
 The committed `docs/ACCESSIBILITY_TEST_RESULTS.md` reports **64 automated tests passed, 0 failed and 0 skipped**. Treat that count as the committed test report's claim; the CI job record independently confirms that the unit-test task completed successfully, but this checklist does not claim that the assistant independently reran those tests.
 
+**Environment metadata discrepancy to reconcile:** `ACCESSIBILITY_TEST_RESULTS.md` names Gradle 9.3.1, while the workflow used for run #169 explicitly configures Gradle 8.13. The CI result is green, but the report's environment label must be corrected or supported by a separate matching test execution before it is used as precise reproducibility evidence.
+
 ## 2. Test coverage and verification boundaries
 
 - [x] Main-branch unit-test task completed successfully in the latest CI run.
