@@ -88,8 +88,13 @@ jobs:
 
   instrumentation:
     needs: build
-    timeout-minutes: 40
+    timeout-minutes: 60
     runs-on: ubuntu-latest
+    # GitHub-hosted Linux runners do not expose a hardware CPU accelerator.
+    # The emulator otherwise exits immediately with "-accel off" unless TCG
+    # software CPU emulation is explicitly enabled.
+    env:
+      ANDROID_I_WANT_MY_TCG: "yes"
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -109,6 +114,7 @@ jobs:
           profile: pixel_2
           disable-animations: true
           emulator-options: -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect
+          emulator-boot-timeout: 900
           script: ./gradlew --no-daemon :app:connectedDebugAndroidTest
       - name: Upload instrumentation test reports
         if: always()
