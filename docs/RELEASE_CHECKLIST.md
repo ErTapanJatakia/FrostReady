@@ -6,8 +6,6 @@
 
 ## 1. Latest automated CI verification
 
-<badge>Not applicable in source file</badge>
-
 - **Workflow:** Android CI, run #169
 - **Run:** https://github.com/ErTapanJatakia/FrostReady/actions/runs/52001110775
 - **Source commit:** `86495c4247ab4a649ce0f707fd9765920548da90` (`86495c4`)
