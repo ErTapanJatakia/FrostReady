@@ -85,3 +85,26 @@ Source evidence:
 - docs/PRIVACY_POLICY_RU.md — user-facing Russian policy.
 
 This file is an engineering declaration worksheet, not a completed RuStore Console submission receipt and not a legal opinion. The publisher must confirm the live Console's exact category wording and answer the Russian-law questions in the legal review gate before submitting for moderation.
+
+
+## 8. Official RuStore guidance cross-check
+
+RuStore's official User Data Safety instructions confirm that:
+- the Console section has **Sensitive permissions** and **Data types and categories**;
+- the sensitive-permissions section appears only if the app has permissions RuStore classifies as sensitive/dangerous;
+- the data-types section is present for all app versions, regardless of permission type;
+- developers must declare user data collected and/or transferred by the app, including data sent via included libraries/SDKs.
+
+Official references:
+- How to declare app permissions: https://www.rustore.ru/help/developers/publishing-and-verifying-apps/app-publication/new-version-app/declare-app-permissions/how-to-declare-permissions
+- Data types and categories: https://www.rustore.ru/help/developers/publishing-and-verifying-apps/app-publication/new-version-app/declare-app-permissions/data-categories
+
+When opening the version form, inspect the Console's auto-populated data types and compare them with the actual APK. The current source manifest has no location, contacts, camera, microphone or media permission, but the data-type declaration still requires manual review for user-entered content and local activity records.
+
+## 9. Legal references for counsel — do not treat as sign-off
+
+- Federal Law No. 152-FZ, Article 22(1): advance notification is the general rule for a personal-data operator, subject to Article 22(2) exceptions. https://www.consultant.ru/document/cons_doc_LAW_61801/d996966e22e1320c9de1ab82d9f6be12c3d9d765/
+- Federal Law No. 152-FZ, Article 18(5): restrictions apply to specified operations involving databases outside Russia when collecting personal data of Russian citizens, subject to statutory exceptions. https://www.consultant.ru/document/cons_doc_LAW_61801/cbf4e15b7c330f9372e876cdf2bc928bad7950ef/
+- Ministry of Digital Development explanation of Article 18(5) amendments effective 1 July 2025: https://base.garant.ru/412474630/
+
+The app has no publisher-operated backend in the reviewed architecture. That fact does not, by itself, determine operator status, notification obligations, or the localisation analysis for data users may enter into free-text fields. Obtain written counsel confirmation for the publisher's actual legal status and user flows before moderation.
