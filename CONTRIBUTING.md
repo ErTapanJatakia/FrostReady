@@ -107,4 +107,4 @@ Do not include keystores, passwords, access tokens, private user data, unredacte
 
 ## Questions
 
-For project-specific contribution permission or coordination, contact [cyber.litigation.advisor@gmail.com](mailto:cyber.litigation.advisor@gmail.com).
+For project-specific contribution permission or coordination, contact [ertapanjatakia@yandex.com](mailto:ertapanjatakia@yandex.com).
