@@ -1,91 +1,109 @@
 # FrostReady V1 release checklist
 
 **Application:** FrostReady (`com.frostready.app`)  
-**Release line:** V1 / version 1.0.0  
-**Status:** Main run #176 is fully successful, including API 35 migration instrumentation, unit tests, production signing and certificate verification. PR #1 was closed as superseded after reconciliation. Owner physical acceptance, accessibility hardware checks and RuStore submission remain open.
+**Release:** V1 / version 1.0.0 / versionCode 1  
+**Current source:** `main` — `600a7aab2c3265f4955ae86e100e0e68f7e0dbb5`  
+**Last updated:** 27 December 2026
 
-## 1. Latest automated CI verification
+## 1. Latest main-branch CI
 
-### Latest main-branch commit
+- **Workflow:** Android CI, run #185
+- **Commit:** `600a7aab2c3265f4955ae86e100e0e68f7e0dbb5`
+- **Run:** https://github.com/ErTapanJatakia/FrostReady/actions/runs/52084154255
+- **Result:** SUCCESS — `build` and `instrumentation` jobs both passed.
 
-- **Commit:** `8456fe24f15e13b1e6e0cd3a8f46ee370951ea4c`
-- **Branch:** `main`
-- **Workflow:** Android CI, run #176
-- **Run:** https://github.com/ErTapanJatakia/FrostReady/actions/runs/52012889499
-- **Status:** `success` — both build and API 35 emulator instrumentation jobs passed.
-- **Scope:** debug build, instrumentation APK compilation, JVM unit tests, production-signed release APK build and signer fingerprint verification, plus API 35 emulator instrumentation.
+Verified steps:
+- [x] Checkout, JDK 17, Gradle and Android SDK setup.
+- [x] Debug APK assembly.
+- [x] Instrumentation APK compilation.
+- [x] JVM/Robolectric unit-test task.
+- [x] Decode production release keystore.
+- [x] Assemble production-signed release APK.
+- [x] Run `apksigner verify --verbose`.
+- [x] Compare the signer SHA-256 against the pinned FrostReady release fingerprint.
+- [x] Run API 35 x86_64 emulator SQLite migration instrumentation.
+- [x] Upload debug APK, signed release APK and test reports.
 
-### Last completed main-branch build and signing verification
+The CI's instrumentation job passed on API 35. The migration suite verifies a real V1 SQLite database migrating to V3, record preservation/backfill, required schema/indexes, foreign-key enforcement, SQLite health and persistence after reopen.
 
-- **Workflow:** Android CI, run #176
-- **Run:** https://github.com/ErTapanJatakia/FrostReady/actions/runs/52012889499
-- **Source commit:** `8456fe24f15e13b1e6e0cd3a8f46ee370951ea4c`
-- **Result:** `success`
-- **Jobs:** `build` and `instrumentation` — both completed successfully.
+## 2. Independent release APK inspection
 
-Verified successful workflow steps:
-- [x] Checkout and Java/Gradle setup.
-- [x] Android SDK installation.
-- [x] `:app:assembleDebug`, instrumentation APK compilation and `:app:testDebugUnitTest`.
-- [x] Decode configured production release keystore.
-- [x] Assemble signed release APK.
-- [x] Verify APK signature with `apksigner`.
-- [x] Compare APK signer SHA-256 against the pinned FrostReady release certificate fingerprint in the workflow.
-- [x] Run `:app:connectedDebugAndroidTest` on API 35 x86_64 emulator.
-- [x] Upload debug APK, signed release APK, build/test reports and instrumentation reports.
+The `FrostReady-release-signed` artifact from run #185 was downloaded and inspected independently.
 
-Artifacts from run #176 (retention expiry: **9 January 2027**):
-- `FrostReady-debug`
-- `FrostReady-build-test-reports`
-- `FrostReady-release-signed`
-- Instrumentation reports
+- [x] APK archive extracted successfully.
+- [x] Compiled binary manifest parsed.
+- [x] Package: `com.frostready.app`.
+- [x] Version: `1.0.0`; versionCode: `1`.
+- [x] minSdk 23; targetSdk 35; compileSdk 35.
+- [x] Only `POST_NOTIFICATIONS` and `RECEIVE_BOOT_COMPLETED` are declared.
+- [x] No `INTERNET` permission.
+- [x] `allowBackup=false`.
+- [x] Signer certificate extracted and fingerprint independently matched against the CI-pinned value.
+- [x] CI `apksigner` verification passed.
 
-The committed `docs/ACCESSIBILITY_TEST_RESULTS.md` reports **64 automated tests passed, 0 failed and 0 skipped**. Treat that count as the committed owner-provided test report's claim; CI independently confirms completion of the unit-test task, but the checklist does not claim that the assistant independently reran those tests.
+**APK size:** 1,602,368 bytes.  
+**APK SHA-256:** `0147c2b7e06301dc8ba11384263c018007d55a55d7230176d98a4c40c59b14b0`  
+**Signer SHA-256:** `20D6108C9BA3CAB48A433DCD4B1C907BB25CD6885B6CAAE3CD2697EBAB163A3B`
 
-**Toolchain:** repository Gradle wrapper 8.13, Android SDK 35 and Temurin JDK 17. The accessibility report's Gradle 9.3.1 / JDK 21 header remains an owner-reported test environment, distinct from CI.
+The signed APK artifact expires from GitHub Actions on **10 January 2027**. Preserve the APK and checksum in the controlled release archive. Never commit the keystore or passwords.
 
-## 2. Test coverage and verification boundaries
+## 3. Automated test evidence and boundaries
 
-- [x] Unit-test task completed successfully in main run #169 and post-merge run #176.
-- [x] Debug and signed release APKs built and uploaded in main run #169 and post-merge run #176.
-- [x] Release APK signature and expected certificate fingerprint verified in main run #169 and post-merge run #176.
-- [x] Real Android SQLite migration instrumentation passed on API 35 x86_64 emulator in PR workflow run #175 and post-merge main run #176:
-  - Both instrumentation tests executed and `:app:connectedDebugAndroidTest` completed with `BUILD SUCCESSFUL`.
-  - The suite creates a genuine V1 database and verifies migration to V3, preservation of original task/supply/maintenance records, backfilled fields, reminder schema, indexes, foreign-key enforcement, SQLite health and persistence after reopen.
-  - PR #2 was squash-merged as `8456fe24f15e13b1e6e0cd3a8f46ee370951ea4c`.
-  - [PR workflow run #175](https://github.com/ErTapanJatakia/FrostReady/actions/runs/52008438205) · [post-merge main run #176](https://github.com/ErTapanJatakia/FrostReady/actions/runs/52012889499).
-- [ ] Physical-device acceptance remains outstanding unless separately recorded by the owner. Emulator/JVM success is not a substitute for hardware validation.
-- [ ] Accessibility physical checks remain outstanding: TalkBack spoken-output review, hardware Switch Access, external keyboard traversal, real-screen clipping/contrast/glare and device rotation/split-screen checks.
+- [x] Unit-test task passed in main run #185.
+- [x] API 35 emulator migration instrumentation passed in main run #185.
+- [x] Debug and signed release APKs built.
+- [x] Release APK signature verification and pinned fingerprint check passed.
+- [x] CI artifacts uploaded.
 
-The accessibility target is a **WCAG 2.2 AA engineering design target / owner self-assessment**, not independent certification or a claim of externally verified conformance. Refer to `docs/ACCESSIBILITY_WCAG_2_2_AA_MATRIX.md` for criterion-level statuses.
+The committed `docs/ACCESSIBILITY_TEST_RESULTS.md` reports 64 automated tests passed, 0 failed and 0 skipped. Treat this as the committed owner-provided test report; CI independently confirms the unit-test task succeeded.
 
-## 3. Owner physical acceptance — pending
+**Toolchain:** Gradle wrapper 8.13, Android SDK 35 and Temurin JDK 17 in CI.
 
-- [ ] Install and launch the current signed APK on a physical Android phone.
-- [ ] Verify Russian (`ru-RU`) and English (India) (`en-IN`) locale presentation.
-- [ ] Verify onboarding, splash behaviour, system bars, cutouts and gesture/three-button navigation.
-- [ ] Verify checklist creation, editing/completion, reopening and persistence after force-close/relaunch.
-- [ ] Verify inventory and maintenance CRUD, validation and persistence.
-- [ ] Verify readiness calculations, due/overdue states and dashboard summaries against representative data.
-- [ ] Verify local reminder scheduling, delivery, cancellation and restoration after reboot/time/time-zone changes; record Android notification permission behaviour.
-- [ ] Verify accessibility settings, 50%–200% text scaling, 5% increments, high contrast, increased readability and Reduced Motion.
-- [ ] Complete TalkBack and Switch Access review; test external keyboard navigation.
-- [ ] Verify tablet layout, landscape, scrolling and 200% text scale on physical hardware.
-- [ ] Review app listing assets and RuStore submission package.
+Automated tests and emulator success do not establish physical-device acceptance or external WCAG certification. WCAG 2.2 AA is an engineering design target and owner self-assessment only.
 
-Do not mark any owner acceptance item complete solely because a unit test or CI build passed.
+## 4. Owner physical acceptance — pending
 
-## 4. Repository and release hygiene
+- [ ] Install and test the exact current signed release APK on a physical Android phone.
+- [ ] Verify onboarding, dashboard, system bars, navigation and persistence.
+- [ ] Verify task, supply and maintenance create/edit/delete/complete flows.
+- [ ] Verify readiness calculations, due/overdue states and summaries.
+- [ ] Verify local reminders, notification permission denial, reboot/time/time-zone recovery.
+- [ ] Verify export/import and share behaviour with physical file pickers and share targets.
+- [ ] Verify English (India) and Russian locales.
+- [ ] Verify accessibility settings, 50%–200% text scaling, contrast, readability, focus and reduced motion.
+- [ ] Complete TalkBack, hardware Switch Access and external keyboard checks.
+- [ ] Verify tablet, landscape, rotation and large-text layouts.
 
-- [x] Add and execute API 35 emulator-backed migration instrumentation. PR #2 (`engineering/migration-instrumentation`) is merged.
-- [x] Reconciled and closed PR #1 (`backend/local-reminders`) as superseded, not merged. Its older V2 repository/reminder implementation is replaced by the current V3 database and reminder engine; current-main validation, repository, DST, backup/privacy and reminder tests cover its relevant test areas. The divergent branch was retained in Git history and not deleted.
-- [ ] Reconfirm production signing identity and artifact integrity immediately before store submission.
-- [ ] Complete RuStore listing, policy and upload checks in the release phase.
+Do not mark owner acceptance complete solely from CI or emulator tests.
 
-## 5. Release decision
+## 5. RuStore submission — pending
 
-**Current decision: NOT READY FOR STORE SUBMISSION.**
+See [docs/RUSTORE_READINESS.md](RUSTORE_READINESS.md) for the detailed current preflight assessment.
 
-Reason: automated build, unit-test, API 35 migration instrumentation and production signing checks are green. Owner physical acceptance, accessibility hardware checks and RuStore submission checks remain open.
+- [x] Signed APK and package/version metadata verified.
+- [x] No Internet permission; only notification and boot receiver permissions declared.
+- [x] In-app Russian privacy policy exists.
+- [ ] Public Russian privacy policy link added to the RuStore app card.
+- [ ] Data-safety declaration completed accurately in RuStore Console.
+- [ ] Applicable Russian personal-data legal obligations reviewed.
+- [ ] 512×512 listing icon validated against RuStore media requirements.
+- [ ] Real phone screenshots prepared and validated.
+- [ ] Horizontal tablet screenshots prepared and validated.
+- [ ] Russian listing name/description/category/age rating/tags/contacts completed.
+- [ ] Exact signed APK uploaded and processed successfully by RuStore.
+- [ ] Developer-guidelines check passed and moderation submission approved.
 
-Version remains **1.0.0 / V1** until the owner confirms publication.
+## 6. Repository and release hygiene
+
+- [x] PR #1 closed as superseded after reconciliation.
+- [x] PR #2 migration instrumentation merged.
+- [x] PR #3 release-document synchronization merged.
+- [x] PR #4 governance documents and README refresh merged.
+- [x] No open PRs were present at the latest repository audit.
+- [ ] Consider enabling main-branch protection and required CI checks before wider collaboration.
+
+## 7. Release decision
+
+**Current decision: HOLD — NOT READY FOR STORE SUBMISSION.**
+
+Automated build, tests, API 35 migration instrumentation, production signing, pinned certificate verification and independent static APK inspection are green. Physical-device acceptance, accessibility hardware checks, RuStore media/listing, public privacy-policy link, data-safety declaration and RuStore Console processing remain open.
