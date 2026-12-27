@@ -3,20 +3,20 @@
 **Assessment date:** 27 December 2026  
 **Application:** FrostReady (`com.frostready.app`)  
 **Release:** 1.0.0 / versionCode 1  
-**Source of truth:** `main`, commit `600a7aab2c3265f4955ae86e100e0e68f7e0dbb5`
+**Source of truth for the reviewed baseline:** `main`, commit `ec3836c142630a0687c8392b5a7cbe07bc1cc1c3` (PR #7 contains documentation-only updates on top of this baseline).
 
 ## Executive decision
 
-**Status: NOT READY TO SUBMIT.** The current signed APK passes the available automated build/signature checks and has been independently inspected. Store submission remains blocked by missing verified store media, owner/device acceptance, final listing/data declarations, and legal review of the Russian privacy disclosures. No RuStore upload, moderation submission, or publication is evidenced.
+**Status: NOT READY TO SUBMIT.** The current signed APK from main CI run #189 passes automated build and signature verification. Package/version and APK checksum are recorded below; the exact #189 artifact should be retained from GitHub Actions. Store submission remains blocked by missing verified store media, RuStore Console entry of the reviewed data-safety declaration, public policy URL verification, Russian privacy legal review, and listing completion. The owner has confirmed physical phone testing and physical accessibility checks passed for the tested build. No RuStore upload, moderation submission, or publication is evidenced.
 
 ## 1. Artifact identity and integrity
 
 | Check | Result | Evidence |
 |---|---|---|
-| GitHub Actions main run #185 | PASS | [Workflow run](https://github.com/ErTapanJatakia/FrostReady/actions/runs/52084154255) |
+| GitHub Actions main run #189 | PASS | [Workflow run](https://github.com/ErTapanJatakia/FrostReady/actions/runs/52091188785) |
 | Build job | PASS | Debug build, unit-test task, instrumentation compilation, release build |
-| API 35 emulator instrumentation | PASS | Both workflow jobs completed successfully |
-| Signed release APK artifact | PASS | `FrostReady-release-signed`, artifact ID `17965619069` |
+| API 35 emulator instrumentation | PASS | 2 instrumentation tests passed in run #189 |
+| Signed release APK artifact | PASS | `FrostReady-release-signed`, artifact ID `17968803026` |
 | APK size | PASS | 1,602,368 bytes (about 1.53 MiB) |
 | Package ID | PASS | `com.frostready.app` |
 | Version | PASS | `1.0.0`, versionCode `1` |
@@ -24,17 +24,17 @@
 | Declared permissions | PASS | `POST_NOTIFICATIONS`, `RECEIVE_BOOT_COMPLETED` only |
 | Internet permission | PASS | No `INTERNET` permission in compiled manifest |
 | Android backup | PASS | `allowBackup=false`; database, shared preferences and files excluded from backup/device transfer |
-| CI APK signature verification | PASS | CI `apksigner verify --verbose` step succeeded |
-| Independent signer certificate inspection | PASS | Certificate extracted from APK and SHA-256 matched pinned CI fingerprint |
-| Physical install and runtime acceptance | PENDING | Must be performed on representative physical device(s) |
+| CI APK signature verification | PASS | Run #189 `apksigner verify --verbose` step succeeded |
+| Independent signer certificate inspection | PASS (run #185 baseline) | Previously inspected certificate matches the pinned CI fingerprint; run #189 CI signature verification passed |
+| Physical phone install/runtime acceptance | PASS | Owner confirmed physical testing passed for the tested build |
 
-**APK SHA-256:** `0147c2b7e06301dc8ba11384263c018007d55a55d7230176d98a4c40c59b14b0`
+**APK SHA-256 (run #189):** `2bd39d5adb1592fc504e914075e1ab1a4111ae653ec9842de14b22dbdbba4916`
 
 **Release signer SHA-256 fingerprint:** `20D6108C9BA3CAB48A433DCD4B1C907BB25CD6885B6CAAE3CD2697EBAB163A3B`
 
 The signer fingerprint matches the value pinned in `.github/workflows/android.yml`. Keep the release keystore and passwords private and retain secure backups. Every future update must use the same package and signing identity unless a deliberate store key migration is planned.
 
-Artifact retention is temporary: run #185 artifacts expire on **10 January 2027**. Preserve the signed APK and its checksum in the controlled release archive before expiry.
+Artifact retention is temporary: run #189 artifacts expire on **10 January 2027**. Preserve the signed APK and its checksum in the controlled release archive before expiry.
 
 ## 2. RuStore technical requirements
 
@@ -60,10 +60,12 @@ RuStore requires a data-types/categories declaration for each version. Its docum
 - [x] No account creation or account-deletion flow is required by current product architecture.
 - [ ] Add a stable public link to the Russian privacy policy in the RuStore app card.
 - [ ] Verify the linked policy is publicly reachable and matches the APK's in-app policy.
-- [ ] Complete the RuStore User Data Safety declaration for locally stored user-generated content and any applicable app-activity category, accurately distinguishing local processing from transfer/sharing.
-- [ ] Obtain legal review of the publisher's obligations under applicable Russian personal-data law, including whether any operator notification, consent, localization or other formalities apply to the actual deployment. This engineering assessment is not a legal compliance opinion.
+- [x] Engineering review completed; recommended RuStore categories and field-by-field answers documented in [RuStore Data Safety Declaration](RUSTORE_DATA_SAFETY_DECLARATION.md).
+- [x] Russian privacy policy reviewed and clarified in [Privacy Policy Review](PRIVACY_POLICY_REVIEW.md).
+- [ ] Enter and save the reviewed declaration in RuStore Console; explicitly account for user-initiated JSON backup sharing.
+- [ ] Obtain Russian privacy counsel sign-off on operator status, lawful basis, notification, localisation and other formalities applicable to the actual deployment. This engineering assessment is not a legal compliance opinion.
 
-Draft public policy for owner review: [docs/PRIVACY_POLICY_RU.md](PRIVACY_POLICY_RU.md). Proposed stable app-card URL after merge: `https://github.com/ErTapanJatakia/FrostReady/blob/main/docs/PRIVACY_POLICY_RU.md`.
+Reviewed Russian policy: [docs/PRIVACY_POLICY_RU.md](PRIVACY_POLICY_RU.md). Proposed stable app-card URL after merge: `https://github.com/ErTapanJatakia/FrostReady/blob/main/docs/PRIVACY_POLICY_RU.md`.
 
 Official references: [RuStore data categories](https://www.rustore.ru/help/en/developers/publishing-and-verifying-apps/app-publication/new-version-app/declare-app-permissions/data-categories), [permission declaration](https://www.rustore.ru/help/en/developers/publishing-and-verifying-apps/app-publication/new-version-app/declare-app-permissions/how-to-declare-permissions), and [moderation rules — privacy](https://www.rustore.ru/help/developers/publishing-and-verifying-apps/requirement-apps).
 
@@ -86,12 +88,12 @@ Listing content should be based on the shipped v1.0.0 build. RuStore's current a
 
 ## 5. Functional and accessibility acceptance
 
-- [x] Automated unit-test task completed successfully in run #185.
-- [x] API 35 SQLite migration instrumentation completed successfully in run #185.
-- [ ] Install and test this exact signed release APK on a physical Android phone.
+- [x] Automated unit tests: 64 passed, 0 failed in run #189.
+- [x] API 35 SQLite instrumentation: 2 passed in run #189 (fresh database and v1-to-v3 migration).
+- [x] Owner-confirmed physical phone testing completed for the tested build (do not repeat unless a material build change or defect requires focused retest).
 - [ ] Verify core tasks, supplies, maintenance, readiness calculations, reminders, reboot/time-change recovery, data export/import and persistence.
 - [ ] Verify notification permission denial and normal operation without notifications.
-- [ ] Complete physical TalkBack, Switch Access, external keyboard, text scaling, contrast, focus, rotation and small-screen checks.
+- [x] Owner-confirmed physical accessibility checks completed on the tested phone build. Additional OEM/tablet coverage remains separate.
 - [ ] Complete tablet/landscape layout and readability acceptance.
 - [ ] Recheck SAF export/import and third-party share behaviour on physical hardware.
 

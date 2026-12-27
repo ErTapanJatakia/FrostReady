@@ -115,8 +115,9 @@ jobs:
           disable-animations: true
           emulator-options: -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect
           emulator-boot-timeout: 900
-          script: ./gradlew --no-daemon :app:connectedDebugAndroidTest
-      - name: Upload instrumentation test reports
+          script: >-
+            bash -c 'mkdir -p app/build/diagnostics; set +e; ./gradlew --no-daemon :app:connectedDebugAndroidTest; test_exit=$?; if [ "$test_exit" -ne 0 ]; then echo "Instrumentation failed; collecting emulator diagnostics before shutdown."; adb logcat -b all -d -v threadtime > app/build/diagnostics/emulator-logcat-all.txt 2>&1 || true; adb logcat -b crash -d -v threadtime > app/build/diagnostics/emulator-logcat-crash.txt 2>&1 || true; adb shell dumpsys activity processes > app/build/diagnostics/activity-processes.txt 2>&1 || true; adb shell dumpsys package com.frostready.app.debug > app/build/diagnostics/debug-package.txt 2>&1 || true; adb shell getprop > app/build/diagnostics/emulator-getprop.txt 2>&1 || true; fi; exit "$test_exit"'
+      - name: Upload instrumentation test reports and emulator diagnostics
         if: always()
         uses: actions/upload-artifact@v4
         with:
@@ -124,5 +125,6 @@ jobs:
           path: |
             app/build/outputs/androidTest-results/connected/
             app/build/reports/androidTests/connected/
+            app/build/diagnostics/
           retention-days: 14
           if-no-files-found: ignore
