@@ -7,7 +7,7 @@
 
 ## Executive decision
 
-**Status: NOT READY TO SUBMIT.** The current signed APK passes the available automated build/signature checks and has been independently inspected. Store submission remains blocked by missing verified store media, owner/device acceptance, final listing/data declarations, and legal review of the Russian privacy disclosures. No RuStore upload, moderation submission, or publication is evidenced.
+**Status: NOT READY TO SUBMIT.** The current signed APK passes the available automated build/signature checks and has been independently inspected. Store submission remains blocked by missing verified store media, RuStore Console entry of the reviewed data-safety declaration, public policy URL verification, Russian privacy legal review, and listing completion. The owner has confirmed physical phone testing and physical accessibility checks passed for the tested build. No RuStore upload, moderation submission, or publication is evidenced.
 
 ## 1. Artifact identity and integrity
 
@@ -60,10 +60,12 @@ RuStore requires a data-types/categories declaration for each version. Its docum
 - [x] No account creation or account-deletion flow is required by current product architecture.
 - [ ] Add a stable public link to the Russian privacy policy in the RuStore app card.
 - [ ] Verify the linked policy is publicly reachable and matches the APK's in-app policy.
-- [ ] Complete the RuStore User Data Safety declaration for locally stored user-generated content and any applicable app-activity category, accurately distinguishing local processing from transfer/sharing.
-- [ ] Obtain legal review of the publisher's obligations under applicable Russian personal-data law, including whether any operator notification, consent, localization or other formalities apply to the actual deployment. This engineering assessment is not a legal compliance opinion.
+- [x] Engineering review completed; recommended RuStore categories and field-by-field answers documented in [RuStore Data Safety Declaration](RUSTORE_DATA_SAFETY_DECLARATION.md).
+- [x] Russian privacy policy reviewed and clarified in [Privacy Policy Review](PRIVACY_POLICY_REVIEW.md).
+- [ ] Enter and save the reviewed declaration in RuStore Console; explicitly account for user-initiated JSON backup sharing.
+- [ ] Obtain Russian privacy counsel sign-off on operator status, lawful basis, notification, localisation and other formalities applicable to the actual deployment. This engineering assessment is not a legal compliance opinion.
 
-Draft public policy for owner review: [docs/PRIVACY_POLICY_RU.md](PRIVACY_POLICY_RU.md). Proposed stable app-card URL after merge: `https://github.com/ErTapanJatakia/FrostReady/blob/main/docs/PRIVACY_POLICY_RU.md`.
+Reviewed Russian policy: [docs/PRIVACY_POLICY_RU.md](PRIVACY_POLICY_RU.md). Proposed stable app-card URL after merge: `https://github.com/ErTapanJatakia/FrostReady/blob/main/docs/PRIVACY_POLICY_RU.md`.
 
 Official references: [RuStore data categories](https://www.rustore.ru/help/en/developers/publishing-and-verifying-apps/app-publication/new-version-app/declare-app-permissions/data-categories), [permission declaration](https://www.rustore.ru/help/en/developers/publishing-and-verifying-apps/app-publication/new-version-app/declare-app-permissions/how-to-declare-permissions), and [moderation rules — privacy](https://www.rustore.ru/help/developers/publishing-and-verifying-apps/requirement-apps).
 
