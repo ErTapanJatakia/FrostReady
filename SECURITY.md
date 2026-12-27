@@ -16,7 +16,7 @@ Please do not publish an unpatched vulnerability, exploit details, personal data
 
 Report suspected vulnerabilities privately:
 
-- **Email:** [cyber.litigation.advisor@gmail.com](mailto:cyber.litigation.advisor@gmail.com)
+- **Email:** [ertapanjatakia@yandex.com](mailto:ertapanjatakia@yandex.com)
 - **Subject:** FrostReady security report — brief summary
 
 If GitHub Private Vulnerability Reporting is enabled for this repository, you may use its Security tab reporting flow instead.
@@ -77,5 +77,5 @@ See [Privacy Data Inventory](docs/PRIVACY_DATA_INVENTORY.md), [Privacy Policy Va
 
 ## Contact
 
-[cyber.litigation.advisor@gmail.com](mailto:cyber.litigation.advisor@gmail.com)  
+[ertapanjatakia@yandex.com](mailto:ertapanjatakia@yandex.com)  
 Project: [ErTapanJatakia/FrostReady](https://github.com/ErTapanJatakia/FrostReady)

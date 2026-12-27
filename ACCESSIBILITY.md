@@ -55,7 +55,7 @@ Refer to:
 
 ## Reporting an Accessibility Barrier
 
-Please report an accessibility issue through a GitHub issue or email [cyber.litigation.advisor@gmail.com](mailto:cyber.litigation.advisor@gmail.com).
+Please report an accessibility or WCAG issue through a GitHub issue or email [cyber.litigation.advisor@gmail.com](mailto:cyber.litigation.advisor@gmail.com).
 
 If possible, include:
 - FrostReady version and screen/feature affected.
@@ -70,4 +70,4 @@ Do not include private household records, unredacted backups, passwords, or devi
 
 Accessibility findings are reviewed alongside functional defects and privacy/security issues. Fixes should include regression tests where practical, and physical-only checks should remain clearly marked as pending until someone has actually completed them.
 
-**Contact:** Er. Tapan Jatakia · [cyber.litigation.advisor@gmail.com](mailto:cyber.litigation.advisor@gmail.com)
+**Accessibility / WCAG contact:** Er. Tapan Jatakia · [cyber.litigation.advisor@gmail.com](mailto:cyber.litigation.advisor@gmail.com)

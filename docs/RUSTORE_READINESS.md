@@ -79,7 +79,8 @@ Repository audit found no committed RuStore screenshot set. The app's branding a
 - [ ] Check every image's dimensions, format, file size, readability, localization and feature accuracy.
 - [ ] Prepare Russian app description, short description, category, search tags, age rating and “What's new” text.
 - [ ] Ensure app name and store metadata accurately describe FrostReady and avoid unsupported claims.
-- [ ] Provide at least one current developer contact in the store listing.
+- [ ] Provide the App Developer & Support contact in the store listing: `ertapanjatakia@yandex.com`.
+- [ ] Keep Legal / Data Protection / Privacy enquiries directed to `cyber.litigation.advisor@gmail.com` in the privacy policy and relevant legal disclosures.
 
 Listing content should be based on the shipped v1.0.0 build. RuStore's current app card rules cover name, descriptions, category, age rating, icon, screenshots and developer contacts. Do not invent certifications or claim independent WCAG certification: the app's WCAG 2.2 AA status is an engineering design target/self-assessment only.
 

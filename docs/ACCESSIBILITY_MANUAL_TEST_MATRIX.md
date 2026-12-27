@@ -3,7 +3,7 @@
 **Application:** FrostReady (`com.frostready.app` — Offline Winter-Readiness & Emergency Preparedness Manager)  
 **Target Standard:** W3C WCAG 2.2 Level AA (Engineering Design Target)  
 **Self-Assessor & WCAG Auditor:** **Er. Tapan Jatakia — WCAG Auditor**  
-*Email:* [cyber.litigation.advisor@gmail.com](mailto:cyber.litigation.advisor@gmail.com) | *Phone:* [+91 9664332984](tel:+919664332984) | *Portfolio:* [https://linktr.ee/ertapanjatakia](https://linktr.ee/ertapanjatakia)  
+*Accessibility / WCAG email:* [cyber.litigation.advisor@gmail.com](mailto:cyber.litigation.advisor@gmail.com) | *Phone:* [+91 9664332984](tel:+919664332984) | *Portfolio:* [https://linktr.ee/ertapanjatakia](https://linktr.ee/ertapanjatakia)  
 **Audit Phase:** Phase 2 Accessibility Hardening & Engineering Verification  
 **Document Status:** Complete Manual Test Specifications & Device Execution Plan  
 
@@ -333,5 +333,5 @@ Each manual test specification below details the verification scope, target WCAG
 ## 5. Auditor Sign-Off & Physical Protocol
 
 - **Auditor:** Er. Tapan Jatakia — WCAG Auditor
-- **Contact:** `cyber.litigation.advisor@gmail.com` | `+91 9664332984` | `https://linktr.ee/ertapanjatakia`
+- **Accessibility / WCAG contact:** `cyber.litigation.advisor@gmail.com` | `+91 9664332984` | `https://linktr.ee/ertapanjatakia`
 - **Verification Rule:** Conformance to WCAG 2.2 Level AA is an engineering target. No test in this matrix shall be marked as `MANUAL VERIFICATION PASSED` until executed, observed, and signed off on the designated physical reference devices.
