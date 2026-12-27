@@ -88,8 +88,8 @@ Listing content should be based on the shipped v1.0.0 build. RuStore's current a
 
 ## 5. Functional and accessibility acceptance
 
-- [x] Automated unit-test task completed successfully in run #185.
-- [x] API 35 SQLite migration instrumentation completed successfully in run #185.
+- [x] Automated unit tests: 64 passed, 0 failed in run #189.
+- [x] API 35 SQLite instrumentation: 2 passed in run #189 (fresh database and v1-to-v3 migration).
 - [x] Owner-confirmed physical phone testing completed for the tested build (do not repeat unless a material build change or defect requires focused retest).
 - [ ] Verify core tasks, supplies, maintenance, readiness calculations, reminders, reboot/time-change recovery, data export/import and persistence.
 - [ ] Verify notification permission denial and normal operation without notifications.
