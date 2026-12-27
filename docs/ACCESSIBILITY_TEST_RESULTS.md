@@ -3,7 +3,7 @@
 **Application:** FrostReady (`com.frostready.app` — Offline Winter-Readiness & Emergency Preparedness Manager)  
 **Target Standard:** W3C Web Content Accessibility Guidelines (WCAG) 2.2 Level AA (Engineering Design Target)  
 **Owner & Self-Assessor:** **Er. Tapan Jatakia — WCAG Auditor**  
-*Email:* [cyber.litigation.advisor@gmail.com](mailto:cyber.litigation.advisor@gmail.com) | *Phone:* [+91 9664332984](tel:+919664332984) | *Portfolio:* [https://linktr.ee/ertapanjatakia](https://linktr.ee/ertapanjatakia)  
+*Accessibility / WCAG email:* [cyber.litigation.advisor@gmail.com](mailto:cyber.litigation.advisor@gmail.com) | *Phone:* [+91 9664332984](tel:+919664332984) | *Portfolio:* [https://linktr.ee/ertapanjatakia](https://linktr.ee/ertapanjatakia)  
 **Reported Test Execution Environment:** Android Robolectric SDK 35, OpenJDK 21, Gradle 9.3.1 (owner-provided test report).  
 **CI Build Environment:** Android SDK 35, Temurin OpenJDK 17, Gradle 8.13 via the repository wrapper.  
 **Build & Test Command:** `./gradlew :app:testDebugUnitTest :app:assembleDebug --no-daemon`  
@@ -115,5 +115,5 @@ In accordance with Section 13 change control requirements, every WCAG 2.2 Level 
 ## 5. Auditor Verification Sign-Off
 
 - **Lead Auditor:** Er. Tapan Jatakia — WCAG Auditor
-- **Contact:** `cyber.litigation.advisor@gmail.com` | `+91 9664332984` | `https://linktr.ee/ertapanjatakia`
+- **Accessibility / WCAG contact:** `cyber.litigation.advisor@gmail.com` | `+91 9664332984` | `https://linktr.ee/ertapanjatakia`
 - **Audit Conclusion:** The codebase passes all 64 automated unit, integration, and accessibility tests. The engineering implementation meets all prerequisites for physical device verification.
