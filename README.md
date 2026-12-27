@@ -180,9 +180,13 @@ The current automated engineering baseline is green. Remaining release work is d
 
 ## Contact and project ownership
 
+Use the contact channel that matches the subject of your enquiry:
+
 **Project:** FrostReady  
 **Publisher / maintainer:** Er. Tapan Jatakia  
-**Email:** [cyber.litigation.advisor@gmail.com](mailto:cyber.litigation.advisor@gmail.com)  
+**App Developer & Support:** [ertapanjatakia@yandex.com](mailto:ertapanjatakia@yandex.com)  
+**Legal, Data Protection & Privacy:** [cyber.litigation.advisor@gmail.com](mailto:cyber.litigation.advisor@gmail.com)  
+**Accessibility / WCAG:** [cyber.litigation.advisor@gmail.com](mailto:cyber.litigation.advisor@gmail.com)  
 **Portfolio:** [linktr.ee/ertapanjatakia](https://linktr.ee/ertapanjatakia)  
 **Repository:** [github.com/ErTapanJatakia/FrostReady](https://github.com/ErTapanJatakia/FrostReady)
 
