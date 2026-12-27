@@ -3,7 +3,7 @@
 **Assessment date:** 27 December 2026  
 **Application:** FrostReady (`com.frostready.app`)  
 **Release:** 1.0.0 / versionCode 1  
-**Source of truth for the reviewed baseline:** `main`, commit `ec3836c142630a0687c8392b5a7cbe07bc1cc1c3` (PR #7 contains documentation-only updates on top of this baseline).
+**Source of truth for the reviewed baseline:** `main`, commit `6a8dc851b221217e9cf94e3850961311bed6077e` (includes merged PR #7 privacy-policy and RuStore data-safety documentation updates).
 
 ## Executive decision
 
