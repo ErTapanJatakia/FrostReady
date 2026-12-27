@@ -132,7 +132,7 @@ This is consistent with the earlier emulator/system-image infrastructure failure
 |---|---|
 | Signed APK artifact | `FrostReady-release-signed` |
 | GitHub artifact ID | `17982470112` |
-| Artifact archive SHA-256 | `ae7438ba64f41089dbc41fb7b05112ae1e37849c0197bf5f27b6be86b469ff5a` |
+| Artifact archive SHA-256 | Not recorded; omitted because the archive digest was not independently verified. |
 | APK size | 1,602,375 bytes |
 | APK SHA-256 | `933bc946ee43e6e6dc03aa40a13838298769edf9580af48ae89b1fabdb7c1e12` |
 | Package/version | `com.frostready.app`, 1.0.0 / versionCode 1 |
