@@ -90,3 +90,32 @@ The publisher must test the exact URL while logged out and paste it into the RuS
 | RuStore moderation | NOT SUBMITTED |
 
 **Decision:** Engineering documents are prepared for owner/counsel review and Console entry. Do not represent this as legal approval or completed RuStore submission.
+
+
+## 8. RuStore's actual User Data Safety taxonomy — official cross-check
+
+RuStore's own developer documentation confirms that the Console has a **User Data Safety** section with two parts: sensitive permissions (shown when applicable) and data types/categories. The data-type declaration is required for every app version, regardless of whether sensitive permissions are present. RuStore asks developers to declare all user-data types collected and/or transferred by the app, including data sent by SDKs and data passed from a developer server to another app. The official taxonomy explicitly includes:
+- **Other user-generated content** — content created by the user, including notes and open-ended responses.
+- **App activity → App interactions** — information about how the user interacts with the app.
+- **App activity → Other actions** — other in-app actions not covered by the listed interaction types.
+
+For FrostReady, the recommended mapping remains **Other user-generated content** for task/supply/maintenance records and notes, plus **App interactions** for the local activity history. The app does not maintain a search-history feature. Do not add a category merely because a category exists; declare only what the implementation actually handles. Review the Console's automatically populated data-type list and correct it against the exact uploaded APK.
+
+Official RuStore references:
+- User Data Safety / permission declaration: https://www.rustore.ru/help/developers/publishing-and-verifying-apps/app-publication/new-version-app/declare-app-permissions/how-to-declare-permissions
+- Data categories and types: https://www.rustore.ru/help/developers/publishing-and-verifying-apps/app-publication/new-version-app/declare-app-permissions/data-categories
+- App requirements / privacy policy: https://www.rustore.ru/help/developers/publishing-and-verifying-apps/requirement-apps
+
+## 9. Russian-law reference points for counsel (not a legal conclusion)
+
+The current consolidated text of Federal Law No. 152-FZ should be checked as of the date the publisher actually submits the app. The following provisions are particularly relevant:
+- **Article 22(1)** establishes advance notification to the authorised personal-data protection body as the general rule for a personal-data operator, subject to the exceptions in Article 22(2). Article 22(2)'s exceptions must be tested against the publisher's actual status and processing; an app's offline design alone does not establish an exemption.
+- **Article 18(5)** restricts use of databases located outside the Russian Federation for specified operations when collecting personal data of Russian citizens, subject to statutory exceptions. The reviewed FrostReady build has no publisher-operated backend, but counsel should determine the implications for any user-device storage, the publisher's role and actual user flows; the app's offline architecture is not itself a blanket legal conclusion.
+- **Article 18.1 and Article 19** concern operator obligations and security measures; counsel should assess what applies to the actual operator and processing model.
+
+Reference texts:
+- Federal Law No. 152-FZ, Article 22 (current consolidated text): https://www.consultant.ru/document/cons_doc_LAW_61801/d996966e22e1320c9de1ab82d9f6be12c3d9d765/
+- Federal Law No. 152-FZ, Article 18: https://www.consultant.ru/document/cons_doc_LAW_61801/cbf4e15b7c330f9372e876cdf2bc928bad7950ef/
+- Minцифры explanation on Article 18(5) amendments effective 1 July 2025: https://base.garant.ru/412474630/
+
+These references do not replace a written opinion from Russian privacy counsel. In particular, this engineering review does not determine whether the publisher is the operator for data entered and stored solely on a user's device, whether the publisher must file a notification, or whether any localisation requirement applies to the actual arrangement.
