@@ -37,7 +37,7 @@
 
 - **Zero fake encryption claims:** Both `privacy_p16` and `data_mgmt_summary_body` / `data_mgmt_export_warning_body` explicitly state that SQLite (`frostready.db`) and exported JSON backups are **NOT** encrypted.
 - **Zero invented cloud/account/sync claims:** All 3 locales consistently report 100% offline storage and `allowBackup="false"`.
-- **Publisher details placement:** Exact email, telephone, and profile link appear strictly inside **Privacy Policy**, **About**, and their contact action buttons (not leaked across Dashboard, Checklist, or notifications).
+- **Publisher details placement in shipped v1.0.0:** The current in-app Privacy Policy and About screens use the Gmail publisher address in their contact actions. This is a legacy in-app implementation detail, not the repository's general App Developer & Support routing; the documentation policy reserves Gmail for Legal, Data Protection, Privacy, and Accessibility/WCAG matters.
 - **Repository documentation contact routing:** `cyber.litigation.advisor@gmail.com` is reserved for Legal, Data Protection, Privacy, and Accessibility/WCAG matters. `ertapanjatakia@yandex.com` is the App Developer & Support contact. This is a documentation-routing rule; it does not claim that the shipped v1.0.0 in-app About screen has already been updated to show the separate support address.
 - **External file deletion honesty:** Both `privacy_p14`, `privacy_storage_note`, and `data_mgmt_clear_*` explicitly state clearing app data or uninstalling does **NOT** delete previously exported/shared backup files.
 - **Locale parity:** Verified programmatically via unit tests across `values/strings.xml`, `values-en-rIN/strings.xml`, and `values-ru/strings.xml`.
