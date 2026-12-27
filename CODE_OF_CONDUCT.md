@@ -37,7 +37,7 @@ This Code of Conduct applies to project-controlled spaces, including this GitHub
 
 Report conduct that violates this policy to:
 
-- **Email:** [cyber.litigation.advisor@gmail.com](mailto:cyber.litigation.advisor@gmail.com)
+- **Email:** [ertapanjatakia@yandex.com](mailto:ertapanjatakia@yandex.com)
 - **Subject:** FrostReady Code of Conduct report
 
 Please include links or relevant context and avoid forwarding unrelated private information. For immediate safety concerns, contact the appropriate local authorities or platform safety team.
