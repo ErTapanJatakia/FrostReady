@@ -3,7 +3,7 @@
 **Application:** FrostReady (`com.frostready.app` — Offline Winter-Readiness & Emergency Preparedness Manager)  
 **Target Standard:** W3C Web Content Accessibility Guidelines (WCAG) 2.2 Level AA (Engineering Design Target)  
 **Owner & Self-Assessor:** **Er. Tapan Jatakia — WCAG Auditor**  
-*Email:* [cyber.litigation.advisor@gmail.com](mailto:cyber.litigation.advisor@gmail.com) | *Phone:* [+91 9664332984](tel:+919664332984) | *Portfolio:* [https://linktr.ee/ertapanjatakia](https://linktr.ee/ertapanjatakia)  
+*Accessibility / WCAG email:* [cyber.litigation.advisor@gmail.com](mailto:cyber.litigation.advisor@gmail.com) | *Phone:* [+91 9664332984](tel:+919664332984) | *Portfolio:* [https://linktr.ee/ertapanjatakia](https://linktr.ee/ertapanjatakia)  
 **Document Status:** Official Auditor Disclosure & Physical Verification Protocol  
 
 ---
@@ -81,7 +81,7 @@ The following physical verification checklist is assigned to **Er. Tapan Jatakia
 If you encounter any accessibility barrier or have feedback regarding the accessibility implementation in FrostReady, please contact the auditor directly:
 
 - **Auditor:** Er. Tapan Jatakia — WCAG Auditor
-- **Email:** `cyber.litigation.advisor@gmail.com`
+- **Accessibility / WCAG contact email:** `cyber.litigation.advisor@gmail.com`
 - **Phone:** `+91 9664332984`
 - **Portfolio & Verification Credentials:** `https://linktr.ee/ertapanjatakia`
 - **Remediation Commitment:** All reported accessibility barriers are triaged as priority engineering issues and tracked with remediation verification on physical hardware.
