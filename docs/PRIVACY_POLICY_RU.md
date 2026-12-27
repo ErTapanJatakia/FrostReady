@@ -77,7 +77,8 @@ FrostReady не имеет учётных записей, социальных �
 По вопросам конфиденциальности и обработки данных:
 
 - **Издатель:** Er. Tapan Jatakia
-- **Электронная почта:** cyber.litigation.advisor@gmail.com
+- **Электронная почта (конфиденциальность и защита данных):** cyber.litigation.advisor@gmail.com
+- **Электронная почта (разработчик приложения и поддержка):** ertapanjatakia@yandex.com
 - **Телефон:** +91 9664332984
 - **Сайт / профиль:** https://linktr.ee/ertapanjatakia
 
