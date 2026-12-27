@@ -3,7 +3,7 @@
 **Assessment date:** 27 December 2026  
 **Application:** FrostReady (`com.frostready.app`)  
 **Release:** 1.0.0 / versionCode 1  
-**Source of truth for the reviewed baseline:** `main`, commit `6a8dc851b221217e9cf94e3850961311bed6077e` (includes merged PR #7 privacy-policy and RuStore data-safety documentation updates).
+**Source of truth for this readiness update:** `main`, commit `77bc858fba0a6720edeb041a49535b0499af42c4` (PR #8 merged; includes the PR #7 privacy-policy and RuStore data-safety documentation updates).
 
 ## Executive decision
 
@@ -112,3 +112,33 @@ FrostReady can be submitted only when all of the following are true:
 7. RuStore's developer-guidelines check passes.
 
 **Current release decision: HOLD — do not submit for moderation yet.**
+
+
+## 7. Latest main-branch CI and release artifact update — run #199
+
+**Workflow:** [Android CI run #199](https://github.com/ErTapanJatakia/FrostReady/actions/runs/52123623533)  
+**Commit:** `77bc858fba0a6720edeb041a49535b0499af42c4`  
+**Assessment:** Build/signing job PASS; API 35 emulator instrumentation job FAIL (environment failure; no test assertions executed).
+
+The build job completed successfully, including debug build and unit-test task, instrumentation-test compilation, release keystore decoding, signed release APK generation, APK signature verification and artifact uploads.
+
+The emulator job did not execute any test cases. Its XML reports `tests="0"`, `failures="0"`, `errors="0"` and reports that the instrumentation process crashed. The captured emulator logs show repeated Android Bluetooth system-process aborts (`com.android.bluetooth`, `bt_stack_manage`, SIGABRT) and system-service instability. UTP confirms that the app and test APKs installed and the instrumentation driver was invoked, but no test result was produced. The additional-test-output directory permission warning is secondary and does not explain the Bluetooth aborts.
+
+This is consistent with the earlier emulator/system-image infrastructure failure in main run #197. PR run #198 passed the API 35 emulator job on the same workflow, so the evidence does not establish a reproducible FrostReady application defect. Do not change app code or make speculative workflow changes based on this failure. Keep the emulator result marked **environment failure / tests not executed**, and investigate the runner/system-image configuration only if a repeatable failure persists.
+
+### Run #199 release artifact identity
+
+| Check | Result |
+|---|---|
+| Signed APK artifact | `FrostReady-release-signed` |
+| GitHub artifact ID | `17982470112` |
+| Artifact archive SHA-256 | `ae7438ba64f41089dbc41fb7b05112ae1e37849c0197bf5f27b6be86b469ff5a` |
+| APK size | 1,602,375 bytes |
+| APK SHA-256 | `933bc946ee43e6e6dc03aa40a13838298769edf9580af48ae89b1fabdb7c1e12` |
+| Package/version | `com.frostready.app`, 1.0.0 / versionCode 1 |
+| CI signature verification | PASS |
+| Release certificate fingerprint | `20:D6:10:8C:9B:A3:CA:B4:8A:43:3D:CD:4B:1C:90:7B:B2:5C:D6:88:5B:6C:AA:E3:CD:26:97:EB:AB:16:3A:3B` |
+
+The run #199 artifact was downloaded and its APK SHA-256 independently calculated. The certificate fingerprint matches the previously pinned FrostReady release signer. The emulator failure does not invalidate the successful build/signing job, but the run as a whole is **not CI-green**. Preserve the APK and checksum in the controlled release archive before the GitHub artifact expires on 10 January 2027.
+
+**Release decision remains HOLD.** The fresh signed APK is a build candidate, not an emulator-fully-validated or store-approved release. Existing owner-confirmed physical phone and accessibility acceptance remains recorded for the tested build; no new physical retest is inferred from this CI run.
