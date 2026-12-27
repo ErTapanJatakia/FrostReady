@@ -1,0 +1,111 @@
+# FrostReady — RuStore V1 readiness assessment
+
+**Assessment date:** 27 December 2026  
+**Application:** FrostReady (`com.frostready.app`)  
+**Release:** 1.0.0 / versionCode 1  
+**Source of truth:** `main`, commit `600a7aab2c3265f4955ae86e100e0e68f7e0dbb5`
+
+## Executive decision
+
+**Status: NOT READY TO SUBMIT.** The current signed APK passes the available automated build/signature checks and has been independently inspected. Store submission remains blocked by missing verified store media, owner/device acceptance, final listing/data declarations, and legal review of the Russian privacy disclosures. No RuStore upload, moderation submission, or publication is evidenced.
+
+## 1. Artifact identity and integrity
+
+| Check | Result | Evidence |
+|---|---|---|
+| GitHub Actions main run #185 | PASS | [Workflow run](https://github.com/ErTapanJatakia/FrostReady/actions/runs/52084154255) |
+| Build job | PASS | Debug build, unit-test task, instrumentation compilation, release build |
+| API 35 emulator instrumentation | PASS | Both workflow jobs completed successfully |
+| Signed release APK artifact | PASS | `FrostReady-release-signed`, artifact ID `17965619069` |
+| APK size | PASS | 1,602,368 bytes (about 1.53 MiB) |
+| Package ID | PASS | `com.frostready.app` |
+| Version | PASS | `1.0.0`, versionCode `1` |
+| SDK | PASS | minSdk 23, targetSdk 35, compileSdk 35 |
+| Declared permissions | PASS | `POST_NOTIFICATIONS`, `RECEIVE_BOOT_COMPLETED` only |
+| Internet permission | PASS | No `INTERNET` permission in compiled manifest |
+| Android backup | PASS | `allowBackup=false`; database, shared preferences and files excluded from backup/device transfer |
+| CI APK signature verification | PASS | CI `apksigner verify --verbose` step succeeded |
+| Independent signer certificate inspection | PASS | Certificate extracted from APK and SHA-256 matched pinned CI fingerprint |
+| Physical install and runtime acceptance | PENDING | Must be performed on representative physical device(s) |
+
+**APK SHA-256:** `0147c2b7e06301dc8ba11384263c018007d55a55d7230176d98a4c40c59b14b0`
+
+**Release signer SHA-256 fingerprint:** `20D6108C9BA3CAB48A433DCD4B1C907BB25CD6885B6CAAE3CD2697EBAB163A3B`
+
+The signer fingerprint matches the value pinned in `.github/workflows/android.yml`. Keep the release keystore and passwords private and retain secure backups. Every future update must use the same package and signing identity unless a deliberate store key migration is planned.
+
+Artifact retention is temporary: run #185 artifacts expire on **10 January 2027**. Preserve the signed APK and its checksum in the controlled release archive before expiry.
+
+## 2. RuStore technical requirements
+
+RuStore currently accepts signed APK or AAB files. For APK submission, the first version must be signed, use a unique package name, and be a configured/tested build. The published file limit is 5 GB. The FrostReady APK is well below that limit and has a verified signature. See [RuStore publication instructions](https://www.rustore.ru/help/en/developers/publishing-and-verifying-apps/app-publication).
+
+- [x] Signed APK generated.
+- [x] Package ID and version confirmed from compiled manifest.
+- [x] APK size below RuStore maximum.
+- [ ] Upload the exact final APK to RuStore Console and wait for file processing/validation.
+- [ ] Confirm app card, package identity, signer, supported device type and version metadata in Console.
+- [ ] Submit for moderation only after all listing and compliance fields are complete.
+
+Do not upload a debug APK. Use only the `FrostReady-release-signed` artifact.
+
+## 3. Privacy and data-safety declaration
+
+The compiled manifest declares only notification and boot-completed permissions. The app has no Internet permission. The repository's privacy inventory documents local SQLite and preferences, local reminders, no analytics/ads SDKs, disabled Android backup, and user-initiated unencrypted JSON export.
+
+RuStore requires a data-types/categories declaration for each version. Its documentation describes the declaration as user data collected and/or transferred by the app. Review the Console's exact choices carefully: FrostReady stores user-entered task, supply, maintenance and notes content locally, and keeps a capped local activity log, but does not transmit those records off-device. Do not declare data as shared or remotely transmitted when it is not. If the Console asks for locally collected/user-generated content, declare the applicable categories accurately rather than selecting “no data” by assumption.
+
+- [x] In-app privacy policy exists in Russian and English.
+- [x] Russian policy source reflects the actual offline architecture and clearly discloses that SQLite and exported JSON are not separately encrypted.
+- [x] No account creation or account-deletion flow is required by current product architecture.
+- [ ] Add a stable public link to the Russian privacy policy in the RuStore app card.
+- [ ] Verify the linked policy is publicly reachable and matches the APK's in-app policy.
+- [ ] Complete the RuStore User Data Safety declaration for locally stored user-generated content and any applicable app-activity category, accurately distinguishing local processing from transfer/sharing.
+- [ ] Obtain legal review of the publisher's obligations under applicable Russian personal-data law, including whether any operator notification, consent, localization or other formalities apply to the actual deployment. This engineering assessment is not a legal compliance opinion.
+
+Draft public policy for owner review: [docs/PRIVACY_POLICY_RU.md](PRIVACY_POLICY_RU.md). Proposed stable app-card URL after merge: `https://github.com/ErTapanJatakia/FrostReady/blob/main/docs/PRIVACY_POLICY_RU.md`.
+
+Official references: [RuStore data categories](https://www.rustore.ru/help/en/developers/publishing-and-verifying-apps/app-publication/new-version-app/declare-app-permissions/data-categories), [permission declaration](https://www.rustore.ru/help/en/developers/publishing-and-verifying-apps/app-publication/new-version-app/declare-app-permissions/how-to-declare-permissions), and [moderation rules — privacy](https://www.rustore.ru/help/developers/publishing-and-verifying-apps/requirement-apps).
+
+## 4. Store listing and creative assets
+
+RuStore's current requirements include an app icon of 512×512 px, PNG/JPG, up to 3 MB, with full background fill. Phone screenshots may be up to 2160×3840 px and 3 MB each; tablet screenshots must be horizontal and up to 5 MB each. Screenshots must show actual current app functionality, avoid Android/system UI and misleading claims, and use Russian or English text. See [RuStore media requirements](https://www.rustore.ru/help/developers/publishing-and-verifying-apps/requirement-apps).
+
+Repository audit found no committed RuStore screenshot set. The app's branding and launcher icon source assets exist, but the store-ready 512×512 listing icon has not yet been independently measured/approved.
+
+- [ ] Export and inspect the final 512×512 listing icon; compare it with the installed launcher icon.
+- [ ] Capture real, current in-app screenshots on supported devices. Do not use mockups or render screens that do not exist in the shipped APK.
+- [ ] Prepare vertical phone screenshots and horizontal tablet screenshots consistent with the app's actual supported orientations.
+- [ ] Check every image's dimensions, format, file size, readability, localization and feature accuracy.
+- [ ] Prepare Russian app description, short description, category, search tags, age rating and “What's new” text.
+- [ ] Ensure app name and store metadata accurately describe FrostReady and avoid unsupported claims.
+- [ ] Provide at least one current developer contact in the store listing.
+
+Listing content should be based on the shipped v1.0.0 build. RuStore's current app card rules cover name, descriptions, category, age rating, icon, screenshots and developer contacts. Do not invent certifications or claim independent WCAG certification: the app's WCAG 2.2 AA status is an engineering design target/self-assessment only.
+
+## 5. Functional and accessibility acceptance
+
+- [x] Automated unit-test task completed successfully in run #185.
+- [x] API 35 SQLite migration instrumentation completed successfully in run #185.
+- [ ] Install and test this exact signed release APK on a physical Android phone.
+- [ ] Verify core tasks, supplies, maintenance, readiness calculations, reminders, reboot/time-change recovery, data export/import and persistence.
+- [ ] Verify notification permission denial and normal operation without notifications.
+- [ ] Complete physical TalkBack, Switch Access, external keyboard, text scaling, contrast, focus, rotation and small-screen checks.
+- [ ] Complete tablet/landscape layout and readability acceptance.
+- [ ] Recheck SAF export/import and third-party share behaviour on physical hardware.
+
+Automated tests and emulator execution do not establish physical-device acceptance or external WCAG conformance.
+
+## 6. Submission gate
+
+FrostReady can be submitted only when all of the following are true:
+
+1. The exact final signed APK is preserved and successfully processed by RuStore Console.
+2. Owner physical-device acceptance and accessibility checks are recorded.
+3. Store icon and actual UI screenshots pass image and content checks.
+4. Russian listing metadata and contact details are complete.
+5. Privacy policy is publicly linked in the app card and accessible in-app.
+6. Data-safety declarations and any applicable legal formalities are reviewed and completed.
+7. RuStore's developer-guidelines check passes.
+
+**Current release decision: HOLD — do not submit for moderation yet.**
