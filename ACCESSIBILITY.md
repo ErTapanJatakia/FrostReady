@@ -23,7 +23,7 @@ The current implementation and project test documentation describe the following
 - **Simplified Solid Canvas:** suppresses camouflage textures behind text for a less visually busy presentation.
 - **Reduced Motion:** follows system preference or allows the user to choose reduced or standard animations.
 - **Touch and control accessibility:** interactive targets are designed for at least 48dp where applicable; labels, button roles, selected states, headings, and live-region announcements are supplied for supported controls.
-- **Keyboard and switch semantics:** focusable controls and activation semantics are implemented; actual hardware operation still requires physical testing.
+- **Keyboard and switch semantics:** focusable controls and activation semantics are implemented.
 - **Forms and errors:** required/optional cues, format guidance, announced validation messages, focus movement to invalid fields, and focus restoration after dialogs.
 - **Charts and status:** readiness/progress information has textual alternatives; status is not intended to rely on colour alone.
 - **Consistent navigation:** shared navigation patterns adapt between bottom navigation on compact layouts and a navigation rail on larger layouts.
@@ -32,18 +32,21 @@ The current implementation and project test documentation describe the following
 
 The Accessibility Settings Centre is reachable from multiple app entry points, including Settings, onboarding, the global top-bar accessibility action, and the Accessibility Statement.
 
-## Known Limitations and Verification Status
+## Verification Status and Boundaries
 
-Automated JVM/Robolectric tests cover implemented semantics, contrast calculations, text-scaling logic, focus behaviour, layouts, and regression cases. CI also builds and runs Android instrumentation tests on an API 35 emulator.
+**Owner-confirmed physical phone acceptance:** The owner reports that physical-device testing and physical accessibility checks passed on the signed release APK from main CI run #189 (commit `ec3836c142630a0687c8392b5a7cbe07bc1cc1c3`). This is an owner-reported result for that exact tested build; it is not a claim that every device, Android/OEM version, assistive-technology combination, or later APK has been independently retested.
 
-Automated and emulator tests do **not** establish that the app is fully usable with real assistive technology or on every device. The following require human physical-device verification and must not be represented as passed until performed and recorded:
+**Automated evidence:** The committed `docs/ACCESSIBILITY_TEST_RESULTS.md` reports 64 automated tests passed, 0 failed and 0 skipped. CI run #189 also passed its API 35 emulator instrumentation job. Automated and emulator tests do not replace physical acceptance.
 
-- TalkBack spoken output, pronunciation, announcements, and navigation order.
-- Hardware Switch Access scanning and activation.
-- External keyboard traversal and visible focus on physical devices.
-- Real-screen clipping, glare, brightness, display contrast, and touch ergonomics.
-- 200% text scaling and tablet/landscape/split-screen behaviour on representative hardware.
+**Still outstanding:** The following broader configurations have not been confirmed as passed and remain release-validation items:
+
+- 200% text scaling on representative larger-screen hardware.
+- Tablet, landscape, rotation, and split-screen layouts.
 - OEM-specific navigation, notifications, and system settings.
+- Physical export/import and share-target behaviour.
+- Any additional device/assistive-technology combinations beyond the owner-confirmed run #189 phone assessment.
+
+A later CI run (#199) built and signed an APK successfully, but its API 35 emulator instrumentation process crashed before any test case executed. That is recorded as an environment failure, not a passed test and not evidence of an application assertion failure. PR #9 records the diagnostic context.
 
 Refer to:
 - [Accessibility Requirements](docs/ACCESSIBILITY_REQUIREMENTS.md)
@@ -68,6 +71,6 @@ Do not include private household records, unredacted backups, passwords, or devi
 
 ## Continuous Improvement
 
-Accessibility findings are reviewed alongside functional defects and privacy/security issues. Fixes should include regression tests where practical, and physical-only checks should remain clearly marked as pending until someone has actually completed them.
+Accessibility findings are reviewed alongside functional defects and privacy/security issues. Fixes should include regression tests where practical. Physical-only checks must be recorded against the exact tested build and configuration; a passed phone assessment must not be generalized to untested tablet or larger-screen configurations.
 
 **Accessibility / WCAG contact:** Er. Tapan Jatakia · [cyber.litigation.advisor@gmail.com](mailto:cyber.litigation.advisor@gmail.com)
