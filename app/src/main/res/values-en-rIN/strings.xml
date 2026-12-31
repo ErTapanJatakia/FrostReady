@@ -395,7 +395,7 @@
     <string name="a11y_h4">Supported assistive technologies &amp; input</string>
     <string name="a11y_p4">Built with standard Android Views and native controls intended to work with TalkBack screen reader, hardware keyboard/D-pad navigation, Switch Access, system font scaling, and system reduced-motion settings (animator duration scale).</string>
     <string name="a11y_h5">Known limitations</string>
-    <string name="a11y_p5" formatted="false">Automated JVM/Robolectric checks cover contrast ratios, semantics, focusability, touch-target minimums, and reduced-motion logic. Physical-device testing with TalkBack, Switch Access, hardware keyboards, and visual 200% font-scale review has not yet been executed in the cloud build environment and remains marked NOT RUN.</string>
+    <string name="a11y_p5" formatted="false">Automated JVM/Robolectric checks cover contrast ratios, semantics, focusability, touch-target minimums, and reduced-motion logic. The owner confirms that physical phone testing and accessibility checks passed on the tested release build. Tablet, landscape/split-screen, and 200% text-scale review on larger displays remain separate pending checks.</string>
     <string name="a11y_h6">Applicable standard &amp; scope</string>
     <string name="a11y_p6">Target standard: Web Content Accessibility Guidelines (WCAG) 2.2 Level AA, adapted alongside Android accessibility practices. Scope covers all 23 FrostReady screens, modal dialogs, reminders and accessibility settings, and all 20 winter themes in Light, Dark, and High-Contrast modes across English (India) and Russian.</string>
     <string name="a11y_h7">Responsible assessor &amp; badge disclaimer</string>
