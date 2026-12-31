@@ -1,23 +1,23 @@
 # FrostReady — RuStore V1 readiness assessment
 
-**Assessment date:** 27 December 2026  
+**Assessment date:** 31 December 2026  
 **Application:** FrostReady (`com.frostready.app`)  
 **Release:** 1.0.0 / versionCode 1  
-**Source of truth for the reviewed baseline:** `main`, commit `6a8dc851b221217e9cf94e3850961311bed6077e` (includes merged PR #7 privacy-policy and RuStore data-safety documentation updates).
+**Source of truth for the reviewed baseline:** `main`, commit `d304e100602be2eb72f2e42c80606a00fb2cb0a8` (includes merged PR #10 privacy disclosure reconciliation).
 
 ## Executive decision
 
-**Status: NOT READY TO SUBMIT.** The current signed APK from main CI run #189 passes automated build and signature verification. Package/version and APK checksum are recorded below; the exact #189 artifact should be retained from GitHub Actions. Store submission remains blocked by missing verified store media, RuStore Console entry of the reviewed data-safety declaration, public policy URL verification, Russian privacy legal review, and listing completion. The owner has confirmed physical phone testing and physical accessibility checks passed for the tested build. No RuStore upload, moderation submission, or publication is evidenced.
+**Status: NOT READY TO SUBMIT.** The current signed APK from main CI run #205 passes build, unit tests, API 35 emulator instrumentation, signing and signature verification. The exact APK was downloaded and independently inspected; its identity and checksum are recorded below. Store submission remains blocked by missing verified store media, RuStore Console entry of the reviewed data-safety declaration, public policy URL verification, Russian privacy legal review, and listing completion. The owner has confirmed physical phone testing and physical accessibility checks passed for the tested build. No RuStore upload, moderation submission, or publication is evidenced.
 
 ## 1. Artifact identity and integrity
 
 | Check | Result | Evidence |
 |---|---|---|
-| GitHub Actions main run #189 | PASS | [Workflow run](https://github.com/ErTapanJatakia/FrostReady/actions/runs/52091188785) |
+| GitHub Actions main run #205 | PASS | [Workflow run](https://github.com/ErTapanJatakia/FrostReady/actions/runs/52900561767) |
 | Build job | PASS | Debug build, unit-test task, instrumentation compilation, release build |
-| API 35 emulator instrumentation | PASS | 2 instrumentation tests passed in run #189 |
-| Signed release APK artifact | PASS | `FrostReady-release-signed`, artifact ID `17968803026` |
-| APK size | PASS | 1,602,368 bytes (about 1.53 MiB) |
+| API 35 emulator instrumentation | PASS | API 35 instrumentation job passed in run #205 |
+| Signed release APK artifact | PASS | `FrostReady-release-signed`, artifact ID `18303662177` |
+| APK size | PASS | 1,603,488 bytes (about 1.53 MiB) |
 | Package ID | PASS | `com.frostready.app` |
 | Version | PASS | `1.0.0`, versionCode `1` |
 | SDK | PASS | minSdk 23, targetSdk 35, compileSdk 35 |
@@ -28,13 +28,13 @@
 | Independent signer certificate inspection | PASS (run #185 baseline) | Previously inspected certificate matches the pinned CI fingerprint; run #189 CI signature verification passed |
 | Physical phone install/runtime acceptance | PASS | Owner confirmed physical testing passed for the tested build |
 
-**APK SHA-256 (run #189):** `2bd39d5adb1592fc504e914075e1ab1a4111ae653ec9842de14b22dbdbba4916`
+**APK SHA-256 (run #205):** `9058121dbecd60f2e948b3f60d8ea79d7c26eaa1c781016aafd3b304864abbc2`
 
 **Release signer SHA-256 fingerprint:** `20D6108C9BA3CAB48A433DCD4B1C907BB25CD6885B6CAAE3CD2697EBAB163A3B`
 
 The signer fingerprint matches the value pinned in `.github/workflows/android.yml`. Keep the release keystore and passwords private and retain secure backups. Every future update must use the same package and signing identity unless a deliberate store key migration is planned.
 
-Artifact retention is temporary: run #189 artifacts expire on **10 January 2027**. Preserve the signed APK and its checksum in the controlled release archive before expiry.
+Artifact retention is temporary: run #205 artifacts expire on **14 January 2027**. Preserve the signed APK and its checksum in the controlled release archive before expiry.
 
 ## 2. RuStore technical requirements
 
@@ -112,3 +112,30 @@ FrostReady can be submitted only when all of the following are true:
 7. RuStore's developer-guidelines check passes.
 
 **Current release decision: HOLD — do not submit for moderation yet.**
+
+
+## 7. Latest main-branch evidence — run #205
+
+**Workflow:** [Android CI run #205](https://github.com/ErTapanJatakia/FrostReady/actions/runs/52900561767)  
+**Commit:** `d304e100602be2eb72f2e42c80606a00fb2cb0a8`  
+**Result:** PASS — build, unit tests, API 35 emulator instrumentation, signed APK generation, signature verification and artifact upload all passed.
+
+| Run #205 APK field | Verified value |
+|---|---|
+| Artifact | `FrostReady-release-signed` |
+| Artifact ID | `18303662177` |
+| APK size | 1,603,488 bytes |
+| APK SHA-256 | `9058121dbecd60f2e948b3f60d8ea79d7c26eaa1c781016aafd3b304864abbc2` |
+| Package/version | `com.frostready.app`, 1.0.0 / versionCode 1 |
+| SDK | minSdk 23; targetSdk 35 |
+| Signer SHA-256 fingerprint | `20:D6:10:8C:9B:A3:CA:B4:8A:43:3D:CD:4B:1C:90:7B:B2:5C:D6:88:5B:6C:AA:E3:CD:26:97:EB:AB:16:3A:3B` |
+
+The APK was downloaded and its SHA-256 independently calculated. The package/version and SDK metadata were inspected. CI signature verification passed and the signer matches the pinned release certificate. Artifact expiry: **14 January 2027**.
+
+## 8. Documentation PR instrumentation diagnostics
+
+PR #11's workflow run #207 had a controlled retry (attempt 2). The build job passed, but API 35 instrumentation failed again before any test case executed. The report contained zero tests and the emulator logs showed a fatal abort in the Android Bluetooth system process (`com.android.bluetooth`, `bt_stack_manage`, SIGABRT). This is consistent with the earlier emulator infrastructure failures and does not establish an application test assertion failure. The single controlled retry is exhausted; do not repeat it without a material runner or system-image change.
+
+PR #9 remains held because its run #201 instrumentation job failed before test execution and its readiness documentation was based on older evidence. Neither PR is merged by this update. Main run #205 remains the current green baseline.
+
+**Release decision remains HOLD.** RuStore Console entry, public logged-out policy URL verification, legal review, final store media/listing and focused on-device privacy-screen review remain outstanding.
