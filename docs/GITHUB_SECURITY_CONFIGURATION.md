@@ -1,6 +1,6 @@
 # GitHub Repository Security Configuration
 
-This document records the repository-side security baseline and the GitHub account/repository controls that must be enabled in the GitHub web settings. Workflow files in this repository cannot switch GitHub-hosted repository security features on by themselves.
+This document records the repository-side security baseline and the GitHub account/repository controls that must be enabled in GitHub settings. Workflow files in this repository cannot switch GitHub-hosted repository security features on by themselves.
 
 ## Automated controls committed to the repository
 
@@ -13,43 +13,42 @@ This document records the repository-side security baseline and the GitHub accou
 | Supply-chain assessment | `.github/workflows/scorecard.yml` | OpenSSF Scorecard on main pushes, pull requests, weekly schedule, and manual dispatch |
 | Android assurance | `.github/workflows/android.yml` | Build, unit tests, lint, API 35 instrumentation, release identity/permission/signature checks |
 
-All workflows declare least-privilege permissions at workflow or job scope. The Scorecard checkout disables persisted Git credentials. The release keystore remains in GitHub Actions Secrets and is not written to repository files.
+All workflows declare least-privilege permissions at workflow or job scope. The Scorecard checkout disables persisted Git credentials. The release keystore remains in GitHub Actions Secrets and is not written to repository files. All third-party GitHub Actions in the active workflows are pinned to verified full commit SHAs; version comments are retained to support controlled updates.
 
-## GitHub-hosted repository controls — enable in Settings
+## GitHub-hosted repository controls
 
-Open **Settings → Advanced Security → Code security and analysis** (GitHub may label this section slightly differently).
+The following settings have been confirmed by the repository owner in GitHub settings:
 
-Enable the following controls where GitHub makes them available for this public repository:
+- Private vulnerability reporting — enabled.
+- Secret scanning — enabled.
+- Push protection — enabled.
+- Malware alerts — enabled.
+- Dependabot auto-triage preset for dismissing low-impact development-scoped alerts — disabled.
+- Dependabot malware-alert dismissal preset — disabled.
 
-1. **Dependency graph** — enabled.
-2. **Dependabot alerts** — enabled.
-3. **Dependabot security updates** — enabled.
-4. **Grouped security updates** — enable if offered and review generated PRs before merging.
-5. **Secret scanning** — enabled.
-6. **Push protection** — enabled for contributors and maintainers.
-7. **Private vulnerability reporting** — enabled under the repository Security settings, if available.
+The repository security documentation and the committed workflows also rely on the following controls being enabled where available: dependency graph, Dependabot alerts, Dependabot security updates, and grouped security updates. Do not infer their toggle states from workflow success; verify them in **Settings → Advanced Security → Code security and analysis**.
 
 Do not add secret-scanning bypasses or broad exclusions. If a real secret is ever committed, revoke/rotate it first; deleting the commit alone is not sufficient.
 
-## Main-branch protection — configure under Settings → Rules → Rulesets
+## Main-branch protection — verified active ruleset
 
-Create an active branch ruleset targeting `main` with these settings:
+The active ruleset is **FrostReady - Protect main** (ruleset ID `31001906`), targeting `refs/heads/main`. Its verified configuration is:
 
 - Require a pull request before merging.
-- Required approvals: **0** for this single-maintainer repository; do not make self-approval a merge blocker.
-- Require all conversations to be resolved before merging.
-- Require status checks after the new workflows have completed at least once:
+- Required approvals: **0**, suitable for this single-maintainer repository.
+- Require all conversation threads to be resolved.
+- Required status checks:
   - Android CI: `build`
   - Android CI: `instrumentation`
   - CodeQL: `CodeQL (Kotlin / Java)`
-  - Dependency Review: `Review dependency changes`
   - OpenSSF Scorecard: `Scorecard supply-chain assessment`
-- Require branches to be up to date before merging if it does not create an impractical queue.
+- Strict up-to-date requirement: **off**.
 - Block force pushes and branch deletion.
-- Do not permit routine bypasses. Keep any emergency bypass limited to repository owner/maintainer and document its use.
-- Do not require signed commits unless the maintainer has first established and tested a reliable commit-signing workflow.
+- No bypass actors.
 
-The exact check labels shown by GitHub may include job names and workflow names. Select the checks actually reported by successful workflow runs; do not guess their identifiers.
+The Dependency Review workflow has now completed successfully on PR #33, but its `Review dependency changes` check is **not yet part of the active ruleset's required-check list**. Consider adding it to the ruleset in GitHub Settings → Rules → Rulesets after confirming the check appears in the successful run. This is a settings-side action; it cannot be enabled by changing a workflow file.
+
+The ruleset, rather than the legacy branch-protection endpoint, is the active protection mechanism. Do not configure routine bypasses. Keep any emergency exception tightly controlled and document its use.
 
 ## Operational policy
 
@@ -62,6 +61,6 @@ The exact check labels shown by GitHub may include job names and workflow names.
 
 ## Verification record
 
-Repository workflow and documentation changes are committed separately from GitHub-hosted settings. GitHub security toggles and branch rulesets must be checked in the repository's Settings UI because the connected GitHub integration used for this task does not expose write access to those settings endpoints.
+Workflow files and repository documentation are committed separately from GitHub-hosted settings. Settings-side controls must be verified in the repository's Settings UI or through an authorized settings API. Update this section only after the corresponding state has been verified.
 
-Update this section only after the corresponding GitHub UI state has been verified.
+Latest verified main commit after full-SHA action pinning: `e17c800368add9d5c902ba8337abe425f935d547`. On that commit, Android CI (build and instrumentation), CodeQL, OpenSSF Scorecard, and Dependency Graph Submission all completed successfully. PR #33 also passed Dependency Review before merge.
