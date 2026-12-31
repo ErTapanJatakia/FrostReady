@@ -4,8 +4,8 @@ buildscript {
         mavenCentral()
     }
 
-    // Keep the Android build-tool classpath on patched transitive dependencies.
-    // These constraints apply to AGP/KGP build-time dependencies, not app runtime APIs.
+    // Align vulnerable transitive build-tool dependencies without adding them
+    // to the application's runtime dependency graph.
     configurations.getByName("classpath").resolutionStrategy.force(
         "org.bouncycastle:bcprov-jdk18on:1.87",
         "org.bouncycastle:bcpkix-jdk18on:1.87",
@@ -20,7 +20,6 @@ buildscript {
     )
 
     dependencies {
-        classpath("com.android.tools.build:gradle:9.6.0")
-        classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:2.5.0")
+        classpath("com.android.tools.build:gradle:9.5.3")
     }
 }
