@@ -24,8 +24,8 @@
 | Declared permissions | PASS | `POST_NOTIFICATIONS`, `RECEIVE_BOOT_COMPLETED` only |
 | Internet permission | PASS | No `INTERNET` permission in compiled manifest |
 | Android backup | PASS | `allowBackup=false`; database, shared preferences and files excluded from backup/device transfer |
-| CI APK signature verification | PASS | Run #189 `apksigner verify --verbose` step succeeded |
-| Independent signer certificate inspection | PASS (run #185 baseline) | Previously inspected certificate matches the pinned CI fingerprint; run #189 CI signature verification passed |
+| CI APK signature verification | PASS | Run #205 `apksigner verify --verbose` step succeeded |
+| Independent signer certificate inspection | PASS (run #205 APK) | Extracted signer fingerprint matches the pinned release certificate |
 | Physical phone install/runtime acceptance | PASS | Owner confirmed physical testing passed for the tested build |
 
 **APK SHA-256 (run #205):** `9058121dbecd60f2e948b3f60d8ea79d7c26eaa1c781016aafd3b304864abbc2`
@@ -88,8 +88,8 @@ Listing content should be based on the shipped v1.0.0 build. RuStore's current a
 
 ## 5. Functional and accessibility acceptance
 
-- [x] Automated unit tests: 64 passed, 0 failed in run #189.
-- [x] API 35 SQLite instrumentation: 2 passed in run #189 (fresh database and v1-to-v3 migration).
+- [x] Automated unit tests: 64 passed, 0 failed in the committed accessibility test report; main run #205 unit-test task passed.
+- [x] API 35 emulator instrumentation passed in main run #205. The earlier run #189 also passed its two SQLite instrumentation tests (fresh database and v1-to-v3 migration).
 - [x] Owner-confirmed physical phone testing completed for the tested build (do not repeat unless a material build change or defect requires focused retest).
 - [ ] Verify core tasks, supplies, maintenance, readiness calculations, reminders, reboot/time-change recovery, data export/import and persistence.
 - [ ] Verify notification permission denial and normal operation without notifications.
