@@ -90,11 +90,6 @@ jobs:
     needs: build
     timeout-minutes: 60
     runs-on: ubuntu-latest
-    # GitHub-hosted Linux runners do not expose a hardware CPU accelerator.
-    # The emulator otherwise exits immediately with "-accel off" unless TCG
-    # software CPU emulation is explicitly enabled.
-    env:
-      ANDROID_I_WANT_MY_TCG: "yes"
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -105,6 +100,14 @@ jobs:
           java-version: '17'
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
+      - name: Enable KVM hardware acceleration
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          test -c /dev/kvm
+          test -r /dev/kvm
+          test -w /dev/kvm
       - name: Run API 35 emulator instrumentation tests
         uses: reactivecircus/android-emulator-runner@v2
         with:
