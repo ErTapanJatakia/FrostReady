@@ -59,6 +59,7 @@ import com.frostready.app.ui.FormDialogs
 import com.frostready.app.ui.accessibility.A11yHelper
 import com.frostready.app.ui.components.FrostUi
 import com.frostready.app.ui.components.NavigationChrome
+import com.frostready.app.ui.components.ResponsiveLayout
 import com.frostready.app.ui.components.WindowInsetsHelper
 import com.frostready.app.ui.navigation.NavigationState
 import com.frostready.app.ui.navigation.ScreenRoute
@@ -424,8 +425,7 @@ class MainActivity : Activity(), ScreenActions {
         val uiCtx = currentUiContext()
         val palette = FrostTheme.resolve(uiCtx, state.themeMode, state.winterThemeId, currentVisualConfig())
         val route = nav.current
-        val isWide = uiCtx.resources.configuration.smallestScreenWidthDp >= 600 ||
-            uiCtx.resources.configuration.screenWidthDp >= 600
+        val isWide = ResponsiveLayout.isExpanded(uiCtx)
         applySystemBarAppearance(palette, route, isWide)
 
         val prevScrollY = activeScrollView?.scrollY ?: 0
@@ -522,7 +522,11 @@ class MainActivity : Activity(), ScreenActions {
         val contentCol = LinearLayout(uiCtx).apply {
             orientation = LinearLayout.VERTICAL
             layoutParams = LinearLayout.LayoutParams(
-                if (isWide) FrostTheme.dp(uiCtx, 720) else ViewGroup.LayoutParams.MATCH_PARENT,
+                if (uiCtx.resources.configuration.screenWidthDp >= 600) {
+                    FrostTheme.dp(uiCtx, ResponsiveLayout.contentWidthDp(uiCtx))
+                } else {
+                    ViewGroup.LayoutParams.MATCH_PARENT
+                },
                 ViewGroup.LayoutParams.WRAP_CONTENT
             )
         }
@@ -1244,7 +1248,7 @@ class MainActivity : Activity(), ScreenActions {
             @Suppress("DEPRECATION")
             startActivityForResult(intent, REQ_IMPORT_BACKUP)
         } catch (_: Throwable) {
-            Toast.makeText(this, getString(R.string.data_mgmt_restore_failed, "NO_PICKER"), Toast.LENGTH_LONG).show()
+            Toast.makeText(this, getString(R.string.data_mgmt_restore_failed), Toast.LENGTH_LONG).show()
         }
     }
 
@@ -1277,7 +1281,7 @@ class MainActivity : Activity(), ScreenActions {
                         val dialogTheme = if (isDarkPalette()) android.R.style.Theme_Material_Dialog_Alert else android.R.style.Theme_Material_Light_Dialog_Alert
                         AlertDialog.Builder(this, dialogTheme)
                             .setTitle(R.string.data_mgmt_restore_title)
-                            .setMessage(getString(R.string.data_mgmt_restore_failed, parseResult.reason))
+                            .setMessage(getString(R.string.data_mgmt_restore_failed))
                             .setPositiveButton(android.R.string.ok, null)
                             .show()
                     }
@@ -1286,7 +1290,7 @@ class MainActivity : Activity(), ScreenActions {
             },
             onError = {
                 if (isFinishing || isDestroyed) return@runIo
-                Toast.makeText(this, getString(R.string.data_mgmt_restore_failed, "READ_ERROR"), Toast.LENGTH_LONG).show()
+                Toast.makeText(this, getString(R.string.data_mgmt_restore_failed), Toast.LENGTH_LONG).show()
             }
         )
     }
@@ -1357,7 +1361,7 @@ class MainActivity : Activity(), ScreenActions {
                     is AppResult.Failure -> {
                         Toast.makeText(
                             this,
-                            getString(R.string.data_mgmt_restore_failed, result.error),
+                            getString(R.string.data_mgmt_restore_failed),
                             Toast.LENGTH_LONG
                         ).show()
                     }
@@ -1365,7 +1369,7 @@ class MainActivity : Activity(), ScreenActions {
             },
             onError = {
                 if (isFinishing || isDestroyed) return@runIo
-                Toast.makeText(this, getString(R.string.data_mgmt_restore_failed, "DB_ERROR"), Toast.LENGTH_LONG).show()
+                Toast.makeText(this, getString(R.string.data_mgmt_restore_failed), Toast.LENGTH_LONG).show()
             }
         )
     }

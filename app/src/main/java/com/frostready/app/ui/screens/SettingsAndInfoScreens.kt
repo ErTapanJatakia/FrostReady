@@ -176,18 +176,32 @@ object SettingsAndInfoScreens {
                     ctx.getString(R.string.reminders_permission_explain),
                     color = p.onWarningContainer, sizeSp = 13f, bottomPaddingDp = 8
                 ))
-                val actionsRow = LinearLayout(ctx).apply { orientation = LinearLayout.HORIZONTAL }
+                val stackActions = FrostUi.shouldStackPairs(ctx)
+                val actionsRow = LinearLayout(ctx).apply {
+                    orientation = if (stackActions) LinearLayout.VERTICAL else LinearLayout.HORIZONTAL
+                }
                 if (!st.hasNotificationPermission) {
                     actionsRow.addView(FrostUi.primaryButton(ctx, p, ctx.getString(R.string.reminders_enable_btn)) {
                         rc.actions.requestNotificationPermission()
                     }.apply {
                         layoutParams = LinearLayout.LayoutParams(
-                            ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT
-                        ).apply { marginEnd = FrostUi.dp(ctx, 8) }
+                            if (stackActions) ViewGroup.LayoutParams.MATCH_PARENT else ViewGroup.LayoutParams.WRAP_CONTENT,
+                            ViewGroup.LayoutParams.WRAP_CONTENT
+                        ).apply {
+                            if (stackActions) bottomMargin = FrostUi.dp(ctx, 8)
+                            else marginEnd = FrostUi.dp(ctx, 8)
+                        }
                     })
                 }
                 actionsRow.addView(FrostUi.outlinedButton(ctx, p, ctx.getString(R.string.reminders_open_settings)) {
                     rc.actions.openSystemNotificationSettings()
+                }.apply {
+                    if (stackActions) {
+                        layoutParams = LinearLayout.LayoutParams(
+                            ViewGroup.LayoutParams.MATCH_PARENT,
+                            ViewGroup.LayoutParams.WRAP_CONTENT
+                        )
+                    }
                 })
                 addView(actionsRow)
             })

@@ -362,7 +362,7 @@
     <string name="data_mgmt_restore_replace_confirm_title">Подтвердить полную замену?</string>
     <string name="data_mgmt_restore_replace_confirm_body">Все текущие задачи, запасы, записи обслуживания и настройки внутри FrostReady будут безвозвратно заменены содержимым выбранного файла.</string>
     <string name="data_mgmt_restore_success">Восстановлено: задач %1$d, запасов %2$d, обслуживания %3$d (дубликатов пропущено: %4$d).</string>
-    <string name="data_mgmt_restore_failed">Не удалось восстановить копию (%1$s). Текущие данные не изменены.</string>
+    <string name="data_mgmt_restore_failed">Не удалось восстановить резервную копию. Текущие данные не изменены.</string>
     <string name="data_mgmt_backup_disabled_note">Автоматическое облачное копирование и перенос данных Android отключены (allowBackup=false).</string>
     <string name="data_mgmt_clear_title">Очистить все локальные данные</string>
     <string name="data_mgmt_clear_body">Безвозвратно удалить все задачи, запасы, историю обслуживания, журнал, состояние напоминаний и активные уведомления с этого устройства. Ранее экспортированные копии НЕ удаляются.</string>
