@@ -5,8 +5,11 @@ import android.content.res.Configuration
 import android.view.View
 import android.widget.LinearLayout
 import androidx.test.core.app.ApplicationProvider
+import android.app.NotificationManager
+import com.frostready.app.core.AppPreferencesStore
 import com.frostready.app.core.LocaleHelper
 import com.frostready.app.core.LocaleMode
+import com.frostready.app.reminders.NotificationHelper
 import com.frostready.app.ui.components.FrostUi
 import com.frostready.app.ui.components.ResponsiveLayout
 import org.junit.Assert.assertEquals
@@ -77,6 +80,29 @@ class ResponsiveAndRussianLocalizationTest {
         assertEquals(LinearLayout.HORIZONTAL, pairOrientation(phoneLandscape))
         assertEquals(LinearLayout.HORIZONTAL, pairOrientation(tabletPortrait))
         assertEquals(LinearLayout.HORIZONTAL, pairOrientation(tabletLandscape))
+    }
+
+    @Test
+    fun notificationChannels_useRussianNamesAndDescriptionsWhenRussianIsSelected() {
+        val base = ApplicationProvider.getApplicationContext<Context>()
+        val preferences = AppPreferencesStore(base)
+        val previousLocale = preferences.getLocaleMode()
+        try {
+            preferences.setLocaleMode(LocaleMode.RU_RU)
+            NotificationHelper(base).ensureChannels()
+
+            val manager = base.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+            val ru = LocaleHelper.wrapContext(base, LocaleMode.RU_RU)
+            val due = manager.getNotificationChannel(NotificationHelper.CHANNEL_DUE)
+            val overdue = manager.getNotificationChannel(NotificationHelper.CHANNEL_OVERDUE)
+
+            assertEquals(ru.getString(R.string.notif_channel_due_name), due.name.toString())
+            assertEquals(ru.getString(R.string.notif_channel_due_desc), due.description)
+            assertEquals(ru.getString(R.string.notif_channel_overdue_name), overdue.name.toString())
+            assertEquals(ru.getString(R.string.notif_channel_overdue_desc), overdue.description)
+        } finally {
+            preferences.setLocaleMode(previousLocale)
+        }
     }
 
     @Test
