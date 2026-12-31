@@ -71,7 +71,7 @@ Official references: [RuStore data categories](https://www.rustore.ru/help/en/de
 
 ## 4. Store listing and creative assets
 
-RuStore's current requirements include an app icon of 512×512 px, PNG/JPG, up to 3 MB, with full background fill. Phone screenshots may be up to 2160×3840 px and 3 MB each; tablet screenshots must be horizontal and up to 5 MB each. Screenshots must show actual current app functionality, avoid Android/system UI and misleading claims, and use Russian or English text. See [RuStore media requirements](https://www.rustore.ru/help/developers/publishing-and-verifying-apps/requirement-apps).
+RuStore's current requirements include an app icon of 512×512 px, PNG/JPG, up to 3 MB, with full background fill. Phone screenshots are mandatory; at least 3 are required for each device type for which screenshots are uploaded. Separate tablet screenshots are optional, but if supplied, at least 3 are required. The Console supports vertical or horizontal orientation; it does not impose a tablet-only horizontal orientation. Phone screenshots may be up to 2160×3840 px and 3 MB each; tablet screenshots may be up to 5 MB each. The recommended aspect ratio is 16:9. Screenshots must show actual current app functionality and must not make misleading claims. See [RuStore publishing instructions — media files](https://www.rustore.ru/help/en/developers/publishing-and-verifying-apps/app-publication#media-files-for-the-catalog).
 
 Repository audit found no committed RuStore screenshot set. The app's branding and launcher icon source assets exist, but the store-ready 512×512 listing icon has not yet been independently measured/approved.
 
