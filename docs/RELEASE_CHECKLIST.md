@@ -2,86 +2,84 @@
 
 **Application:** FrostReady (`com.frostready.app`)  
 **Release:** V1 / version 1.0.0 / versionCode 1  
-**Current source:** `main` — `600a7aab2c3265f4955ae86e100e0e68f7e0dbb5`  
-**Last updated:** 27 December 2026
+**Current source baseline:** `main` — `dabe931589ce796d65e0bc800318076e2dac6d49` (PR #14 CI remediation merged)  
+**Last updated:** 31 December 2026
 
-## 1. Latest main-branch CI
+## 1. Previously inspected main-branch CI evidence — run #205
 
-- **Workflow:** Android CI, run #185
-- **Commit:** `600a7aab2c3265f4955ae86e100e0e68f7e0dbb5`
-- **Run:** https://github.com/ErTapanJatakia/FrostReady/actions/runs/52084154255
-- **Result:** SUCCESS — `build` and `instrumentation` jobs both passed.
+- **Workflow:** Android CI, run #205
+- **Commit:** `d304e100602be2eb72f2e42c80606a00fb2cb0a8`
+- **Run:** https://github.com/ErTapanJatakia/FrostReady/actions/runs/52900561767
+- **Result:** **PASS** — build, unit tests, instrumentation compilation, signed release APK generation, signature verification, artifact uploads, and API 35 emulator instrumentation all completed successfully.
+- **Jobs:** `build` — success; `instrumentation` — success.
+- **Signed APK artifact:** `FrostReady-release-signed`, artifact ID `18303662177` (created 31 December 2026; expires 14 January 2027).
 
-Verified steps:
-- [x] Checkout, JDK 17, Gradle and Android SDK setup.
-- [x] Debug APK assembly.
-- [x] Instrumentation APK compilation.
-- [x] JVM/Robolectric unit-test task.
-- [x] Decode production release keystore.
-- [x] Assemble production-signed release APK.
-- [x] Run `apksigner verify --verbose`.
-- [x] Compare the signer SHA-256 against the pinned FrostReady release fingerprint.
-- [x] Run API 35 x86_64 emulator SQLite migration instrumentation.
-- [x] Upload debug APK, signed release APK and test reports.
+Run #205 supersedes the earlier run #199 emulator failure as the latest main-branch CI evidence. The earlier run #199 failure remains documented as historical context, not a current main-branch failure. The run #205 APK was downloaded and independently inspected. Package/version, minSdk/targetSdk, signer fingerprint, file size and APK SHA-256 are recorded below.
 
-The CI's instrumentation job passed on API 35. The migration suite verifies a real V1 SQLite database migrating to V3, record preservation/backfill, required schema/indexes, foreign-key enforcement, SQLite health and persistence after reopen.
+## 2. Independently inspected signed APK evidence — run #205
 
-## 2. Independent release APK inspection
+- [x] Signed release APK generated.
+- [x] CI signature verification passed.
+- [x] Signer matched the pinned FrostReady release certificate.
+- [x] Package/version verified: `com.frostready.app`, 1.0.0 / versionCode 1.
+- [x] APK SHA-256 independently recorded.
 
-The `FrostReady-release-signed` artifact from run #185 was downloaded and inspected independently.
+| Check | Result |
+|---|---|
+| GitHub artifact | `FrostReady-release-signed` |
+| Artifact ID | `18303662177` |
+| APK size | 1,603,488 bytes |
+| APK SHA-256 | `9058121dbecd60f2e948b3f60d8ea79d7c26eaa1c781016aafd3b304864abbc2` |
+| Package/version | `com.frostready.app`, 1.0.0 / versionCode 1 |
+| SDK | minSdk 23; targetSdk 35 |
+| Signer SHA-256 | `20:D6:10:8C:9B:A3:CA:B4:8A:43:3D:CD:4B:1C:90:7B:B2:5C:D6:88:5B:6C:AA:E3:CD:26:97:EB:AB:16:3A:3B` |
 
-- [x] APK archive extracted successfully.
-- [x] Compiled binary manifest parsed.
-- [x] Package: `com.frostready.app`.
-- [x] Version: `1.0.0`; versionCode: `1`.
-- [x] minSdk 23; targetSdk 35; compileSdk 35.
-- [x] Only `POST_NOTIFICATIONS` and `RECEIVE_BOOT_COMPLETED` are declared.
-- [x] No `INTERNET` permission.
-- [x] `allowBackup=false`.
-- [x] Signer certificate extracted and fingerprint independently matched against the CI-pinned value.
-- [x] CI `apksigner` verification passed.
-
-**APK size:** 1,602,368 bytes.  
-**APK SHA-256:** `0147c2b7e06301dc8ba11384263c018007d55a55d7230176d98a4c40c59b14b0`  
-**Signer SHA-256:** `20D6108C9BA3CAB48A433DCD4B1C907BB25CD6885B6CAAE3CD2697EBAB163A3B`
-
-The signed APK artifact expires from GitHub Actions on **10 January 2027**. Preserve the APK and checksum in the controlled release archive. Never commit the keystore or passwords.
+The run #205 artifact expires from GitHub Actions on **14 January 2027**. The APK was downloaded to the working environment and its SHA-256 independently calculated. The compiled package/version and SDK metadata were inspected, and CI signature verification passed against the pinned release signer. Preserve this exact APK and checksum in the controlled release archive before expiry. Never commit the keystore or passwords. Run #205 is CI-green; run #199 remains historical infrastructure-failure evidence.
 
 ## 3. Automated test evidence and boundaries
 
-- [x] Unit-test task passed in main run #185.
-- [x] API 35 emulator migration instrumentation passed in main run #185.
-- [x] Debug and signed release APKs built.
-- [x] Release APK signature verification and pinned fingerprint check passed.
-- [x] CI artifacts uploaded.
+- [x] Main run #205 build and unit-test task passed.
+- [x] Instrumentation tests compiled.
+- [x] Signed release APK generated and CI signature verification passed.
+- [x] CI artifact uploads passed.
+- [x] API 35 emulator instrumentation in run #205 passed.
+- [x] Main run #189 previously passed API 35 emulator instrumentation as well.
+- [x] Historical run #199 API 35 emulator instrumentation failed before tests executed; superseded by the successful run #205.
+- [x] The committed `docs/ACCESSIBILITY_TEST_RESULTS.md` reports 64 automated tests passed, 0 failed and 0 skipped.
 
-The committed `docs/ACCESSIBILITY_TEST_RESULTS.md` reports 64 automated tests passed, 0 failed and 0 skipped. Treat this as the committed owner-provided test report; CI independently confirms the unit-test task succeeded.
-
-**Toolchain:** Gradle wrapper 8.13, Android SDK 35 and Temurin JDK 17 in CI.
+Main run #189 (commit `ec3836c142630a0687c8392b5a7cbe07bc1cc1c3`) previously passed both build and API 35 emulator instrumentation. Its APK checksum was `2bd39d5adb1592fc504e914075e1ab1a4111ae653ec9842de14b22dbdbba4916`. Do not conflate run #189's green instrumentation with run #199's later environment failure.
 
 Automated tests and emulator success do not establish physical-device acceptance or external WCAG certification. WCAG 2.2 AA is an engineering design target and owner self-assessment only.
 
-## 4. Owner physical acceptance — pending
+## 4. Owner physical acceptance
 
-- [ ] Install and test the exact current signed release APK on a physical Android phone.
-- [ ] Verify onboarding, dashboard, system bars, navigation and persistence.
-- [ ] Verify task, supply and maintenance create/edit/delete/complete flows.
-- [ ] Verify readiness calculations, due/overdue states and summaries.
-- [ ] Verify local reminders, notification permission denial, reboot/time/time-zone recovery.
-- [ ] Verify export/import and share behaviour with physical file pickers and share targets.
-- [ ] Verify English (India) and Russian locales.
-- [ ] Verify accessibility settings, 50%–200% text scaling, contrast, readability, focus and reduced motion.
-- [ ] Complete TalkBack, hardware Switch Access and external keyboard checks.
-- [ ] Verify tablet, landscape, rotation and large-text layouts.
+- [x] Owner-confirmed physical phone testing and physical accessibility checks passed for the signed release APK from run #189 (commit `ec3836c142630a0687c8392b5a7cbe07bc1cc1c3`).
+- [ ] Focused Privacy Policy screen review on the run #205 candidate APK containing the PR #10 disclosure corrections.
+- [ ] Tablet, landscape, rotation, split-screen and 200% text scaling on representative larger-screen hardware.
+- [ ] Physical SAF export/import and third-party share-target validation.
+- [ ] Notification-permission-denial and reminder lifecycle/recovery edge-case validation, if not covered by the recorded phone acceptance evidence.
 
-Do not mark owner acceptance complete solely from CI or emulator tests.
+The owner-confirmed run #189 phone assessment must not be generalized to a later build or untested tablet/larger-screen configurations. Do not request a broad repeat of the already-passed phone acceptance without a material app change or identified defect.
 
-## 5. RuStore submission — pending
+## 5. Privacy and RuStore data-safety readiness
 
-See [docs/RUSTORE_READINESS.md](RUSTORE_READINESS.md) for the detailed current preflight assessment.
+- [x] Russian external privacy policy exists: `docs/PRIVACY_POLICY_RU.md`.
+- [x] RuStore data-safety declaration worksheet exists: `docs/RUSTORE_DATA_SAFETY_DECLARATION.md`.
+- [x] Privacy review records that SQLite and JSON exports are not application-encrypted.
+- [x] User-directed backup export/share and free-text notes are disclosed in the external policy.
+- [x] PR #10 in-app English/Russian privacy disclosure reconciliation merged at `d304e100602be2eb72f2e42c80606a00fb2cb0a8`; CI run #203 passed build and API 35 instrumentation.
+- [ ] Public Russian privacy policy URL verified in a logged-out browser and entered in RuStore Console.
+- [ ] RuStore Data Safety categories and answers compared with the exact final APK and submitted in Console.
+- [ ] Russian privacy counsel review of applicable 152-FZ obligations and filing/notice requirements.
+
+The declaration worksheet is not a submitted RuStore Console declaration. Engineering review is not legal sign-off. Do not claim public URL verification, legal clearance or Console submission until evidenced.
+
+## 6. RuStore submission — pending
+
+See [docs/RUSTORE_READINESS.md](RUSTORE_READINESS.md) for the detailed preflight assessment.
 
 - [x] Signed APK and package/version metadata verified.
-- [x] No Internet permission; only notification and boot receiver permissions declared.
+- [x] No INTERNET permission; only notification and boot receiver permissions declared.
 - [x] In-app Russian privacy policy exists.
 - [ ] Public Russian privacy policy link added to the RuStore app card.
 - [ ] Data-safety declaration completed accurately in RuStore Console.
@@ -90,20 +88,42 @@ See [docs/RUSTORE_READINESS.md](RUSTORE_READINESS.md) for the detailed current p
 - [ ] Real phone screenshots prepared and validated.
 - [ ] Horizontal tablet screenshots prepared and validated.
 - [ ] Russian listing name/description/category/age rating/tags/contacts completed.
-- [ ] Exact signed APK uploaded and processed successfully by RuStore.
+- [ ] Exact final signed APK uploaded and processed successfully by RuStore.
 - [ ] Developer-guidelines check passed and moderation submission approved.
 
-## 6. Repository and release hygiene
+## 7. Repository and PR status at this update
 
-- [x] PR #1 closed as superseded after reconciliation.
-- [x] PR #2 migration instrumentation merged.
-- [x] PR #3 release-document synchronization merged.
+- [x] PR #1 closed as superseded.
+- [x] PR #2 migration instrumentation tests merged.
+- [x] PR #3 release documentation synchronization merged.
 - [x] PR #4 governance documents and README refresh merged.
-- [x] No open PRs were present at the latest repository audit.
-- [ ] Consider enabling main-branch protection and required CI checks before wider collaboration.
+- [x] PR #5 RuStore release preflight documentation merged.
+- [x] PR #6 contact-routing documentation merged.
+- [x] PR #7 privacy policy and RuStore data-safety documentation merged.
+- [x] PR #8 readiness baseline correction merged.
+- [ ] PR #9 run #201 — build passed; API 35 emulator instrumentation failed before tests executed (environment failure). PR remains held; its readiness baseline must be reconciled with run #205 before any merge.
+- [x] PR #10 privacy disclosure reconciliation — merged; CI run #203 passed both required jobs.
+- [ ] PR #11 documentation synchronization — controlled retry attempt 2 (workflow run #207) again failed API 35 instrumentation before tests executed; build passed. Diagnostics show Android Bluetooth system process SIGABRT and zero test cases executed. Treat as emulator infrastructure failure, not an app assertion. Do not retry again without a material runner/system-image change.
 
-## 7. Release decision
+## 8. Release decision
 
 **Current decision: HOLD — NOT READY FOR STORE SUBMISSION.**
 
-Automated build, tests, API 35 migration instrumentation, production signing, pinned certificate verification and independent static APK inspection are green. Physical-device acceptance, accessibility hardware checks, RuStore media/listing, public privacy-policy link, data-safety declaration and RuStore Console processing remain open.
+Main CI run #215 is green, including API 35 emulator instrumentation and signed APK generation. Run #205 remains the latest APK with full independent package, SDK and signer inspection recorded in this checklist. The PR #10 privacy reconciliation is merged. PR #11's separate run #207 retry failed before tests executed, and PR #9 remains held. Remaining gates include preserving the already-verified run #205 APK in the controlled release archive, focused in-app privacy-screen review, larger-screen and selected physical edge-case validation, public privacy URL verification, RuStore Console declaration, Russian legal review, listing assets/metadata, and RuStore processing/moderation.
+
+
+## 9. Latest main-branch CI evidence — run #215
+
+**Workflow:** [Android CI run #215](https://github.com/ErTapanJatakia/FrostReady/actions/runs/52921029687)  
+**Commit:** `dabe931589ce796d65e0bc800318076e2dac6d49`  
+**Result:** PASS — build, unit tests, instrumentation compilation, signed release APK generation, CI signature verification, artifact uploads and API 35 emulator instrumentation all passed. The instrumentation runner used verified KVM hardware acceleration and the configured Bluetooth isolation.
+
+| Run #215 artifact field | Verified value |
+|---|---|
+| Artifact | `FrostReady-release-signed` |
+| Artifact ID | `18311506895` |
+| APK size after extraction | 1,603,486 bytes |
+| APK SHA-256 | `db26b6f960be25f2178acc3476df92da0a29907eec3ae30b56e8e3018dbf98a6` |
+| Artifact expiry | 14 January 2027 |
+
+The run #215 APK was downloaded from the workflow artifact and its SHA-256 was independently calculated. GitHub Actions reports successful `apksigner verify --verbose` and pinned-certificate verification for this build. The package/version and SDK configuration are unchanged in the workflow source; the run #205 APK remains the last build whose compiled manifest and signer certificate were independently inspected in this working record. Preserve the run #215 APK and checksum before artifact expiry. Release remains **HOLD** pending the privacy, legal, RuStore Console and listing gates below.
