@@ -114,7 +114,7 @@ FrostReady can be submitted only when all of the following are true:
 **Current release decision: HOLD — do not submit for moderation yet.**
 
 
-## 7. Latest main-branch evidence — run #205
+## 7. Previous main-branch evidence — run #205
 
 **Workflow:** [Android CI run #205](https://github.com/ErTapanJatakia/FrostReady/actions/runs/52900561767)  
 **Commit:** `d304e100602be2eb72f2e42c80606a00fb2cb0a8`  
