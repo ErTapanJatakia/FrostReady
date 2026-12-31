@@ -1248,7 +1248,7 @@ class MainActivity : Activity(), ScreenActions {
             @Suppress("DEPRECATION")
             startActivityForResult(intent, REQ_IMPORT_BACKUP)
         } catch (_: Throwable) {
-            Toast.makeText(this, getString(R.string.data_mgmt_restore_failed, "NO_PICKER"), Toast.LENGTH_LONG).show()
+            Toast.makeText(this, getString(R.string.data_mgmt_restore_failed), Toast.LENGTH_LONG).show()
         }
     }
 
@@ -1281,7 +1281,7 @@ class MainActivity : Activity(), ScreenActions {
                         val dialogTheme = if (isDarkPalette()) android.R.style.Theme_Material_Dialog_Alert else android.R.style.Theme_Material_Light_Dialog_Alert
                         AlertDialog.Builder(this, dialogTheme)
                             .setTitle(R.string.data_mgmt_restore_title)
-                            .setMessage(getString(R.string.data_mgmt_restore_failed, parseResult.reason))
+                            .setMessage(getString(R.string.data_mgmt_restore_failed))
                             .setPositiveButton(android.R.string.ok, null)
                             .show()
                     }
@@ -1290,7 +1290,7 @@ class MainActivity : Activity(), ScreenActions {
             },
             onError = {
                 if (isFinishing || isDestroyed) return@runIo
-                Toast.makeText(this, getString(R.string.data_mgmt_restore_failed, "READ_ERROR"), Toast.LENGTH_LONG).show()
+                Toast.makeText(this, getString(R.string.data_mgmt_restore_failed), Toast.LENGTH_LONG).show()
             }
         )
     }
@@ -1361,7 +1361,7 @@ class MainActivity : Activity(), ScreenActions {
                     is AppResult.Failure -> {
                         Toast.makeText(
                             this,
-                            getString(R.string.data_mgmt_restore_failed, result.error),
+                            getString(R.string.data_mgmt_restore_failed),
                             Toast.LENGTH_LONG
                         ).show()
                     }
@@ -1369,7 +1369,7 @@ class MainActivity : Activity(), ScreenActions {
             },
             onError = {
                 if (isFinishing || isDestroyed) return@runIo
-                Toast.makeText(this, getString(R.string.data_mgmt_restore_failed, "DB_ERROR"), Toast.LENGTH_LONG).show()
+                Toast.makeText(this, getString(R.string.data_mgmt_restore_failed), Toast.LENGTH_LONG).show()
             }
         )
     }
