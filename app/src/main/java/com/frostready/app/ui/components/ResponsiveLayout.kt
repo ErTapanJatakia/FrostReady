@@ -10,7 +10,7 @@ import android.content.Context
  */
 object ResponsiveLayout {
     const val EXPANDED_SMALLEST_WIDTH_DP = 600
-    const val NAV_RAIL_WIDTH_DP = 96
+    const val NAV_RAIL_WIDTH_DP = 97 // 96dp rail plus 1dp divider
     const val CONTENT_MAX_WIDTH_DP = 720
     const val CONTENT_HORIZONTAL_PADDING_DP = 32
 
