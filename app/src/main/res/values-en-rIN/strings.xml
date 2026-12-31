@@ -362,7 +362,7 @@
     <string name="data_mgmt_restore_replace_confirm_title">Confirm full replacement?</string>
     <string name="data_mgmt_restore_replace_confirm_body">This will permanently replace all current tasks, supplies, maintenance records, and settings inside FrostReady with the selected backup file.</string>
     <string name="data_mgmt_restore_success">Restored: %1$d tasks, %2$d supplies, %3$d maintenance records (%4$d duplicates skipped).</string>
-    <string name="data_mgmt_restore_failed">Could not restore backup (%1$s). Existing records were not modified.</string>
+    <string name="data_mgmt_restore_failed">Could not restore backup. Existing records were not modified.</string>
     <string name="data_mgmt_backup_disabled_note">Automatic Android cloud backup and device-transfer extraction are disabled (allowBackup=false).</string>
     <string name="data_mgmt_clear_title">Clear all local data</string>
     <string name="data_mgmt_clear_body">Permanently erase all tasks, supplies, maintenance records, activity history, reminder state, and active notifications from this device. Copies you previously exported or shared elsewhere are NOT deleted.</string>
