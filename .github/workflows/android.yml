@@ -34,7 +34,7 @@ jobs:
           yes | "$SDKMANAGER" --licenses >/dev/null
           "$SDKMANAGER" --install "platform-tools" "platforms;android-35" "build-tools;35.0.0"
       - name: Build debug, compile instrumentation tests and run unit tests
-        run: ./gradlew --no-daemon :app:assembleDebug :app:assembleDebugAndroidTest :app:testDebugUnitTest
+        run: ./gradlew --no-daemon :app:assembleDebug :app:assembleDebugAndroidTest :app:testDebugUnitTest :app:lintRelease
       - name: Decode release keystore
         if: github.event_name != 'pull_request'
         env:
@@ -70,6 +70,8 @@ jobs:
           path: |
             app/build/test-results/testDebugUnitTest/
             app/build/outputs/androidTest-results/
+            app/build/reports/lint-results-release.html
+            app/build/reports/lint-results-release.xml
           retention-days: 14
           if-no-files-found: ignore
       - name: Upload debug APK
