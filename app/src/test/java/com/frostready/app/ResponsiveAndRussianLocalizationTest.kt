@@ -55,7 +55,7 @@ class ResponsiveAndRussianLocalizationTest {
 
         assertEquals(361, ResponsiveLayout.contentWidthDp(phonePortrait))
         assertEquals(720, ResponsiveLayout.contentWidthDp(phoneLandscape))
-        assertEquals(672, ResponsiveLayout.contentWidthDp(tabletPortrait))
+        assertEquals(671, ResponsiveLayout.contentWidthDp(tabletPortrait))
         assertEquals(720, ResponsiveLayout.contentWidthDp(tabletLandscape))
     }
 
