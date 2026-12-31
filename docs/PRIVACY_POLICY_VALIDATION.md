@@ -1,6 +1,6 @@
 # FrostReady — Privacy Policy Validation Report
 
-**Validated on:** 2026-12-26  
+**Validated on:** 2026-12-31  
 **Target:** In-app Privacy Policy (`Settings → Privacy Policy` and `Settings → About → Privacy Policy`) across `values/strings.xml`, `values-en-rIN/strings.xml`, and `values-ru/strings.xml`.
 
 ---
@@ -12,7 +12,7 @@
 | Q&A | `privacy_question_title`, `privacy_question_answer` | *"How FrostReady stores, processes, and transmits your Data?"* | Private local storage, on-device processing, zero network transmission. | YES |
 | 1 | `privacy_h1` / `privacy_p1` | Introduction | Package `com.frostready.app`, plain language ages 10–80, reflects actual code. | YES |
 | 2 | `privacy_h2` / `privacy_p2` | Application purpose | Offline household winter readiness without accounts or cloud. | YES |
-| 3 | `privacy_h3` / `privacy_p3` | Data entered by users | Exact fields in `FrostDatabase.kt` & `FormDialogs.kt`; zero personal profiles/location/contacts/photos. | YES |
+| 3 | `privacy_h3` / `privacy_p3` | Data entered by users | Exact fields in `FrostDatabase.kt` & `FormDialogs.kt`; explicitly explains that free-text descriptions/notes may contain personal or sensitive information if voluntarily entered. | YES |
 | 4 | `privacy_h4` / `privacy_p4` | Data stored locally | `frostready.db` v3 (`tasks`, `supplies`, `maintenance`, `activity_log`, `meta`, `reminder_state`) + `frostready_prefs` + `frostready_reminders`. | YES |
 | 5 | `privacy_h5` / `privacy_p5` | How data is processed | `ReadinessCalculator.kt` (60/20/20 weights), search/filter, recurring maintenance, `LocaleHelper.kt`. | YES |
 | 6 | `privacy_h6` / `privacy_p6` | Reminders & notifications | `ReminderScheduler.kt` (`AlarmManager.setWindow`, 30-min window, no exact alarm), `NotificationHelper.kt` (`VISIBILITY_PRIVATE`, internal deep links). Distinguishes OS display. | YES |
@@ -26,9 +26,9 @@
 | 14 | `privacy_h14` / `privacy_p14` | Data deletion | Individual delete + `DataManagement → Clear all local data` (double confirmation + reminder cancellation); states exported/shared files are **NOT** deleted. | YES |
 | 15 | `privacy_h15` / `privacy_p15` | Data retention | Retained until edited/deleted/cleared/uninstalled; `activity_log` capped at 200 entries. | YES |
 | 16 | `privacy_h16` / `privacy_p16` | Security safeguards | **Honest disclosure:** `frostready.db` is **NOT** separately cipher-encrypted; lists actual OS sandbox, `allowBackup=false`, non-exported `ReminderReceiver`, action allowlist, `FLAG_IMMUTABLE`, zero logging, parameterized queries. | YES |
-| 17 | `privacy_h17` / `privacy_p17` | Children’s privacy | Designed for ages 10–80; zero accounts, internet, social features, or online collection. | YES |
+| 17 | `privacy_h17` / `privacy_p17` | Children’s privacy | Distinguishes no automatic off-device transmission from user-directed export/share, which may carry user-entered notes to another app. | YES |
 | 18 | `privacy_h18` / `privacy_p18` | User rights & control | Direct local inspect/edit/export/restore/toggle/erase controls. | YES |
-| 19 | `privacy_h19` / `privacy_p19` | Policy changes | In-app effective date (`26 December 2026 • App version 1.0.0`) updated alongside future releases. | YES |
+| 19 | `privacy_h19` / `privacy_p19` | Policy changes | In-app effective date (`27 December 2026 • App version 1.0.0`) updated alongside future releases. | YES |
 | 20 | `privacy_h20` / `privacy_p20` | Publisher & contact details | Exact Publisher (`Er. Tapan Jatakia`), Email (`cyber.litigation.advisor@gmail.com`), Telephone (`+91 9664332984`), Website/profile (`https://linktr.ee/ertapanjatakia`) with clickable buttons. | YES |
 
 ---
@@ -41,4 +41,6 @@
 - **Repository documentation contact routing:** `cyber.litigation.advisor@gmail.com` is reserved for Legal, Data Protection, Privacy, and Accessibility/WCAG matters. `ertapanjatakia@yandex.com` is the App Developer & Support contact. This is a documentation-routing rule; it does not claim that the shipped v1.0.0 in-app About screen has already been updated to show the separate support address.
 - **External file deletion honesty:** Both `privacy_p14`, `privacy_storage_note`, and `data_mgmt_clear_*` explicitly state clearing app data or uninstalling does **NOT** delete previously exported/shared backup files.
 - **Locale parity:** Verified programmatically via unit tests across `values/strings.xml`, `values-en-rIN/strings.xml`, and `values-ru/strings.xml`.
+- **Export/share qualification:** The in-app policy now states that no records are sent automatically, while user-initiated backup export/share may move a file containing user-entered free text outside the app. This is consistent with the external Russian policy and the implemented SAF/share flow.
+- **Effective-date alignment:** The in-app English and Russian policies now show 27 December 2026, matching the external Russian policy.
 - **Physical-device verification note:** Manual SAF file-picker testing with third-party file managers/share targets on physical Android hardware remains **`NOT RUN`** (no emulator/ADB available in the cloud build container).
