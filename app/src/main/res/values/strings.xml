@@ -387,7 +387,7 @@
     <string name="a11y_progress_desc">Progress: %1$d percent</string>
     <string name="a11y_filter_category_label">Filter by category</string>
     <string name="a11y_h1">Accessibility commitment</string>
-    <string name="a11y_p1">FrostReady is designed for household members aged 10–80. We prioritize clear hierarchy, generous spacing, plain language, predictable navigation, and scalable text sizes (sp) up to 200% font scaling.</string>
+    <string name="a11y_p1" formatted="false">FrostReady is designed for household members aged 10–80. We prioritize clear hierarchy, generous spacing, plain language, predictable navigation, and scalable text sizes (sp) up to 200% font scaling.</string>
     <string name="a11y_h2">Controls, semantics &amp; screen readers</string>
     <string name="a11y_p2">Interactive controls use at least 48dp touch targets, visible focus outlines, heading roles, button/selected state semantics, linked form labels, assertive error announcements, polite live-region updates, and textual summaries for charts and progress bars.</string>
     <string name="a11y_h3">Visual comfort &amp; contrast</string>
@@ -395,7 +395,7 @@
     <string name="a11y_h4">Supported assistive technologies &amp; input</string>
     <string name="a11y_p4">Built with standard Android Views and native controls intended to work with TalkBack screen reader, hardware keyboard/D-pad navigation, Switch Access, system font scaling, and system reduced-motion settings (animator duration scale).</string>
     <string name="a11y_h5">Known limitations</string>
-    <string name="a11y_p5">Automated JVM/Robolectric checks cover contrast ratios, semantics, focusability, touch-target minimums, and reduced-motion logic. Physical-device testing with TalkBack, Switch Access, hardware keyboards, and visual 200% font-scale review has not yet been executed in the cloud build environment and remains marked NOT RUN.</string>
+    <string name="a11y_p5" formatted="false">Automated JVM/Robolectric checks cover contrast ratios, semantics, focusability, touch-target minimums, and reduced-motion logic. Physical-device testing with TalkBack, Switch Access, hardware keyboards, and visual 200% font-scale review has not yet been executed in the cloud build environment and remains marked NOT RUN.</string>
     <string name="a11y_h6">Applicable standard &amp; scope</string>
     <string name="a11y_p6">Target standard: Web Content Accessibility Guidelines (WCAG) 2.2 Level AA, adapted alongside Android accessibility practices. Scope covers all 23 FrostReady screens, modal dialogs, reminders and accessibility settings, and all 20 winter themes in Light, Dark, and High-Contrast modes across English (India) and Russian.</string>
     <string name="a11y_h7">Responsible assessor &amp; badge disclaimer</string>
@@ -495,8 +495,8 @@
     <string name="a11y_system_scale_note">Device system font scale: %1$d%%</string>
     <string name="a11y_text_scale_slider_label">Adjust text scale (%1$d%% to %2$d%% in 5%% steps)</string>
     <string name="a11y_text_scale_slider_desc">Text scale slider, %1$d to %2$d percent, currently %3$d percent</string>
-    <string name="a11y_scale_decrease">-5% Smaller</string>
-    <string name="a11y_scale_increase">+5% Larger</string>
+    <string name="a11y_scale_decrease" formatted="false">-5% Smaller</string>
+    <string name="a11y_scale_increase" formatted="false">+5% Larger</string>
     <string name="a11y_scale_decrease_desc">Decrease text size by %1$d percent</string>
     <string name="a11y_scale_increase_desc">Increase text size by %1$d percent</string>
     <string name="a11y_scale_reset_system">Reset to system default</string>
