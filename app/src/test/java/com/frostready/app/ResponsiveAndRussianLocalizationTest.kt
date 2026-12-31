@@ -47,16 +47,19 @@ class ResponsiveAndRussianLocalizationTest {
         val phoneLandscape = configuredContext(base, 852, 393, 393, orientation = Configuration.ORIENTATION_LANDSCAPE)
         val tabletPortrait = configuredContext(base, 800, 1280, 800, orientation = Configuration.ORIENTATION_PORTRAIT)
         val tabletLandscape = configuredContext(base, 1280, 800, 800, orientation = Configuration.ORIENTATION_LANDSCAPE)
+        val tabletSplitScreen = configuredContext(base, 480, 800, 800, orientation = Configuration.ORIENTATION_PORTRAIT)
 
         assertFalse("A landscape phone must remain a compact-handset window class", ResponsiveLayout.isExpanded(phoneLandscape))
         assertFalse(ResponsiveLayout.isExpanded(phonePortrait))
         assertTrue(ResponsiveLayout.isExpanded(tabletPortrait))
         assertTrue(ResponsiveLayout.isExpanded(tabletLandscape))
+        assertFalse("A compact split-screen tablet window must use compact navigation", ResponsiveLayout.isExpanded(tabletSplitScreen))
 
         assertEquals(361, ResponsiveLayout.contentWidthDp(phonePortrait))
         assertEquals(720, ResponsiveLayout.contentWidthDp(phoneLandscape))
         assertEquals(671, ResponsiveLayout.contentWidthDp(tabletPortrait))
         assertEquals(720, ResponsiveLayout.contentWidthDp(tabletLandscape))
+        assertEquals(448, ResponsiveLayout.contentWidthDp(tabletSplitScreen))
     }
 
     @Test
