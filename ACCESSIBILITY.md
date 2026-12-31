@@ -46,7 +46,7 @@ The Accessibility Settings Centre is reachable from multiple app entry points, i
 - Physical export/import and share-target behaviour.
 - Any additional device/assistive-technology combinations beyond the owner-confirmed run #189 phone assessment.
 
-A later CI run (#199) built and signed an APK successfully, but its API 35 emulator instrumentation process crashed before any test case executed. That is recorded as an environment failure, not a passed test and not evidence of an application assertion failure. PR #9 records the diagnostic context.
+Main-branch CI run #205 (commit `d304e100602be2eb72f2e42c80606a00fb2cb0a8`) subsequently passed API 35 emulator instrumentation, alongside the build and signed-APK verification jobs. An earlier main-branch run (#199) built and signed an APK successfully, but its API 35 emulator instrumentation process crashed before any test case executed. That earlier event is recorded as an environment failure, not a passed test and not evidence of an application assertion failure. PR #9 records the diagnostic context.
 
 Refer to:
 - [Accessibility Requirements](docs/ACCESSIBILITY_REQUIREMENTS.md)
