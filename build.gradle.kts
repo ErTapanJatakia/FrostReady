@@ -16,7 +16,7 @@ buildscript {
         "org.apache.commons:commons-lang3:3.18.0",
         "org.apache.httpcomponents:httpclient:4.5.14",
         "org.apache.httpcomponents:httpmime:4.5.14",
-        "org.jetbrains.kotlin:kotlin-gradle-plugin:2.5.0"
+        "org.jetbrains.kotlin:kotlin-gradle-plugin:2.4.21"
     )
 
     dependencies {
