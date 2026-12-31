@@ -2,17 +2,19 @@
 
 **Application:** FrostReady (`com.frostready.app`)  
 **Release:** V1 / version 1.0.0 / versionCode 1  
-**Current source baseline:** `main` — `77bc858fba0a6720edeb041a49535b0499af42c4` (PR #8 merged; later PRs are tracked separately)  
+**Current source baseline:** `main` — `d304e100602be2eb72f2e42c80606a00fb2cb0a8` (PR #10 merged)  
 **Last updated:** 31 December 2026
 
 ## 1. Latest main-branch CI evidence
 
-- **Workflow:** Android CI, run #199
-- **Commit:** `77bc858fba0a6720edeb041a49535b0499af42c4`
-- **Run:** https://github.com/ErTapanJatakia/FrostReady/actions/runs/52123623533
-- **Result:** Build, unit-test task, instrumentation compilation, signing and signature verification passed. API 35 emulator instrumentation failed before test cases executed because the emulator/system Bluetooth stack and system services crashed.
+- **Workflow:** Android CI, run #205
+- **Commit:** `d304e100602be2eb72f2e42c80606a00fb2cb0a8`
+- **Run:** https://github.com/ErTapanJatakia/FrostReady/actions/runs/52900561767
+- **Result:** **PASS** — build, unit tests, instrumentation compilation, signed release APK generation, signature verification, artifact uploads, and API 35 emulator instrumentation all completed successfully.
+- **Jobs:** `build` — success; `instrumentation` — success.
+- **Signed APK artifact:** `FrostReady-release-signed`, artifact ID `18303662177` (created 31 December 2026; expires 14 January 2027).
 
-The emulator XML reported zero tests executed, zero assertion failures and zero test errors. This is an environment/infrastructure failure, not a passing instrumentation result and not evidence of a reproduced app assertion defect. Similar failures occurred in runs #197 and PR #9 run #201; PR #8 run #198 passed. Do not change app code speculatively or count a failed emulator job as green.
+Run #205 supersedes the earlier run #199 emulator failure as the latest main-branch CI evidence. The earlier run #199 failure remains documented as historical context, not a current main-branch failure. The run #205 artifact has been generated and CI signature verification passed; independent extraction and recording of the APK's exact package/version, signer fingerprint and SHA-256 remain a separate release-evidence step.
 
 ## 2. Signed release APK evidence — run #199
 
@@ -30,15 +32,17 @@ The emulator XML reported zero tests executed, zero assertion failures and zero 
 | APK SHA-256 | `933bc946ee43e6e6dc03aa40a13838298769edf9580af48ae89b1fabdb7c1e12` |
 | Signer SHA-256 | `20:D6:10:8C:9B:A3:CA:B4:8A:43:3D:CD:4B:1C:90:7B:B2:5C:D6:88:5B:6C:AA:E3:CD:26:97:EB:AB:16:3A:3B` |
 
-The artifact expires from GitHub Actions on **10 January 2027**. Preserve the APK and checksum in the controlled release archive. Never commit the keystore or passwords. The artifact is a signed build candidate; run #199 as a whole is **not CI-green** because emulator instrumentation failed before test execution.
+The run #199 artifact expires from GitHub Actions on **10 January 2027**. It is historical evidence and is superseded by the run #205 signed APK artifact (ID `18303662177`, expiry **14 January 2027**). Preserve the final APK and checksum in the controlled release archive after independently extracting and verifying the run #205 artifact. Never commit the keystore or passwords. Run #199 as a whole was not CI-green because emulator instrumentation failed before test execution; run #205 is CI-green.
 
 ## 3. Automated test evidence and boundaries
 
-- [x] Main run #199 build and unit-test task passed.
+- [x] Main run #205 build and unit-test task passed.
 - [x] Instrumentation tests compiled.
-- [x] Signed release APK and certificate verification passed.
-- [x] CI artifact upload passed.
-- [ ] API 35 emulator instrumentation in run #199 — failed before tests executed; environment failure.
+- [x] Signed release APK generated and CI signature verification passed.
+- [x] CI artifact uploads passed.
+- [x] API 35 emulator instrumentation in run #205 passed.
+- [x] Main run #189 previously passed API 35 emulator instrumentation as well.
+- [x] Historical run #199 API 35 emulator instrumentation failed before tests executed; superseded by the successful run #205.
 - [x] The committed `docs/ACCESSIBILITY_TEST_RESULTS.md` reports 64 automated tests passed, 0 failed and 0 skipped.
 
 Main run #189 (commit `ec3836c142630a0687c8392b5a7cbe07bc1cc1c3`) previously passed both build and API 35 emulator instrumentation. Its APK checksum was `2bd39d5adb1592fc504e914075e1ab1a4111ae653ec9842de14b22dbdbba4916`. Do not conflate run #189's green instrumentation with run #199's later environment failure.
@@ -61,7 +65,8 @@ The owner-confirmed run #189 phone assessment must not be generalized to a later
 - [x] RuStore data-safety declaration worksheet exists: `docs/RUSTORE_DATA_SAFETY_DECLARATION.md`.
 - [x] Privacy review records that SQLite and JSON exports are not application-encrypted.
 - [x] User-directed backup export/share and free-text notes are disclosed in the external policy.
-- [ ] PR #10 in-app English/Russian privacy disclosure reconciliation — merge only after all required checks pass.
+- [x] PR #10 in-app English/Russian privacy disclosure reconciliation merged at `d304e100602be2eb72f2e42c80606a00fb2cb0a8`; CI run #203 passed build and API 35 instrumentation.
+- [ ] Focused Privacy Policy screen review on a candidate APK containing the PR #10 disclosure corrections.
 - [ ] Public Russian privacy policy URL verified in a logged-out browser and entered in RuStore Console.
 - [ ] RuStore Data Safety categories and answers compared with the exact final APK and submitted in Console.
 - [ ] Russian privacy counsel review of applicable 152-FZ obligations and filing/notice requirements.
@@ -96,11 +101,11 @@ See [docs/RUSTORE_READINESS.md](RUSTORE_READINESS.md) for the detailed preflight
 - [x] PR #7 privacy policy and RuStore data-safety documentation merged.
 - [x] PR #8 readiness baseline correction merged.
 - [ ] PR #9 run #201 — build passed; API 35 emulator instrumentation failed before tests executed (environment failure); keep unmerged pending required checks/policy.
-- [ ] PR #10 privacy disclosure reconciliation — CI run #203 is in progress at this update; do not merge until required checks pass.
-- [ ] This documentation synchronization PR — pending CI and review.
+- [x] PR #10 privacy disclosure reconciliation — merged; CI run #203 passed both required jobs.
+- [ ] PR #11 release/accessibility documentation synchronization — update now records the PR #10 merge and successful main run #205; rerun required CI after this checklist update, then merge only if all required checks pass.
 
 ## 8. Release decision
 
 **Current decision: HOLD — NOT READY FOR STORE SUBMISSION.**
 
-The repository has substantial implementation and validation evidence, including a signed APK candidate and owner-confirmed physical phone/accessibility acceptance for run #189. Remaining gates include privacy disclosure merge and focused review, reliable emulator instrumentation evidence, larger-screen and selected physical edge-case validation, public privacy URL verification, RuStore Console declaration, Russian legal review, listing assets/metadata, and RuStore processing/moderation.
+Main CI run #205 is green, including API 35 emulator instrumentation and signed APK generation. The PR #10 privacy reconciliation is merged. Remaining gates include independent verification and archiving of the run #205 APK identity/checksum, focused in-app privacy-screen review, larger-screen and selected physical edge-case validation, public privacy URL verification, RuStore Console declaration, Russian legal review, listing assets/metadata, and RuStore processing/moderation.
