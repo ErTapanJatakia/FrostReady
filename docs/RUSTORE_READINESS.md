@@ -136,7 +136,7 @@ The APK was downloaded and its SHA-256 independently calculated. The package/ver
 
 PR #11's workflow run #207 had a controlled retry (attempt 2). The build job passed, but API 35 instrumentation failed again before any test case executed. The report contained zero tests and the emulator logs showed a fatal abort in the Android Bluetooth system process (`com.android.bluetooth`, `bt_stack_manage`, SIGABRT). This is consistent with the earlier emulator infrastructure failures and does not establish an application test assertion failure. The single controlled retry is exhausted; do not repeat it without a material runner or system-image change.
 
-PR #9 remains held because its run #201 instrumentation job failed before test execution and its readiness documentation was based on older evidence. Neither PR is merged by this update. Main run #205 remains the current green baseline.
+PR #9 remains held because its run #201 instrumentation job failed before test execution and its readiness documentation was based on older evidence. Neither PR is merged by this update. Main run #215 is the current green baseline; run #205 remains the latest independently inspected APK baseline.
 
 **Release decision remains HOLD.** RuStore Console entry, public logged-out policy URL verification, legal review, final store media/listing and focused on-device privacy-screen review remain outstanding.
 
