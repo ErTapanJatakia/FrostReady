@@ -74,3 +74,10 @@ Do not include private household records, unredacted backups, passwords, or devi
 Accessibility findings are reviewed alongside functional defects and privacy/security issues. Fixes should include regression tests where practical. Physical-only checks must be recorded against the exact tested build and configuration; a passed phone assessment must not be generalized to untested tablet or larger-screen configurations.
 
 **Accessibility / WCAG contact:** Er. Tapan Jatakia · [cyber.litigation.advisor@gmail.com](mailto:cyber.litigation.advisor@gmail.com)
+
+
+## Latest main-branch verification update — run #219 (31 December 2026)
+
+The current main commit `585d61eb2825f62446c2760756fae85d10faa870` passed [Android CI run #219](https://github.com/ErTapanJatakia/FrostReady/actions/runs/52924828471). The workflow passed build, 64 unit tests, instrumentation compilation, signed APK generation and signature verification, and API 35 emulator instrumentation (2/2 tests). The run used verified KVM hardware acceleration and Bluetooth isolation. This supersedes run #215 as the latest main-branch CI evidence; earlier Bluetooth/emulator crashes remain historical environment diagnostics and are not current failing checks.
+
+The CI evidence does not extend the scope of owner-confirmed physical testing on run #189. Tablet, landscape, split-screen, 200% text scaling, OEM/assistive-technology combinations, and physical SAF export/import/share-target checks remain unverified unless separately recorded. WCAG 2.2 AA remains an engineering target and owner self-assessment, not independent certification.

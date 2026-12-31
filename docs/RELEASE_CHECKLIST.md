@@ -127,3 +127,24 @@ Main CI run #215 is green, including API 35 emulator instrumentation and signed 
 | Artifact expiry | 14 January 2027 |
 
 The run #215 APK was downloaded from the workflow artifact and its SHA-256 was independently calculated. GitHub Actions reports successful `apksigner verify --verbose` and pinned-certificate verification for this build. The package/version and SDK configuration are unchanged in the workflow source; the run #205 APK remains the last build whose compiled manifest and signer certificate were independently inspected in this working record. Preserve the run #215 APK and checksum before artifact expiry. Release remains **HOLD** pending the privacy, legal, RuStore Console and listing gates below.
+
+
+## 10. Latest main-branch CI evidence — run #219 (31 December 2026)
+
+**Workflow:** [Android CI run #219](https://github.com/ErTapanJatakia/FrostReady/actions/runs/52924828471)  
+**Commit:** `585d61eb2825f62446c2760756fae85d10faa870`  
+**Result:** PASS — build, unit tests, instrumentation-test compilation, signed release APK generation, APK signature verification, API 35 emulator instrumentation and artifact uploads completed successfully. KVM hardware acceleration and Bluetooth isolation were part of the passing instrumentation workflow.
+
+| Run #219 artifact field | Verified value |
+|---|---|
+| Artifact | `FrostReady-release-signed` |
+| Artifact ID | `18312798518` |
+| APK size after extraction | 1,603,495 bytes |
+| APK SHA-256 | `e7ae6e57bdd6bd9d7ea17a6c1636b476f235918eedcefd38d88df79498d12bf1` |
+| Artifact expiry | 14 January 2027 |
+
+The APK was downloaded from the workflow artifact and its SHA-256 independently calculated. CI signature verification against the repository's pinned release certificate passed. In the current working record, run #205 remains the last APK whose compiled package/version, SDK metadata and signer fingerprint were independently inspected; do not imply those fields were independently re-decoded from run #219. The run #219 APK is the latest CI-green signed candidate, not a RuStore-approved release. Preserve the artifact and checksum before expiry.
+
+The run #219 test report records **64/64 unit tests passed and 2/2 API 35 instrumentation tests passed**, with zero failures, errors or skips. The two emulator tests cover fresh database creation and v1-to-v3 migration. This current result supersedes older run #215 references as the latest main-branch CI baseline; earlier failures remain historical diagnostics only.
+
+**Release decision remains HOLD.** Public logged-out privacy URL verification, RuStore Console declaration, Russian privacy counsel review, store listing/media, focused in-app privacy-screen review and remaining larger-screen/selected physical edge-case validation are still outstanding.

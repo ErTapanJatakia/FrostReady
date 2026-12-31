@@ -156,3 +156,14 @@ PR #9 remains held because its run #201 instrumentation job failed before test e
 | Artifact expiry | 14 January 2027 |
 
 The APK was downloaded and its SHA-256 independently calculated. CI's APK signature verification and pinned signer check passed. The run #205 artifact above remains the latest build whose compiled manifest and signer certificate were independently inspected in this working record. Preserve the run #215 APK before artifact expiry. Store submission remains on HOLD pending public privacy URL verification, RuStore Console declaration, Russian legal review, final store media/listing and focused privacy-screen review.
+
+
+## 10. Latest main-branch CI evidence — run #219 (31 December 2026)
+
+The current main-branch baseline is commit `585d61eb2825f62446c2760756fae85d10faa870`, validated by [Android CI run #219](https://github.com/ErTapanJatakia/FrostReady/actions/runs/52924828471). The run completed successfully: build, 64 unit tests, instrumentation-test compilation, signed release APK generation, signature verification, API 35 emulator instrumentation (2 tests), and artifact uploads all passed. KVM hardware acceleration and Bluetooth isolation were verified in the instrumentation job.
+
+The signed APK artifact is `FrostReady-release-signed` (artifact ID `18312798518`), extracted size 1,603,495 bytes, SHA-256 `e7ae6e57bdd6bd9d7ea17a6c1636b476f235918eedcefd38d88df79498d12bf1`, with GitHub artifact expiry on 14 January 2027. The checksum was independently calculated after download. CI signature verification against the pinned certificate passed. Run #205 remains the latest APK independently inspected for compiled package/version, SDK metadata and signer fingerprint in this working record; do not conflate CI signature verification with that separate manifest inspection.
+
+Run #219 is the latest CI-green signed build candidate; it is not store approval. This supersedes run #215 as the latest main-branch CI evidence. All older PR instrumentation crashes are historical, resolved CI-environment issues; the corrected KVM/Bluetooth-isolated workflow has passed on main.
+
+**Release decision: HOLD.** The privacy URL still needs logged-out verification and app-card entry; the RuStore data-safety declaration still needs Console entry and save; Russian privacy counsel review, listing media/metadata, and focused in-app privacy-screen review remain outstanding. The declaration worksheet remains a worksheet, not a Console submission receipt.
