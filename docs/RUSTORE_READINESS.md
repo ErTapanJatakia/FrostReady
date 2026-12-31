@@ -3,11 +3,11 @@
 **Assessment date:** 31 December 2026  
 **Application:** FrostReady (`com.frostready.app`)  
 **Release:** 1.0.0 / versionCode 1  
-**Source of truth for the reviewed baseline:** `main`, commit `dabe931589ce796d65e0bc800318076e2dac6d49` (includes merged PR #10 privacy disclosure reconciliation and PR #14 CI remediation).
+**Source of truth for the reviewed baseline:** `main`, commit `83e41f14eb4a335eb6894d3874f7f06f9c6f8084` (includes PR #10 privacy reconciliation, PR #14 CI remediation and PR #15/#16 documentation reconciliation).
 
 ## Executive decision
 
-**Status: NOT READY TO SUBMIT.** The latest signed APK from main CI run #215 passes build, unit tests, API 35 emulator instrumentation, signing and CI signature verification. Its extracted file size and SHA-256 are recorded in the latest-evidence addendum below. Run #205 remains the last APK independently inspected for package/version, SDK metadata and signer certificate. Store submission remains blocked by missing verified store media, RuStore Console entry of the reviewed data-safety declaration, public policy URL verification, Russian privacy legal review, and listing completion. The owner has confirmed physical phone testing and physical accessibility checks passed for the tested build. No RuStore upload, moderation submission, or publication is evidenced.
+**Status: NOT READY TO SUBMIT.** The latest signed APK from main CI run #221 passes build, 64 unit tests, 2 API 35 emulator instrumentation tests, signing and CI signature verification. Its extracted file size and SHA-256 are recorded in the latest-evidence addendum below. Run #205 remains the last APK independently inspected for package/version, SDK metadata and signer certificate. Store submission remains blocked by missing verified store media, RuStore Console entry of the reviewed data-safety declaration, public policy URL verification, Russian privacy legal review, and listing completion. The owner has confirmed physical phone testing and physical accessibility checks passed for the tested build. No RuStore upload, moderation submission, or publication is evidenced.
 
 ## 1. Artifact identity and integrity
 
@@ -136,7 +136,7 @@ The APK was downloaded and its SHA-256 independently calculated. The package/ver
 
 PR #11's workflow run #207 had a controlled retry (attempt 2). The build job passed, but API 35 instrumentation failed again before any test case executed. The report contained zero tests and the emulator logs showed a fatal abort in the Android Bluetooth system process (`com.android.bluetooth`, `bt_stack_manage`, SIGABRT). This is consistent with the earlier emulator infrastructure failures and does not establish an application test assertion failure. The single controlled retry is exhausted; do not repeat it without a material runner or system-image change.
 
-PR #9 remains held because its run #201 instrumentation job failed before test execution and its readiness documentation was based on older evidence. Neither PR is merged by this update. Main run #215 is the current green baseline; run #205 remains the latest independently inspected APK baseline.
+PR #9 and PR #11 are closed as superseded. Their instrumentation failures occurred before test execution and were not application assertion failures. PR #12 and PR #13 are also closed as superseded; PR #14, #15 and #16 are merged. The corrected KVM/Bluetooth-isolated workflow subsequently passed on main. Run #221 is the current green baseline; run #205 remains the latest independently inspected APK baseline.
 
 **Release decision remains HOLD.** RuStore Console entry, public logged-out policy URL verification, legal review, final store media/listing and focused on-device privacy-screen review remain outstanding.
 
@@ -164,6 +164,23 @@ The current main-branch baseline is commit `585d61eb2825f62446c2760756fae85d10fa
 
 The signed APK artifact is `FrostReady-release-signed` (artifact ID `18312798518`), extracted size 1,603,495 bytes, SHA-256 `e7ae6e57bdd6bd9d7ea17a6c1636b476f235918eedcefd38d88df79498d12bf1`, with GitHub artifact expiry on 14 January 2027. The checksum was independently calculated after download. CI signature verification against the pinned certificate passed. Run #205 remains the latest APK independently inspected for compiled package/version, SDK metadata and signer fingerprint in this working record; do not conflate CI signature verification with that separate manifest inspection.
 
-Run #219 is the latest CI-green signed build candidate; it is not store approval. This supersedes run #215 as the latest main-branch CI evidence. All older PR instrumentation crashes are historical, resolved CI-environment issues; the corrected KVM/Bluetooth-isolated workflow has passed on main.
+Run #219 is a historical successful signed build candidate and is superseded by run #221 as the latest main-branch CI evidence. It is not store approval. Older PR instrumentation crashes are historical, resolved CI-environment issues; the corrected KVM/Bluetooth-isolated workflow has passed on main.
 
 **Release decision: HOLD.** The privacy URL still needs logged-out verification and app-card entry; the RuStore data-safety declaration still needs Console entry and save; Russian privacy counsel review, listing media/metadata, and focused in-app privacy-screen review remain outstanding. The declaration worksheet remains a worksheet, not a Console submission receipt.
+
+
+## 11. Latest main-branch CI evidence — run #221 (31 December 2026)
+
+The current main commit `83e41f14eb4a335eb6894d3874f7f06f9c6f8084` passed [Android CI run #221](https://github.com/ErTapanJatakia/FrostReady/actions/runs/52927470317). Build, 64 unit tests, instrumentation-test compilation, signed APK generation, CI signature verification, API 35 emulator instrumentation (2/2 tests), KVM verification and artifact uploads all passed.
+
+| Run #221 signed APK field | Verified value |
+|---|---|
+| Artifact | `FrostReady-release-signed` |
+| Artifact ID | `18313738238` |
+| Extracted APK size | 1,603,492 bytes |
+| APK SHA-256 | `df10507fa73365548691a36aebbcbdd277d3d039bf7a6482a4b70ad6c824c42d` |
+| Artifact expiry | 14 January 2027 |
+
+The APK was downloaded and its SHA-256 independently calculated. CI signature verification against the pinned release certificate passed. Run #205 remains the latest APK independently inspected for compiled package/version, SDK metadata and signer fingerprint in this working record; do not imply those fields were independently re-decoded from run #221. The artifact is the latest CI-green signed candidate, not RuStore approval.
+
+**Release decision remains HOLD.** Public logged-out privacy URL verification, RuStore Console declaration and its backup-file classification, Russian privacy counsel review, store listing/media, focused in-app privacy-screen review, and remaining larger-screen/selected physical edge-case validation are outstanding.
