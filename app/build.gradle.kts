@@ -6,6 +6,14 @@ android {
     namespace = "com.frostready.app"
     compileSdk = 35
 
+    // Keep every bundled translation available for offline locale switching.
+    // FrostReady has no Play Core/on-demand language delivery dependency.
+    bundle {
+        language {
+            enableSplit = false
+        }
+    }
+
     defaultConfig {
         applicationId = "com.frostready.app"
         minSdk = 23
