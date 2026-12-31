@@ -109,7 +109,9 @@ jobs:
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 35
-          target: default
+          # Use the Google APIs system image rather than the bare AOSP image.
+          # This changes the emulator image while retaining API 35 and x86_64.
+          target: google_apis
           arch: x86_64
           profile: pixel_2
           disable-animations: true
