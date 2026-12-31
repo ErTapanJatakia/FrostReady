@@ -9,10 +9,7 @@ on:
     - cron: '23 4 * * 1'
   workflow_dispatch:
 
-permissions:
-  contents: read
-  security-events: write
-  pull-requests: read
+permissions: {}
 
 concurrency:
   group: frostready-codeql-${{ github.ref }}
@@ -21,6 +18,10 @@ concurrency:
 jobs:
   analyze:
     name: CodeQL (Kotlin / Java)
+    permissions:
+      contents: read
+      security-events: write
+      pull-requests: read
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
