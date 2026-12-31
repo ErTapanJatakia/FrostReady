@@ -14,8 +14,12 @@ object ResponsiveLayout {
     const val CONTENT_MAX_WIDTH_DP = 720
     const val CONTENT_HORIZONTAL_PADDING_DP = 32
 
-    fun isExpanded(context: Context): Boolean =
-        context.resources.configuration.smallestScreenWidthDp >= EXPANDED_SMALLEST_WIDTH_DP
+    fun isExpanded(context: Context): Boolean {
+        val config = context.resources.configuration
+        // A tablet in split-screen may have a compact app window despite its device class.
+        return config.smallestScreenWidthDp >= EXPANDED_SMALLEST_WIDTH_DP &&
+            config.screenWidthDp >= EXPANDED_SMALLEST_WIDTH_DP
+    }
 
     /**
      * Maximum content width after accounting for the navigation rail and the 16dp
