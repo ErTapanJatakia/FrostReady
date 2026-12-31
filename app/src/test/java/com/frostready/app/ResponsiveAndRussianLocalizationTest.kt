@@ -104,5 +104,21 @@ class ResponsiveAndRussianLocalizationTest {
             "Russian locale falls back to English for: ${untranslated.joinToString()}",
             untranslated.isEmpty()
         )
+
+        val untranslatedPlurals = R.plurals::class.java.fields
+            .filter { Modifier.isStatic(it.modifiers) && it.type == Int::class.javaPrimitiveType }
+            .mapNotNull { field ->
+                val id = field.getInt(null)
+                val english = runCatching { en.resources.getQuantityString(id, 2) }.getOrNull()
+                    ?: return@mapNotNull null
+                val russian = runCatching { ru.resources.getQuantityString(id, 2) }.getOrNull()
+                    ?: return@mapNotNull field.name
+                if (english == russian) field.name else null
+            }
+
+        assertTrue(
+            "Russian locale falls back to English plural resources for: ${untranslatedPlurals.joinToString()}",
+            untranslatedPlurals.isEmpty()
+        )
     }
 }
