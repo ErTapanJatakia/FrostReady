@@ -89,7 +89,9 @@ jobs:
   instrumentation:
     needs: build
     timeout-minutes: 60
-    runs-on: ubuntu-latest
+    # Pin the emulator job to the supported Ubuntu 24.04 hosted image while
+    # the ubuntu-latest image is being rolled forward; verify KVM explicitly.
+    runs-on: ubuntu-24.04
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -100,12 +102,16 @@ jobs:
           java-version: '17'
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
-      - name: Enable KVM hardware acceleration
+      - name: Verify and enable KVM hardware acceleration
         run: |
-          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
-          sudo udevadm control --reload-rules
-          sudo udevadm trigger --name-match=kvm
+          echo "Runner kernel: $(uname -a)"
+          echo "Virtualization capability:"
+          lscpu | grep -E 'Virtualization|Hypervisor' || true
+          echo "KVM device:"
+          ls -l /dev/kvm || true
+          lsmod | grep '^kvm' || true
           test -c /dev/kvm
+          sudo chmod 666 /dev/kvm
           test -r /dev/kvm
           test -w /dev/kvm
       - name: Run API 35 emulator instrumentation tests
