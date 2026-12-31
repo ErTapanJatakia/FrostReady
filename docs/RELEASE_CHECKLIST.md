@@ -14,7 +14,7 @@
 - **Jobs:** `build` — success; `instrumentation` — success.
 - **Signed APK artifact:** `FrostReady-release-signed`, artifact ID `18303662177` (created 31 December 2026; expires 14 January 2027).
 
-Run #205 supersedes the earlier run #199 emulator failure as the latest main-branch CI evidence. The earlier run #199 failure remains documented as historical context, not a current main-branch failure. The run #205 APK was downloaded and independently inspected. Package/version, minSdk/targetSdk, signer fingerprint, file size and APK SHA-256 are recorded below.
+Run #205 supersedes the earlier run #199 emulator failure as a successful main-branch CI result; run #215 is the newer green main-branch baseline. The earlier run #199 failure remains documented as historical context, not a current main-branch failure. The run #205 APK was downloaded and independently inspected. Package/version, minSdk/targetSdk, signer fingerprint, file size and APK SHA-256 are recorded below.
 
 ## 2. Independently inspected signed APK evidence — run #205
 
