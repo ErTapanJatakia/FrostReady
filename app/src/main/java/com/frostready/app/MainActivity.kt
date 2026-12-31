@@ -59,6 +59,7 @@ import com.frostready.app.ui.FormDialogs
 import com.frostready.app.ui.accessibility.A11yHelper
 import com.frostready.app.ui.components.FrostUi
 import com.frostready.app.ui.components.NavigationChrome
+import com.frostready.app.ui.components.ResponsiveLayout
 import com.frostready.app.ui.components.WindowInsetsHelper
 import com.frostready.app.ui.navigation.NavigationState
 import com.frostready.app.ui.navigation.ScreenRoute
@@ -424,8 +425,7 @@ class MainActivity : Activity(), ScreenActions {
         val uiCtx = currentUiContext()
         val palette = FrostTheme.resolve(uiCtx, state.themeMode, state.winterThemeId, currentVisualConfig())
         val route = nav.current
-        val isWide = uiCtx.resources.configuration.smallestScreenWidthDp >= 600 ||
-            uiCtx.resources.configuration.screenWidthDp >= 600
+        val isWide = ResponsiveLayout.isExpanded(uiCtx)
         applySystemBarAppearance(palette, route, isWide)
 
         val prevScrollY = activeScrollView?.scrollY ?: 0
@@ -522,7 +522,11 @@ class MainActivity : Activity(), ScreenActions {
         val contentCol = LinearLayout(uiCtx).apply {
             orientation = LinearLayout.VERTICAL
             layoutParams = LinearLayout.LayoutParams(
-                if (isWide) FrostTheme.dp(uiCtx, 720) else ViewGroup.LayoutParams.MATCH_PARENT,
+                if (uiCtx.resources.configuration.screenWidthDp >= 600) {
+                    FrostTheme.dp(uiCtx, ResponsiveLayout.contentWidthDp(uiCtx))
+                } else {
+                    ViewGroup.LayoutParams.MATCH_PARENT
+                },
                 ViewGroup.LayoutParams.WRAP_CONTENT
             )
         }
