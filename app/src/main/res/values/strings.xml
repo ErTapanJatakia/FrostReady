@@ -300,7 +300,7 @@
     <string name="privacy_h2">2. Application purpose</string>
     <string name="privacy_p2">FrostReady helps households plan, track, and maintain winter readiness tasks, supplies, and maintenance records completely offline without accounts or cloud services.</string>
     <string name="privacy_h3">3. Data collected or entered by users</string>
-    <string name="privacy_p3">FrostReady does not request personal profiles, email addresses, phone numbers, location, contacts, or photos. It stores the winter-preparedness records you choose to enter, including task titles, descriptions, categories, priorities, due dates, notes, supply details, maintenance records, and reminder settings. Description and notes fields accept free text; if you choose to enter personal or sensitive information, it becomes part of your local records. Do not enter information that is not needed.</string>
+    <string name="privacy_p3">FrostReady does not request personal profiles, email addresses, phone numbers, location, contacts, or photos. It stores the winter-preparedness records you choose to enter, including task titles, descriptions, categories, priorities, due dates, notes, supply details, maintenance records, and reminder settings. Description and notes fields accept free text; if you choose to enter personal or sensitive information, it becomes part of your local records. Avoid entering personal or sensitive information unless it is essential. You decide what to record and are responsible for protecting access to your device and any backup files you export or share.</string>
     <string name="privacy_h4">4. Data stored locally</string>
     <string name="privacy_p4">All records live inside your device’s private app storage: (a) SQLite database frostready.db (version 3) with tables tasks, supplies, maintenance, activity_log, meta, and reminder_state; and (b) private SharedPreferences files frostready_prefs and frostready_reminders. No external storage files, camera photos, or attachments are created automatically.</string>
     <string name="privacy_h5">5. How data is processed</string>
@@ -387,7 +387,7 @@
     <string name="a11y_progress_desc">Progress: %1$d percent</string>
     <string name="a11y_filter_category_label">Filter by category</string>
     <string name="a11y_h1">Accessibility commitment</string>
-    <string name="a11y_p1">FrostReady is designed for household members aged 10–80. We prioritize clear hierarchy, generous spacing, plain language, predictable navigation, and scalable text sizes (sp) up to 200% font scaling.</string>
+    <string name="a11y_p1" formatted="false">FrostReady is designed for household members aged 10–80. We prioritize clear hierarchy, generous spacing, plain language, predictable navigation, and scalable text sizes (sp) up to 200% font scaling.</string>
     <string name="a11y_h2">Controls, semantics &amp; screen readers</string>
     <string name="a11y_p2">Interactive controls use at least 48dp touch targets, visible focus outlines, heading roles, button/selected state semantics, linked form labels, assertive error announcements, polite live-region updates, and textual summaries for charts and progress bars.</string>
     <string name="a11y_h3">Visual comfort &amp; contrast</string>
@@ -395,7 +395,7 @@
     <string name="a11y_h4">Supported assistive technologies &amp; input</string>
     <string name="a11y_p4">Built with standard Android Views and native controls intended to work with TalkBack screen reader, hardware keyboard/D-pad navigation, Switch Access, system font scaling, and system reduced-motion settings (animator duration scale).</string>
     <string name="a11y_h5">Known limitations</string>
-    <string name="a11y_p5">Automated JVM/Robolectric checks cover contrast ratios, semantics, focusability, touch-target minimums, and reduced-motion logic. Physical-device testing with TalkBack, Switch Access, hardware keyboards, and visual 200% font-scale review has not yet been executed in the cloud build environment and remains marked NOT RUN.</string>
+    <string name="a11y_p5" formatted="false">Automated JVM/Robolectric checks cover contrast ratios, semantics, focusability, touch-target minimums, and reduced-motion logic. The owner confirms that physical phone testing and accessibility checks passed on the tested release build. Tablet, landscape/split-screen, and 200% text-scale review on larger displays remain separate pending checks.</string>
     <string name="a11y_h6">Applicable standard &amp; scope</string>
     <string name="a11y_p6">Target standard: Web Content Accessibility Guidelines (WCAG) 2.2 Level AA, adapted alongside Android accessibility practices. Scope covers all 23 FrostReady screens, modal dialogs, reminders and accessibility settings, and all 20 winter themes in Light, Dark, and High-Contrast modes across English (India) and Russian.</string>
     <string name="a11y_h7">Responsible assessor &amp; badge disclaimer</string>
@@ -495,8 +495,8 @@
     <string name="a11y_system_scale_note">Device system font scale: %1$d%%</string>
     <string name="a11y_text_scale_slider_label">Adjust text scale (%1$d%% to %2$d%% in 5%% steps)</string>
     <string name="a11y_text_scale_slider_desc">Text scale slider, %1$d to %2$d percent, currently %3$d percent</string>
-    <string name="a11y_scale_decrease">-5% Smaller</string>
-    <string name="a11y_scale_increase">+5% Larger</string>
+    <string name="a11y_scale_decrease" formatted="false">-5% Smaller</string>
+    <string name="a11y_scale_increase" formatted="false">+5% Larger</string>
     <string name="a11y_scale_decrease_desc">Decrease text size by %1$d percent</string>
     <string name="a11y_scale_increase_desc">Increase text size by %1$d percent</string>
     <string name="a11y_scale_reset_system">Reset to system default</string>

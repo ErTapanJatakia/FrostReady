@@ -34,7 +34,7 @@ jobs:
           yes | "$SDKMANAGER" --licenses >/dev/null
           "$SDKMANAGER" --install "platform-tools" "platforms;android-35" "build-tools;35.0.0"
       - name: Build debug, compile instrumentation tests and run unit tests
-        run: ./gradlew --no-daemon :app:assembleDebug :app:assembleDebugAndroidTest :app:testDebugUnitTest
+        run: ./gradlew --no-daemon :app:assembleDebug :app:assembleDebugAndroidTest :app:testDebugUnitTest :app:lintRelease
       - name: Decode release keystore
         if: github.event_name != 'pull_request'
         env:
@@ -54,6 +54,22 @@ jobs:
           test -n "$ANDROID_KEY_ALIAS"
           test -n "$ANDROID_KEY_PASSWORD"
           ./gradlew --no-daemon :app:assembleRelease
+      - name: Verify release APK identity, SDK and permissions
+        if: github.event_name != 'pull_request'
+        run: |
+          APK="app/build/outputs/apk/release/app-release.apk"
+          AAPT="$ANDROID_HOME/build-tools/35.0.0/aapt"
+          BADGING="$("$AAPT" dump badging "$APK")"
+          echo "$BADGING" | grep -F "package: name='com.frostready.app' versionCode='1' versionName='1.0.0'"
+          echo "$BADGING" | grep -F "sdkVersion:'23'"
+          echo "$BADGING" | grep -F "targetSdkVersion:'35'"
+          PERMISSIONS="$("$AAPT" dump permissions "$APK")"
+          echo "$PERMISSIONS" | grep -F "android.permission.POST_NOTIFICATIONS"
+          echo "$PERMISSIONS" | grep -F "android.permission.RECEIVE_BOOT_COMPLETED"
+          if echo "$PERMISSIONS" | grep -Fq "android.permission.INTERNET"; then
+            echo "Unexpected INTERNET permission in release APK."
+            exit 1
+          fi
       - name: Verify APK signature
         if: github.event_name != 'pull_request'
         run: |
@@ -70,6 +86,8 @@ jobs:
           path: |
             app/build/test-results/testDebugUnitTest/
             app/build/outputs/androidTest-results/
+            app/build/reports/lint-results-release.html
+            app/build/reports/lint-results-release.xml
           retention-days: 14
           if-no-files-found: ignore
       - name: Upload debug APK

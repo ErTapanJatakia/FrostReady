@@ -12,7 +12,7 @@
 | Q&A | `privacy_question_title`, `privacy_question_answer` | *"How FrostReady stores, processes, and transmits your Data?"* | Private local storage, on-device processing, zero network transmission. | YES |
 | 1 | `privacy_h1` / `privacy_p1` | Introduction | Package `com.frostready.app`, plain language ages 10–80, reflects actual code. | YES |
 | 2 | `privacy_h2` / `privacy_p2` | Application purpose | Offline household winter readiness without accounts or cloud. | YES |
-| 3 | `privacy_h3` / `privacy_p3` | Data entered by users | Exact fields in `FrostDatabase.kt` & `FormDialogs.kt`; explicitly explains that free-text descriptions/notes may contain personal or sensitive information if voluntarily entered. | YES |
+| 3 | `privacy_h3` / `privacy_p3` | Data entered by users | Exact fields in `FrostDatabase.kt` & `FormDialogs.kt`; explains that free-text descriptions/notes may contain personal or sensitive information if voluntarily entered, advises users not to enter it unless essential, and reminds them to protect device access and exported/shared backups. | YES |
 | 4 | `privacy_h4` / `privacy_p4` | Data stored locally | `frostready.db` v3 (`tasks`, `supplies`, `maintenance`, `activity_log`, `meta`, `reminder_state`) + `frostready_prefs` + `frostready_reminders`. | YES |
 | 5 | `privacy_h5` / `privacy_p5` | How data is processed | `ReadinessCalculator.kt` (60/20/20 weights), search/filter, recurring maintenance, `LocaleHelper.kt`. | YES |
 | 6 | `privacy_h6` / `privacy_p6` | Reminders & notifications | `ReminderScheduler.kt` (`AlarmManager.setWindow`, 30-min window, no exact alarm), `NotificationHelper.kt` (`VISIBILITY_PRIVATE`, internal deep links). Distinguishes OS display. | YES |
