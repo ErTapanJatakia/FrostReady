@@ -706,7 +706,7 @@ class ComprehensiveAccessibilityTest {
         DashboardAndOverviewScreens.renderReadinessOverview(rc, overviewBox)
         val overviewTexts = collectTexts(overviewBox)
         assertTrue(overviewTexts.contains(ctx.getString(R.string.a11y_readiness_table_title)))
-        val readinessTables = collectViews(overviewBox).filterIsInstance<android.widget.TableLayout>()
+        val readinessTables = collectViewsOfType(overviewBox, android.widget.TableLayout::class.java)
         assertTrue("Readiness summary must be a real TableLayout", readinessTables.isNotEmpty())
         val readinessTableTexts = collectTexts(readinessTables.first())
         assertTrue(readinessTableTexts.contains(ctx.getString(R.string.table_metric)))
