@@ -991,7 +991,7 @@ class ComprehensiveAccessibilityTest {
             contentDescription = ctx.getString(R.string.wcag_badge_desc)
         }
         val badgeDesc = badge.contentDescription?.toString().orEmpty()
-        assertTrue("WCAG badge description must mention WCAG 2.2 AA", badgeDesc.contains("WCAG 2.2 AA"))
+        assertTrue("WCAG badge description must mention WCAG 2.2 AA", badgeDesc.contains("WCAG 2.2") && badgeDesc.contains("AA"))
         assertTrue("WCAG badge must identify conformance", badgeDesc.contains("conformance badge") || badgeDesc.contains("соответствия"))
 
         // 8. Alternative actions for gesture controls

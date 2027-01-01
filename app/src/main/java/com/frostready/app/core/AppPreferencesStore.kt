@@ -94,8 +94,8 @@ class AppPreferencesStore(context: Context) {
     }
 
     /**
-     * Custom app-wide text scale percentage in [50, 200] stepped by 5%, or null when following
-     * the device system text scale setting. Corrupt values safely revert to system default.
+     * Custom app-wide text scale percentage in [50, 200] stepped by 5%. The default and reset value is
+     * 85%; corrupt or legacy system-default sentinel values also resolve to this app default.
      */
     fun getCustomTextScalePercent(): Int? {
         val raw = safeGetInt(KEY_CUSTOM_TEXT_SCALE_PERCENT, DEFAULT_TEXT_SCALE_PERCENT)

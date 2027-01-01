@@ -94,7 +94,7 @@
 
     <!-- Phase 2: Dashboard metrics & formula -->
     <string name="overall_readiness">Общая готовность</string>
-    <string name="readiness_formula_note" formatted="false">Расчёт по сохранённым данным: задачи (60% с учётом приоритета), обслуживание (20%), запасы (20%). Пустые разделы исключаются.</string>
+    <string name="readiness_formula_note" formatted="false">Оценка готовности рассчитывается по сохранённым данным:\n1. Задачи — 60% (с учётом приоритета).\n2. Обслуживание — 20%.\n3. Запасы — 20%.\nПустые разделы не учитываются.</string>
     <string name="metric_pending">В работе</string>
     <string name="metric_overdue">Просрочено</string>
     <string name="metric_high_priority">С высоким приоритетом</string>

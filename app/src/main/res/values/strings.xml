@@ -94,7 +94,7 @@
 
     <!-- Phase 2: Dashboard metrics & formula -->
     <string name="overall_readiness">Overall readiness</string>
-    <string name="readiness_formula_note" formatted="false">Calculated from saved data: tasks (60%, weighted by priority), maintenance (20%), supplies (20%). Empty sections are excluded.</string>
+    <string name="readiness_formula_note" formatted="false">Readiness score is based on saved records:\n1. Tasks — 60% (weighted by priority).\n2. Maintenance — 20%.\n3. Supplies — 20%.\nEmpty sections are excluded.</string>
     <string name="metric_pending">Pending</string>
     <string name="metric_overdue">Overdue</string>
     <string name="metric_high_priority">High priority</string>
