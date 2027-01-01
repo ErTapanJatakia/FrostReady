@@ -1487,7 +1487,7 @@ class MainActivity : Activity(), ScreenActions {
             var flags = View.SYSTEM_UI_FLAG_LAYOUT_STABLE or
                 View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN or
                 View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
-            if (darkStatusIcons && Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+            if (darkStatusIcons) {
                 @Suppress("DEPRECATION")
                 flags = flags or View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR
             }
