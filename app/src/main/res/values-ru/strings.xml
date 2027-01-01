@@ -202,7 +202,7 @@
     <string name="nav_search">Поиск</string>
     <string name="nav_settings">Настройки</string>
     <string name="splash_offline_badge">Сначала офлайн.\nВаши данные остаются только на этом устройстве.</string>
-    <string name="splash_tap_to_continue">Нажмите в любом месте, чтобы продолжить</string>
+    <string name="splash_tap_to_continue">Нажмите в любом месте, чтобы продолжить (%1$d)</string>
     <string name="onb_step_indicator">Шаг %1$d из %2$d</string>
     <string name="onb_skip">Пропустить</string>
     <string name="onb_back">Назад</string>
