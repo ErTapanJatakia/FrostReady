@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string name="app_name">FrostReady</string>
     <string name="tagline">Подготовьте дом к зиме.</string>
     <string name="readiness">Готовность к зиме</string>
@@ -482,7 +482,7 @@
     <string name="onb_accessibility_btn">Доступность</string>
     <string name="form_required_marker">(Обязательно)</string>
     <string name="form_optional_marker">(Необязательно)</string>
-    <string name="form_date_format_help">Формат: ГГГГ-ММ-ДД (например, 2026-12-26)</string>
+    <string name="form_date_format_help" tools:ignore="TypographyDashes">Формат: ГГГГ-ММ-ДД (например, 2026-12-26)</string>
     <string name="form_number_format_help">Введите неотрицательное число (например, 2 или 1.5)</string>
     <string name="form_recurrence_format_help">Введите целое число дней от 1 до 3650</string>
     <string name="a11y_disabled_state">Недоступно</string>
