@@ -368,7 +368,6 @@
     <string name="accessibility_subtitle">WCAG 2.2 AA design target &amp; self-assessment</string>
     <string name="wcag_badge_desc">WCAG 2.2 AA blue badge indicating a self-assessed target only, not an independent certification</string>
     <string name="a11y_self_assessment_note">Self-assessed WCAG 2.2 AA design target by app owner Er. Tapan Jatakia — WCAG Auditor. No independent certification or external verification is claimed.</string>
-    <string tools:ignore="PluralsCandidate" name="a11y_readiness_chart_desc">Overall readiness chart: %1$d percent</string>
     <string tools:ignore="PluralsCandidate" name="a11y_progress_desc">Progress: %1$d percent</string>
     <string name="a11y_filter_category_label">Filter by category</string>
     <string name="a11y_h1">Accessibility commitment</string>
