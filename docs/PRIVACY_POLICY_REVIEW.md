@@ -103,8 +103,8 @@ Official RuStore references:
 
 The current consolidated text of Federal Law No. 152-FZ should be checked as of the date the publisher actually submits the app. The following provisions are particularly relevant:
 - **Article 22(1)** establishes advance notification to the authorised personal-data protection body as the general rule for a personal-data operator, subject to the exceptions in Article 22(2). Article 22(2)'s exceptions must be tested against the publisher's actual status and processing; an app's offline design alone does not establish an exemption.
-- **Article 18(5)** restricts use of databases located outside the Russian Federation for specified operations when collecting personal data of Russian citizens, subject to statutory exceptions. The reviewed FrostReady build has no publisher-operated backend, but counsel should determine the implications for any user-device storage, the publisher's role and actual user flows; the app's offline architecture is not itself a blanket legal conclusion.
-- **Article 18.1 and Article 19** concern operator obligations and security measures; counsel should assess what applies to the actual operator and processing model.
+- **Article 18(5)** restricts specified operations using databases located outside the Russian Federation when collecting personal data of Russian citizens, subject to statutory exceptions. The reviewed FrostReady build has no publisher-operated backend; the app's offline architecture is favourable evidence but is not itself a blanket legal conclusion. See RUSSIAN_PRIVACY_LEGAL_REVIEW.md.
+- **Article 18.1 and Article 19** concern operator obligations and security measures; the detailed AI assessment and owner decisions are recorded in RUSSIAN_PRIVACY_LEGAL_REVIEW.md.
 
 Reference texts:
 - Federal Law No. 152-FZ, Article 22 (current consolidated text): https://www.consultant.ru/document/cons_doc_LAW_61801/d996966e22e1320c9de1ab82d9f6be12c3d9d765/
