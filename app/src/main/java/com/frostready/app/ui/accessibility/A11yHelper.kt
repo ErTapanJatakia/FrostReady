@@ -138,9 +138,7 @@ object A11yHelper {
     /** Announces a brief message via the view's live region / accessibility service if active. */
     fun announcePolite(view: View, message: CharSequence) {
         if (message.isBlank()) return
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.JELLY_BEAN) {
-            @Suppress("DEPRECATION")
-            view.announceForAccessibility(message)
-        }
+        @Suppress("DEPRECATION")
+        view.announceForAccessibility(message)
     }
 }
