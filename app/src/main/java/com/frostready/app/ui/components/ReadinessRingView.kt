@@ -1,5 +1,7 @@
 package com.frostready.app.ui.components
 
+import android.annotation.SuppressLint
+
 import android.content.Context
 import android.graphics.Canvas
 import android.graphics.Paint
@@ -12,6 +14,7 @@ import com.frostready.app.ui.theme.FrostTheme
 /**
  * Crisp circular readiness gauge drawn natively with theme-aware WCAG colors.
  */
+@SuppressLint("ViewConstructor") // Programmatic-only chart; palette and value are required constructor inputs.
 class ReadinessRingView(
     context: Context,
     private val palette: FrostPalette,
