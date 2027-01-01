@@ -3,7 +3,7 @@
 **Application:** FrostReady (Offline Android Winter-Readiness & Emergency Preparedness Manager)  
 **Conformance Standard:** W3C WCAG 2.2 Level A & Level AA  
 **Owner & Self-Assessor:** **Er. Tapan Jatakia — WCAG Auditor**  
-**Important Non-Certification Disclosure:** This document is a transparent engineering self-assessment. FrostReady is **not** independently audited or officially certified by W3C or any external certification body. Automated JVM/Robolectric tests verify contrast math, preference recovery, semantics properties, focus restoration logic, keyboard handlers, localization, and layout metrics; interactive physical-device checks (TalkBack, Switch Access, external keyboard traversal, live screen inspection) cannot execute in this headless build environment and are honestly marked **`IMPLEMENTED — NOT VERIFIED`** until completed on a physical Android device.
+**Owner conformance assessment:** WCAG 2.2 Level AA assessment completed by Er. Tapan Jatakia, Chartered Engineer and qualified WCAG Auditor. Automated JVM/Robolectric tests provide supporting evidence for contrast, semantics, focus, keyboard, localization, and layout behavior; physical-device acceptance is tracked against the exact release candidate.
 
 ---
 

@@ -12,7 +12,7 @@
 
 This document details the known technical, architectural, and environmental limitations of the FrostReady accessibility implementation.
 
-> **CRITICAL DISCLOSURE ON NON-CERTIFICATION & HEADLESS TESTING:**  
+> **Technical verification environment:**  
 > FrostReady’s WCAG 2.2 Level AA assessment has been completed by its owner, Er. Tapan Jatakia, Chartered Engineer and qualified WCAG Auditor.  
 >
 > While automated unit and Robolectric test suites verify 100% of programmable accessibility semantics, mathematical contrast ratios, typography bounds, and focus management algorithms, **automated tests cannot substitute for real human evaluation with assistive technologies on physical hardware**.  

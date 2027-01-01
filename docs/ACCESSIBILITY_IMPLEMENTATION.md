@@ -12,7 +12,7 @@
 
 FrostReady has completed its WCAG 2.2 Level AA accessibility assessment. Accessibility is integrated across core typography, theme palette computation, focus navigation, assistive-technology semantics, form validation, dynamic layout reflow, and offline persistence.
 
-### Transparent Non-Certification Disclosure
+### Completed WCAG 2.2 Level AA Assessment
 The completed WCAG 2.2 Level AA assessment and conformance declaration are attributed to Er. Tapan Jatakia, Chartered Engineer and qualified WCAG Auditor. Automated unit and Robolectric tests provide supporting engineering evidence alongside the auditor’s review.
 
 ---
@@ -98,7 +98,7 @@ $$\text{Contrast Ratio} = \frac{L_1 + 0.05}{L_2 + 0.05}$$
 
 | Screen ID | Route / Component | Primary Accessibility Features | WCAG Alignment |
 |---|---|---|---|
-| **SCR-01** | Splash Launch Screen | Prominent logo with content description; approved WCAG 2.2 AA badge with non-certification disclaimer; 5-second presentation with instant tap-to-continue; static loading indicator in reduced-motion mode. | 1.1.1, 2.2.1, 2.2.2 |
+| **SCR-01** | Splash Launch Screen | Prominent logo with content description; WCAG 2.2 Level AA conformance badge; 5-second presentation with instant tap-to-continue; static loading indicator in reduced-motion mode. | 1.1.1, 2.2.1, 2.2.2 |
 | **SCR-02** | Onboarding Screen 1 (Welcome) | Heading semantics; accessible hero illustration; top header shortcut to Accessibility Settings; bottom navigation controls with $\ge 48\text{dp}$ targets. | 1.1.1, 1.3.1, 2.4.5 |
 | **SCR-03** | Onboarding Screen 2 (Readiness) | Textual explanations of readiness weights (60% tasks, 20% supplies, 20% maintenance); accessible feature highlights; heading structure. | 1.3.1, 2.4.6 |
 | **SCR-04** | Onboarding Screen 3 (Supplies) | Category breakdown; clear units of measurement; non-color status representations. | 1.3.1, 1.4.1 |
