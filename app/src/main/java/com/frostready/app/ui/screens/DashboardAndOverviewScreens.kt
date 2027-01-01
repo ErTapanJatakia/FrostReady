@@ -221,11 +221,29 @@ object DashboardAndOverviewScreens {
             }
         }
 
-        // Winter tip card
-        container.addView(FrostUi.card(ctx, p, fillColor = p.primaryContainer, strokeColor = p.primary, paddingDp = 16).apply {
+        // Winter tip card: rotate localized tips while attached; stop callbacks when the screen leaves view.
+        val tipValues = ctx.resources.getStringArray(R.array.winter_tips)
+        val tipBody = FrostUi.bodyText(ctx, p, tipValues.firstOrNull() ?: ctx.getString(R.string.tip_text), color = p.onPrimaryContainer, sizeSp = 14f)
+        val tipCard = FrostUi.card(ctx, p, fillColor = p.primaryContainer, strokeColor = p.primary, paddingDp = 16).apply {
             addView(FrostUi.bodyText(ctx, p, ctx.getString(R.string.winter_tip), color = p.onPrimaryContainer, sizeSp = 15f, bold = true, bottomPaddingDp = 4))
-            addView(FrostUi.bodyText(ctx, p, ctx.getString(R.string.tip_text), color = p.onPrimaryContainer, sizeSp = 14f))
-        })
+            addView(tipBody)
+        }
+        if (tipValues.size > 1) {
+            var tipIndex = 0
+            val rotateTip = object : Runnable {
+                override fun run() {
+                    if (!tipCard.isAttachedToWindow) return
+                    tipIndex = (tipIndex + 1) % tipValues.size
+                    tipBody.text = tipValues[tipIndex]
+                    tipCard.postDelayed(this, 10_000L)
+                }
+            }
+            tipCard.addOnAttachStateChangeListener(object : View.OnAttachStateChangeListener {
+                override fun onViewAttachedToWindow(v: View) { v.postDelayed(rotateTip, 10_000L) }
+                override fun onViewDetachedFromWindow(v: View) { v.removeCallbacks(rotateTip) }
+            })
+        }
+        container.addView(tipCard)
 
         // Localized offline footer
         container.addView(FrostUi.labelText(ctx, p, ctx.getString(R.string.footer_offline), sizeSp = 12f).apply {
