@@ -605,4 +605,7 @@
         <item quantity="many">%1$d записей</item>
         <item quantity="other">%1$d записи</item>
     </plurals>
+    <string name="form_field_label_required">%1$s %2$s</string>
+    <string name="form_field_label_optional">%1$s %2$s</string>
+    <string name="category_guidance_summary">%1$s: %2$s</string>
 </resources>
