@@ -7,7 +7,7 @@
 
 ## Executive decision
 
-**Status: NOT READY TO SUBMIT.** The current main commit is `c94def9b86c75e5c899c67df10d9d9cb3fc30966`; Android CI run `53080491370` passed 68 unit tests, 2 API 35 emulator instrumentation tests, release signing verification and artifact upload. The signed APK SHA-256 is recorded in the current-main evidence addendum below. The run #205 artifact remains the last build independently inspected in this historical record for package/version, SDK metadata and signer certificate; CI's later signature checks are not a substitute for a fresh independent manifest inspection. Store submission remains blocked by missing verified store media, RuStore Console entry of the reviewed data-safety declaration, public policy URL verification, AI Russian privacy/legal-risk assessment is documented; publisher human review and targeted policy corrections remain pending, together with listing completion. Earlier owner-confirmed physical phone/accessibility testing applies to the tested build and must not be represented as acceptance of every later artifact. No RuStore upload, moderation submission, or publication is evidenced.
+**Status: NOT READY TO SUBMIT.** The current main commit is `c94def9b86c75e5c899c67df10d9d9cb3fc30966`; Android CI run `53080491370` passed 68 unit tests, 2 API 35 emulator instrumentation tests, release signing verification and artifact upload. The signed APK SHA-256 is recorded in the current-main evidence addendum below. The run #205 artifact remains the last build independently inspected in this historical record for package/version, SDK metadata and signer certificate; CI's later signature checks are not a substitute for a fresh independent manifest inspection. Store submission remains blocked by missing verified store media, RuStore Console entry of the reviewed data-safety declaration, public policy URL verification, publisher human review of the completed AI Russian privacy/legal-risk assessment and targeted policy corrections, together with listing completion. Earlier owner-confirmed physical phone/accessibility testing applies to the tested build and must not be represented as acceptance of every later artifact. No RuStore upload, moderation submission, or publication is evidenced.
 
 
 ## Current main-branch evidence — 1 January 2027
@@ -77,7 +77,7 @@ RuStore requires a data-types/categories declaration for each version. Its docum
 - [x] Engineering review completed; recommended RuStore categories and field-by-field answers documented in [RuStore Data Safety Declaration](RUSTORE_DATA_SAFETY_DECLARATION.md).
 - [x] Russian privacy policy reviewed and clarified in [Privacy Policy Review](PRIVACY_POLICY_REVIEW.md).
 - [ ] Enter and save the reviewed declaration in RuStore Console; explicitly account for user-initiated JSON backup sharing.
-- [ ] Obtain publisher human review of operator status, legal basis, address and notification position on operator status, lawful basis, notification, localisation and other formalities applicable to the actual deployment. This engineering assessment is not a legal compliance opinion.
+- [ ] Publisher to review and decide operator status, Article 6 legal basis, verified address and Article 22 notification position using docs/RUSSIAN_PRIVACY_LEGAL_REVIEW.md. This AI assessment is not a formal legal opinion.
 
 Reviewed Russian policy: [docs/PRIVACY_POLICY_RU.md](PRIVACY_POLICY_RU.md). Proposed stable app-card URL after merge: `https://github.com/ErTapanJatakia/FrostReady/blob/main/docs/PRIVACY_POLICY_RU.md`.
 
@@ -169,7 +169,7 @@ PR #9 and PR #11 are closed as superseded. Their instrumentation failures occurr
 | APK SHA-256 | `db26b6f960be25f2178acc3476df92da0a29907eec3ae30b56e8e3018dbf98a6` |
 | Artifact expiry | 14 January 2027 |
 
-The APK was downloaded and its SHA-256 independently calculated. CI's APK signature verification and pinned signer check passed. The run #205 artifact above remains the latest build whose compiled manifest and signer certificate were independently inspected in this working record. Preserve the run #215 APK before artifact expiry. Store submission remains on HOLD pending public privacy URL verification, RuStore Console declaration, Russian legal review, final store media/listing and focused privacy-screen review.
+The APK was downloaded and its SHA-256 independently calculated. CI's APK signature verification and pinned signer check passed. The run #205 artifact above remains the latest build whose compiled manifest and signer certificate were independently inspected in this working record. Preserve the run #215 APK before artifact expiry. Store submission remains on HOLD pending public privacy URL verification, RuStore Console declaration, publisher human review of the AI legal-risk assessment, final policy corrections, final store media/listing and focused privacy-screen review.
 
 
 ## 10. Latest main-branch CI evidence — run #219 (31 December 2026)
@@ -197,4 +197,4 @@ The current main commit `83e41f14eb4a335eb6894d3874f7f06f9c6f8084` passed [Andro
 
 The APK was downloaded and its SHA-256 independently calculated. CI signature verification against the pinned release certificate passed. Run #205 remains the latest APK independently inspected for compiled package/version, SDK metadata and signer fingerprint in this working record; do not imply those fields were independently re-decoded from run #221. The artifact is the latest CI-green signed candidate, not RuStore approval.
 
-**Release decision remains HOLD.** Public logged-out privacy URL verification, RuStore Console declaration and its backup-file classification, Russian privacy publisher human review, store listing/media, focused in-app privacy-screen review, and remaining larger-screen/selected physical edge-case validation are outstanding.
+**Release decision remains HOLD.** Public logged-out privacy URL verification, RuStore Console declaration and its backup-file classification, publisher human review of the Russian privacy/legal-risk assessment, store listing/media, focused in-app privacy-screen review, and remaining larger-screen/selected physical edge-case validation are outstanding.
