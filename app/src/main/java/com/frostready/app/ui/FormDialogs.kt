@@ -32,7 +32,11 @@ object FormDialogs {
 
     private fun fieldLabel(context: Context, text: String, required: Boolean = false): TextView = TextView(context).apply {
         val marker = if (required) context.getString(R.string.form_required_marker) else context.getString(R.string.form_optional_marker)
-        this.text = "$text $marker"
+        this.text = context.getString(
+            if (required) R.string.form_field_label_required else R.string.form_field_label_optional,
+            text,
+            marker
+        )
         textSize = 13f
         setPadding(0, dp(context, 10), 0, dp(context, 2))
     }
