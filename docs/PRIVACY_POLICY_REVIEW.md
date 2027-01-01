@@ -8,7 +8,7 @@
 
 **Engineering review: PASS WITH DISCLOSURES.** The policy is materially consistent with the documented offline-first architecture. The Russian policy has been clarified to enumerate local user-generated content, app-interaction history, processing purposes, the user-initiated Android share flow, retention, deletion limitations and the absence of application-level encryption.
 
-**Legal sign-off: NOT PROVIDED.** This review does not determine whether Er Tapan Jatakia is a personal-data operator under every relevant scenario, whether a Roskomnadzor notification is required, what lawful basis applies to personal data users may type into notes, or whether additional Russian-law formalities apply. Those questions require review by qualified Russian privacy counsel before publication/submission.
+**Russian privacy/legal-risk review:** Completed by ChatGPT and recorded in [RUSSIAN_PRIVACY_LEGAL_REVIEW.md](RUSSIAN_PRIVACY_LEGAL_REVIEW.md). The publisher is the sole human reviewer for this project workflow. No external-counsel sign-off is being requested or represented. The AI review is not a formal legal opinion; the remaining owner decisions and policy corrections are listed in that report.
 
 **RuStore declaration: READY AS A WORKSHEET, NOT YET SUBMITTED.** Recommended categories are Other user-generated content, App interactions, and Files and docs. The Files and docs classification is included because FrostReady both creates a user-selected JSON backup document and opens a user-selected backup document through Android's Storage Access Framework (SAF). Console answers and the explicit user-initiated share behaviour are documented in docs/RUSTORE_DATA_SAFETY_DECLARATION.md.
 
@@ -55,18 +55,9 @@ Classify both **Other user-generated content** and **Files and docs**. These des
 
 For data sharing, disclose the optional Android system share flow: the user may explicitly select a target application to receive the exported backup. FrostReady does not send records automatically, does not choose recipients and has no remote server. If the Console's sharing field is ambiguous, resolve it against the live RuStore instructions rather than asserting “never shared”.
 
-## 5. Important legal review questions — owner/counsel action required
+## 5. Russian-law review findings
 
-Before RuStore moderation, obtain a documented answer to each:
-
-- Who is the legally responsible personal-data operator/controller for each scenario: the app publisher, the device user, or both in different roles?
-- Does the app publisher's role and distribution to Russian users trigger a Roskomnadzor operator-notification requirement or an applicable exemption?
-- What lawful basis and user-facing notice are required if users voluntarily enter identifiable personal data about themselves or others in notes?
-- Do Russian data-localisation requirements apply to any publisher-controlled processing? The reviewed app architecture stores records locally and has no publisher backend, but this alone is not a legal determination.
-- Are any additional notices, consent wording, retention terms, or records of processing required for the publisher's actual business/legal status?
-- Does the current Russian policy need a separate named postal address or other operator particulars for the publisher's specific status?
-
-Do not invent a legal basis, assert an exemption, or claim that no filing is required without counsel's confirmation.
+The detailed statutory analysis, risk assessment and targeted policy corrections are recorded in [RUSSIAN_PRIVACY_LEGAL_REVIEW.md](RUSSIAN_PRIVACY_LEGAL_REVIEW.md). The principal unresolved items are the publisher's operator position, Article 22 notification assessment, Article 6 legal basis, a verified publisher address, and a clear data-subject rights-request procedure. These are owner-review items; this project does not require a separate external-counsel sign-off.
 
 ## 6. Public policy publication gate
 
@@ -87,10 +78,11 @@ The publisher must test the exact URL while logged out and paste it into the RuS
 | User-initiated share flow disclosed | PASS |
 | RuStore Console declaration entered and saved | PENDING — publisher account action |
 | Public URL tested logged-out and entered in app card | PENDING — publisher action |
-| Russian privacy counsel sign-off | PENDING — legal review |
+| AI Russian privacy/legal-risk review | COMPLETE — see RUSSIAN_PRIVACY_LEGAL_REVIEW.md |
+| Publisher human review and legal-position decisions | PENDING — publisher |
 | RuStore moderation | NOT SUBMITTED |
 
-**Decision:** Engineering documents are prepared for owner/counsel review and Console entry. Do not represent this as legal approval or completed RuStore submission.
+**Decision:** Engineering and AI legal-risk review documents are prepared for the publisher's human review and later Console entry. Do not represent this as regulator approval, a formal legal opinion, or a completed RuStore submission.
 
 
 ## 8. RuStore's actual User Data Safety taxonomy — official cross-check
@@ -107,7 +99,7 @@ Official RuStore references:
 - Data categories and types: https://www.rustore.ru/help/developers/publishing-and-verifying-apps/app-publication/new-version-app/declare-app-permissions/data-categories
 - App requirements / privacy policy: https://www.rustore.ru/help/developers/publishing-and-verifying-apps/requirement-apps
 
-## 9. Russian-law reference points for counsel (not a legal conclusion)
+## 9. Russian-law reference points (AI legal-risk review; not a formal legal opinion)
 
 The current consolidated text of Federal Law No. 152-FZ should be checked as of the date the publisher actually submits the app. The following provisions are particularly relevant:
 - **Article 22(1)** establishes advance notification to the authorised personal-data protection body as the general rule for a personal-data operator, subject to the exceptions in Article 22(2). Article 22(2)'s exceptions must be tested against the publisher's actual status and processing; an app's offline design alone does not establish an exemption.
@@ -119,4 +111,4 @@ Reference texts:
 - Federal Law No. 152-FZ, Article 18: https://www.consultant.ru/document/cons_doc_LAW_61801/cbf4e15b7c330f9372e876cdf2bc928bad7950ef/
 - Minцифры explanation on Article 18(5) amendments effective 1 July 2025: https://base.garant.ru/412474630/
 
-These references do not replace a written opinion from Russian privacy counsel. In particular, this engineering review does not determine whether the publisher is the operator for data entered and stored solely on a user's device, whether the publisher must file a notification, or whether any localisation requirement applies to the actual arrangement.
+These references inform the AI legal-risk assessment in RUSSIAN_PRIVACY_LEGAL_REVIEW.md. The publisher's human review must decide the actual operator position, Article 22 notification path, legal basis and verified address. No separate external-counsel sign-off is a project gate, and no legal certainty or regulator approval is claimed.
