@@ -426,7 +426,7 @@ object EntryScreens {
             }
             addView(contentCol)
 
-            // Flexible bottom spacer keeps the WCAG badge positioned at bottom-centre of visible content area
+            // Flexible bottom spacer balances the main content within the scroll viewport.
             addView(View(context).apply {
                 layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f)
             })
