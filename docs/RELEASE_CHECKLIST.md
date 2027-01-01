@@ -2,8 +2,8 @@
 
 **Application:** FrostReady (`com.frostready.app`)  
 **Release:** V1 / version 1.0.0 / versionCode 1  
-**Current source baseline:** `main` — `83e41f14eb4a335eb6894d3874f7f06f9c6f8084` (PR #16 documentation reconciliation merged; main CI run #221 passed)  
-**Last updated:** 31 December 2026
+**Current source baseline:** `main` — `c94def9b86c75e5c899c67df10d9d9cb3fc30966` (PR #41 merged; Android CI run `53080491370` passed)  
+**Last updated:** 1 January 2027
 
 ## 1. Previously inspected main-branch CI evidence — run #205
 
@@ -148,3 +148,17 @@ The run #221 APK was downloaded from the GitHub Actions artifact and its SHA-256
 The run #221 test reports confirm **64/64 unit tests passed and 2/2 API 35 instrumentation tests passed**, with zero failures, errors or skips. The two emulator tests cover fresh database creation and v1-to-v3 migration. The run #221 signed APK is the latest CI-green candidate, not a RuStore-approved release.
 
 **Release decision remains HOLD.** Public logged-out privacy URL verification, RuStore Console declaration, Russian privacy counsel review, store listing/media, focused in-app privacy-screen review and outstanding larger-screen/selected physical edge-case validation remain open.
+
+## 12. Current main-branch evidence — 1 January 2027
+
+- **Current main commit:** `c94def9b86c75e5c899c67df10d9d9cb3fc30966` (PR #41 merged).
+- **Android CI:** [run 53080491370](https://github.com/ErTapanJatakia/FrostReady/actions/runs/53080491370) — build and instrumentation jobs succeeded.
+- **Tests:** 68 unit tests and 2 API 35 instrumentation tests passed; zero failures, errors or skips.
+- **Release lint:** zero warnings and zero errors in the parsed release lint report.
+- **Signed artifact:** `FrostReady-release-signed.zip`, artifact ID `18376659251`.
+- **Extracted APK size:** 1,659,783 bytes.
+- **APK SHA-256:** `33530d7a1d7a8687ecee7d7ddba53ee310a43933d0c7778221801ec67bb2ffc2`.
+- **CI checks:** signed release APK verification and package/SDK/permission verification passed.
+
+This section supersedes the older run #221 entry as the current-main CI baseline. The older run-specific sections are retained as historical evidence. PR #41 was a maintenance/lint/test-resource change and did not intentionally alter the app's data model, permissions, package identity, SDK baseline or privacy flows. The current artifact is not RuStore approval. Focused owner acceptance of the current candidate, public policy URL verification, RuStore Console declaration, legal review, listing assets/metadata and moderation remain separate gates.
+
