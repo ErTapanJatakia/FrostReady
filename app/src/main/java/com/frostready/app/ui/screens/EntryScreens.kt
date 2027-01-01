@@ -98,7 +98,7 @@ object EntryScreens {
                     28
                 )
                 layoutParams = LinearLayout.LayoutParams(
-                    FrostTheme.dp(context, badgeWidthDp),
+                    FrostTheme.dp(context, 120),
                     FrostTheme.dp(context, 120)
                 ).apply {
                     gravity = Gravity.CENTER_HORIZONTAL
@@ -442,7 +442,7 @@ object EntryScreens {
                 isClickable = false
                 accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_NONE
                 layoutParams = LinearLayout.LayoutParams(
-                    FrostTheme.dp(context, 120),
+                    FrostTheme.dp(context, badgeWidthDp),
                     ViewGroup.LayoutParams.WRAP_CONTENT
                 ).apply {
                     gravity = Gravity.CENTER_HORIZONTAL
