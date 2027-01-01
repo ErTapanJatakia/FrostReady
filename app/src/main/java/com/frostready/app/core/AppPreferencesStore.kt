@@ -98,14 +98,14 @@ class AppPreferencesStore(context: Context) {
      * the device system text scale setting. Corrupt values safely revert to system default.
      */
     fun getCustomTextScalePercent(): Int? {
-        val raw = safeGetInt(KEY_CUSTOM_TEXT_SCALE_PERCENT, TEXT_SCALE_SYSTEM_DEFAULT)
-        return if (raw <= 0) null else snapTextScalePercent(raw)
+        val raw = safeGetInt(KEY_CUSTOM_TEXT_SCALE_PERCENT, DEFAULT_TEXT_SCALE_PERCENT)
+        return snapTextScalePercent(if (raw <= 0) DEFAULT_TEXT_SCALE_PERCENT else raw)
     }
 
     fun setCustomTextScalePercent(percent: Int?) {
         val editor = prefs.edit()
         if (percent == null) {
-            editor.putInt(KEY_CUSTOM_TEXT_SCALE_PERCENT, TEXT_SCALE_SYSTEM_DEFAULT)
+            editor.putInt(KEY_CUSTOM_TEXT_SCALE_PERCENT, DEFAULT_TEXT_SCALE_PERCENT)
         } else {
             editor.putInt(KEY_CUSTOM_TEXT_SCALE_PERCENT, snapTextScalePercent(percent))
         }
@@ -116,7 +116,7 @@ class AppPreferencesStore(context: Context) {
      * When true, custom app scale will never shrink text below the user's larger OS font scale.
      */
     fun isRespectSystemLargerText(): Boolean =
-        safeGetBoolean(KEY_RESPECT_SYSTEM_LARGER_TEXT, true)
+        safeGetBoolean(KEY_RESPECT_SYSTEM_LARGER_TEXT, false)
 
     fun setRespectSystemLargerText(respect: Boolean) {
         prefs.edit().putBoolean(KEY_RESPECT_SYSTEM_LARGER_TEXT, respect).apply()
@@ -171,7 +171,7 @@ class AppPreferencesStore(context: Context) {
         const val MIN_TEXT_SCALE_PERCENT = 50
         const val MAX_TEXT_SCALE_PERCENT = 200
         const val TEXT_SCALE_STEP_PERCENT = 5
-        const val DEFAULT_TEXT_SCALE_PERCENT = 100
+        const val DEFAULT_TEXT_SCALE_PERCENT = 85
         const val TEXT_SCALE_SYSTEM_DEFAULT = -1
 
         private const val KEY_THEME_MODE = "theme_mode"

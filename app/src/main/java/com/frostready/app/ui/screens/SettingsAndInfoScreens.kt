@@ -664,12 +664,12 @@ object SettingsAndInfoScreens {
                 ctx, p,
                 ctx.getString(R.string.privacy_question_title),
                 color = p.onPrimaryContainer, sizeSp = 17f, bold = true, bottomPaddingDp = 6
-            ).apply { A11yHelper.setHeading(this) })
+            ).apply { gravity = Gravity.START; A11yHelper.setHeading(this) })
             addView(FrostUi.bodyText(
                 ctx, p,
                 ctx.getString(R.string.privacy_question_answer),
                 color = p.onPrimaryContainer, sizeSp = 14f
-            ))
+            ).apply { gravity = Gravity.START; if (android.os.Build.VERSION.SDK_INT >= 26) justificationMode = android.text.Layout.JUSTIFICATION_MODE_INTER_WORD })
         })
 
         val sections = listOf(
@@ -695,7 +695,7 @@ object SettingsAndInfoScreens {
             R.string.privacy_h20 to R.string.privacy_p20
         )
         for ((headRes, bodyRes) in sections) {
-            infoSection(rc, container, ctx.getString(headRes), ctx.getString(bodyRes))
+            infoSection(rc, container, ctx.getString(headRes), ctx.getString(bodyRes), justifyBody = true)
         }
 
         addPublisherContactButtons(rc, container)
@@ -1134,7 +1134,8 @@ object SettingsAndInfoScreens {
             }
             addView(badgeHolder)
             addView(FrostUi.labelText(ctx, p, ctx.getString(R.string.a11y_self_assessment_note)).apply {
-                gravity = Gravity.CENTER
+                gravity = Gravity.START
+                if (android.os.Build.VERSION.SDK_INT >= 26) justificationMode = android.text.Layout.JUSTIFICATION_MODE_INTER_WORD
             })
         })
         container.addView(FrostUi.settingsRow(
@@ -1142,14 +1143,14 @@ object SettingsAndInfoScreens {
             ctx.getString(R.string.a11y_settings_title),
             ctx.getString(R.string.a11y_settings_intro)
         ) { rc.actions.navigate(ScreenRoute.AccessibilitySettings) })
-        infoSection(rc, container, ctx.getString(R.string.a11y_h1), ctx.getString(R.string.a11y_p1))
-        infoSection(rc, container, ctx.getString(R.string.a11y_h2), ctx.getString(R.string.a11y_p2))
-        infoSection(rc, container, ctx.getString(R.string.a11y_h3), ctx.getString(R.string.a11y_p3))
-        infoSection(rc, container, ctx.getString(R.string.a11y_h4), ctx.getString(R.string.a11y_p4))
-        infoSection(rc, container, ctx.getString(R.string.a11y_h5), ctx.getString(R.string.a11y_p5))
-        infoSection(rc, container, ctx.getString(R.string.a11y_h6), ctx.getString(R.string.a11y_p6))
-        infoSection(rc, container, ctx.getString(R.string.a11y_h7), ctx.getString(R.string.a11y_p7))
-        infoSection(rc, container, ctx.getString(R.string.a11y_h8), ctx.getString(R.string.a11y_p8))
+        infoSection(rc, container, ctx.getString(R.string.a11y_h1), ctx.getString(R.string.a11y_p1), justifyBody = true)
+        infoSection(rc, container, ctx.getString(R.string.a11y_h2), ctx.getString(R.string.a11y_p2), justifyBody = true)
+        infoSection(rc, container, ctx.getString(R.string.a11y_h3), ctx.getString(R.string.a11y_p3), justifyBody = true)
+        infoSection(rc, container, ctx.getString(R.string.a11y_h4), ctx.getString(R.string.a11y_p4), justifyBody = true)
+        infoSection(rc, container, ctx.getString(R.string.a11y_h5), ctx.getString(R.string.a11y_p5), justifyBody = true)
+        infoSection(rc, container, ctx.getString(R.string.a11y_h6), ctx.getString(R.string.a11y_p6), justifyBody = true)
+        infoSection(rc, container, ctx.getString(R.string.a11y_h7), ctx.getString(R.string.a11y_p7), justifyBody = true)
+        infoSection(rc, container, ctx.getString(R.string.a11y_h8), ctx.getString(R.string.a11y_p8), justifyBody = true)
         addPublisherContactButtons(rc, container)
     }
 
@@ -1202,10 +1203,10 @@ object SettingsAndInfoScreens {
     fun renderHelp(rc: ScreenRenderContext, container: LinearLayout) {
         val ctx = rc.context
         val p = rc.palette
-        infoSection(rc, container, ctx.getString(R.string.help_h1), ctx.getString(R.string.help_p1))
-        infoSection(rc, container, ctx.getString(R.string.help_h2), ctx.getString(R.string.help_p2))
-        infoSection(rc, container, ctx.getString(R.string.help_h3), ctx.getString(R.string.help_p3))
-        infoSection(rc, container, ctx.getString(R.string.help_h4), ctx.getString(R.string.help_p4))
+        infoSection(rc, container, ctx.getString(R.string.help_h1), ctx.getString(R.string.help_p1), headingGravity = Gravity.CENTER, justifyBody = true)
+        infoSection(rc, container, ctx.getString(R.string.help_h2), ctx.getString(R.string.help_p2), headingGravity = Gravity.CENTER, justifyBody = true)
+        infoSection(rc, container, ctx.getString(R.string.help_h3), ctx.getString(R.string.help_p3), headingGravity = Gravity.CENTER, justifyBody = true)
+        infoSection(rc, container, ctx.getString(R.string.help_h4), ctx.getString(R.string.help_p4), headingGravity = Gravity.CENTER, justifyBody = true)
 
         container.addView(FrostUi.settingsRow(
             ctx, p, R.drawable.ic_action_accessibility,
@@ -1228,14 +1229,27 @@ object SettingsAndInfoScreens {
         })
     }
 
-    private fun infoSection(rc: ScreenRenderContext, container: LinearLayout, heading: String, body: String) {
+    private fun infoSection(
+        rc: ScreenRenderContext,
+        container: LinearLayout,
+        heading: String,
+        body: String,
+        headingGravity: Int = Gravity.START,
+        justifyBody: Boolean = false
+    ) {
         val ctx = rc.context
         val p = rc.palette
         container.addView(FrostUi.card(ctx, p, paddingDp = 16, marginBottomDp = 10).apply {
             addView(FrostUi.bodyText(ctx, p, heading, sizeSp = 16f, bold = true, bottomPaddingDp = 6).apply {
+                gravity = headingGravity
                 A11yHelper.setHeading(this)
             })
-            addView(FrostUi.bodyText(ctx, p, body, color = p.textSecondary, sizeSp = 14f))
+            addView(FrostUi.bodyText(ctx, p, body, color = p.textSecondary, sizeSp = 14f).apply {
+                gravity = Gravity.START
+                if (justifyBody && android.os.Build.VERSION.SDK_INT >= 26) {
+                    justificationMode = android.text.Layout.JUSTIFICATION_MODE_INTER_WORD
+                }
+            })
         })
     }
 

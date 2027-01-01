@@ -390,6 +390,8 @@ object EntryScreens {
                         color = palette.onPrimaryContainer,
                         sizeSp = 13f
                     ).apply {
+                        gravity = Gravity.START
+                        textAlignment = View.TEXT_ALIGNMENT_VIEW_START
                         layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
                     })
                 })
