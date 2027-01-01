@@ -3,13 +3,13 @@
 **Last updated:** 2026-12-26  
 **Application:** FrostReady (`com.frostready.app`)  
 **Master Logo Path (strict single source):** `app/branding/FrostReady_Logo.png`  
-**Owner & WCAG Self-Assessor:** Er. Tapan Jatakia
+**WCAG Auditor:** Er. Tapan Jatakia — Chartered Engineer and qualified WCAG Auditor
 
 ---
 
 ## 1. Logo Concept — “Warm Hearth Shield”
 
-The FrostReady mark communicates **winter preparedness, safety, warmth, shelter, household resilience, reliability, organization, and confidence** within a **Russian winter context**, appealing calmly to users aged **10–80**:
+The FrostReady mark communicates **winter preparedness, safety, warmth, shelter, household resilience, reliability, organization, and confidence** within a **Russian winter context**, appealing calmly to households preparing for winter:
 
 - **Protective Shield (`#0A3558` with `#A5D7F2` rim):** Represents readiness, reliability, and calm protection against harsh seasonal weather without intimidating emergency/siren imagery.
 - **Symmetrical Winter House (`#FFFFFF`):** Features a strong pitched gable roof and chimney suited to northern and Russian winter homes, resting above a smooth curved snow horizon (`#4F708F`).
@@ -52,7 +52,7 @@ All text pairings target WCAG 2.2 AA contrast (≥4.5:1 normal text, ≥3:1 larg
 
 ## 4. Typography
 
-FrostReady uses crisp platform sans-serif typography scaled strictly in `sp` so system font-size settings (up to 200%+) are respected across ages 10–80:
+FrostReady uses crisp platform sans-serif typography scaled strictly in `sp` so system font-size settings (up to 200%+) are respected across supported device configurations:
 
 | Role | Size | Weight | Notes |
 |---|---|---|---|
@@ -86,7 +86,7 @@ The repository supplies two official badges under `app/branding/`:
 
 **Selection rationale:** `WCAG-2._2-AA-Blue.png` pairs a crisp white W3C panel with a cool ice-blue WCAG 2.2 AA panel (`#B6CEE2`) and bold black lettering. This matches FrostReady's glacial navy/ice palette far more harmoniously than the gold variant while preserving high contrast against both Light surfaces and the Splash screen's Glacial Shield Navy backdrop.
 
-**Integrity:** The bundled resource (`app/src/main/res/drawable-nodpi/wcag_badge_blue.png`) is a **byte-identical, unmodified copy** of `app/branding/WCAG-2._2-AA-Blue.png` (verified via `cmp`). It is displayed at its natural aspect ratio (`adjustViewBounds = true`) on the **Splash screen** and **Accessibility Statement** screen alongside clear self-assessment attribution to Er. Tapan Jatakia.
+**Integrity:** The bundled resource (`app/src/main/res/drawable-nodpi/wcag_badge_blue.png`) is a **byte-identical, unmodified copy** of `app/branding/WCAG-2._2-AA-Blue.png` (verified via `cmp`). It is displayed at its natural aspect ratio (`adjustViewBounds = true`) on the **Splash screen** and **Accessibility Statement** screen alongside clear attribution to Er. Tapan Jatakia as the qualified WCAG Auditor responsible for the completed assessment.
 
 ---
 

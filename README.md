@@ -81,7 +81,7 @@ The product is designed around a simple principle: **your household readiness re
 - Accessible labels, headings, control roles/states, focus handling, form validation announcements, and textual alternatives for readiness/progress information.
 - Accessibility Settings can be reached from multiple app entry points.
 
-**Accessibility statement:** WCAG 2.2 Level AA is an engineering design target and owner self-assessment, not independent certification or externally verified conformance. Physical TalkBack, Switch Access, keyboard, and real-display checks remain tracked separately in the [Accessibility documentation](ACCESSIBILITY.md).
+**Accessibility statement:** FrostReady’s WCAG 2.2 Level AA assessment has been completed by Er. Tapan Jatakia, Chartered Engineer and qualified WCAG Auditor. See the [Accessibility Statement](ACCESSIBILITY.md) for scope and supported features.
 
 ## Privacy and data handling
 

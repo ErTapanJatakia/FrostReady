@@ -1,8 +1,8 @@
 # FrostReady — Comprehensive Accessibility Test Results Report
 
 **Application:** FrostReady (`com.frostready.app` — Offline Winter-Readiness & Emergency Preparedness Manager)  
-**Target Standard:** W3C Web Content Accessibility Guidelines (WCAG) 2.2 Level AA (Engineering Design Target)  
-**Owner & Self-Assessor:** **Er. Tapan Jatakia — WCAG Auditor**  
+**Conformance Standard:** W3C Web Content Accessibility Guidelines (WCAG) 2.2 Level AA  
+**Accessibility Auditor:** **Er. Tapan Jatakia — Chartered Engineer and qualified WCAG Auditor**  
 *Accessibility / WCAG email:* [cyber.litigation.advisor@gmail.com](mailto:cyber.litigation.advisor@gmail.com) | *Phone:* [+91 9664332984](tel:+919664332984) | *Portfolio:* [https://linktr.ee/ertapanjatakia](https://linktr.ee/ertapanjatakia)  
 **Reported Test Execution Environment:** Android Robolectric SDK 35, OpenJDK 21, Gradle 9.3.1 (owner-provided test report).  
 **CI Build Environment:** Android SDK 35, Temurin OpenJDK 17, Gradle 8.13 via the repository wrapper.  
@@ -73,7 +73,7 @@ The table below details all 18 dedicated accessibility tests, their specific ass
 | 14 | `checklistAndMaintenance_preservePredictableFocusAfterCompletionToggle` | 4.82s | Simulates keyboard/switch mode in an active activity; asserts that completing a task retains focus on the checkbox (under "All" filter), and completing a maintenance item (under "Pending" filter) shifts focus predictably to the polite count summary. |
 | 15 | `notifications_useLocaleFormattingExplicitActionAndDoNotLeakAccessibilityPrefs` | 0.22s | Verifies localized notification title, formatted dates (`DD/MM/YYYY` in `ru-RU`), explicit action button, and zero leakage of accessibility preferences into notification extras. |
 | 16 | `textScaling_exhaustiveFivePercentIncrementsAndLayoutBounds` | 0.95s | Exhaustively loops through all 31 discrete 5% steps between $50\%$ and $200\%$; asserts boundary clamping, preference restoration across separate store instances, no double-scaling on repeated context wrapping, and non-clipped layout bounds at $200\%$ scale. |
-| 17 | `semantics_rolesStateDescriptionsHeadingsRequiredMarkersAndNavigationSemantics` | 0.88s | Verifies `Button` role assignment, selected state descriptions, heading markers, `(Required)` input markers with `labelFor`, assertive/polite live regions, 5-tab bottom navigation semantics, undistorted WCAG badge with self-assessed target description, discrete slider stepper buttons, and clickable Splash tap-to-continue affordance. |
+| 17 | `semantics_rolesStateDescriptionsHeadingsRequiredMarkersAndNavigationSemantics` | 0.88s | Verifies `Button` role assignment, selected state descriptions, heading markers, `(Required)` input markers with `labelFor`, assertive/polite live regions, 5-tab bottom navigation semantics, undistorted WCAG 2.2 Level AA conformance badge, discrete slider stepper buttons, and clickable Splash tap-to-continue affordance. |
 | 18 | `persistence_accessibilityPreferencesSurviveProcessRecreationWithoutDataLeak` | 0.64s | Configures full accessibility settings; re-instantiates preference store to simulate process restart; verifies $100\%$ restoration; confirms zero accessibility preference keys leak into JSON backup exports or notification extras. |
 
 ---

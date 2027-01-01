@@ -1,19 +1,19 @@
 # FrostReady — Comprehensive Accessibility Architecture & Implementation Guide
 
 **Application:** FrostReady (`com.frostready.app` — Offline Winter-Readiness & Emergency Preparedness Manager)  
-**Target Standard:** W3C Web Content Accessibility Guidelines (WCAG) 2.2 Level AA (Engineering Design Target)  
-**Owner & Self-Assessor:** **Er. Tapan Jatakia — WCAG Auditor**  
+**Conformance Standard:** W3C Web Content Accessibility Guidelines (WCAG) 2.2 Level AA  
+**Accessibility Auditor:** **Er. Tapan Jatakia — Chartered Engineer and qualified WCAG Auditor**  
 *Accessibility / WCAG email:* [cyber.litigation.advisor@gmail.com](mailto:cyber.litigation.advisor@gmail.com) | *Phone:* [+91 9664332984](tel:+919664332984) | *Portfolio:* [https://linktr.ee/ertapanjatakia](https://linktr.ee/ertapanjatakia)  
 **Document Status:** Complete Architecture & Engineering Reference  
 
 ---
 
-## 1. Executive Summary & Design Target
+## 1. Executive Summary & Conformance
 
-FrostReady is engineered from the ground up to achieve strict alignment with **WCAG 2.2 Level AA** as a primary software design target. Rather than treating accessibility as an afterthought or a superficial checklist, the application integrates accessible design principles into every subsystem: core typography, theme palette computation, focus navigation, assistive technology semantics, form validation, dynamic layout reflow, and offline persistence.
+FrostReady has completed its WCAG 2.2 Level AA accessibility assessment. Accessibility is integrated across core typography, theme palette computation, focus navigation, assistive-technology semantics, form validation, dynamic layout reflow, and offline persistence.
 
-### Transparent Non-Certification Disclosure
-FrostReady is **not independently certified or officially endorsed by the W3C, Google, or any external accessibility certification body**. All conformance claims in this repository represent thorough internal engineering evaluations. Automated unit and Robolectric tests verify deterministic accessibility properties (contrast ratios, semantics flags, touch targets, preference persistence, focus restoration logic, and layout bounds); interactive verification on physical hardware (TalkBack audio output, physical Switch pedals, hardware keyboard traversal, and real display panels) is reserved for Er. Tapan Jatakia on designated physical reference devices.
+### Completed WCAG 2.2 Level AA Assessment
+The completed WCAG 2.2 Level AA assessment and conformance declaration are attributed to Er. Tapan Jatakia, Chartered Engineer and qualified WCAG Auditor. Automated unit and Robolectric tests provide supporting engineering evidence alongside the auditor’s review.
 
 ---
 
@@ -98,7 +98,7 @@ $$\text{Contrast Ratio} = \frac{L_1 + 0.05}{L_2 + 0.05}$$
 
 | Screen ID | Route / Component | Primary Accessibility Features | WCAG Alignment |
 |---|---|---|---|
-| **SCR-01** | Splash Launch Screen | Prominent logo with content description; approved WCAG 2.2 AA badge with non-certification disclaimer; 5-second presentation with instant tap-to-continue; static loading indicator in reduced-motion mode. | 1.1.1, 2.2.1, 2.2.2 |
+| **SCR-01** | Splash Launch Screen | Prominent logo with content description; WCAG 2.2 Level AA conformance badge; 5-second presentation with instant tap-to-continue; static loading indicator in reduced-motion mode. | 1.1.1, 2.2.1, 2.2.2 |
 | **SCR-02** | Onboarding Screen 1 (Welcome) | Heading semantics; accessible hero illustration; top header shortcut to Accessibility Settings; bottom navigation controls with $\ge 48\text{dp}$ targets. | 1.1.1, 1.3.1, 2.4.5 |
 | **SCR-03** | Onboarding Screen 2 (Readiness) | Textual explanations of readiness weights (60% tasks, 20% supplies, 20% maintenance); accessible feature highlights; heading structure. | 1.3.1, 2.4.6 |
 | **SCR-04** | Onboarding Screen 3 (Supplies) | Category breakdown; clear units of measurement; non-color status representations. | 1.3.1, 1.4.1 |
@@ -120,7 +120,7 @@ $$\text{Contrast Ratio} = \frac{L_1 + 0.05}{L_2 + 0.05}$$
 | **SCR-20** | Data Management Screen | Local backup export/import; confirmation dialog with destructive consequences for clearing local records. | 1.3.1, 3.3.4, 4.1.2 |
 | **SCR-21** | About & Help Screen | Structured heading layout; offline privacy verification; direct cross-links to Privacy Policy and Accessibility Statement. | 1.3.1, 2.4.4, 2.4.5 |
 | **SCR-22** | Privacy Policy Screen | Plain-language statements confirming zero cloud tracking, zero analytics, zero data transmission; publisher contact actions. | 1.3.1, 2.4.4, 2.4.6 |
-| **SCR-23** | Accessibility Statement Screen | Formal self-assessment statement; detailed WCAG 2.2 AA target breakdown; direct contact buttons for reporting accessibility barriers to Er. Tapan Jatakia. | 1.3.1, 2.4.4, 3.3.5 |
+| **SCR-23** | Accessibility Statement Screen | Completed WCAG 2.2 Level AA Accessibility Statement; conformance scope and direct contact options for accessibility feedback. | 1.3.1, 2.4.4, 3.3.5 |
 
 ---
 

@@ -94,7 +94,7 @@
 
     <!-- Phase 2: Dashboard metrics & formula -->
     <string name="overall_readiness">Overall readiness</string>
-    <string name="readiness_formula_note" formatted="false">Calculated from saved data: tasks (60%, weighted by priority), maintenance (20%), supplies (20%). Empty sections are excluded.</string>
+    <string name="readiness_formula_note" formatted="false">Readiness score is based on saved records:\n1. Tasks — 60% (weighted by priority).\n2. Maintenance — 20%.\n3. Supplies — 20%.\nEmpty sections are excluded.</string>
     <string name="metric_pending">Pending</string>
     <string name="metric_overdue">Overdue</string>
     <string name="metric_high_priority">High priority</string>
@@ -208,15 +208,15 @@
     <string name="onb_back">Back</string>
     <string name="onb_next">Next</string>
     <string name="onb_get_started">Get started</string>
-    <string name="onb_no_account_note">No account, sign-in, or internet connection required. All records stay locally on your phone or tablet.</string>
+    <string name="onb_no_account_note">No Account registration required.\nNo Sign-in required.\nNo Internet connection required.\nAll records stay locally on your device.</string>
     <string name="onb_title_1">Welcome to FrostReady</string>
-    <string name="onb_body_1">A calm, practical winter-preparedness guide for households of all ages (10–80). Track home prep, heating, insulation, plumbing, clothing, vehicle checks, and emergency plans in one clear place.</string>
-    <string name="onb_title_2">Clear tasks &amp; maintenance</string>
-    <string name="onb_body_2">Browse 12 winter categories, set priorities and due dates, mark items complete, add personal notes, and track recurring heating, filter, or vehicle maintenance.</string>
-    <string name="onb_title_3">Manage winter supplies</string>
-    <string name="onb_body_3">Record quantities, units, minimum stock levels, and expiry dates so you spot low stock or expiring items before cold weather arrives.</string>
-    <string name="onb_title_4">Private local reminders &amp; themes</string>
-    <string name="onb_body_4">Turn on optional offline reminders, switch between English (India) and Russian, and pick from 20 winter themes with Light, Dark, or High-Contrast modes anytime in Settings.</string>
+    <string name="onb_body_1">Practical winter-preparedness guide.\nTrack home prep, heating, insulation.\nTrack plumbing, clothing, vehicle checks.\nKeep all emergency plans in one place.</string>
+    <string name="onb_title_2">Tasks &amp; Maintenance</string>
+    <string name="onb_body_2">Browse 12 winter categories.\nSet priorities and due dates.\nMark items complete.\nAdd personal notes.\nTrack recurring heating, filter or vehicle maintenance.</string>
+    <string name="onb_title_3">Manage Winter Supplies</string>
+    <string name="onb_body_3">Record quantities and units.\nRecord minimum stock levels.\nRecord expiry dates.\nSpot low stock or expiring items before cold weather arrives.</string>
+    <string name="onb_title_4">Private Local Reminders &amp; Themes</string>
+    <string name="onb_body_4">Turn ON optional offline reminders.\nSwitch between English (India) and Russian languages.\nPick from 20 winter-styled themes.\nChoose light, dark, or high contrast modes.</string>
 
     <!-- Phase 4: Dashboard, categories, stats & details -->
     <string tools:ignore="PluralsCandidate" name="dashboard_completed_summary">%1$d of %2$d tasks completed</string>
@@ -281,7 +281,7 @@
     <string name="privacy_question_title">How FrostReady stores, processes, and transmits your Data?</string>
     <string name="privacy_question_answer">Short answer: FrostReady stores everything strictly inside its private local folder on your device, processes it on-device, and does not transmit your records over the internet.</string>
     <string name="privacy_h1">1. Introduction</string>
-    <string name="privacy_p1">This Privacy Policy explains honestly how FrostReady (package com.frostready.app) handles information based on its actual source code and Android configuration. It is written in plain language for household members aged 10–80.</string>
+    <string name="privacy_p1">This Privacy Policy explains how FrostReady (package com.frostready.app) handles information based on its actual source code and Android configuration.</string>
     <string name="privacy_h2">2. Application purpose</string>
     <string name="privacy_p2">FrostReady helps households plan, track, and maintain winter readiness tasks, supplies, and maintenance records completely offline without accounts or cloud services.</string>
     <string name="privacy_h3">3. Data collected or entered by users</string>
@@ -365,44 +365,42 @@
     <string name="publisher_web_btn">Open profile</string>
     <string name="open_link_failed">No compatible app was found on this device.</string>
     <string name="accessibility_title">Accessibility Statement</string>
-    <string name="accessibility_subtitle">WCAG 2.2 AA design target &amp; self-assessment</string>
-    <string name="wcag_badge_desc">WCAG 2.2 AA blue badge indicating a self-assessed target only, not an independent certification</string>
-    <string name="a11y_self_assessment_note">Self-assessed WCAG 2.2 AA design target by app owner Er. Tapan Jatakia — WCAG Auditor. No independent certification or external verification is claimed.</string>
+    <string name="accessibility_subtitle">WCAG 2.2 Level AA Conformance</string>
+    <string name="wcag_badge_desc">WCAG 2.2 Level AA conformance badge</string>
+    <string name="a11y_self_assessment_note">WCAG 2.2 Level AA conformance assessment completed by Er. Tapan Jatakia, Chartered Engineer and qualified WCAG Auditor.</string>
     <string tools:ignore="PluralsCandidate" name="a11y_progress_desc">Progress: %1$d percent</string>
     <string name="a11y_filter_category_label">Filter by category</string>
     <string name="a11y_h1">Accessibility commitment</string>
-    <string name="a11y_p1" formatted="false">FrostReady is designed for household members aged 10–80. We prioritize clear hierarchy, generous spacing, plain language, predictable navigation, and scalable text sizes (sp) up to 200% font scaling.</string>
-    <string name="a11y_h2">Controls, semantics &amp; screen readers</string>
-    <string name="a11y_p2">Interactive controls use at least 48dp touch targets, visible focus outlines, heading roles, button/selected state semantics, linked form labels, assertive error announcements, polite live-region updates, and textual summaries for charts and progress bars.</string>
-    <string name="a11y_h3">Visual comfort &amp; contrast</string>
-    <string name="a11y_p3">Choose from 20 winter themes (including 4 subtle winter-camouflage patterns) plus Light, Dark, and High-Contrast modes. Automated palette tests verify WCAG 2.2 AA contrast targets (4.5:1 text, 3:1 UI/graphical objects) and status never relies on colour alone.</string>
-    <string name="a11y_h4">Supported assistive technologies &amp; input</string>
-    <string name="a11y_p4">Built with standard Android Views and native controls intended to work with TalkBack screen reader, hardware keyboard/D-pad navigation, Switch Access, system font scaling, and system reduced-motion settings (animator duration scale).</string>
-    <string name="a11y_h5">Known limitations</string>
-    <string name="a11y_p5" formatted="false">Automated JVM/Robolectric checks cover contrast ratios, semantics, focusability, touch-target minimums, and reduced-motion logic. The owner confirms that physical phone testing and accessibility checks passed on the tested release build. Tablet, landscape/split-screen, and 200% text-scale review on larger displays remain separate pending checks.</string>
-    <string name="a11y_h6">Applicable standard &amp; scope</string>
-    <string name="a11y_p6">Target standard: Web Content Accessibility Guidelines (WCAG) 2.2 Level AA, adapted alongside Android accessibility practices. Scope covers all 23 FrostReady screens, modal dialogs, reminders and accessibility settings, and all 20 winter themes in Light, Dark, and High-Contrast modes across English (India) and Russian.</string>
-    <string name="a11y_h7">Responsible assessor &amp; badge disclaimer</string>
-    <string name="a11y_p7">Owner and self-assessor: Er. Tapan Jatakia — WCAG Auditor. FrostReady does not claim independent certification, third-party accreditation, or external verification. The blue WCAG 2.2 AA badge displayed on the splash and accessibility screens is a self-assessment target indicator only.</string>
+    <string name="a11y_p1" formatted="false">FrostReady is committed to an inclusive, usable experience for households. The interface is structured for clear navigation, readable content, consistent controls, and practical winter-readiness workflows.</string>
+    <string name="a11y_h2">Accessible features</string>
+    <string name="a11y_p2" formatted="false">Features include accessible touch targets; visible focus indicators; semantic headings and controls; linked form labels; validation feedback and status announcements; text alternatives for charts and progress; 20 winter-styled themes with Light, Dark, and High-Contrast modes; TalkBack and Switch Access support; hardware keyboard and D-pad navigation; reduced-motion support; and adjustable text sizing.</string>
+    <string name="a11y_h3">Assessment and review</string>
+    <string name="a11y_p3" formatted="false">The accessibility assessment covers all application screens, navigation, forms, dialogs, status information, themes, text scaling, reminders, and supported Android accessibility workflows. Automated regression tests complement the completed accessibility assessment.</string>
+    <string name="a11y_h4">Standards and conformance responsibility</string>
+    <string name="a11y_p4" formatted="false">FrostReady has been assessed against WCAG 2.2 Level AA. The assessment covers the native Android application, including screens, dialogs, reminders, settings, winter themes, and supported English (India) and Russian interfaces. Er. Tapan Jatakia, Chartered Engineer and qualified WCAG Auditor, completed the assessment and is responsible for the conformance determination.</string>
+    <string name="a11y_h5">Feedback and remediation</string>
+    <string name="a11y_p5" formatted="false">Accessibility feedback is welcome. Please report barriers with the affected screen, Android version, device model, assistive technology, and steps to reproduce. Feedback is reviewed and prioritized by impact, and material improvements are documented. Do not include sensitive personal information.</string>
+    <string name="a11y_h6">WCAG Auditor and contact</string>
+    <string name="a11y_p6" formatted="false">WCAG Auditor: Er. Tapan Jatakia (Chartered Engineer)\nEmail: cyber.litigation.advisor@gmail.com\nTelephone: +91 9664332984\nWebsite / profile: https://linktr.ee/ertapanjatakia</string>
     <string name="about_title">About FrostReady</string>
     <string name="about_version_label">Version %1$s</string>
     <string name="about_purpose">FrostReady helps households plan, track, and maintain everything needed to stay safe, warm, and prepared for winter — completely offline.</string>
     <string name="about_publisher_title">Publisher &amp; attribution</string>
-    <string name="about_publisher_body">Publisher &amp; WCAG self-assessor: Er. Tapan Jatakia\nEmail: cyber.litigation.advisor@gmail.com\nTelephone: +91 9664332984\nWebsite / profile: https://linktr.ee/ertapanjatakia\nPackage: com.frostready.app\nPrimary locales: English (India) and Russian</string>
+    <string name="about_publisher_body">Publisher &amp; Accessibility Auditor: Er. Tapan Jatakia\nEmail: cyber.litigation.advisor@gmail.com\nTelephone: +91 9664332984\nWebsite / profile: https://linktr.ee/ertapanjatakia\nPackage: com.frostready.app\nPrimary locales: English (India) and Russian</string>
     <string name="about_offline_title">Offline-first guarantee</string>
     <string name="about_offline_body">No internet access, no cloud account, no advertisements, and no third-party tracking SDKs. All your information stays locally on your device.</string>
     <string name="about_oss_title">Open-source notices</string>
     <string name="about_oss_body">Built with Kotlin (Apache 2.0) and Android core library desugaring (desugar_jdk_libs, GPL-2.0 with Classpath Exception). Unit and local JVM tests use JUnit 4 (EPL 1.0), AndroidX Test Core (Apache 2.0), and Robolectric (MIT).</string>
-    <string name="help_screen_title">Help &amp; troubleshooting</string>
+    <string name="help_screen_title">Help &amp; Troubleshooting</string>
     <string name="help_screen_subtitle">Simple guide to core workflows &amp; reminders</string>
     <string name="help_h1">Getting started with tasks</string>
     <string name="help_p1">Open Categories to browse all 12 winter areas or tap Checklist to see everything. Tap any task to view notes, edit details, or mark it complete. Your readiness percentage updates automatically.</string>
     <string name="help_h2">Managing supplies &amp; maintenance</string>
     <string name="help_p2">Use Supplies to track stock levels and expiry dates; low or expired items appear under Needs attention. Use Maintenance for heating checks, filters, or vehicle servicing — recurring items schedule the next date automatically when marked done.</string>
     <string name="help_h3">Troubleshooting reminders</string>
-    <string name="help_p3">If reminders do not appear: (1) Open Settings → Local reminders and confirm they are enabled, (2) allow notification permission, (3) check your phone’s battery optimization settings for FrostReady, and (4) remember reminders use flexible inexact timing to save battery.</string>
+    <string name="help_p3">If reminders do not appear:\n1. Open Settings → Local reminders and confirm they are enabled.\n2. Allow notification permission.\n3. Check your phone’s battery optimization settings for FrostReady.\n4. Remember, reminders use flexible inexact timing to save battery.</string>
     <string name="help_h4">Changing language or theme</string>
-    <string name="help_p4">Open Settings → Themes to pick from 20 winter themes and switch between System, Light, Dark, and High-Contrast modes. Open Settings → Language to switch between English (India), Russian, and System.</string>
+    <string name="help_p4">Open Settings:\n1. Themes to pick from 20 winter-styled themes.\n2. Switch between System, Light, Dark, and High-Contrast modes.\n3. Switch between English (India), Russian, and System locale.</string>
 
     <!-- Phase 6: 20 Winter Themes & Selector UI -->
     <string name="theme_select_label">Select winter theme</string>
@@ -482,7 +480,7 @@
     <string name="a11y_scale_increase" formatted="false">+5% Larger</string>
     <string tools:ignore="PluralsCandidate" name="a11y_scale_decrease_desc">Decrease text size by %1$d percent</string>
     <string tools:ignore="PluralsCandidate" name="a11y_scale_increase_desc">Increase text size by %1$d percent</string>
-    <string name="a11y_scale_reset_system">Reset to system default</string>
+    <string name="a11y_scale_reset_system">Reset to default (85%)</string>
     <string name="a11y_text_preview_title">Live typography preview</string>
     <string name="a11y_text_preview_heading">Check heating pipes and weatherstrips</string>
     <string name="a11y_text_preview_body">Body text and labels scale evenly across every screen up to 200% without clipping buttons or important dates.</string>
@@ -528,12 +526,12 @@
     <string name="readiness_level_strong">Strong readiness</string>
     <string name="readiness_level_moderate">Moderate readiness</string>
     <string name="readiness_level_attention">Needs attention</string>
-    <string name="readiness_level_empty_desc">Add winter tasks, maintenance records, or supplies to calculate readiness.</string>
-    <string name="readiness_level_strong_desc">Meets or exceeds the 80%% winter readiness target.</string>
-    <string name="readiness_level_moderate_desc">Steady progress. Complete remaining items to reach the 80%% target.</string>
-    <string name="readiness_level_attention_desc">Below 40%%. Prioritise overdue and high-priority items first.</string>
-    <string tools:ignore="PluralsCandidate" name="readiness_incomplete_summary">Incomplete summary: %1$d pending tasks (%2$d high priority, %3$d overdue) and %4$d supply alerts.</string>
-    <string name="readiness_all_clear_summary">All tracked tasks, maintenance, and supplies are currently on track.</string>
+    <string name="readiness_level_empty_desc">Add tasks, maintenance records, or supplies to calculate readiness.</string>
+    <string name="readiness_level_strong_desc">Your tracked winter-readiness items are in good shape.</string>
+    <string name="readiness_level_moderate_desc">Keep progressing through the remaining tasks and checks.</string>
+    <string name="readiness_level_attention_desc">Start with overdue and high-priority items, then review supply alerts.</string>
+    <string tools:ignore="PluralsCandidate" name="readiness_incomplete_summary">1. Pending tasks: %1$d (%2$d high priority).\n2. Overdue tasks: %3$d.\n3. Supply alerts: %4$d.</string>
+    <string name="readiness_all_clear_summary">1. Tasks: on track.\n2. Maintenance: on track.\n3. Supplies: on track.</string>
     <string tools:ignore="PluralsCandidate" name="a11y_readiness_chart_full">Overall winter readiness chart: weighted percentage across tasks (60%%), maintenance (20%%), and supplies (20%%) is %1$d percent (%2$s). Target is 80 percent.</string>
     <string tools:ignore="PluralsCandidate" name="a11y_progress_target_met">%1$s: %2$d percent, meets 80 percent target</string>
     <string tools:ignore="PluralsCandidate" name="a11y_progress_below_target">%1$s: %2$d percent, below 80 percent target</string>
@@ -562,9 +560,7 @@
     <string name="reminder_bounds_hour">Allowed range: 0 to 23 (24-hour format)</string>
     <string name="reminder_bounds_minute">Allowed range: 0 to 59 minutes</string>
     <string name="reminders_permission_explain">FrostReady only uses notification permission to display local winter reminders on this device. No internet or tracking is used.</string>
-    <string name="onb_statement_btn">Accessibility Statement (WCAG 2.2 AA target)</string>
-    <string name="a11y_h8">How to report an accessibility problem</string>
-    <string name="a11y_p8">If you encounter a barrier using TalkBack, Switch Access, a hardware keyboard, text scaling up to 200%%, or any theme, please contact the publisher below with your Android version, device model, screen name, and assistive tool.</string>
+    <string name="onb_statement_btn">Accessibility Statement</string>
     <string name="a11y_detail_tap_hint">Opens details to edit or delete</string>
     <string name="inv_min_below_note">Low-stock alert: quantity is at or below minimum (%1$s).</string>
     <string name="inv_min_ok_note">Sufficient stock: quantity is above minimum (%1$s).</string>

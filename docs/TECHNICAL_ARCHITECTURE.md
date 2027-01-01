@@ -84,7 +84,7 @@ app/src/main/java/com/frostready/app/
 - **23 screens** rendered declaratively in modular Kotlin View hierarchies with a centered `720dp` tablet reading column (`NavigationRail` at `≥600dp`), API 35 `WindowInsets` padding, and `OnBackInvokedCallback` + `onBackPressed` back handling.
 - **20 distinct winter themes** in Light, Dark, and High-Contrast modes (`FrostTheme` + `WinterThemeCatalog`), with live interactive draft preview (**Apply**, **Cancel**, **Reset to default**).
 - **`en-IN` default** across `values/strings.xml`, `values-en-rIN/strings.xml`, and `AppPreferencesStore`, with complete **`ru-RU`** translation (`values-ru/strings.xml`) and `<plurals>` parity enforced by automated tests.
-- **WCAG 2.2 AA self-assessment architecture** (`ScreenRoute.AccessibilitySettings`, `A11yHelper`, `50%–200%` text scaling, `>=48dp` interactive targets, `labelFor`, `(Required)`/`(Optional)`, headings, pane titles, live regions, explicit contrast checks across all 20 themes) by owner **Er. Tapan Jatakia — WCAG Auditor** (non-certification disclaimer included).
+- **WCAG 2.2 Level AA conformance architecture** (`ScreenRoute.AccessibilitySettings`, `A11yHelper`, `50%–200%` text scaling, `>=48dp` interactive targets, `labelFor`, `(Required)`/`(Optional)`, headings, pane titles, live regions, explicit contrast checks across all 20 themes) by owner **Er. Tapan Jatakia — WCAG Auditor** (completed assessment attributed to the qualified WCAG Auditor).
 
 ---
 

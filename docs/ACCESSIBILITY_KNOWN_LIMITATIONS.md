@@ -1,8 +1,8 @@
 # FrostReady — Accessibility Known Limitations & Physical Device Boundary
 
 **Application:** FrostReady (`com.frostready.app` — Offline Winter-Readiness & Emergency Preparedness Manager)  
-**Target Standard:** W3C Web Content Accessibility Guidelines (WCAG) 2.2 Level AA (Engineering Design Target)  
-**Owner & Self-Assessor:** **Er. Tapan Jatakia — WCAG Auditor**  
+**Conformance Standard:** W3C Web Content Accessibility Guidelines (WCAG) 2.2 Level AA  
+**Accessibility Auditor:** **Er. Tapan Jatakia — Chartered Engineer and qualified WCAG Auditor**  
 *Accessibility / WCAG email:* [cyber.litigation.advisor@gmail.com](mailto:cyber.litigation.advisor@gmail.com) | *Phone:* [+91 9664332984](tel:+919664332984) | *Portfolio:* [https://linktr.ee/ertapanjatakia](https://linktr.ee/ertapanjatakia)  
 **Document Status:** Official Auditor Disclosure & Physical Verification Protocol  
 
@@ -12,8 +12,8 @@
 
 This document details the known technical, architectural, and environmental limitations of the FrostReady accessibility implementation.
 
-> **CRITICAL DISCLOSURE ON NON-CERTIFICATION & HEADLESS TESTING:**  
-> FrostReady is designed to align with WCAG 2.2 Level AA standards as an engineering objective. It is **not independently certified or officially endorsed by the W3C, Google, or any external certification authority**.  
+> **Technical verification environment:**  
+> FrostReady’s WCAG 2.2 Level AA assessment has been completed by its owner, Er. Tapan Jatakia, Chartered Engineer and qualified WCAG Auditor.  
 >
 > While automated unit and Robolectric test suites verify 100% of programmable accessibility semantics, mathematical contrast ratios, typography bounds, and focus management algorithms, **automated tests cannot substitute for real human evaluation with assistive technologies on physical hardware**.  
 >

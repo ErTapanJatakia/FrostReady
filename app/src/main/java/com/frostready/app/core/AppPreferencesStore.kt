@@ -94,18 +94,18 @@ class AppPreferencesStore(context: Context) {
     }
 
     /**
-     * Custom app-wide text scale percentage in [50, 200] stepped by 5%, or null when following
-     * the device system text scale setting. Corrupt values safely revert to system default.
+     * Custom app-wide text scale percentage in [50, 200] stepped by 5%. The default and reset value is
+     * 85%; corrupt or legacy system-default sentinel values also resolve to this app default.
      */
     fun getCustomTextScalePercent(): Int? {
-        val raw = safeGetInt(KEY_CUSTOM_TEXT_SCALE_PERCENT, TEXT_SCALE_SYSTEM_DEFAULT)
-        return if (raw <= 0) null else snapTextScalePercent(raw)
+        val raw = safeGetInt(KEY_CUSTOM_TEXT_SCALE_PERCENT, DEFAULT_TEXT_SCALE_PERCENT)
+        return snapTextScalePercent(if (raw <= 0) DEFAULT_TEXT_SCALE_PERCENT else raw)
     }
 
     fun setCustomTextScalePercent(percent: Int?) {
         val editor = prefs.edit()
         if (percent == null) {
-            editor.putInt(KEY_CUSTOM_TEXT_SCALE_PERCENT, TEXT_SCALE_SYSTEM_DEFAULT)
+            editor.putInt(KEY_CUSTOM_TEXT_SCALE_PERCENT, DEFAULT_TEXT_SCALE_PERCENT)
         } else {
             editor.putInt(KEY_CUSTOM_TEXT_SCALE_PERCENT, snapTextScalePercent(percent))
         }
@@ -116,7 +116,7 @@ class AppPreferencesStore(context: Context) {
      * When true, custom app scale will never shrink text below the user's larger OS font scale.
      */
     fun isRespectSystemLargerText(): Boolean =
-        safeGetBoolean(KEY_RESPECT_SYSTEM_LARGER_TEXT, true)
+        safeGetBoolean(KEY_RESPECT_SYSTEM_LARGER_TEXT, false)
 
     fun setRespectSystemLargerText(respect: Boolean) {
         prefs.edit().putBoolean(KEY_RESPECT_SYSTEM_LARGER_TEXT, respect).apply()
@@ -155,7 +155,7 @@ class AppPreferencesStore(context: Context) {
     fun resetAccessibilityPreferences() {
         prefs.edit()
             .putInt(KEY_CUSTOM_TEXT_SCALE_PERCENT, TEXT_SCALE_SYSTEM_DEFAULT)
-            .putBoolean(KEY_RESPECT_SYSTEM_LARGER_TEXT, true)
+            .putBoolean(KEY_RESPECT_SYSTEM_LARGER_TEXT, false)
             .putBoolean(KEY_INCREASED_READABILITY, false)
             .putBoolean(KEY_ENHANCED_FOCUS_INDICATORS, true)
             .putBoolean(KEY_SIMPLIFIED_LAYOUT, false)
@@ -171,7 +171,7 @@ class AppPreferencesStore(context: Context) {
         const val MIN_TEXT_SCALE_PERCENT = 50
         const val MAX_TEXT_SCALE_PERCENT = 200
         const val TEXT_SCALE_STEP_PERCENT = 5
-        const val DEFAULT_TEXT_SCALE_PERCENT = 100
+        const val DEFAULT_TEXT_SCALE_PERCENT = 85
         const val TEXT_SCALE_SYSTEM_DEFAULT = -1
 
         private const val KEY_THEME_MODE = "theme_mode"

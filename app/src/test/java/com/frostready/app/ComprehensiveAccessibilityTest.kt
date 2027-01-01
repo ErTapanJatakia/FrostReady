@@ -150,8 +150,9 @@ class ComprehensiveAccessibilityTest {
         val ctx = ApplicationProvider.getApplicationContext<Context>()
         val store = AppPreferencesStore(ctx)
 
-        assertNull(store.getCustomTextScalePercent())
-        assertTrue(store.isRespectSystemLargerText())
+        assertEquals(85, store.getCustomTextScalePercent())
+        assertFalse(store.isRespectSystemLargerText())
+        assertEquals(0.85f, LocaleHelper.resolveEffectiveFontScale(1.10f, store.getCustomTextScalePercent(), store.isRespectSystemLargerText()), 0.001f)
         assertFalse(store.isIncreasedReadability())
         assertTrue(store.isEnhancedFocusIndicators())
         assertFalse(store.isSimplifiedLayout())
@@ -183,8 +184,8 @@ class ComprehensiveAccessibilityTest {
         assertEquals(ReducedMotionMode.ALWAYS_REDUCE, reloaded.getReducedMotionMode())
 
         reloaded.resetAccessibilityPreferences()
-        assertNull(reloaded.getCustomTextScalePercent())
-        assertTrue(reloaded.isRespectSystemLargerText())
+        assertEquals(85, reloaded.getCustomTextScalePercent())
+        assertFalse(reloaded.isRespectSystemLargerText())
         assertFalse(reloaded.isIncreasedReadability())
         assertTrue(reloaded.isEnhancedFocusIndicators())
         assertFalse(reloaded.isSimplifiedLayout())
@@ -205,6 +206,19 @@ class ComprehensiveAccessibilityTest {
         assertEquals(1.85f, LocaleHelper.resolveEffectiveFontScale(1.5f, 185, respectLargerSystem = true), 0.001f)
         // When respectLargerSystem = false, custom 120% takes effect directly
         assertEquals(1.2f, LocaleHelper.resolveEffectiveFontScale(1.5f, 120, respectLargerSystem = false), 0.001f)
+
+        // Fine-grained custom scales below a 110% system setting must apply exactly,
+        // rather than being rounded up to the system scale or multiplied twice.
+        for (percent in listOf(105, 100, 95, 90, 85)) {
+            assertEquals(
+                percent / 100f,
+                LocaleHelper.resolveEffectiveFontScale(1.10f, percent, respectLargerSystem = false),
+                0.001f
+            )
+        }
+        assertEquals(1.10f, LocaleHelper.resolveEffectiveFontScale(1.10f, 105, respectLargerSystem = true), 0.001f)
+        val belowSystemContext = LocaleHelper.wrapContext(base, LocaleMode.EN_IN, 1.05f)
+        assertEquals(1.05f, belowSystemContext.resources.configuration.fontScale, 0.001f)
 
         // Repeatedly wrapping context sets exact fontScale without multiplying
         val wrapped1 = LocaleHelper.wrapContext(base, LocaleMode.EN_IN, 1.75f)
@@ -649,13 +663,13 @@ class ComprehensiveAccessibilityTest {
         assertEquals(ThemeMode.SYSTEM, store.getThemeMode())
         assertEquals(WinterThemeId.RUSSIAN_WINTER_CLASSIC, store.getWinterThemeId())
         assertEquals(ReducedMotionMode.FOLLOW_SYSTEM, store.getReducedMotionMode())
-        assertNull(store.getCustomTextScalePercent())
-        assertTrue(store.isRespectSystemLargerText())
+        assertEquals(85, store.getCustomTextScalePercent())
+        assertFalse(store.isRespectSystemLargerText())
         assertFalse(store.isIncreasedReadability())
 
-        // Negative stored integer scale reverts cleanly to system default (null)
+        // Negative stored integer scale reverts cleanly to the 85% app default
         raw.edit().putInt("custom_text_scale_percent", -50).commit()
-        assertNull(store.getCustomTextScalePercent())
+        assertEquals(85, store.getCustomTextScalePercent())
     }
 
     @Test
@@ -685,7 +699,7 @@ class ComprehensiveAccessibilityTest {
         DashboardAndOverviewScreens.renderDashboard(rc, dashBox)
         val dashTexts = collectTexts(dashBox)
         assertTrue(dashTexts.any { it.contains(ResourceLabels.readinessLevel(ctx, snap.overallReadinessPercent, true)) })
-        assertTrue(dashTexts.any { it.contains("Incomplete summary") || it.contains("All tracked") })
+        assertTrue(dashTexts.any { it.contains("Pending tasks") || it.contains("Tasks: on track") })
 
         // Readiness overview renders textual tabular summary + progress breakdowns
         val overviewBox = LinearLayout(ctx)
@@ -736,8 +750,9 @@ class ComprehensiveAccessibilityTest {
         val statementBox = LinearLayout(ctx)
         SettingsAndInfoScreens.renderAccessibilityStatement(rc, statementBox)
         val stmtTexts = collectTexts(statementBox)
-        assertTrue(stmtTexts.contains(ctx.getString(R.string.a11y_h8)))
+        assertTrue(stmtTexts.contains(ctx.getString(R.string.a11y_h6)))
         assertTrue(stmtTexts.any { it.contains("TalkBack") && it.contains("Switch Access") })
+        assertTrue(stmtTexts.any { it.contains("cyber.litigation.advisor@gmail.com") })
         findButtonByText(statementBox, ctx.getString(R.string.publisher_email_btn))?.performClick()
         assertTrue(actions.openedUris.any { it.startsWith("mailto:") })
         db.close()
@@ -888,15 +903,15 @@ class ComprehensiveAccessibilityTest {
         store.setCustomTextScalePercent(240)
         assertEquals(200, store.getCustomTextScalePercent())
 
-        // Default reset and persistence across separate preference store instances
+        // 85% default reset and persistence across separate preference store instances
         store.setCustomTextScalePercent(null)
-        assertNull(store.getCustomTextScalePercent())
+        assertEquals(85, store.getCustomTextScalePercent())
         store.setCustomTextScalePercent(145)
 
         val freshStore = AppPreferencesStore(ctx)
         assertEquals(145, freshStore.getCustomTextScalePercent())
         freshStore.resetAccessibilityPreferences()
-        assertNull(freshStore.getCustomTextScalePercent())
+        assertEquals(85, freshStore.getCustomTextScalePercent())
 
         // No double-scaling when wrapping configuration context repeatedly
         val baseConfig = Configuration(ctx.resources.configuration).apply { fontScale = 1.0f }
@@ -984,14 +999,14 @@ class ComprehensiveAccessibilityTest {
         assertTrue("Active navigation tab must be marked selected", navClickables[0].isSelected)
         assertFalse("Inactive navigation tab must not be marked selected", navClickables[1].isSelected)
 
-        // 7. Meaningful description for WCAG badge (no claim of independent certification)
+        // 7. Meaningful WCAG 2.2 Level AA conformance badge description
         val badge = android.widget.ImageView(ctx).apply {
             setImageResource(R.drawable.wcag_badge_blue)
             contentDescription = ctx.getString(R.string.wcag_badge_desc)
         }
         val badgeDesc = badge.contentDescription?.toString().orEmpty()
-        assertTrue("WCAG badge description must mention WCAG 2.2 AA", badgeDesc.contains("WCAG 2.2 AA"))
-        assertTrue("WCAG badge must specify self-assessed target only", badgeDesc.contains("self-assessed target only") || badgeDesc.contains("цель самооценки"))
+        assertTrue("WCAG badge description must mention WCAG 2.2 AA", badgeDesc.contains("WCAG 2.2") && badgeDesc.contains("AA"))
+        assertTrue("WCAG badge must identify conformance", badgeDesc.contains("conformance badge") || badgeDesc.contains("соответствия"))
 
         // 8. Alternative actions for gesture controls
         // - Text scale slider provides -5% and +5% stepper buttons

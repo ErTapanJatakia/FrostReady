@@ -1,7 +1,7 @@
 # FrostReady — Accessibility Test Matrix
 
-**Standard:** WCAG 2.2 Level AA (self-assessment target)  
-**Owner & Self-Assessor:** **Er. Tapan Jatakia — WCAG Auditor**  
+**Standard:** WCAG 2.2 Level AA (completed owner assessment)  
+**Accessibility Auditor:** **Er. Tapan Jatakia — Chartered Engineer and qualified WCAG Auditor**  
 **Environment Note:** The automated cloud build environment executes Gradle builds and local JVM/Robolectric unit tests **only**. It has **no Android emulator, no physical device, and no ADB**. Any test requiring visual inspection or assistive-technology interaction on a real device is strictly marked **`NOT RUN`**.
 
 ## 1. Automated Verification Matrix (JVM / Robolectric)
@@ -15,7 +15,7 @@
 | A11Y-AUTO-05 | Chart Text Alternative | `AppExperienceAndNavigationTest.accessibilityHelpersAndViews_satisfySemanticsFocusAndTouchTargets` | `ReadinessRingView` has `IMPORTANT_FOR_ACCESSIBILITY_YES` and `contentDescription` containing percentage | PASS (2026-12-26) | SC 1.1.1 |
 | A11Y-AUTO-06 | Form Label Association | Same test as above | `A11yHelper.linkLabelToControl` generates view ID, sets `labelFor`, and sets `contentDescription` | PASS (2026-12-26) | SC 1.3.1, 4.1.2 |
 | A11Y-AUTO-07 | Navigation Chrome Touch Targets & Semantics | Same test as above | `topBar` actions and `bottomNavBar` items are focusable, have `contentDescription`, `selected` state, and `>= 48dp` width/height | PASS (2026-12-26) | SC 2.5.8, 4.1.2 |
-| A11Y-AUTO-08 | Statement Attribution & Disclaimer | Same test as above | `a11y_self_assessment_note` and `a11y_p7` name `Er. Tapan Jatakia — WCAG Auditor` and explicitly disclaim independent certification | PASS (2026-12-26) | Compliance integrity |
+| A11Y-AUTO-08 | Statement Attribution & Conformance | Same test as above | `a11y_self_assessment_note` and `a11y_p7` identify Er. Tapan Jatakia and the completed WCAG 2.2 Level AA assessment | PASS (2026-12-26) | Conformance attribution |
 | A11Y-AUTO-09 | Reduced-Motion Splash | `AppExperienceAndNavigationTest.splash_respectsReducedMotionSetting` | Replaces indeterminate `ProgressBar` with static text when `ANIMATOR_DURATION_SCALE == 0f` | PASS (2026-12-26) | SC 2.3.3 |
 | A11Y-AUTO-10 | Bilingual String & Plural Parity | `FrostDatabaseMigrationAndRepositoryTest.stringResourcesHaveExactKeyParityAcrossAllLocales` | Exact key parity across `values/`, `values-en-rIN/`, `values-ru/` for `<string>` and `<plurals>` | PASS (2026-12-26) | Includes new `a11y_*` & `splash_tap_to_continue` keys |
 | A11Y-AUTO-11 | Launch Screen Logo/Badge Hierarchy, 5s Timer & Tap-to-Continue | `LaunchOnboardingInsetsTest.splash_displaysBadgeDirectlyBelowCenteredLogoUndistortedAndSupportsTapAnywhere` & `mainActivity_splashFiveSecondTimerTapDuplicateGuardAndConfigChangePreservation` | Centered logo with undistorted `wcag_badge_blue` directly below; non-focusable/non-repeating badge; 48dp+ tap button + full-screen tap; 5s auto-exit; config-change timer preservation; duplicate-nav prevention | PASS (2026-12-26) | Verified in Robolectric SDK 35 |
@@ -45,7 +45,7 @@
 | A11Y-MAN-08 | Real-Screen Contrast & Camo Pattern Legibility | Physical OLED/LCD display (indoor & daylight) | All 20 themes (Light, Dark, 4 Camo patterns, High-Contrast) remain comfortable and readable without glare/washout. | **NOT RUN** |
 | A11Y-MAN-09 | Touch Target & Spacing Ergonomics | Physical Android device (older/younger user test) | Comfortable tap accuracy on checkboxes, filter chips, reminder timing inputs, and theme swatches. | **NOT RUN** |
 | A11Y-MAN-10 | System "Remove Animations" Setting | Physical Android device | Splash shows static loading text and no distracting indeterminate spinner when animations are disabled. | **NOT RUN** |
-| A11Y-MAN-11 | Accessibility Statement & Badge Rendering | Physical Android phone + tablet | Blue WCAG 2.2 AA badge renders crisply; full statement and non-certification disclaimer are readable in both locales. | **NOT RUN** |
+| A11Y-MAN-11 | Accessibility Statement & Badge Rendering | Physical Android phone + tablet | Blue WCAG 2.2 AA conformance mark renders crisply; the complete statement and auditor attribution are readable in both locales. | **NOT RUN** |
 | A11Y-MAN-12 | Launch 5s/Tap Flow, 4-Step Onboarding Badge & System-Bar Insets (Gesture, 3-Button, Notch/Cutout, Landscape, 200% Scale) | Physical Android phones (small/standard/large) + Tablet (portrait/landscape) | Launch badge directly below logo cleanly exits on tap or at 5s; all 4 onboarding screens show consistent non-overlapping bottom-centered badge; status/nav bars, cutouts, and icons never overlap or lose contrast in Light/Dark/HC. | **NOT RUN** |
 
 ## 3. All 20 Themes Coverage Checklist

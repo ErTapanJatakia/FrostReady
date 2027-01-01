@@ -222,8 +222,7 @@ class LaunchOnboardingInsetsTest {
                 layoutView(view, px(ctx, ff.wDp), px(ctx, ff.hDp))
 
                 val topRow = view.findViewWithTag<View>(EntryScreens.TAG_ONBOARDING_TOP_ROW)
-                val body = view.findViewWithTag<View>(EntryScreens.TAG_ONBOARDING_BODY) as ViewGroup
-                val contentCol = body.getChildAt(1) // main onboarding hero + no-account card
+                val scroll = view.findViewWithTag<View>(EntryScreens.TAG_ONBOARDING_SCROLL)
                 val badge = view.findViewWithTag<ImageView>(EntryScreens.TAG_ONBOARDING_WCAG_BADGE)
                 val bottomBar = view.findViewWithTag<View>(EntryScreens.TAG_ONBOARDING_BOTTOM_BAR)
 
@@ -241,11 +240,11 @@ class LaunchOnboardingInsetsTest {
                 )
 
                 // Strictly below main onboarding content and above bottom controls (non-overlapping)
-                val contentRect = rectInRoot(view, contentCol)
+                val scrollRect = rectInRoot(view, scroll)
                 val bottomBarRect = rectInRoot(view, bottomBar)
                 val topRowRect = rectInRoot(view, topRow)
                 assertTrue("${ff.name} step $step topRow overlaps status bar", topRowRect.top >= 0 && topRow.paddingTop >= insets.top)
-                assertTrue("${ff.name} step $step badge overlaps main content", badgeRect.top >= contentRect.bottom)
+                assertTrue("${ff.name} step $step badge overlaps scroll viewport", badgeRect.top >= scrollRect.bottom)
                 assertTrue("${ff.name} step $step bottomBar misses bottom nav inset", bottomBar.paddingBottom >= insets.bottom)
                 if (ff.fontScale == 1.0f && ff.hDp >= 600) {
                     assertTrue("${ff.name} step $step badge overlaps bottom buttons", badgeRect.bottom <= bottomBarRect.top)
