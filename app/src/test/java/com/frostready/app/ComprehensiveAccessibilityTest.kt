@@ -150,8 +150,9 @@ class ComprehensiveAccessibilityTest {
         val ctx = ApplicationProvider.getApplicationContext<Context>()
         val store = AppPreferencesStore(ctx)
 
-        assertNull(store.getCustomTextScalePercent())
-        assertTrue(store.isRespectSystemLargerText())
+        assertEquals(85, store.getCustomTextScalePercent())
+        assertFalse(store.isRespectSystemLargerText())
+        assertEquals(0.85f, LocaleHelper.resolveEffectiveFontScale(1.10f, store.getCustomTextScalePercent(), store.isRespectSystemLargerText()), 0.001f)
         assertFalse(store.isIncreasedReadability())
         assertTrue(store.isEnhancedFocusIndicators())
         assertFalse(store.isSimplifiedLayout())
@@ -183,8 +184,8 @@ class ComprehensiveAccessibilityTest {
         assertEquals(ReducedMotionMode.ALWAYS_REDUCE, reloaded.getReducedMotionMode())
 
         reloaded.resetAccessibilityPreferences()
-        assertNull(reloaded.getCustomTextScalePercent())
-        assertTrue(reloaded.isRespectSystemLargerText())
+        assertEquals(85, reloaded.getCustomTextScalePercent())
+        assertFalse(reloaded.isRespectSystemLargerText())
         assertFalse(reloaded.isIncreasedReadability())
         assertTrue(reloaded.isEnhancedFocusIndicators())
         assertFalse(reloaded.isSimplifiedLayout())
@@ -649,13 +650,13 @@ class ComprehensiveAccessibilityTest {
         assertEquals(ThemeMode.SYSTEM, store.getThemeMode())
         assertEquals(WinterThemeId.RUSSIAN_WINTER_CLASSIC, store.getWinterThemeId())
         assertEquals(ReducedMotionMode.FOLLOW_SYSTEM, store.getReducedMotionMode())
-        assertNull(store.getCustomTextScalePercent())
-        assertTrue(store.isRespectSystemLargerText())
+        assertEquals(85, store.getCustomTextScalePercent())
+        assertFalse(store.isRespectSystemLargerText())
         assertFalse(store.isIncreasedReadability())
 
-        // Negative stored integer scale reverts cleanly to system default (null)
+        // Negative stored integer scale reverts cleanly to the 85% app default
         raw.edit().putInt("custom_text_scale_percent", -50).commit()
-        assertNull(store.getCustomTextScalePercent())
+        assertEquals(85, store.getCustomTextScalePercent())
     }
 
     @Test
@@ -888,15 +889,15 @@ class ComprehensiveAccessibilityTest {
         store.setCustomTextScalePercent(240)
         assertEquals(200, store.getCustomTextScalePercent())
 
-        // Default reset and persistence across separate preference store instances
+        // 85% default reset and persistence across separate preference store instances
         store.setCustomTextScalePercent(null)
-        assertNull(store.getCustomTextScalePercent())
+        assertEquals(85, store.getCustomTextScalePercent())
         store.setCustomTextScalePercent(145)
 
         val freshStore = AppPreferencesStore(ctx)
         assertEquals(145, freshStore.getCustomTextScalePercent())
         freshStore.resetAccessibilityPreferences()
-        assertNull(freshStore.getCustomTextScalePercent())
+        assertEquals(85, freshStore.getCustomTextScalePercent())
 
         // No double-scaling when wrapping configuration context repeatedly
         val baseConfig = Configuration(ctx.resources.configuration).apply { fontScale = 1.0f }

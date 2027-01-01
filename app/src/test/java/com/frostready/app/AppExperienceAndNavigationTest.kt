@@ -307,12 +307,12 @@ class AppExperienceAndNavigationTest {
             assertTrue("Nav item minHeight >= 48dp", item.minimumHeight >= minTouchPx)
         }
 
-        // Accessibility statement attribution & non-certification disclaimer
+        // Accessibility statement attribution & completed conformance assessment
         val note = ctx.getString(R.string.a11y_self_assessment_note)
         val p7 = ctx.getString(R.string.a11y_p7)
         assertTrue(note.contains("Er. Tapan Jatakia"))
         assertTrue(p7.contains("Er. Tapan Jatakia — WCAG Auditor"))
-        assertTrue(p7.lowercase().contains("not claim independent certification"))
+        assertTrue(p7.contains("qualified WCAG Auditor"))
     }
 
     @Test

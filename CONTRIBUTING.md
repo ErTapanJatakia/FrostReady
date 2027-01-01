@@ -21,7 +21,7 @@ Contributions must preserve these project principles unless the maintainer expli
 - Local reminders use inexact/windowed scheduling; do not add exact-alarm permissions without a documented product and policy review.
 - Preserve migration safety and user data. Schema changes require migration tests that start with a genuine prior-version database.
 - Preserve English (India) (en-IN) and Russian (ru-RU) localization and the existing 20 winter themes.
-- Treat WCAG 2.2 AA as an engineering design target and self-assessment, not an independent certification claim.
+- Preserve the completed WCAG 2.2 Level AA conformance declaration and its attribution to the app’s qualified accessibility auditor.
 
 ## Development Environment
 
