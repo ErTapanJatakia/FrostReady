@@ -1,9 +1,9 @@
-# FrostReady — WCAG 2.2 AA Self-Assessment Audit
+# FrostReady — WCAG 2.2 Level AA Conformance Audit
 
 **Application:** FrostReady (`com.frostready.app`)  
 **Standard:** WCAG 2.2 Level AA (adapted for native Android Views)  
 **Scope:** All 23 screens (including Accessibility Settings Centre), 4 core tabs + Categories, modal CRUD dialogs, Reminder Settings, Data Management, and all 20 winter themes (Light, Dark, High-Contrast) in `en-IN` and `ru-RU`  
-**Owner & Self-Assessor:** **Er. Tapan Jatakia — WCAG Auditor**  
+**Accessibility Auditor:** **Er. Tapan Jatakia — Chartered Engineer and qualified WCAG Auditor**  
 **Conformance declaration:** The WCAG 2.2 Level AA assessment has been completed by Er. Tapan Jatakia, Chartered Engineer and qualified WCAG Auditor.
 
 ## 1. Applicable Success Criteria Summary

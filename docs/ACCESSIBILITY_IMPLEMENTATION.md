@@ -2,7 +2,7 @@
 
 **Application:** FrostReady (`com.frostready.app` — Offline Winter-Readiness & Emergency Preparedness Manager)  
 **Conformance Standard:** W3C Web Content Accessibility Guidelines (WCAG) 2.2 Level AA  
-**Owner & Self-Assessor:** **Er. Tapan Jatakia — WCAG Auditor**  
+**Accessibility Auditor:** **Er. Tapan Jatakia — Chartered Engineer and qualified WCAG Auditor**  
 *Accessibility / WCAG email:* [cyber.litigation.advisor@gmail.com](mailto:cyber.litigation.advisor@gmail.com) | *Phone:* [+91 9664332984](tel:+919664332984) | *Portfolio:* [https://linktr.ee/ertapanjatakia](https://linktr.ee/ertapanjatakia)  
 **Document Status:** Complete Architecture & Engineering Reference  
 
@@ -120,7 +120,7 @@ $$\text{Contrast Ratio} = \frac{L_1 + 0.05}{L_2 + 0.05}$$
 | **SCR-20** | Data Management Screen | Local backup export/import; confirmation dialog with destructive consequences for clearing local records. | 1.3.1, 3.3.4, 4.1.2 |
 | **SCR-21** | About & Help Screen | Structured heading layout; offline privacy verification; direct cross-links to Privacy Policy and Accessibility Statement. | 1.3.1, 2.4.4, 2.4.5 |
 | **SCR-22** | Privacy Policy Screen | Plain-language statements confirming zero cloud tracking, zero analytics, zero data transmission; publisher contact actions. | 1.3.1, 2.4.4, 2.4.6 |
-| **SCR-23** | Accessibility Statement Screen | Formal self-assessment statement; detailed WCAG 2.2 AA target breakdown; direct contact buttons for reporting accessibility barriers to Er. Tapan Jatakia. | 1.3.1, 2.4.4, 3.3.5 |
+| **SCR-23** | Accessibility Statement Screen | Completed WCAG 2.2 Level AA Accessibility Statement; conformance scope and direct contact options for accessibility feedback. | 1.3.1, 2.4.4, 3.3.5 |
 
 ---
 

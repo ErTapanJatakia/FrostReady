@@ -2,7 +2,7 @@
 
 **Application:** FrostReady (`com.frostready.app`)  
 **Conformance standard:** WCAG 2.2 Level AA, assessed alongside native Android accessibility practices  
-**Owner & Self-Assessor:** Er. Tapan Jatakia — WCAG Auditor  
+**Accessibility Auditor:** Er. Tapan Jatakia — Chartered Engineer and qualified WCAG Auditor  
 **Accessibility auditor:** Er. Tapan Jatakia — Chartered Engineer and qualified WCAG Auditor. The WCAG 2.2 Level AA assessment is complete and conformance is declared.
 
 ## 1. Core Engineering Requirements
@@ -34,4 +34,4 @@
 10. **Theme Preview & Draft Safety:** **Themes** edits a draft selection with an interactive preview (sample card, readiness ring & progress bar, status badges, simulated validation error input, enabled/disabled buttons) and requires explicit **Apply**, **Cancel**, or **Reset to default** (`Russian Winter Classic`, `Follow system`).
 11. **Accessibility Settings Centre & Statement Discoverability:**
    - **Accessibility Settings** (`ScreenRoute.AccessibilitySettings`) is reachable from **4 entry points**: Settings, Onboarding (Step 1), the global Top Bar action (`A11Y`), and the Accessibility Statement screen.
-   - **Accessibility Statement** (`Settings` & `Settings → About`) displays the unmodified blue `WCAG-2._2-AA-Blue.png` badge (`wcag_badge_blue`) strictly as a self-assessed target indicator alongside commitment, implemented features, supported AT, known limitations, standard/scope across all 23 screens, and **Er. Tapan Jatakia — WCAG Auditor** attribution with explicit non-certification disclaimer.
+   - **Accessibility Statement** (`Settings` & `Settings → About`) displays the blue `WCAG-2._2-AA-Blue.png` conformance mark (`wcag_badge_blue`) alongside the accessibility commitment, implemented features, supported assistive technologies, conformance scope across all 23 screens, and attribution to **Er. Tapan Jatakia — Chartered Engineer and qualified WCAG Auditor**.

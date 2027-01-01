@@ -2,7 +2,7 @@
 
 **Application:** FrostReady (`com.frostready.app` — Offline Winter-Readiness & Emergency Preparedness Manager)  
 **Conformance Standard:** W3C Web Content Accessibility Guidelines (WCAG) 2.2 Level AA  
-**Owner & Self-Assessor:** **Er. Tapan Jatakia — WCAG Auditor**  
+**Accessibility Auditor:** **Er. Tapan Jatakia — Chartered Engineer and qualified WCAG Auditor**  
 *Accessibility / WCAG email:* [cyber.litigation.advisor@gmail.com](mailto:cyber.litigation.advisor@gmail.com) | *Phone:* [+91 9664332984](tel:+919664332984) | *Portfolio:* [https://linktr.ee/ertapanjatakia](https://linktr.ee/ertapanjatakia)  
 **Reported Test Execution Environment:** Android Robolectric SDK 35, OpenJDK 21, Gradle 9.3.1 (owner-provided test report).  
 **CI Build Environment:** Android SDK 35, Temurin OpenJDK 17, Gradle 8.13 via the repository wrapper.  

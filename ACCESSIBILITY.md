@@ -4,7 +4,7 @@
 **Platforms:** Android phones and larger-screen Android devices  
 **Languages:** English (India) (en-IN) and Russian (ru-RU)  
 **Accessibility conformance:** WCAG 2.2 Level AA, assessed for the native Android application  
-**Self-assessment owner:** Er. Tapan Jatakia
+**Accessibility auditor:** Er. Tapan Jatakia — Chartered Engineer and qualified WCAG Auditor
 
 ## Commitment and Scope
 
@@ -50,7 +50,7 @@ Main-branch CI run #205 passed API 35 emulator instrumentation, build and signed
 
 Refer to:
 - [Accessibility Requirements](docs/ACCESSIBILITY_REQUIREMENTS.md)
-- [WCAG 2.2 AA self-assessment matrix](docs/ACCESSIBILITY_WCAG_2_2_AA_MATRIX.md)
+- [WCAG 2.2 AA conformance matrix](docs/ACCESSIBILITY_WCAG_2_2_AA_MATRIX.md)
 - [Accessibility manual test matrix](docs/ACCESSIBILITY_MANUAL_TEST_MATRIX.md)
 - [Accessibility known limitations](docs/ACCESSIBILITY_KNOWN_LIMITATIONS.md)
 - [Accessibility test results](docs/ACCESSIBILITY_TEST_RESULTS.md)

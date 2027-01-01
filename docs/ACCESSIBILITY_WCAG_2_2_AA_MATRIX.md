@@ -2,7 +2,7 @@
 
 **Application:** FrostReady (Offline Android Winter-Readiness & Emergency Preparedness Manager)  
 **Conformance Standard:** W3C WCAG 2.2 Level A & Level AA  
-**Owner & Self-Assessor:** **Er. Tapan Jatakia — WCAG Auditor**  
+**Accessibility Auditor:** **Er. Tapan Jatakia — Chartered Engineer and qualified WCAG Auditor**  
 **Owner conformance assessment:** WCAG 2.2 Level AA assessment completed by Er. Tapan Jatakia, Chartered Engineer and qualified WCAG Auditor. Automated JVM/Robolectric tests provide supporting evidence for contrast, semantics, focus, keyboard, localization, and layout behavior; physical-device acceptance is tracked against the exact release candidate.
 
 ---

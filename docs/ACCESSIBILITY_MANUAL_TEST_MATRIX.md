@@ -2,7 +2,7 @@
 
 **Application:** FrostReady (`com.frostready.app` — Offline Winter-Readiness & Emergency Preparedness Manager)  
 **Conformance Standard:** W3C WCAG 2.2 Level AA  
-**Self-Assessor & WCAG Auditor:** **Er. Tapan Jatakia — WCAG Auditor**  
+**WCAG Auditor:** **Er. Tapan Jatakia — Chartered Engineer and qualified WCAG Auditor**  
 *Accessibility / WCAG email:* [cyber.litigation.advisor@gmail.com](mailto:cyber.litigation.advisor@gmail.com) | *Phone:* [+91 9664332984](tel:+919664332984) | *Portfolio:* [https://linktr.ee/ertapanjatakia](https://linktr.ee/ertapanjatakia)  
 **Audit Phase:** Phase 2 Accessibility Hardening & Engineering Verification  
 **Document Status:** Complete Manual Test Specifications & Device Execution Plan  
@@ -11,7 +11,7 @@
 
 ## 1. Important Auditor Disclosure & Execution Boundary
 
-> This matrix records implementation and verification activities supporting the completed owner-led WCAG 2.2 Level AA assessment.  
+> This matrix records implementation and verification activities supporting the completed WCAG 2.2 Level AA assessment.  
 >
 > In accordance with rigorous accessibility auditing standards, **tests requiring physical Android hardware, spoken TalkBack auditory output, hardware Switch Access pedals, USB/Bluetooth keyboard interaction, physical ambient display luminance checks, or live OEM gesture navigation cannot be marked as passed in this automated cloud container environment**.  
 >

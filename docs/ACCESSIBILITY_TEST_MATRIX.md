@@ -1,7 +1,7 @@
 # FrostReady — Accessibility Test Matrix
 
 **Standard:** WCAG 2.2 Level AA (completed owner assessment)  
-**Owner & Self-Assessor:** **Er. Tapan Jatakia — WCAG Auditor**  
+**Accessibility Auditor:** **Er. Tapan Jatakia — Chartered Engineer and qualified WCAG Auditor**  
 **Environment Note:** The automated cloud build environment executes Gradle builds and local JVM/Robolectric unit tests **only**. It has **no Android emulator, no physical device, and no ADB**. Any test requiring visual inspection or assistive-technology interaction on a real device is strictly marked **`NOT RUN`**.
 
 ## 1. Automated Verification Matrix (JVM / Robolectric)
