@@ -155,7 +155,7 @@ class AppPreferencesStore(context: Context) {
     fun resetAccessibilityPreferences() {
         prefs.edit()
             .putInt(KEY_CUSTOM_TEXT_SCALE_PERCENT, TEXT_SCALE_SYSTEM_DEFAULT)
-            .putBoolean(KEY_RESPECT_SYSTEM_LARGER_TEXT, true)
+            .putBoolean(KEY_RESPECT_SYSTEM_LARGER_TEXT, false)
             .putBoolean(KEY_INCREASED_READABILITY, false)
             .putBoolean(KEY_ENHANCED_FOCUS_INDICATORS, true)
             .putBoolean(KEY_SIMPLIFIED_LAYOUT, false)
