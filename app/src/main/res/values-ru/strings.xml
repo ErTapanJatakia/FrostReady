@@ -17,21 +17,14 @@
     <string name="note_hint">Заметки (необязательно)</string>
     <string name="save">Сохранить</string>
     <string name="cancel">Отмена</string>
-    <string name="completed">выполнено</string>
     <string name="upcoming">Предстоящие и просроченные</string>
     <string name="empty">Пока пусто. Добавьте первую запись.</string>
     <string name="delete">Удалить</string>
     <string name="all_done">Все задачи выполнены. Отличная работа!</string>
-    <string name="heating">Отопление</string>
-    <string name="insulation">Утепление</string>
-    <string name="supplies">Запасы</string>
-    <string name="safety">Безопасность</string>
     <string name="winter_tip">Совет на зиму</string>
     <string name="tip_text">Проверьте датчики дыма и угарного газа, не закрывайте вентиляцию и поручайте обслуживание отопления специалистам.</string>
     <string name="due">Срок</string>
     <string name="no_date">Дата не указана</string>
-    <string name="ready">готово</string>
-    <string name="items">записей</string>
     <string name="record_hint">Что было проверено или обслужено?</string>
     <string name="invalid_date">Введите корректную дату в формате ГГГГ-ММ-ДД.</string>
     <string name="default_task_1">Осмотрите систему отопления</string>
@@ -102,23 +95,18 @@
     <!-- Phase 2: Dashboard metrics & formula -->
     <string name="overall_readiness">Общая готовность</string>
     <string name="readiness_formula_note" formatted="false">Расчёт по сохранённым данным: задачи (60% с учётом приоритета), обслуживание (20%), запасы (20%). Пустые разделы исключаются.</string>
-    <string name="metric_completed">Выполнено</string>
     <string name="metric_pending">В работе</string>
     <string name="metric_overdue">Просрочено</string>
     <string name="metric_high_priority">С высоким приоритетом</string>
-    <string name="metric_due_soon">Скоро срок (7 дн.)</string>
     <string name="metric_tasks_score">Задачи</string>
     <string name="metric_maintenance_score">Обслуживание</string>
     <string name="metric_inventory_score">Запасы</string>
     <string name="category_progress">Прогресс по категориям</string>
     <string name="inventory_status_title">Состояние запасов</string>
-    <string name="upcoming_maintenance_title">Ближайшее обслуживание</string>
     <string name="recent_activity">Недавние действия</string>
     <string name="overdue_badge">Просрочено</string>
-    <string name="due_soon_badge">Скоро</string>
     <string name="loading">Загрузка данных…</string>
     <string name="load_error">Не удалось загрузить данные. Попробуйте снова.</string>
-    <string name="retry">Повторить</string>
 
     <!-- Phase 2: CRUD, filters, dialogs -->
     <string name="edit">Изменить</string>
@@ -145,9 +133,7 @@
     <string name="recurrence_hint">Повторять каждые (дней, необязательно)</string>
     <string name="recurrence_summary">Повтор: каждые %1$d дн.</string>
     <string name="next_scheduled">Запланирована следующая проверка на %1$s</string>
-    <string name="completed_on">Выполнено: %1$s</string>
     <string name="expires_on">Годен до: %1$s</string>
-    <string name="min_level">Минимум: %1$s</string>
     <string name="no_filter_results">По заданным фильтрам ничего не найдено.</string>
     <string name="linked_supply">Связанный запас</string>
     <string name="linked_maintenance">Связанное обслуживание</string>
@@ -190,7 +176,6 @@
     <string name="reminders_permission_needed">Требуется разрешение на уведомления</string>
     <string name="reminders_blocked">Уведомления отключены в настройках системы</string>
     <string name="reminders_enable_btn">Включить</string>
-    <string name="reminders_disable_btn">Выключить</string>
     <string name="reminders_open_settings">Открыть настройки уведомлений</string>
     <string name="reminders_status_active">Активных пунктов к напоминанию: %1$d (работает офлайн)</string>
     <string name="reminders_offline_note">Напоминания планируются только на этом устройстве без точных будильников и без интернета.</string>
@@ -383,7 +368,6 @@
     <string name="accessibility_subtitle">Целевой уровень WCAG 2.2 AA и самооценка</string>
     <string name="wcag_badge_desc">Синий знак WCAG 2.2 AA, обозначающий только цель самооценки, а не независимую сертификацию</string>
     <string name="a11y_self_assessment_note">Самооценка целевого уровня WCAG 2.2 AA выполнена владельцем приложения Er. Tapan Jatakia — WCAG Auditor. Независимая сертификация или внешняя проверка не заявляются.</string>
-    <string name="a11y_readiness_chart_desc">Диаграмма общей готовности: %1$d процентов</string>
     <string name="a11y_progress_desc">Прогресс: %1$d процентов</string>
     <string name="a11y_filter_category_label">Фильтр по категории</string>
     <string name="a11y_h1">Приверженность доступности</string>
@@ -483,7 +467,6 @@
     <string name="form_required_marker">(Обязательно)</string>
     <string name="form_optional_marker">(Необязательно)</string>
     <string name="form_date_format_help" tools:ignore="TypographyDashes">Формат: ГГГГ-ММ-ДД (например, 2026-12-26)</string>
-    <string name="form_number_format_help">Введите неотрицательное число (например, 2 или 1.5)</string>
     <string name="form_recurrence_format_help">Введите целое число дней от 1 до 3650</string>
     <string name="a11y_disabled_state">Недоступно</string>
     <string name="a11y_settings_title">Специальные возможности</string>

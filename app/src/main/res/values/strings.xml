@@ -17,21 +17,14 @@
     <string name="note_hint">Notes (optional)</string>
     <string name="save">Save</string>
     <string name="cancel">Cancel</string>
-    <string name="completed">completed</string>
     <string name="upcoming">Upcoming and overdue</string>
     <string name="empty">Nothing here yet. Add your first item.</string>
     <string name="delete">Delete</string>
     <string name="all_done">Your checklist is complete. Nice work!</string>
-    <string name="heating">Heating</string>
-    <string name="insulation">Insulation</string>
-    <string name="supplies">Supplies</string>
-    <string name="safety">Safety</string>
     <string name="winter_tip">Winter tip</string>
     <string name="tip_text">Test smoke and carbon-monoxide alarms, keep vents clear, and arrange qualified servicing for heating equipment.</string>
     <string name="due">Due</string>
     <string name="no_date">No date set</string>
-    <string name="ready">ready</string>
-    <string name="items">items</string>
     <string name="record_hint">What was inspected or serviced?</string>
     <string name="invalid_date">Enter a valid date in YYYY-MM-DD format.</string>
     <string name="default_task_1">Inspect the heating system</string>
@@ -102,23 +95,18 @@
     <!-- Phase 2: Dashboard metrics & formula -->
     <string name="overall_readiness">Overall readiness</string>
     <string name="readiness_formula_note" formatted="false">Calculated from saved data: tasks (60%, weighted by priority), maintenance (20%), supplies (20%). Empty sections are excluded.</string>
-    <string name="metric_completed">Completed</string>
     <string name="metric_pending">Pending</string>
     <string name="metric_overdue">Overdue</string>
     <string name="metric_high_priority">High priority</string>
-    <string name="metric_due_soon">Due soon (7d)</string>
     <string name="metric_tasks_score">Tasks</string>
     <string name="metric_maintenance_score">Maintenance</string>
     <string name="metric_inventory_score">Inventory</string>
     <string name="category_progress">Progress by category</string>
     <string name="inventory_status_title">Inventory status</string>
-    <string name="upcoming_maintenance_title">Upcoming maintenance</string>
     <string name="recent_activity">Recent activity</string>
     <string name="overdue_badge">Overdue</string>
-    <string name="due_soon_badge">Due soon</string>
     <string name="loading">Loading data…</string>
     <string name="load_error">Could not load your data. Please try again.</string>
-    <string name="retry">Retry</string>
 
     <!-- Phase 2: CRUD, filters, dialogs -->
     <string name="edit">Edit</string>
@@ -143,11 +131,9 @@
     <string name="expiry_hint">Expiry / replacement date (YYYY-MM-DD)</string>
     <string name="completed_date_hint">Completed date (YYYY-MM-DD)</string>
     <string name="recurrence_hint">Repeat every (days, optional)</string>
-    <string name="recurrence_summary">Repeats every %1$d days</string>
+    <string tools:ignore="PluralsCandidate" name="recurrence_summary">Repeats every %1$d days</string>
     <string name="next_scheduled">Next check scheduled for %1$s</string>
-    <string name="completed_on">Completed: %1$s</string>
     <string name="expires_on">Expires: %1$s</string>
-    <string name="min_level">Min: %1$s</string>
     <string name="no_filter_results">No records match the current filter.</string>
     <string name="linked_supply">Linked supply</string>
     <string name="linked_maintenance">Linked maintenance</string>
@@ -190,7 +176,6 @@
     <string name="reminders_permission_needed">Notification permission is required</string>
     <string name="reminders_blocked">Notifications are turned off in system settings</string>
     <string name="reminders_enable_btn">Enable</string>
-    <string name="reminders_disable_btn">Turn off</string>
     <string name="reminders_open_settings">Open notification settings</string>
     <string name="reminders_status_active">Active items tracked for reminders: %1$d (offline)</string>
     <string name="reminders_offline_note">Reminders are scheduled strictly on this device without exact alarms or internet access.</string>
@@ -206,7 +191,7 @@
     <string name="notif_expired_title">Expired: %1$s</string>
     <string name="notif_body_due">Date: %1$s. Opens %2$s.</string>
     <string name="notif_open_section_action">Open %1$s</string>
-    <string name="notif_summary_title">FrostReady: %1$d items need attention</string>
+    <string tools:ignore="PluralsCandidate" name="notif_summary_title">FrostReady: %1$d items need attention</string>
     <string name="notif_summary_body">You have upcoming or overdue tasks, maintenance, or supplies to review.</string>
     <string name="db_error_message">Could not complete the local database operation. Existing records were not removed.</string>
     <string name="db_health_warning">Some stored fields were malformed and were safely skipped without losing your records.</string>
@@ -234,13 +219,13 @@
     <string name="onb_body_4">Turn on optional offline reminders, switch between English (India) and Russian, and pick from 20 winter themes with Light, Dark, or High-Contrast modes anytime in Settings.</string>
 
     <!-- Phase 4: Dashboard, categories, stats & details -->
-    <string name="dashboard_completed_summary">%1$d of %2$d tasks completed</string>
+    <string tools:ignore="PluralsCandidate" name="dashboard_completed_summary">%1$d of %2$d tasks completed</string>
     <string name="tap_for_breakdown">Tap to view full readiness breakdown</string>
     <string name="quick_actions">Quick actions</string>
     <string name="readiness_pillars_title">Readiness pillars</string>
     <string name="pillar_empty">No items yet</string>
     <string name="categories_intro">Choose any of the 12 household winter-readiness categories to view or add tasks.</string>
-    <string name="category_counts">%1$d of %2$d completed • %3$d overdue</string>
+    <string tools:ignore="PluralsCandidate" name="category_counts">%1$d of %2$d completed • %3$d overdue</string>
     <string name="stats_screen_title">Progress &amp; statistics</string>
     <string name="stats_screen_subtitle">Scores, category breakdown, and recent activity</string>
     <string name="inv_stats_line_1">Total items: %1$d • In stock: %2$d</string>
@@ -267,7 +252,7 @@
     <string name="reminder_expiry_days_label">Notify before supply expiry (days, 1–90)</string>
     <string name="reminder_check_hour_label">Daily check hour (0–23)</string>
     <string name="reminder_check_minute_label">Daily check minute (0–59)</string>
-    <string name="reminder_timing_saved">Saved: %1$d days before due, %2$d days before expiry, check around %3$s.</string>
+    <string tools:ignore="PluralsCandidate" name="reminder_timing_saved">Saved: %1$d days before due, %2$d days before expiry, check around %3$s.</string>
     <string name="reminder_reconcile_now">Check &amp; refresh schedule now</string>
     <string name="theme_screen_title">Themes</string>
     <string name="theme_intro">Choose from 20 distinct winter themes and pick your preferred appearance mode. Changes apply immediately without restarting the app.</string>
@@ -361,7 +346,7 @@
     <string name="data_mgmt_restore_replace">Replace all</string>
     <string name="data_mgmt_restore_replace_confirm_title">Confirm full replacement?</string>
     <string name="data_mgmt_restore_replace_confirm_body">This will permanently replace all current tasks, supplies, maintenance records, and settings inside FrostReady with the selected backup file.</string>
-    <string name="data_mgmt_restore_success">Restored: %1$d tasks, %2$d supplies, %3$d maintenance records (%4$d duplicates skipped).</string>
+    <string tools:ignore="PluralsCandidate" name="data_mgmt_restore_success">Restored: %1$d tasks, %2$d supplies, %3$d maintenance records (%4$d duplicates skipped).</string>
     <string name="data_mgmt_restore_failed">Could not restore backup. Existing records were not modified.</string>
     <string name="data_mgmt_backup_disabled_note">Automatic Android cloud backup and device-transfer extraction are disabled (allowBackup=false).</string>
     <string name="data_mgmt_clear_title">Clear all local data</string>
@@ -383,8 +368,7 @@
     <string name="accessibility_subtitle">WCAG 2.2 AA design target &amp; self-assessment</string>
     <string name="wcag_badge_desc">WCAG 2.2 AA blue badge indicating a self-assessed target only, not an independent certification</string>
     <string name="a11y_self_assessment_note">Self-assessed WCAG 2.2 AA design target by app owner Er. Tapan Jatakia — WCAG Auditor. No independent certification or external verification is claimed.</string>
-    <string name="a11y_readiness_chart_desc">Overall readiness chart: %1$d percent</string>
-    <string name="a11y_progress_desc">Progress: %1$d percent</string>
+    <string tools:ignore="PluralsCandidate" name="a11y_progress_desc">Progress: %1$d percent</string>
     <string name="a11y_filter_category_label">Filter by category</string>
     <string name="a11y_h1">Accessibility commitment</string>
     <string name="a11y_p1" formatted="false">FrostReady is designed for household members aged 10–80. We prioritize clear hierarchy, generous spacing, plain language, predictable navigation, and scalable text sizes (sp) up to 200% font scaling.</string>
@@ -483,7 +467,6 @@
     <string name="form_required_marker">(Required)</string>
     <string name="form_optional_marker">(Optional)</string>
     <string name="form_date_format_help" tools:ignore="TypographyDashes">Format: YYYY-MM-DD (for example, 2026-12-26)</string>
-    <string name="form_number_format_help">Enter a non-negative number (for example, 2 or 1.5)</string>
     <string name="form_recurrence_format_help">Enter whole days from 1 to 3650</string>
     <string name="a11y_disabled_state">Disabled</string>
     <string name="a11y_settings_title">Accessibility</string>
@@ -494,11 +477,11 @@
     <string name="a11y_text_scale_custom_value">Active text size: %1$d%% (App setting: %2$d%%)</string>
     <string name="a11y_system_scale_note">Device system font scale: %1$d%%</string>
     <string name="a11y_text_scale_slider_label">Adjust text scale (%1$d%% to %2$d%% in 5%% steps)</string>
-    <string name="a11y_text_scale_slider_desc">Text scale slider, %1$d to %2$d percent, currently %3$d percent</string>
+    <string tools:ignore="PluralsCandidate" name="a11y_text_scale_slider_desc">Text scale slider, %1$d to %2$d percent, currently %3$d percent</string>
     <string name="a11y_scale_decrease" formatted="false">-5% Smaller</string>
     <string name="a11y_scale_increase" formatted="false">+5% Larger</string>
-    <string name="a11y_scale_decrease_desc">Decrease text size by %1$d percent</string>
-    <string name="a11y_scale_increase_desc">Increase text size by %1$d percent</string>
+    <string tools:ignore="PluralsCandidate" name="a11y_scale_decrease_desc">Decrease text size by %1$d percent</string>
+    <string tools:ignore="PluralsCandidate" name="a11y_scale_increase_desc">Increase text size by %1$d percent</string>
     <string name="a11y_scale_reset_system">Reset to system default</string>
     <string name="a11y_text_preview_title">Live typography preview</string>
     <string name="a11y_text_preview_heading">Check heating pipes and weatherstrips</string>
@@ -525,7 +508,7 @@
     <string name="a11y_touch_support_body">All FrostReady buttons, switches, chips, cards, and inputs enforce at least 48dp touch targets, support Tab/Enter/Space keyboard activation, avoid gesture-only actions, and restore focus after closing dialogs.</string>
     <string name="a11y_reset_all_btn">Reset all accessibility settings</string>
     <string name="a11y_reset_done">Accessibility settings restored to defaults.</string>
-    <string name="a11y_scale_updated_announce">Text size set to %1$d percent.</string>
+    <string tools:ignore="PluralsCandidate" name="a11y_scale_updated_announce">Text size set to %1$d percent.</string>
     <string name="theme_pending_badge">Unsaved preview</string>
     <string name="theme_preview_error_sample">Sample validation alert: Enter date as YYYY-MM-DD</string>
     <string name="theme_preview_disabled_btn">Disabled action</string>
@@ -549,16 +532,16 @@
     <string name="readiness_level_strong_desc">Meets or exceeds the 80%% winter readiness target.</string>
     <string name="readiness_level_moderate_desc">Steady progress. Complete remaining items to reach the 80%% target.</string>
     <string name="readiness_level_attention_desc">Below 40%%. Prioritise overdue and high-priority items first.</string>
-    <string name="readiness_incomplete_summary">Incomplete summary: %1$d pending tasks (%2$d high priority, %3$d overdue) and %4$d supply alerts.</string>
+    <string tools:ignore="PluralsCandidate" name="readiness_incomplete_summary">Incomplete summary: %1$d pending tasks (%2$d high priority, %3$d overdue) and %4$d supply alerts.</string>
     <string name="readiness_all_clear_summary">All tracked tasks, maintenance, and supplies are currently on track.</string>
-    <string name="a11y_readiness_chart_full">Overall winter readiness chart: weighted percentage across tasks (60%%), maintenance (20%%), and supplies (20%%) is %1$d percent (%2$s). Target is 80 percent.</string>
-    <string name="a11y_progress_target_met">%1$s: %2$d percent, meets 80 percent target</string>
-    <string name="a11y_progress_below_target">%1$s: %2$d percent, below 80 percent target</string>
+    <string tools:ignore="PluralsCandidate" name="a11y_readiness_chart_full">Overall winter readiness chart: weighted percentage across tasks (60%%), maintenance (20%%), and supplies (20%%) is %1$d percent (%2$s). Target is 80 percent.</string>
+    <string tools:ignore="PluralsCandidate" name="a11y_progress_target_met">%1$s: %2$d percent, meets 80 percent target</string>
+    <string tools:ignore="PluralsCandidate" name="a11y_progress_below_target">%1$s: %2$d percent, below 80 percent target</string>
     <string name="a11y_readiness_table_title">Readiness data summary (text table)</string>
     <string name="a11y_readiness_table_row">%1$s (Weight: %2$s) • Score: %3$s • Target: 80%% • Status: %4$s</string>
-    <string name="checklist_progress_summary">Progress: %1$d of %2$d completed (%3$d%%) • %4$d overdue</string>
-    <string name="inventory_progress_summary">Inventory: %1$d total • %2$d low or out of stock • %3$d expiring or expired</string>
-    <string name="maint_progress_summary">Maintenance: %1$d of %2$d completed • %3$d overdue</string>
+    <string tools:ignore="PluralsCandidate" name="checklist_progress_summary">Progress: %1$d of %2$d completed (%3$d%%) • %4$d overdue</string>
+    <string tools:ignore="PluralsCandidate" name="inventory_progress_summary">Inventory: %1$d total • %2$d low or out of stock • %3$d expiring or expired</string>
+    <string tools:ignore="PluralsCandidate" name="maint_progress_summary">Maintenance: %1$d of %2$d completed • %3$d overdue</string>
     <string name="cat_guide_home_prep">Check doors, locks, torches, and seasonal storage before freezing nights.</string>
     <string name="cat_guide_heating">Inspect boilers, radiators, thermostats, vents, and qualified heating service.</string>
     <string name="cat_guide_insulation">Check loft, wall, and exposed pipe insulation to prevent heat loss.</string>
