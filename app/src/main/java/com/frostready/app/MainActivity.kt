@@ -98,6 +98,7 @@ class MainActivity : Activity(), ScreenActions {
     private var splashDeadlineElapsedMs = 0L
     private val mainHandler = Handler(Looper.getMainLooper())
     private var splashTimeoutRunnable: Runnable? = null
+    private var splashCountdownRunnable: Runnable? = null
     private var backCallback: OnBackInvokedCallback? = null
 
     private var rootFrame: FrameLayout? = null
@@ -227,6 +228,7 @@ class MainActivity : Activity(), ScreenActions {
 
     override fun onDestroy() {
         splashTimeoutRunnable?.let { mainHandler.removeCallbacks(it) }
+        splashCountdownRunnable?.let { mainHandler.removeCallbacks(it) }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && backCallback != null) {
             onBackInvokedDispatcher.unregisterOnBackInvokedCallback(backCallback!!)
         }
@@ -277,6 +279,19 @@ class MainActivity : Activity(), ScreenActions {
     }
 
     private fun startSplashInit() {
+        val countdown = object : Runnable {
+            override fun run() {
+                if (splashExited || isFinishing || isDestroyed) return
+                val remaining = (splashDeadlineElapsedMs - SystemClock.elapsedRealtime()).coerceAtLeast(0L)
+                val seconds = ((remaining + 999L) / 1_000L).toInt()
+                rootFrame?.findViewWithTag<android.widget.TextView>(EntryScreens.TAG_SPLASH_TAP_HINT)?.text =
+                    getString(R.string.splash_tap_to_continue, seconds)
+                if (remaining > 0L) mainHandler.postDelayed(this, minOf(1_000L, remaining))
+            }
+        }
+        splashCountdownRunnable = countdown
+        countdown.run()
+
         val remainingMs = (splashDeadlineElapsedMs - SystemClock.elapsedRealtime()).coerceAtLeast(0L)
         if (remainingMs == 0L) {
             splashTimerElapsed = true
@@ -341,6 +356,8 @@ class MainActivity : Activity(), ScreenActions {
         splashExited = true
         splashTimeoutRunnable?.let { mainHandler.removeCallbacks(it) }
         splashTimeoutRunnable = null
+        splashCountdownRunnable?.let { mainHandler.removeCallbacks(it) }
+        splashCountdownRunnable = null
 
         if (!prefs.isOnboardingCompleted()) {
             onboardingPageIndex = 0
