@@ -328,7 +328,7 @@ class AppExperienceAndNavigationTest {
         val reducedSplash = EntryScreens.buildSplash(ctx, palette)
         assertFalse("Splash must not add motion when reduced motion is enabled", containsViewType(reducedSplash, ProgressBar::class.java))
         assertTrue(A11yHelper.prefersReducedMotion(ctx))
-        assertNotNull(reducedSplash.findViewWithTag<View>(EntryScreens.TAG_SPLASH_TAP_HINT))
+        assertTrue(reducedSplash.findViewWithTag<View>(EntryScreens.TAG_SPLASH_TAP_HINT) != null)
     }
 
     private fun collectClickableViews(root: View): List<View> {
