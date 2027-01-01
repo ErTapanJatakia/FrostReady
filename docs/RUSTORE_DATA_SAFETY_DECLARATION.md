@@ -84,7 +84,7 @@ Source evidence:
 - docs/PRIVACY_POLICY_VALIDATION.md — in-app policy evidence mapping and identified contact/UI distinction.
 - docs/PRIVACY_POLICY_RU.md — user-facing Russian policy.
 
-This file is an engineering declaration worksheet, not a completed RuStore Console submission receipt and not a legal opinion. The publisher must confirm the live Console's exact category wording and answer the Russian-law questions in the legal review gate before submitting for moderation.
+This file is an engineering declaration worksheet, not a completed RuStore Console submission receipt or formal legal opinion. The AI Russian privacy/legal-risk assessment is recorded in [RUSSIAN_PRIVACY_LEGAL_REVIEW.md](RUSSIAN_PRIVACY_LEGAL_REVIEW.md). The publisher must complete the human-review decisions listed there and confirm the live Console's exact category wording before submitting for moderation. A separate external-counsel sign-off is not a project workflow requirement.
 
 
 ## 8. Official RuStore guidance cross-check
@@ -101,10 +101,10 @@ Official references:
 
 When opening the version form, inspect the Console's auto-populated data types and compare them with the actual APK. The current source manifest has no location, contacts, camera, microphone or media permission, but the data-type declaration still requires manual review for user-entered content and local activity records.
 
-## 9. Legal references for counsel — do not treat as sign-off
+## 9. Russian-law references — see the AI legal-risk assessment; not a formal legal opinion
 
-- Federal Law No. 152-FZ, Article 22(1): advance notification is the general rule for a personal-data operator, subject to Article 22(2) exceptions. https://www.consultant.ru/document/cons_doc_LAW_61801/d996966e22e1320c9de1ab82d9f6be12c3d9d765/
-- Federal Law No. 152-FZ, Article 18(5), current wording as amended by Federal Law No. 459-FZ of 28 December 2026: the localisation restriction remains, with the additional exception for cases established by presidential decrees. The amendment took effect on publication and applies to earlier legal relationships. Counsel must assess the current text and any applicable decree; do not assume an exemption. https://www.consultant.ru/document/cons_doc_LAW_61801/cbf4e15b7c330f9372e876cdf2bc928bad7950ef/
+- Federal Law No. 152-FZ, Article 3 (operator definition), Article 9 (consent), Article 14 (data-subject rights), Articles 18 and 18.1 (collection, localisation, transparency and safeguards), and Article 22 (notification and exceptions). See RUSSIAN_PRIVACY_LEGAL_REVIEW.md for the analysis and source links.
+- Federal Law No. 152-FZ, Article 18(5), current wording as amended by Federal Law No. 459-FZ of 28 December 2026: the localisation restriction remains, with the additional exception for cases established by presidential decrees. The amendment took effect on publication and applies to earlier legal relationships. The publisher must not assume an exemption; the AI legal-risk assessment explains the amendment and the limited relevance to FrostReady. https://www.consultant.ru/document/cons_doc_LAW_61801/cbf4e15b7c330f9372e876cdf2bc928bad7950ef/
 - Federal Law No. 459-FZ of 28 December 2026, Articles 4 and 7: https://www.consultant.ru/document/cons_doc_LAW_553087/
 
-The app has no publisher-operated backend in the reviewed architecture. That fact does not, by itself, determine operator status, notification obligations, or the localisation analysis for data users may enter into free-text fields. Article 18(5) was amended on 28 December 2026 by Federal Law No. 459-FZ; the new presidential-decree exception should be checked against any decree actually applicable to this publisher and processing. Obtain written counsel confirmation for the publisher's actual legal status and user flows before moderation.
+The app has no publisher-operated backend in the reviewed architecture. That fact does not, by itself, determine operator status, notification obligations, or the localisation analysis for data users may enter into free-text fields. Article 18(5) was amended on 28 December 2026 by Federal Law No. 459-FZ to add an exception for cases established by presidential decrees; no such decree is assumed or relied upon here. See [RUSSIAN_PRIVACY_LEGAL_REVIEW.md](RUSSIAN_PRIVACY_LEGAL_REVIEW.md) for the detailed assessment, unresolved owner decisions and policy corrections. The publisher is the human reviewer for this workflow; no external-counsel sign-off is represented.

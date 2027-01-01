@@ -1,13 +1,27 @@
 # FrostReady — RuStore V1 readiness assessment
 
-**Assessment date:** 31 December 2026  
+**Assessment date:** 1 January 2027  
 **Application:** FrostReady (`com.frostready.app`)  
 **Release:** 1.0.0 / versionCode 1  
-**Source of truth for the reviewed baseline:** `main`, commit `83e41f14eb4a335eb6894d3874f7f06f9c6f8084` (includes PR #10 privacy reconciliation, PR #14 CI remediation and PR #15/#16 documentation reconciliation).
+**Current source of truth:** `main`, commit `c94def9b86c75e5c899c67df10d9d9cb3fc30966` (PR #41 merged; see the current-main evidence addendum below). Historical sections retain their original run-specific baselines.
 
 ## Executive decision
 
-**Status: NOT READY TO SUBMIT.** The latest signed APK from main CI run #221 passes build, 64 unit tests, 2 API 35 emulator instrumentation tests, signing and CI signature verification. Its extracted file size and SHA-256 are recorded in the latest-evidence addendum below. Run #205 remains the last APK independently inspected for package/version, SDK metadata and signer certificate. Store submission remains blocked by missing verified store media, RuStore Console entry of the reviewed data-safety declaration, public policy URL verification, Russian privacy legal review, and listing completion. The owner has confirmed physical phone testing and physical accessibility checks passed for the tested build. No RuStore upload, moderation submission, or publication is evidenced.
+**Status: NOT READY TO SUBMIT.** The current main commit is `c94def9b86c75e5c899c67df10d9d9cb3fc30966`; Android CI run `53080491370` passed 68 unit tests, 2 API 35 emulator instrumentation tests, release signing verification and artifact upload. The signed APK SHA-256 is recorded in the current-main evidence addendum below. The run #205 artifact remains the last build independently inspected in this historical record for package/version, SDK metadata and signer certificate; CI's later signature checks are not a substitute for a fresh independent manifest inspection. Store submission remains blocked by missing verified store media, RuStore Console entry of the reviewed data-safety declaration, public policy URL verification, publisher human review of the completed AI Russian privacy/legal-risk assessment and targeted policy corrections, together with listing completion. Earlier owner-confirmed physical phone/accessibility testing applies to the tested build and must not be represented as acceptance of every later artifact. No RuStore upload, moderation submission, or publication is evidenced.
+
+
+## Current main-branch evidence — 1 January 2027
+
+- **Main commit:** `c94def9b86c75e5c899c67df10d9d9cb3fc30966` (PR #41 merged).
+- **Android CI run:** [53080491370](https://github.com/ErTapanJatakia/FrostReady/actions/runs/53080491370) — build and instrumentation jobs succeeded.
+- **Automated results:** 68 unit tests passed; 2 API 35 instrumentation tests passed; zero failures, errors or skips. Release lint report contains zero issues.
+- **Signed artifact:** `FrostReady-release-signed.zip`, artifact ID `18376659251`; extracted APK path in the working session: `/mnt/data/FrostReady-app-release.apk`.
+- **Extracted APK size:** 1,659,783 bytes.
+- **APK SHA-256:** `33530d7a1d7a8687ecee7d7ddba53ee310a43933d0c7778221801ec67bb2ffc2`.
+- **CI verification:** release APK signature verification and package/SDK/permission verification steps passed in the workflow. This addendum does not claim an independent local re-decode of the current APK manifest or signer certificate beyond the recorded CI checks.
+
+PR #41 was a lint, test-dependency, resource-cleanup and launcher-icon maintenance change; it did not intentionally change the app's data model, permission set, package identity, SDK baseline or privacy flows. The current signed artifact remains the candidate to use for any final store submission after the publisher's focused acceptance and console/legal gates are complete. The artifact is not a RuStore approval.
+
 
 ## 1. Artifact identity and integrity
 
@@ -61,9 +75,9 @@ RuStore requires a data-types/categories declaration for each version. Its docum
 - [ ] Add a stable public link to the Russian privacy policy in the RuStore app card.
 - [ ] Verify the linked policy is publicly reachable and matches the APK's in-app policy.
 - [x] Engineering review completed; recommended RuStore categories and field-by-field answers documented in [RuStore Data Safety Declaration](RUSTORE_DATA_SAFETY_DECLARATION.md).
-- [x] Russian privacy policy reviewed and clarified in [Privacy Policy Review](PRIVACY_POLICY_REVIEW.md).
+- [x] Initial Russian privacy-policy engineering consistency review completed; AI legal-risk findings and targeted policy corrections are documented in [Privacy Policy Review](PRIVACY_POLICY_REVIEW.md) and [Russian Privacy Legal Review](RUSSIAN_PRIVACY_LEGAL_REVIEW.md). Publisher human review and final policy corrections remain pending.
 - [ ] Enter and save the reviewed declaration in RuStore Console; explicitly account for user-initiated JSON backup sharing.
-- [ ] Obtain Russian privacy counsel sign-off on operator status, lawful basis, notification, localisation and other formalities applicable to the actual deployment. This engineering assessment is not a legal compliance opinion.
+- [ ] Publisher to review and decide operator status, Article 6 legal basis, verified address and Article 22 notification position using docs/RUSSIAN_PRIVACY_LEGAL_REVIEW.md. This AI assessment is not a formal legal opinion.
 
 Reviewed Russian policy: [docs/PRIVACY_POLICY_RU.md](PRIVACY_POLICY_RU.md). Proposed stable app-card URL after merge: `https://github.com/ErTapanJatakia/FrostReady/blob/main/docs/PRIVACY_POLICY_RU.md`.
 
@@ -138,7 +152,7 @@ PR #11's workflow run #207 had a controlled retry (attempt 2). The build job pas
 
 PR #9 and PR #11 are closed as superseded. Their instrumentation failures occurred before test execution and were not application assertion failures. PR #12 and PR #13 are also closed as superseded; PR #14, #15 and #16 are merged. The corrected KVM/Bluetooth-isolated workflow subsequently passed on main. Run #221 is the current green baseline; run #205 remains the latest independently inspected APK baseline.
 
-**Release decision remains HOLD.** RuStore Console entry, public logged-out policy URL verification, legal review, final store media/listing and focused on-device privacy-screen review remain outstanding.
+**Release decision remains HOLD.** RuStore Console entry, public logged-out policy URL verification, AI legal-risk review, final store media/listing and focused on-device privacy-screen review remain outstanding.
 
 
 ## 9. Latest main-branch CI evidence — run #215
@@ -155,7 +169,7 @@ PR #9 and PR #11 are closed as superseded. Their instrumentation failures occurr
 | APK SHA-256 | `db26b6f960be25f2178acc3476df92da0a29907eec3ae30b56e8e3018dbf98a6` |
 | Artifact expiry | 14 January 2027 |
 
-The APK was downloaded and its SHA-256 independently calculated. CI's APK signature verification and pinned signer check passed. The run #205 artifact above remains the latest build whose compiled manifest and signer certificate were independently inspected in this working record. Preserve the run #215 APK before artifact expiry. Store submission remains on HOLD pending public privacy URL verification, RuStore Console declaration, Russian legal review, final store media/listing and focused privacy-screen review.
+The APK was downloaded and its SHA-256 independently calculated. CI's APK signature verification and pinned signer check passed. The run #205 artifact above remains the latest build whose compiled manifest and signer certificate were independently inspected in this working record. Preserve the run #215 APK before artifact expiry. Store submission remains on HOLD pending public privacy URL verification, RuStore Console declaration, publisher human review of the AI legal-risk assessment, final policy corrections, final store media/listing and focused privacy-screen review.
 
 
 ## 10. Latest main-branch CI evidence — run #219 (31 December 2026)
@@ -166,7 +180,7 @@ The signed APK artifact is `FrostReady-release-signed` (artifact ID `18312798518
 
 Run #219 is a historical successful signed build candidate and is superseded by run #221 as the latest main-branch CI evidence. It is not store approval. Older PR instrumentation crashes are historical, resolved CI-environment issues; the corrected KVM/Bluetooth-isolated workflow has passed on main.
 
-**Release decision: HOLD.** The privacy URL still needs logged-out verification and app-card entry; the RuStore data-safety declaration still needs Console entry and save; Russian privacy counsel review, listing media/metadata, and focused in-app privacy-screen review remain outstanding. The declaration worksheet remains a worksheet, not a Console submission receipt.
+**Release decision: HOLD.** The privacy URL still needs logged-out verification and app-card entry; the RuStore data-safety declaration still needs Console entry and save; publisher human review of the AI Russian privacy/legal-risk assessment, listing media/metadata, and focused in-app privacy-screen review remain outstanding. The declaration worksheet remains a worksheet, not a Console submission receipt.
 
 
 ## 11. Latest main-branch CI evidence — run #221 (31 December 2026)
@@ -183,4 +197,4 @@ The current main commit `83e41f14eb4a335eb6894d3874f7f06f9c6f8084` passed [Andro
 
 The APK was downloaded and its SHA-256 independently calculated. CI signature verification against the pinned release certificate passed. Run #205 remains the latest APK independently inspected for compiled package/version, SDK metadata and signer fingerprint in this working record; do not imply those fields were independently re-decoded from run #221. The artifact is the latest CI-green signed candidate, not RuStore approval.
 
-**Release decision remains HOLD.** Public logged-out privacy URL verification, RuStore Console declaration and its backup-file classification, Russian privacy counsel review, store listing/media, focused in-app privacy-screen review, and remaining larger-screen/selected physical edge-case validation are outstanding.
+**Release decision remains HOLD.** Public logged-out privacy URL verification, RuStore Console declaration and its backup-file classification, publisher human review of the Russian privacy/legal-risk assessment, store listing/media, focused in-app privacy-screen review, and remaining larger-screen/selected physical edge-case validation are outstanding.
