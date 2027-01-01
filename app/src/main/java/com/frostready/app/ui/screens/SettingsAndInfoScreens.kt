@@ -1151,7 +1151,6 @@ object SettingsAndInfoScreens {
         infoSection(rc, container, ctx.getString(R.string.a11y_h3), ctx.getString(R.string.a11y_p3), justifyBody = true)
         infoSection(rc, container, ctx.getString(R.string.a11y_h4), ctx.getString(R.string.a11y_p4), justifyBody = true)
         infoSection(rc, container, ctx.getString(R.string.a11y_h5), ctx.getString(R.string.a11y_p5), justifyBody = true)
-        addPublisherContactButtons(rc, container)
         infoSection(rc, container, ctx.getString(R.string.a11y_h6), ctx.getString(R.string.a11y_p6), justifyBody = true)
 
         // Repeat the conformance mark at the bottom of the complete statement.
