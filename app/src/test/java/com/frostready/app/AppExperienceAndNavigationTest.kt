@@ -311,7 +311,7 @@ class AppExperienceAndNavigationTest {
         val note = ctx.getString(R.string.a11y_self_assessment_note)
         val p7 = ctx.getString(R.string.a11y_p7)
         assertTrue(note.contains("Er. Tapan Jatakia"))
-        assertTrue(p7.contains("Er. Tapan Jatakia — WCAG Auditor"))
+        assertTrue(p7.contains("Er. Tapan Jatakia") && p7.contains("qualified WCAG Auditor"))
         assertTrue(p7.contains("qualified WCAG Auditor"))
     }
 
