@@ -581,4 +581,11 @@
     <string name="form_field_label_required">%1$s %2$s</string>
     <string name="form_field_label_optional">%1$s %2$s</string>
     <string name="category_guidance_summary">%1$s: %2$s</string>
+
+    <!-- Shared UI table labels -->
+    <string name="table_metric">Metric</string>
+    <string name="table_weight">Weight</string>
+    <string name="table_score">Score</string>
+    <string name="table_value">Value</string>
+    <string name="inv_total_items">Total Items</string>
 </resources>
