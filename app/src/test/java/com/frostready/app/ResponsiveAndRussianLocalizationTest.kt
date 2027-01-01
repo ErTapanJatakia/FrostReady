@@ -111,9 +111,12 @@ class ResponsiveAndRussianLocalizationTest {
         val en = LocaleHelper.wrapContext(base, LocaleMode.EN_IN)
         val ru = LocaleHelper.wrapContext(base, LocaleMode.RU_RU)
         val intentionallyShared = setOf(
-            R.string.app_name,              // Product name
-            R.string.lang_en_in,            // Name of the selectable English locale
-            R.string.theme_active_summary   // Parameter-only formatting template
+            R.string.app_name,                       // Product name
+            R.string.lang_en_in,                     // Name of the selectable English locale
+            R.string.theme_active_summary,           // Parameter-only formatting template
+            R.string.form_field_label_required,      // Template composed from localized field text and marker
+            R.string.form_field_label_optional,      // Template composed from localized field text and marker
+            R.string.category_guidance_summary       // Template composed from localized category and guidance
         )
 
         val untranslated = R.string::class.java.fields
