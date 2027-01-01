@@ -1,5 +1,6 @@
 package com.frostready.app.ui.screens
 
+import android.annotation.SuppressLint
 import android.graphics.drawable.GradientDrawable
 import android.text.InputType
 import android.view.Gravity
@@ -650,6 +651,7 @@ object SettingsAndInfoScreens {
         })
     }
 
+    @SuppressLint("InlinedApi") // LineBreaker constants are inlined ints; TextView justification is guarded at API 26.
     fun renderPrivacyPolicy(rc: ScreenRenderContext, container: LinearLayout) {
         val ctx = rc.context
         val p = rc.palette
@@ -1107,6 +1109,7 @@ object SettingsAndInfoScreens {
         })
     }
 
+    @SuppressLint("InlinedApi") // LineBreaker constants are inlined ints; TextView justification is guarded at API 26.
     fun renderAccessibilityStatement(rc: ScreenRenderContext, container: LinearLayout) {
         val ctx = rc.context
         val p = rc.palette
@@ -1242,6 +1245,7 @@ object SettingsAndInfoScreens {
         })
     }
 
+    @SuppressLint("InlinedApi") // LineBreaker constants are inlined ints; TextView justification is guarded at API 26.
     private fun infoSection(
         rc: ScreenRenderContext,
         container: LinearLayout,
