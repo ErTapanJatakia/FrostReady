@@ -105,7 +105,11 @@ object ChecklistAndTaskScreens {
             progressBanner.text = ctx.getString(R.string.checklist_progress_summary, scopeCompleted, scopeTasks.size, scopePct, scopeOverdue)
             val catSelected = currentCategory
             if (catSelected != null) {
-                guidanceText.text = "${ResourceLabels.category(ctx, catSelected)}: ${ResourceLabels.categoryGuidance(ctx, catSelected)}"
+                guidanceText.text = ctx.getString(
+                    R.string.category_guidance_summary,
+                    ResourceLabels.category(ctx, catSelected),
+                    ResourceLabels.categoryGuidance(ctx, catSelected)
+                )
                 guidanceCard.visibility = View.VISIBLE
             } else {
                 guidanceCard.visibility = View.GONE
