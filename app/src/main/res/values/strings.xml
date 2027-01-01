@@ -202,7 +202,7 @@
     <string name="nav_search">Search</string>
     <string name="nav_settings">Settings</string>
     <string name="splash_offline_badge">Offline First.\nYour Data stays on this Device Only.</string>
-    <string name="splash_tap_to_continue">Tap anywhere to continue</string>
+    <string name="splash_tap_to_continue">Tap anywhere to continue (%1$d)</string>
     <string name="onb_step_indicator">Step %1$d of %2$d</string>
     <string name="onb_skip">Skip</string>
     <string name="onb_back">Back</string>
