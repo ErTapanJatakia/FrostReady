@@ -1,9 +1,9 @@
 # FrostReady — RuStore V1 readiness assessment
 
-**Assessment date:** 31 December 2026  
+**Assessment date:** 1 January 2027  
 **Application:** FrostReady (`com.frostready.app`)  
 **Release:** 1.0.0 / versionCode 1  
-**Source of truth for the reviewed baseline:** `main`, commit `83e41f14eb4a335eb6894d3874f7f06f9c6f8084` (includes PR #10 privacy reconciliation, PR #14 CI remediation and PR #15/#16 documentation reconciliation).
+**Current source of truth:** `main`, commit `c94def9b86c75e5c899c67df10d9d9cb3fc30966` (PR #41 merged; see the current-main evidence addendum below). Historical sections retain their original run-specific baselines.
 
 ## Executive decision
 
