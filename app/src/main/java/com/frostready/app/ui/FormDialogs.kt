@@ -253,7 +253,7 @@ object FormDialogs {
         )
 
         val dialogTitle = if (existing == null) R.string.add_task else R.string.edit_task
-        val alert = AlertDialog.Builder(context, dialogThemeRes(isDarkTheme))
+        val alert = AlertDialog.Builder(dialogContext, dialogThemeRes(isDarkTheme))
             .setTitle(context.getString(dialogTitle))
             .setView(scroll)
             .setPositiveButton(context.getString(R.string.save), null)
@@ -394,7 +394,7 @@ object FormDialogs {
         )
 
         val dialogTitle = if (existing == null) R.string.add_supply else R.string.edit_supply
-        val alert = AlertDialog.Builder(context, dialogThemeRes(isDarkTheme))
+        val alert = AlertDialog.Builder(dialogContext, dialogThemeRes(isDarkTheme))
             .setTitle(context.getString(dialogTitle))
             .setView(scroll)
             .setPositiveButton(context.getString(R.string.save), null)
@@ -530,7 +530,7 @@ object FormDialogs {
         )
 
         val dialogTitle = if (existing == null) R.string.add_record else R.string.edit_record
-        val alert = AlertDialog.Builder(context, dialogThemeRes(isDarkTheme))
+        val alert = AlertDialog.Builder(dialogContext, dialogThemeRes(isDarkTheme))
             .setTitle(context.getString(dialogTitle))
             .setView(scroll)
             .setPositiveButton(context.getString(R.string.save), null)
