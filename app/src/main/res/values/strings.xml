@@ -371,19 +371,17 @@
     <string tools:ignore="PluralsCandidate" name="a11y_progress_desc">Progress: %1$d percent</string>
     <string name="a11y_filter_category_label">Filter by category</string>
     <string name="a11y_h1">Accessibility commitment</string>
-    <string name="a11y_p1" formatted="false">FrostReady conforms to WCAG 2.2 Level AA. The application is designed with clear hierarchy, readable typography, consistent spacing, plain language, predictable navigation, and adaptable text sizing.</string>
-    <string name="a11y_h2">Controls, semantics &amp; screen readers</string>
-    <string name="a11y_p2">Interactive controls provide accessible touch targets, visible focus indicators, heading and control semantics, linked form labels, clear validation feedback, live status announcements, and textual summaries for charts and progress information.</string>
-    <string name="a11y_h3">Visual comfort &amp; contrast</string>
-    <string name="a11y_p3">Choose from 20 winter-styled themes with Light, Dark, and High-Contrast modes. Colour contrast, focus visibility, status differentiation, and readable presentation are included in the accessibility assessment.</string>
-    <string name="a11y_h4">Assistive technologies &amp; input</string>
-    <string name="a11y_p4">FrostReady supports Android accessibility workflows including TalkBack, Switch Access, hardware keyboard and D-pad navigation, system reduced-motion preferences, and adjustable text sizing.</string>
-    <string name="a11y_h5">Assessment and verification</string>
-    <string name="a11y_p5" formatted="false">The accessibility review covers the application’s screens, navigation, forms, status information, themes, text scaling, and supported accessibility workflows. Automated regression tests complement the completed owner-led accessibility assessment.</string>
-    <string name="a11y_h6">Standards and conformance scope</string>
-    <string name="a11y_p6">The assessed standard is Web Content Accessibility Guidelines (WCAG) 2.2 Level AA. The assessment scope covers FrostReady’s application screens, dialogs, reminders, accessibility settings, winter themes, and supported English (India) and Russian interfaces.</string>
-    <string name="a11y_h7">Accessibility auditor</string>
-    <string name="a11y_p7">WCAG 2.2 Level AA assessment completed by Er. Tapan Jatakia, Chartered Engineer and qualified WCAG Auditor.</string>
+    <string name="a11y_p1" formatted="false">FrostReady is committed to an inclusive, usable experience for households. The interface is structured for clear navigation, readable content, consistent controls, and practical winter-readiness workflows.</string>
+    <string name="a11y_h2">Accessible features</string>
+    <string name="a11y_p2" formatted="false">Features include accessible touch targets; visible focus indicators; semantic headings and controls; linked form labels; validation feedback and status announcements; text alternatives for charts and progress; 20 winter-styled themes with Light, Dark, and High-Contrast modes; TalkBack and Switch Access support; hardware keyboard and D-pad navigation; reduced-motion support; and adjustable text sizing.</string>
+    <string name="a11y_h3">Assessment and review</string>
+    <string name="a11y_p3" formatted="false">The accessibility assessment covers all application screens, navigation, forms, dialogs, status information, themes, text scaling, reminders, and supported Android accessibility workflows. Automated regression tests complement the completed accessibility assessment.</string>
+    <string name="a11y_h4">Standards and conformance responsibility</string>
+    <string name="a11y_p4" formatted="false">FrostReady has been assessed against WCAG 2.2 Level AA. The assessment covers the native Android application, including screens, dialogs, reminders, settings, winter themes, and supported English (India) and Russian interfaces. Er. Tapan Jatakia, Chartered Engineer and qualified WCAG Auditor, completed the assessment and is responsible for the conformance determination.</string>
+    <string name="a11y_h5">Feedback and remediation</string>
+    <string name="a11y_p5" formatted="false">Accessibility feedback is welcome. Please report barriers with the affected screen, Android version, device model, assistive technology, and steps to reproduce. Feedback is reviewed and prioritized by impact, and material improvements are documented. Do not include sensitive personal information.</string>
+    <string name="a11y_h6">WCAG Auditor and contact</string>
+    <string name="a11y_p6" formatted="false">WCAG Auditor: Er. Tapan Jatakia (Chartered Engineer)\nEmail: cyber.litigation.advisor@gmail.com\nTelephone: +91 9664332984\nWebsite / profile: https://linktr.ee/ertapanjatakia</string>
     <string name="about_title">About FrostReady</string>
     <string name="about_version_label">Version %1$s</string>
     <string name="about_purpose">FrostReady helps households plan, track, and maintain everything needed to stay safe, warm, and prepared for winter — completely offline.</string>
@@ -563,8 +561,6 @@
     <string name="reminder_bounds_minute">Allowed range: 0 to 59 minutes</string>
     <string name="reminders_permission_explain">FrostReady only uses notification permission to display local winter reminders on this device. No internet or tracking is used.</string>
     <string name="onb_statement_btn">Accessibility Statement</string>
-    <string name="a11y_h8">Feedback and remediation</string>
-    <string name="a11y_p8">Accessibility feedback is welcome. Please report barriers with the affected screen, Android version, device model, assistive technology, and steps to reproduce. Reports are assessed and prioritized by impact, and material changes are documented. Do not include sensitive personal information.</string>
     <string name="a11y_detail_tap_hint">Opens details to edit or delete</string>
     <string name="inv_min_below_note">Low-stock alert: quantity is at or below minimum (%1$s).</string>
     <string name="inv_min_ok_note">Sufficient stock: quantity is above minimum (%1$s).</string>

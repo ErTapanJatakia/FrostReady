@@ -1148,10 +1148,23 @@ object SettingsAndInfoScreens {
         infoSection(rc, container, ctx.getString(R.string.a11y_h3), ctx.getString(R.string.a11y_p3), justifyBody = true)
         infoSection(rc, container, ctx.getString(R.string.a11y_h4), ctx.getString(R.string.a11y_p4), justifyBody = true)
         infoSection(rc, container, ctx.getString(R.string.a11y_h5), ctx.getString(R.string.a11y_p5), justifyBody = true)
-        infoSection(rc, container, ctx.getString(R.string.a11y_h6), ctx.getString(R.string.a11y_p6), justifyBody = true)
-        infoSection(rc, container, ctx.getString(R.string.a11y_h7), ctx.getString(R.string.a11y_p7), justifyBody = true)
-        infoSection(rc, container, ctx.getString(R.string.a11y_h8), ctx.getString(R.string.a11y_p8), justifyBody = true)
         addPublisherContactButtons(rc, container)
+        infoSection(rc, container, ctx.getString(R.string.a11y_h6), ctx.getString(R.string.a11y_p6), justifyBody = true)
+
+        // Repeat the conformance mark at the bottom of the complete statement.
+        container.addView(LinearLayout(ctx).apply {
+            gravity = Gravity.CENTER
+            setPadding(0, FrostTheme.dp(ctx, 12), 0, FrostTheme.dp(ctx, 8))
+            addView(ImageView(ctx).apply {
+                setImageResource(R.drawable.wcag_badge_blue)
+                contentDescription = ctx.getString(R.string.wcag_badge_desc)
+                adjustViewBounds = true
+                scaleType = ImageView.ScaleType.FIT_CENTER
+                layoutParams = LinearLayout.LayoutParams(
+                    FrostTheme.dp(ctx, 180), ViewGroup.LayoutParams.WRAP_CONTENT
+                )
+            })
+        })
     }
 
     fun renderAbout(rc: ScreenRenderContext, container: LinearLayout) {

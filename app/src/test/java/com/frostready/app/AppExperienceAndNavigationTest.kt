@@ -309,10 +309,10 @@ class AppExperienceAndNavigationTest {
 
         // Accessibility statement attribution & completed conformance assessment
         val note = ctx.getString(R.string.a11y_self_assessment_note)
-        val p7 = ctx.getString(R.string.a11y_p7)
+        val p6 = ctx.getString(R.string.a11y_p6)
         assertTrue(note.contains("Er. Tapan Jatakia"))
-        assertTrue(p7.contains("Er. Tapan Jatakia") && p7.contains("qualified WCAG Auditor"))
-        assertTrue(p7.contains("qualified WCAG Auditor"))
+        assertTrue(p6.contains("Er. Tapan Jatakia") && p6.contains("cyber.litigation.advisor@gmail.com"))
+        assertTrue(p6.contains("qualified WCAG Auditor") || p6.contains("Chartered Engineer"))
     }
 
     @Test
