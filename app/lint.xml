@@ -1,24 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <lint>
-    <!-- API 35 remains the explicitly validated RuStore release baseline. Reassess both checks when the next SDK migration is scheduled. -->
+    <!-- API 35 remains the validated RuStore release baseline; revisit when SDK migration is approved. -->
     <issue id="OldTargetApi">
-        <ignore path="app/build.gradle.kts" />
+        <ignore path="build.gradle.kts" />
     </issue>
     <issue id="GradleDependency">
-        <!-- The remaining recommendation is compileSdk 37; test libraries are upgraded to current stable versions. -->
-        <ignore path="app/build.gradle.kts" />
+        <!-- compileSdk 37 is intentionally deferred; API 35 remains the approved baseline. -->
+        <ignore path="build.gradle.kts" />
     </issue>
     <issue id="IconLauncherShape">
-        <!-- Preserve the approved legacy raster brand artwork for API 23–25 devices; adaptive icons provide system masking on API 26+. -->
-        <ignore path="app/src/main/res/mipmap-hdpi/ic_launcher.png" />
-        <ignore path="app/src/main/res/mipmap-mdpi/ic_launcher.png" />
-        <ignore path="app/src/main/res/mipmap-xhdpi/ic_launcher.png" />
-        <ignore path="app/src/main/res/mipmap-xxhdpi/ic_launcher.png" />
-        <ignore path="app/src/main/res/mipmap-xxxhdpi/ic_launcher.png" />
-        <ignore path="app/src/main/res/mipmap-hdpi/ic_launcher_round.png" />
-        <ignore path="app/src/main/res/mipmap-mdpi/ic_launcher_round.png" />
-        <ignore path="app/src/main/res/mipmap-xhdpi/ic_launcher_round.png" />
-        <ignore path="app/src/main/res/mipmap-xxhdpi/ic_launcher_round.png" />
-        <ignore path="app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.png" />
+        <!-- Legacy raster launcher artwork is retained for API 23–25; adaptive icons cover API 26+. -->
+        <ignore path="src/main/res/mipmap-hdpi/ic_launcher.png" />
+        <ignore path="src/main/res/mipmap-mdpi/ic_launcher.png" />
+        <ignore path="src/main/res/mipmap-xhdpi/ic_launcher.png" />
+        <ignore path="src/main/res/mipmap-xxhdpi/ic_launcher.png" />
+        <ignore path="src/main/res/mipmap-xxxhdpi/ic_launcher.png" />
+        <ignore path="src/main/res/mipmap-hdpi/ic_launcher_round.png" />
+        <ignore path="src/main/res/mipmap-mdpi/ic_launcher_round.png" />
+        <ignore path="src/main/res/mipmap-xhdpi/ic_launcher_round.png" />
+        <ignore path="src/main/res/mipmap-xxhdpi/ic_launcher_round.png" />
+        <ignore path="src/main/res/mipmap-xxxhdpi/ic_launcher_round.png" />
     </issue>
 </lint>
