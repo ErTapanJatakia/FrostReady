@@ -1,5 +1,7 @@
 package com.frostready.app.ui.components
 
+import android.annotation.SuppressLint
+
 import android.content.Context
 import android.content.res.ColorStateList
 import android.graphics.Color
@@ -540,6 +542,7 @@ object FrostUi {
     )
 }
 
+@SuppressLint("ViewConstructor") // Programmatic-only layout; gap parameters are supplied by its factory.
 private class WrapLayout(
     context: Context,
     private val hGap: Int,
