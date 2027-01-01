@@ -136,7 +136,7 @@ object EntryScreens {
 
             addView(TextView(context).apply {
                 tag = TAG_SPLASH_TAP_HINT
-                text = context.getString(R.string.splash_tap_to_continue)
+                text = context.getString(R.string.splash_tap_to_continue, 5)
                 textSize = 14f
                 setTypeface(typeface, Typeface.BOLD)
                 setTextColor(fgPrimary)
