@@ -75,7 +75,7 @@ RuStore requires a data-types/categories declaration for each version. Its docum
 - [ ] Add a stable public link to the Russian privacy policy in the RuStore app card.
 - [ ] Verify the linked policy is publicly reachable and matches the APK's in-app policy.
 - [x] Engineering review completed; recommended RuStore categories and field-by-field answers documented in [RuStore Data Safety Declaration](RUSTORE_DATA_SAFETY_DECLARATION.md).
-- [x] Russian privacy policy reviewed and clarified in [Privacy Policy Review](PRIVACY_POLICY_REVIEW.md).
+- [x] Initial Russian privacy-policy engineering consistency review completed; AI legal-risk findings and targeted policy corrections are documented in [Privacy Policy Review](PRIVACY_POLICY_REVIEW.md) and [Russian Privacy Legal Review](RUSSIAN_PRIVACY_LEGAL_REVIEW.md). Publisher human review and final policy corrections remain pending.
 - [ ] Enter and save the reviewed declaration in RuStore Console; explicitly account for user-initiated JSON backup sharing.
 - [ ] Publisher to review and decide operator status, Article 6 legal basis, verified address and Article 22 notification position using docs/RUSSIAN_PRIVACY_LEGAL_REVIEW.md. This AI assessment is not a formal legal opinion.
 
