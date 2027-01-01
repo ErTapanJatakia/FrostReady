@@ -1277,6 +1277,7 @@ object SettingsAndInfoScreens {
         parent.addView(labelView)
         val input = EditText(ctx).apply {
             inputType = InputType.TYPE_CLASS_NUMBER
+            // noinspection SetTextI18n -- Keep editable numeric input ASCII for the validated parser.
             setText(initial.toString())
             setTextColor(p.textPrimary)
             textSize = 15f
