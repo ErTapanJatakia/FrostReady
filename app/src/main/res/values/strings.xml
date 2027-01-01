@@ -633,4 +633,9 @@
         <item>Keep a spare set of warm clothing in the car.</item>
         <item>Prioritise safe heating, ventilation and alarm checks before winter.</item>
     </string-array>
+    <string name="table_metric">Metric</string>
+    <string name="table_weight">Weight</string>
+    <string name="table_score">Score</string>
+    <string name="table_value">Value</string>
+    <string name="inv_total_items">Total Items</string>
 </resources>
