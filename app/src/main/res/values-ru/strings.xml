@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
     <string name="app_name">FrostReady</string>
-    <string name="tagline">Подготовьте дом. Встретьте зиму уверенно.</string>
+    <string name="tagline">Подготовьте дом.\nБудьте готовы к зиме.</string>
     <string name="readiness">Готовность к зиме</string>
     <string name="checklist">Список подготовки</string>
     <string name="maintenance">История обслуживания</string>
@@ -201,7 +201,7 @@
     <string name="nav_back">Назад</string>
     <string name="nav_search">Поиск</string>
     <string name="nav_settings">Настройки</string>
-    <string name="splash_offline_badge">Офлайн • Все данные хранятся на этом устройстве</string>
+    <string name="splash_offline_badge">Сначала офлайн.\nВаши данные остаются только на этом устройстве.</string>
     <string name="splash_tap_to_continue">Нажмите в любом месте, чтобы продолжить</string>
     <string name="onb_step_indicator">Шаг %1$d из %2$d</string>
     <string name="onb_skip">Пропустить</string>
