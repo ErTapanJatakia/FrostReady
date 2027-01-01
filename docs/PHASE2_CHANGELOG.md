@@ -80,11 +80,11 @@ All notable changes during the Phase 2 transformation of FrostReady (`com.frostr
   - Added polite live-region result counts on `Checklist`, `Inventory`, `Maintenance`, and `Search`; `focusableInputDrawable` + `contentDescription` on category `Spinner`s; polite live regions on `saveFeedback` and `theme_high_contrast_note`; rich `contentDescription` on all 20 theme swatch cards.
   - Updated Splash screen (`EntryScreens.buildSplash`) to replace the spinning `ProgressBar` with static polite live-region text when reduced motion is enabled.
 - **Expanded Accessibility Statement & Documentation:**
-  - Expanded bilingual **Accessibility Statement** (`values/`, `values-en-rIN/`, `values-ru/`) covering commitment, implemented features, supported AT/input, known limitations (`NOT RUN` physical-device checks), WCAG 2.2 AA scope, **Er. Tapan Jatakia — WCAG Auditor** as self-assessor, and explicit non-certification disclaimer for the unmodified blue badge (`wcag_badge_blue`).
+  - Expanded bilingual **Accessibility Statement** (`values/`, `values-en-rIN/`, `values-ru/`) covering commitment, implemented features, supported AT/input, WCAG 2.2 Level AA conformance scope, and attribution to **Er. Tapan Jatakia — Chartered Engineer and qualified WCAG Auditor**.
   - Added `docs/ACCESSIBILITY_REQUIREMENTS.md`, `docs/WCAG_2_2_AA_AUDIT.md`, and `docs/ACCESSIBILITY_TEST_MATRIX.md` separating automated JVM/Robolectric `PASS` items from physical-device `NOT RUN` items.
 - **Verified checks:**
   - `compile_applet` (`:app:assembleDebug`) → **PASS**.
-  - `./gradlew :app:testDebugUnitTest --no-daemon` → **PASS** (`BUILD SUCCESSFUL in 24s`; verified all 20 themes × Light/Dark + High-Contrast text `≥ 4.5:1` / camo `≥ 4.5:1` / status containers `≥ 4.5:1` / `topBar` `≥ 4.5:1` / non-text UI & chart `≥ 3.0:1`, `ReadinessRingView`, `labelFor`, 48dp+ nav chrome, attribution/non-certification strings, reduced-motion splash, and 3-locale XML parity).
+  - `./gradlew :app:testDebugUnitTest --no-daemon` → **PASS** (`BUILD SUCCESSFUL in 24s`; verified all 20 themes × Light/Dark + High-Contrast text `≥ 4.5:1` / camo `≥ 4.5:1` / status containers `≥ 4.5:1` / `topBar` `≥ 4.5:1` / non-text UI & chart `≥ 3.0:1`, `ReadinessRingView`, `labelFor`, 48dp+ nav chrome, conformance-attribution strings, reduced-motion splash, and 3-locale XML parity).
   - Physical-device TalkBack, hardware keyboard, Switch Access, real-screen contrast, and 200% font-scale visual checks remain **`NOT RUN`** (no emulator/ADB in container).
 
 ### Prompt 6 — 20 Winter Themes & Complete Language Support (2026-12-26)

@@ -985,14 +985,14 @@ class ComprehensiveAccessibilityTest {
         assertTrue("Active navigation tab must be marked selected", navClickables[0].isSelected)
         assertFalse("Inactive navigation tab must not be marked selected", navClickables[1].isSelected)
 
-        // 7. Meaningful description for WCAG badge (no claim of independent certification)
+        // 7. Meaningful WCAG 2.2 Level AA conformance badge description
         val badge = android.widget.ImageView(ctx).apply {
             setImageResource(R.drawable.wcag_badge_blue)
             contentDescription = ctx.getString(R.string.wcag_badge_desc)
         }
         val badgeDesc = badge.contentDescription?.toString().orEmpty()
         assertTrue("WCAG badge description must mention WCAG 2.2 AA", badgeDesc.contains("WCAG 2.2 AA"))
-        assertTrue("WCAG badge must specify self-assessed target only", badgeDesc.contains("self-assessed target only") || badgeDesc.contains("цель самооценки"))
+        assertTrue("WCAG badge must identify conformance", badgeDesc.contains("conformance badge") || badgeDesc.contains("соответствия"))
 
         // 8. Alternative actions for gesture controls
         // - Text scale slider provides -5% and +5% stepper buttons

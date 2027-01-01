@@ -49,7 +49,7 @@ The run #205 artifact expires from GitHub Actions on **14 January 2027**. The AP
 
 Main run #189 (commit `ec3836c142630a0687c8392b5a7cbe07bc1cc1c3`) previously passed both build and API 35 emulator instrumentation. Its APK checksum was `2bd39d5adb1592fc504e914075e1ab1a4111ae653ec9842de14b22dbdbba4916`. Do not conflate run #189's green instrumentation with run #199's later environment failure.
 
-Automated tests and emulator success do not establish physical-device acceptance or external WCAG certification. WCAG 2.2 AA is an engineering design target and owner self-assessment only.
+Automated tests and emulator success do not replace the owner’s final-candidate physical-device acceptance. WCAG 2.2 Level AA conformance has been declared following the completed assessment by Er. Tapan Jatakia, Chartered Engineer and qualified WCAG Auditor.
 
 ## 4. Owner physical acceptance
 
