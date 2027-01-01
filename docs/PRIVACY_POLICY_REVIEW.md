@@ -1,6 +1,6 @@
 # FrostReady — Privacy Policy Review & Data Safety Assessment
 
-**Review date:** 27 December 2026  
+**Review date:** 1 January 2027  
 **App:** FrostReady, com.frostready.app, version 1.0.0 / versionCode 1  
 **Scope:** Russian public privacy policy, in-app policy evidence report, privacy data inventory, Android manifest and data-extraction rules, and RuStore's published data-safety guidance.
 
@@ -10,7 +10,7 @@
 
 **Legal sign-off: NOT PROVIDED.** This review does not determine whether Er Tapan Jatakia is a personal-data operator under every relevant scenario, whether a Roskomnadzor notification is required, what lawful basis applies to personal data users may type into notes, or whether additional Russian-law formalities apply. Those questions require review by qualified Russian privacy counsel before publication/submission.
 
-**RuStore declaration: READY AS A WORKSHEET, NOT YET SUBMITTED.** Recommended categories are Other user-generated content and App interactions. Console answers and the explicit user-initiated share behaviour are documented in docs/RUSTORE_DATA_SAFETY_DECLARATION.md.
+**RuStore declaration: READY AS A WORKSHEET, NOT YET SUBMITTED.** Recommended categories are Other user-generated content, App interactions, and Files and docs. The Files and docs classification is included because FrostReady both creates a user-selected JSON backup document and opens a user-selected backup document through Android's Storage Access Framework (SAF). Console answers and the explicit user-initiated share behaviour are documented in docs/RUSTORE_DATA_SAFETY_DECLARATION.md.
 
 ## 2. Verified implementation facts
 
@@ -45,12 +45,13 @@ The policy does not claim that SQLite is encrypted, that backups are encrypted, 
 ## 4. RuStore category recommendation
 
 Declare:
-1. **Other user-generated content** — user-created tasks, inventory/supply records, maintenance entries and free-text notes.
+1. **Other user-generated content** — user-created tasks, inventory/supply records, maintenance entries and free-text notes. The JSON backup contains copies of this user-generated content.
 2. **App interactions** — the local capped activity log of add/edit/complete/delete actions.
+3. **Files and docs** — the app creates a JSON backup document at a location chosen by the user and opens a backup document selected by the user through Android's Storage Access Framework. This category covers the user-selected document/file interaction; it does not mean FrostReady scans directories, enumerates unrelated files, or requests broad storage access.
 
 Do not declare location, contacts, photos, videos, audio, financial, health, messages, calendar, installed apps, device IDs, account identifiers or persistent search history on the evidence reviewed.
 
-The app-generated JSON backup is treated as user-generated content. It is not a reason by itself to declare broad access to user files/documents because the app uses Android's user-mediated document picker and does not scan arbitrary files. If the live RuStore Console defines app-created backup files differently, follow the Console's current definition and preserve this policy disclosure.
+Classify both **Other user-generated content** and **Files and docs**. These describe different aspects of the same user-controlled backup flow: the JSON payload contains the user's records (user-generated content), while the backup is a document that FrostReady creates or opens only after the user selects a destination or source through SAF (Files and docs). This is a narrow, user-mediated document interaction, not broad file-system access: FrostReady does not scan directories, enumerate unrelated documents, or request broad storage permissions. The live Console's exact wording must still be checked when entering the declaration.
 
 For data sharing, disclose the optional Android system share flow: the user may explicitly select a target application to receive the exported backup. FrostReady does not send records automatically, does not choose recipients and has no remote server. If the Console's sharing field is ambiguous, resolve it against the live RuStore instructions rather than asserting “never shared”.
 
