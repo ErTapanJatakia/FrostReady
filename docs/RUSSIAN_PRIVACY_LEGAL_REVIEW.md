@@ -33,31 +33,37 @@ The product does not give the publisher remote access to the app database. That 
 
 ## 3. Applicable Russian-law framework reviewed
 
-### 3.1 Federal Law No. 152-FZ, Article 3 — operator
+### 3.1 Article 1 — territorial scope and household-use exception
+
+Article 1(1) covers personal-data processing by natural persons and organisations using automation. Article 1(1.1) specifically extends the law to processing of Russian citizens' personal data by foreign legal entities or foreign natural persons where that processing is based on a contract to which a Russian citizen is a party, another agreement between the foreign person/entity and a Russian citizen, or the Russian citizen's consent to processing. Article 1(2)(1) excludes processing by individuals exclusively for personal and family needs where other data subjects' rights are not infringed.
+
+**Assessment:** The publisher is an individual outside Russia. The repository tree reviewed contains no separate Terms of Use/EULA or dedicated personal-data consent artifact. That is not enough to conclude Article 1(1.1) is inapplicable: the actual RuStore distribution relationship, any click-through terms, licence, store terms and user-facing notices must be considered. Conversely, do not assume that merely being available in RuStore conclusively establishes the required contract or consent. The personal/household exception may be relevant to an individual user's own private use, but it does not automatically exempt the app publisher or software author. The territorial-scope conclusion therefore remains fact-dependent and is an owner decision; do not make an unqualified statement that 152-FZ either certainly applies or certainly does not apply.
+
+### 3.2 Federal Law No. 152-FZ, Article 3 — operator
 
 The statutory definition includes a natural person as well as an organisation where that person independently or jointly organises and/or performs personal-data processing and determines its purposes, data composition and operations.
 
 **Assessment:** The publisher determines the app's intended purposes, fields, storage model and processing operations through the product design. A user chooses which records to enter and controls the device, but those facts do not automatically make the publisher a non-operator. The conservative compliance position is to treat the publisher as a *potential operator* for personal data processed by the app until the precise legal relationship and territorial scope are resolved. The app's offline architecture is evidence, not an automatic statutory exemption.
 
-### 3.2 Article 22 — Roskomnadzor notification
+### 3.3 Article 22 — Roskomnadzor notification
 
 Article 22(1) states the general rule: an operator must notify the authorised body before beginning personal-data processing unless an exception in Article 22(2) applies. The currently published text shows that several former exceptions were repealed; the remaining exceptions include certain state information systems, processing exclusively without automation, and a narrow transport-security case.
 
 **Assessment:** FrostReady's database and software processing are automated. The exception for processing exclusively without automation is therefore not a sound basis for exemption. No other exception is established by the product facts reviewed. If the publisher is an operator within the law's territorial scope, the conservative position is that notification may be required unless the publisher can identify and substantiate a specific applicable exception. Do not state that “offline”, “local-only” or “no server” means no notification is required.
 
-### 3.3 Article 18(5) — localisation
+### 3.4 Article 18(5) — localisation
 
 Article 18(5) restricts specified operations using databases located outside Russia when collecting personal data of Russian citizens, subject to statutory exceptions. Federal Law No. 459-FZ of 28 December 2026 added an exception for cases established by presidential decrees; this does not create a general exemption for foreign publishers or offline applications.
 
 **Assessment:** The reviewed FrostReady build has no publisher-operated remote database. The app's primary database is on the user's device, so the reviewed architecture does not show a publisher-side foreign database receiving records. This is favourable evidence, but it is not a universal localisation conclusion for every user/device location or for files that users voluntarily pass to third-party applications. FrostReady should not claim that user-selected external apps/cloud destinations are controlled by the publisher. No presidential-decree exception is assumed or relied upon.
 
-### 3.4 Article 9 — consent and legal basis
+### 3.5 Article 9 — consent and legal basis
 
 Where consent is used as the legal basis, Article 9 requires consent to be freely given, by the subject's own will and in their own interest, and to be specific, substantive, informed, conscious and unambiguous. It must be recorded in a form that can be evidenced and, where applicable, separate from other information/documents.
 
 **Assessment:** A user typing a note, installing the app, or seeing a privacy policy should not automatically be described as a separate, evidenced consent to every processing operation. The reviewed app does not appear to have a dedicated, separately recorded personal-data consent flow. Do not assert “consent” as the legal basis unless the publisher deliberately implements and evidences a legally adequate mechanism or identifies another applicable Article 6 basis. The actual basis must match the publisher's role and the data subjects involved.
 
-### 3.5 Articles 14 and 18.1 — rights, transparency and policy
+### 3.6 Articles 14 and 18.1 — rights, transparency and policy
 
 Article 14 provides rights to obtain information about processing and to request correction, blocking or destruction in the circumstances specified by law. The current text provides a 10-working-day response period for the information described in Article 14(7), with a possible reasoned extension of no more than five working days. Article 18.1 requires an operator to adopt appropriate organisational/technical measures and make its policy and information about safeguards freely accessible; network-based collection triggers additional online publication requirements.
 
@@ -106,11 +112,12 @@ For sharing, answer according to the actual Console question: no automatic publi
 
 These are the remaining human-review decisions, not tasks assigned to external counsel:
 
-1. Confirm the publisher's full legal/service address for publication where required. Do not publish a fabricated or guessed address.
-2. Decide whether to adopt the conservative position that the publisher is an operator for app-mediated processing. On the product facts, this is the safer assumption than asserting that the publisher is categorically outside the definition.
-3. If treated as an operator, check the Roskomnadzor operator register and determine whether a notification has already been filed; if not, do not assume an exemption solely because the app is offline. The notification's required fields include purposes, legal grounds, data categories, operations, methods, safeguards, start/stop conditions, cross-border status and database location.
-4. Identify the actual Article 6 legal basis for any personal data processed by the publisher/app. Do not claim separate consent unless the product has an adequate, evidenced consent flow.
-5. Approve the revised rights-request and third-party-share wording before the public policy URL is entered in RuStore Console.
+1. Decide the Article 1 territorial-scope position using the actual RuStore distribution agreement, any store/user licence terms and any user consent wording. The repository contains no separate EULA or dedicated consent artifact; do not infer one exists.
+2. Confirm the publisher's full legal/service address for publication where required. Do not publish a fabricated or guessed address.
+3. Decide whether to adopt the conservative position that the publisher is an operator for app-mediated processing. On the product facts, this is the safer assumption than asserting that the publisher is categorically outside the definition.
+4. If treated as an operator, check the Roskomnadzor operator register and determine whether a notification has already been filed; if not, do not assume an exemption solely because the app is offline. The notification's required fields include purposes, legal grounds, data categories, operations, methods, safeguards, start/stop conditions, cross-border status and database location.
+5. Identify the actual Article 6 legal basis for any personal data processed by the publisher/app. Do not claim separate consent unless the product has an adequate, evidenced consent flow.
+6. Approve the revised rights-request and third-party-share wording before the public policy URL is entered in RuStore Console.
 
 ## 7. Review disposition
 
@@ -131,7 +138,10 @@ These are the remaining human-review decisions, not tasks assigned to external c
 
 ## 8. Primary references reviewed
 
+- Federal Law No. 152-FZ, Article 1 (territorial scope and personal/household exception): https://www.consultant.ru/document/cons_doc_LAW_61801/d44bdb356e6a691d0c72fef05ed16f68af0af9eb/
 - Federal Law No. 152-FZ, Article 3 (operator definition): https://www.consultant.ru/document/cons_doc_LAW_61801/4f41fe599ce341751e4e34dc50a4b676674c1416/
+- Federal Law No. 152-FZ, Article 5 (principles of processing): https://www.consultant.ru/document/cons_doc_LAW_61801/96fbc469f91f57235cc842a85e0516a99f23dc85/
+- Federal Law No. 152-FZ, Article 6 (conditions/legal bases for processing): https://www.consultant.ru/document/cons_doc_LAW_61801/315f051396c88f1e4f827ba3f2ae313d999a1873/
 - Federal Law No. 152-FZ, Article 9 (consent): https://www.consultant.ru/document/cons_doc_LAW_61801/6c94959bc017ac80140621762d2ac59f6006b08c/
 - Federal Law No. 152-FZ, Article 14 (data-subject access and rights): https://www.consultant.ru/document/Cons_doc_LAW_61801/34585db685164ddd73440bf08348903bff6715aa/
 - Federal Law No. 152-FZ, Article 18 (collection and localisation): https://www.consultant.ru/document/cons_doc_LAW_61801/cbf4e15b7c330f9372e876cdf2bc928bad7950ef/
