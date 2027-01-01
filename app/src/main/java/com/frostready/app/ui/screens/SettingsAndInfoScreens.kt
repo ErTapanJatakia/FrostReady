@@ -669,7 +669,7 @@ object SettingsAndInfoScreens {
                 ctx, p,
                 ctx.getString(R.string.privacy_question_answer),
                 color = p.onPrimaryContainer, sizeSp = 14f
-            ).apply { gravity = Gravity.START; if (android.os.Build.VERSION.SDK_INT >= 26) justificationMode = android.text.Layout.JUSTIFICATION_MODE_INTER_WORD })
+            ).apply { gravity = Gravity.START; if (android.os.Build.VERSION.SDK_INT >= 26) justificationMode = android.graphics.text.LineBreaker.JUSTIFICATION_MODE_INTER_WORD })
         })
 
         val sections = listOf(
@@ -1135,7 +1135,7 @@ object SettingsAndInfoScreens {
             addView(badgeHolder)
             addView(FrostUi.labelText(ctx, p, ctx.getString(R.string.a11y_self_assessment_note)).apply {
                 gravity = Gravity.START
-                if (android.os.Build.VERSION.SDK_INT >= 26) justificationMode = android.text.Layout.JUSTIFICATION_MODE_INTER_WORD
+                if (android.os.Build.VERSION.SDK_INT >= 26) justificationMode = android.graphics.text.LineBreaker.JUSTIFICATION_MODE_INTER_WORD
             })
         })
         container.addView(FrostUi.settingsRow(
@@ -1247,7 +1247,7 @@ object SettingsAndInfoScreens {
             addView(FrostUi.bodyText(ctx, p, body, color = p.textSecondary, sizeSp = 14f).apply {
                 gravity = Gravity.START
                 if (justifyBody && android.os.Build.VERSION.SDK_INT >= 26) {
-                    justificationMode = android.text.Layout.JUSTIFICATION_MODE_INTER_WORD
+                    justificationMode = android.graphics.text.LineBreaker.JUSTIFICATION_MODE_INTER_WORD
                 }
             })
         })
