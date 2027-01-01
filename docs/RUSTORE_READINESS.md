@@ -7,7 +7,21 @@
 
 ## Executive decision
 
-**Status: NOT READY TO SUBMIT.** The latest signed APK from main CI run #221 passes build, 64 unit tests, 2 API 35 emulator instrumentation tests, signing and CI signature verification. Its extracted file size and SHA-256 are recorded in the latest-evidence addendum below. Run #205 remains the last APK independently inspected for package/version, SDK metadata and signer certificate. Store submission remains blocked by missing verified store media, RuStore Console entry of the reviewed data-safety declaration, public policy URL verification, Russian privacy legal review, and listing completion. The owner has confirmed physical phone testing and physical accessibility checks passed for the tested build. No RuStore upload, moderation submission, or publication is evidenced.
+**Status: NOT READY TO SUBMIT.** The current main commit is `c94def9b86c75e5c899c67df10d9d9cb3fc30966`; Android CI run `53080491370` passed 68 unit tests, 2 API 35 emulator instrumentation tests, release signing verification and artifact upload. The signed APK SHA-256 is recorded in the current-main evidence addendum below. The run #205 artifact remains the last build independently inspected in this historical record for package/version, SDK metadata and signer certificate; CI's later signature checks are not a substitute for a fresh independent manifest inspection. Store submission remains blocked by missing verified store media, RuStore Console entry of the reviewed data-safety declaration, public policy URL verification, Russian privacy legal review, and listing completion. Earlier owner-confirmed physical phone/accessibility testing applies to the tested build and must not be represented as acceptance of every later artifact. No RuStore upload, moderation submission, or publication is evidenced.
+
+
+## Current main-branch evidence — 1 January 2027
+
+- **Main commit:** `c94def9b86c75e5c899c67df10d9d9cb3fc30966` (PR #41 merged).
+- **Android CI run:** [53080491370](https://github.com/ErTapanJatakia/FrostReady/actions/runs/53080491370) — build and instrumentation jobs succeeded.
+- **Automated results:** 68 unit tests passed; 2 API 35 instrumentation tests passed; zero failures, errors or skips. Release lint report contains zero issues.
+- **Signed artifact:** `FrostReady-release-signed.zip`, artifact ID `18376659251`; extracted APK path in the working session: `/mnt/data/FrostReady-app-release.apk`.
+- **Extracted APK size:** 1,659,783 bytes.
+- **APK SHA-256:** `33530d7a1d7a8687ecee7d7ddba53ee310a43933d0c7778221801ec67bb2ffc2`.
+- **CI verification:** release APK signature verification and package/SDK/permission verification steps passed in the workflow. This addendum does not claim an independent local re-decode of the current APK manifest or signer certificate beyond the recorded CI checks.
+
+PR #41 was a lint, test-dependency, resource-cleanup and launcher-icon maintenance change; it did not intentionally change the app's data model, permission set, package identity, SDK baseline or privacy flows. The current signed artifact remains the candidate to use for any final store submission after the publisher's focused acceptance and console/legal gates are complete. The artifact is not a RuStore approval.
+
 
 ## 1. Artifact identity and integrity
 
