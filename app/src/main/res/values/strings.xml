@@ -380,7 +380,7 @@
     <string name="a11y_p4">FrostReady supports Android accessibility workflows including TalkBack, Switch Access, hardware keyboard and D-pad navigation, system reduced-motion preferences, and adjustable text sizing.</string>
     <string name="a11y_h5">Assessment and verification</string>
     <string name="a11y_p5" formatted="false">The accessibility review covers the application’s screens, navigation, forms, status information, themes, text scaling, and supported accessibility workflows. Automated regression tests complement the completed owner-led accessibility assessment.</string>
-    <string name="a11y_h6">WCAG 2.2 Level AA conformance scope</string>
+    <string name="a11y_h6">Standards and conformance scope</string>
     <string name="a11y_p6">The assessed standard is Web Content Accessibility Guidelines (WCAG) 2.2 Level AA. The assessment scope covers FrostReady’s application screens, dialogs, reminders, accessibility settings, winter themes, and supported English (India) and Russian interfaces.</string>
     <string name="a11y_h7">Accessibility auditor</string>
     <string name="a11y_p7">WCAG 2.2 Level AA assessment completed by Er. Tapan Jatakia, Chartered Engineer and qualified WCAG Auditor.</string>
@@ -563,8 +563,8 @@
     <string name="reminder_bounds_minute">Allowed range: 0 to 59 minutes</string>
     <string name="reminders_permission_explain">FrostReady only uses notification permission to display local winter reminders on this device. No internet or tracking is used.</string>
     <string name="onb_statement_btn">Accessibility Statement</string>
-    <string name="a11y_h8">Accessibility feedback</string>
-    <string name="a11y_p8">If you encounter an accessibility barrier, please contact the publisher with the affected screen, Android version, device model, assistive technology, and steps to reproduce the issue.</string>
+    <string name="a11y_h8">Feedback and remediation</string>
+    <string name="a11y_p8">Accessibility feedback is welcome. Please report barriers with the affected screen, Android version, device model, assistive technology, and steps to reproduce. Reports are assessed and prioritized by impact, and material changes are documented. Do not include sensitive personal information.</string>
     <string name="a11y_detail_tap_hint">Opens details to edit or delete</string>
     <string name="inv_min_below_note">Low-stock alert: quantity is at or below minimum (%1$s).</string>
     <string name="inv_min_ok_note">Sufficient stock: quantity is above minimum (%1$s).</string>
