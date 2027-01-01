@@ -686,7 +686,7 @@ class ComprehensiveAccessibilityTest {
         DashboardAndOverviewScreens.renderDashboard(rc, dashBox)
         val dashTexts = collectTexts(dashBox)
         assertTrue(dashTexts.any { it.contains(ResourceLabels.readinessLevel(ctx, snap.overallReadinessPercent, true)) })
-        assertTrue(dashTexts.any { it.contains("Incomplete summary") || it.contains("All tracked") })
+        assertTrue(dashTexts.any { it.contains("Pending tasks") || it.contains("Tasks: on track") })
 
         // Readiness overview renders textual tabular summary + progress breakdowns
         val overviewBox = LinearLayout(ctx)

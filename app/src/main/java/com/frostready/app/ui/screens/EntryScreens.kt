@@ -98,7 +98,7 @@ object EntryScreens {
                     28
                 )
                 layoutParams = LinearLayout.LayoutParams(
-                    FrostTheme.dp(context, 120),
+                    FrostTheme.dp(context, badgeWidthDp),
                     FrostTheme.dp(context, 120)
                 ).apply {
                     gravity = Gravity.CENTER_HORIZONTAL
@@ -259,6 +259,24 @@ object EntryScreens {
         val page = pages[index]
         val isLast = index == pages.lastIndex
 
+        // Compact the onboarding composition on shorter phones so multiline copy and the
+        // conformance badge remain visible without colliding with bottom navigation.
+        val compactPhone = context.resources.configuration.screenWidthDp < 600 &&
+            context.resources.configuration.screenHeightDp <= 800
+        val heroPaddingDp = if (compactPhone) 16 else 24
+        val heroMarginBottomDp = if (compactPhone) 10 else 16
+        val heroIconDp = if (compactPhone) 56 else 72
+        val heroIconBottomDp = if (compactPhone) 10 else 18
+        val heroTitleSp = if (compactPhone) 21f else 23f
+        val heroTitleBottomDp = if (compactPhone) 8 else 12
+        val heroBodySp = if (compactPhone) 14f else 15f
+        val reassurancePaddingDp = if (compactPhone) 10 else 14
+        val reassuranceTextSp = if (compactPhone) 12f else 13f
+        val statementTopMarginDp = if (compactPhone) 4 else 8
+        val badgeWidthDp = if (compactPhone) 104 else 120
+        val badgeTopMarginDp = if (compactPhone) 8 else 16
+        val badgeBottomMarginDp = if (compactPhone) 2 else 4
+
         val root = LinearLayout(context).apply {
             tag = TAG_ONBOARDING_ROOT
             orientation = LinearLayout.VERTICAL
@@ -307,7 +325,7 @@ object EntryScreens {
             orientation = LinearLayout.VERTICAL
             gravity = Gravity.CENTER_HORIZONTAL
             val hPad = FrostTheme.dp(context, 20)
-            val vPad = FrostTheme.dp(context, 12)
+            val vPad = FrostTheme.dp(context, if (compactPhone) 8 else 12)
             setPadding(hPad, vPad, hPad, vPad)
 
             // Flexible top spacer centers main content while keeping badge anchored at bottom of visible content
@@ -325,7 +343,7 @@ object EntryScreens {
                 }
                 layoutParams = LinearLayout.LayoutParams(maxW, ViewGroup.LayoutParams.WRAP_CONTENT)
 
-                val heroCard = FrostUi.card(context, palette, paddingDp = 24, marginBottomDp = 16).apply {
+                val heroCard = FrostUi.card(context, palette, paddingDp = heroPaddingDp, marginBottomDp = heroMarginBottomDp).apply {
                     gravity = Gravity.CENTER_HORIZONTAL
                     layoutParams = LinearLayout.LayoutParams(
                         ViewGroup.LayoutParams.MATCH_PARENT,
@@ -339,19 +357,19 @@ object EntryScreens {
                         }
                         importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
                         layoutParams = LinearLayout.LayoutParams(
-                            FrostTheme.dp(context, 72),
-                            FrostTheme.dp(context, 72)
-                        ).apply { bottomMargin = FrostTheme.dp(context, 18) }
+                            FrostTheme.dp(context, heroIconDp),
+                            FrostTheme.dp(context, heroIconDp)
+                        ).apply { bottomMargin = FrostTheme.dp(context, heroIconBottomDp) }
                     })
 
                     addView(TextView(context).apply {
                         text = context.getString(page.titleRes)
-                        textSize = 23f
+                        textSize = heroTitleSp
                         setTypeface(typeface, Typeface.BOLD)
                         setTextColor(palette.textPrimary)
                         gravity = Gravity.CENTER
                         A11yHelper.setHeading(this)
-                        setPadding(0, 0, 0, FrostTheme.dp(context, 12))
+                        setPadding(0, 0, 0, FrostTheme.dp(context, heroTitleBottomDp))
                     })
 
                     addView(FrostUi.bodyText(
@@ -359,7 +377,7 @@ object EntryScreens {
                         palette,
                         context.getString(page.bodyRes),
                         color = palette.textSecondary,
-                        sizeSp = 15f
+                        sizeSp = heroBodySp
                     ).apply { gravity = Gravity.CENTER })
                 }
                 addView(heroCard)
@@ -370,7 +388,7 @@ object EntryScreens {
                     palette,
                     fillColor = palette.primaryContainer,
                     strokeColor = if (palette.isHighContrast) palette.primary else palette.primaryContainer,
-                    paddingDp = 14,
+                    paddingDp = reassurancePaddingDp,
                     marginBottomDp = 0
                 ).apply {
                     orientation = LinearLayout.HORIZONTAL
@@ -388,7 +406,7 @@ object EntryScreens {
                         palette,
                         context.getString(R.string.onb_no_account_note),
                         color = palette.onPrimaryContainer,
-                        sizeSp = 13f
+                        sizeSp = reassuranceTextSp
                     ).apply {
                         gravity = Gravity.START
                         textAlignment = View.TEXT_ALIGNMENT_VIEW_START
@@ -402,7 +420,7 @@ object EntryScreens {
                         tag = TAG_ONBOARDING_STATEMENT_BTN
                         layoutParams = LinearLayout.LayoutParams(
                             ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT
-                        ).apply { topMargin = FrostTheme.dp(context, 8) }
+                        ).apply { topMargin = FrostTheme.dp(context, statementTopMarginDp) }
                     })
                 }
             }
@@ -428,8 +446,8 @@ object EntryScreens {
                     ViewGroup.LayoutParams.WRAP_CONTENT
                 ).apply {
                     gravity = Gravity.CENTER_HORIZONTAL
-                    topMargin = FrostTheme.dp(context, 16)
-                    bottomMargin = FrostTheme.dp(context, 4)
+                    topMargin = FrostTheme.dp(context, badgeTopMarginDp)
+                    bottomMargin = FrostTheme.dp(context, badgeBottomMarginDp)
                 }
             })
         }
