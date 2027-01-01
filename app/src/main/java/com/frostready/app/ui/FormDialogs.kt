@@ -133,11 +133,12 @@ object FormDialogs {
     fun confirmDelete(
         context: Context,
         itemTitle: String,
+        dialogContext: Context = context,
         isDarkTheme: Boolean = false,
         onDismiss: (() -> Unit)? = null,
         onConfirm: () -> Unit
     ) {
-        val dialog = AlertDialog.Builder(context, dialogThemeRes(isDarkTheme))
+        val dialog = AlertDialog.Builder(dialogContext, dialogThemeRes(isDarkTheme))
             .setTitle(context.getString(R.string.confirm_delete_title))
             .setMessage(context.getString(R.string.confirm_delete_message, itemTitle))
             .setPositiveButton(context.getString(R.string.delete)) { _, _ -> onConfirm() }
@@ -159,6 +160,7 @@ object FormDialogs {
         submit: (TaskDraft, Long?, (AppResult<WinterTask>) -> Unit) -> Unit,
         onSaved: (WinterTask) -> Unit,
         initialCategory: ReadinessCategory? = null,
+        dialogContext: Context = context,
         isDarkTheme: Boolean = false,
         onDismiss: (() -> Unit)? = null
     ) {
@@ -251,7 +253,7 @@ object FormDialogs {
         )
 
         val dialogTitle = if (existing == null) R.string.add_task else R.string.edit_task
-        val alert = AlertDialog.Builder(context, dialogThemeRes(isDarkTheme))
+        val alert = AlertDialog.Builder(dialogContext, dialogThemeRes(isDarkTheme))
             .setTitle(context.getString(dialogTitle))
             .setView(scroll)
             .setPositiveButton(context.getString(R.string.save), null)
@@ -315,6 +317,7 @@ object FormDialogs {
         existing: SupplyItem?,
         submit: (SupplyDraft, Long?, (AppResult<SupplyItem>) -> Unit) -> Unit,
         onSaved: (SupplyItem) -> Unit,
+        dialogContext: Context = context,
         isDarkTheme: Boolean = false,
         onDismiss: (() -> Unit)? = null
     ) {
@@ -391,7 +394,7 @@ object FormDialogs {
         )
 
         val dialogTitle = if (existing == null) R.string.add_supply else R.string.edit_supply
-        val alert = AlertDialog.Builder(context, dialogThemeRes(isDarkTheme))
+        val alert = AlertDialog.Builder(dialogContext, dialogThemeRes(isDarkTheme))
             .setTitle(context.getString(dialogTitle))
             .setView(scroll)
             .setPositiveButton(context.getString(R.string.save), null)
@@ -454,6 +457,7 @@ object FormDialogs {
         existing: MaintenanceRecord?,
         submit: (MaintenanceDraft, Long?, (AppResult<MaintenanceRecord>) -> Unit) -> Unit,
         onSaved: (MaintenanceRecord) -> Unit,
+        dialogContext: Context = context,
         isDarkTheme: Boolean = false,
         onDismiss: (() -> Unit)? = null
     ) {
@@ -526,7 +530,7 @@ object FormDialogs {
         )
 
         val dialogTitle = if (existing == null) R.string.add_record else R.string.edit_record
-        val alert = AlertDialog.Builder(context, dialogThemeRes(isDarkTheme))
+        val alert = AlertDialog.Builder(dialogContext, dialogThemeRes(isDarkTheme))
             .setTitle(context.getString(dialogTitle))
             .setView(scroll)
             .setPositiveButton(context.getString(R.string.save), null)

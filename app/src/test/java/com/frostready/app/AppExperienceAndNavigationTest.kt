@@ -322,12 +322,13 @@ class AppExperienceAndNavigationTest {
 
         Settings.Global.putFloat(ctx.contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f)
         val animatedSplash = EntryScreens.buildSplash(ctx, palette)
-        assertTrue("Expected ProgressBar when animations enabled", containsViewType(animatedSplash, ProgressBar::class.java))
+        assertTrue("Splash countdown must remain visible", containsViewType(animatedSplash, TextView::class.java))
 
         Settings.Global.putFloat(ctx.contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 0f)
         val reducedSplash = EntryScreens.buildSplash(ctx, palette)
-        assertFalse("Did not expect ProgressBar when animations disabled", containsViewType(reducedSplash, ProgressBar::class.java))
+        assertFalse("Splash must not add motion when reduced motion is enabled", containsViewType(reducedSplash, ProgressBar::class.java))
         assertTrue(A11yHelper.prefersReducedMotion(ctx))
+        assertTrue(reducedSplash.findViewWithTag<View>(EntryScreens.TAG_SPLASH_TAP_HINT) != null)
     }
 
     private fun collectClickableViews(root: View): List<View> {

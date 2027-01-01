@@ -97,14 +97,16 @@ class LaunchOnboardingInsetsTest {
         assertNotNull("Splash WCAG badge missing", badge)
         assertNotNull("Splash tap hint missing", tapHint)
 
-        // Logo and badge share the exact same vertical parent and badge is directly below logo
+        // Requested splash sequence: logo, title/tagline, countdown, WCAG badge, offline reassurance.
         val stack = logo.parent as ViewGroup
         assertEquals(stack, badge.parent)
-        assertEquals(stack.indexOfChild(logo) + 1, stack.indexOfChild(badge))
+        val tapHintIndex = stack.indexOfChild(tapHint)
+        assertTrue("Countdown must appear after the logo", tapHintIndex > stack.indexOfChild(logo))
+        assertTrue("WCAG badge must appear after the countdown", stack.indexOfChild(badge) > tapHintIndex)
 
         val logoRect = rectInRoot(splash, logo)
         val badgeRect = rectInRoot(splash, badge)
-        assertTrue("WCAG badge must sit below FrostReady logo", badgeRect.top >= logoRect.bottom)
+        assertTrue("WCAG badge must sit below the countdown", badgeRect.top >= rectInRoot(splash, tapHint).bottom)
         assertTrue("Logo and badge must be horizontally centered together", abs(logoRect.centerX() - badgeRect.centerX()) <= 2)
         assertTrue("Logo must be centered in splash viewport", abs(logoRect.centerX() - splash.width / 2) <= 2)
 

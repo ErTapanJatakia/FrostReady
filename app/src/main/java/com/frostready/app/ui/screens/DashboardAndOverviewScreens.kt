@@ -1,6 +1,7 @@
 package com.frostready.app.ui.screens
 
 import android.view.Gravity
+import android.view.View
 import android.view.ViewGroup
 import android.widget.LinearLayout
 import com.frostready.app.DateUtils
@@ -221,11 +222,29 @@ object DashboardAndOverviewScreens {
             }
         }
 
-        // Winter tip card
-        container.addView(FrostUi.card(ctx, p, fillColor = p.primaryContainer, strokeColor = p.primary, paddingDp = 16).apply {
+        // Winter tip card: rotate localized tips while attached; stop callbacks when the screen leaves view.
+        val tipValues = ctx.resources.getStringArray(R.array.winter_tips)
+        val tipBody = FrostUi.bodyText(ctx, p, tipValues.firstOrNull() ?: ctx.getString(R.string.tip_text), color = p.onPrimaryContainer, sizeSp = 14f)
+        val tipCard = FrostUi.card(ctx, p, fillColor = p.primaryContainer, strokeColor = p.primary, paddingDp = 16).apply {
             addView(FrostUi.bodyText(ctx, p, ctx.getString(R.string.winter_tip), color = p.onPrimaryContainer, sizeSp = 15f, bold = true, bottomPaddingDp = 4))
-            addView(FrostUi.bodyText(ctx, p, ctx.getString(R.string.tip_text), color = p.onPrimaryContainer, sizeSp = 14f))
-        })
+            addView(tipBody)
+        }
+        if (tipValues.size > 1) {
+            var tipIndex = 0
+            val rotateTip = object : Runnable {
+                override fun run() {
+                    if (!tipCard.isAttachedToWindow) return
+                    tipIndex = (tipIndex + 1) % tipValues.size
+                    tipBody.text = tipValues[tipIndex]
+                    tipCard.postDelayed(this, 10_000L)
+                }
+            }
+            tipCard.addOnAttachStateChangeListener(object : View.OnAttachStateChangeListener {
+                override fun onViewAttachedToWindow(v: View) { v.postDelayed(rotateTip, 10_000L) }
+                override fun onViewDetachedFromWindow(v: View) { v.removeCallbacks(rotateTip) }
+            })
+        }
+        container.addView(tipCard)
 
         // Localized offline footer
         container.addView(FrostUi.labelText(ctx, p, ctx.getString(R.string.footer_offline), sizeSp = 12f).apply {
@@ -421,9 +440,30 @@ object DashboardAndOverviewScreens {
         val inv = snap.inventorySummary
         container.addView(FrostUi.sectionTitle(ctx, p, ctx.getString(R.string.inventory_status_title)))
         container.addView(FrostUi.card(ctx, p, paddingDp = 14).apply {
-            addView(FrostUi.bodyText(ctx, p, ctx.getString(R.string.inv_stats_line_1, inv.totalItems, inv.inStockCount)))
-            addView(FrostUi.bodyText(ctx, p, ctx.getString(R.string.inv_stats_line_2, inv.lowStockCount, inv.outOfStockCount)))
-            addView(FrostUi.bodyText(ctx, p, ctx.getString(R.string.inv_stats_line_3, inv.expiringSoonCount, inv.expiredCount)))
+            val table = android.widget.TableLayout(ctx).apply { isStretchAllColumns = true }
+            fun addInventoryRow(label: String, value: Int, header: Boolean = false) {
+                table.addView(android.widget.TableRow(ctx).apply {
+                    addView(FrostUi.bodyText(ctx, p, label, sizeSp = if (header) 12f else 13f, bold = header).apply {
+                        gravity = if (header) Gravity.CENTER else Gravity.START or Gravity.CENTER_VERTICAL
+                        setPadding(FrostUi.dp(ctx, 6), FrostUi.dp(ctx, 8), FrostUi.dp(ctx, 6), FrostUi.dp(ctx, 8))
+                    })
+                    addView(FrostUi.bodyText(ctx, p, if (header) ctx.getString(R.string.table_value) else value.toString(), sizeSp = if (header) 12f else 13f, bold = header).apply {
+                        gravity = if (header) Gravity.CENTER else Gravity.START or Gravity.CENTER_VERTICAL
+                        setPadding(FrostUi.dp(ctx, 6), FrostUi.dp(ctx, 8), FrostUi.dp(ctx, 6), FrostUi.dp(ctx, 8))
+                    })
+                })
+            }
+            table.addView(android.widget.TableRow(ctx).apply {
+                addView(FrostUi.bodyText(ctx, p, ctx.getString(R.string.table_metric), sizeSp = 12f, bold = true).apply { gravity = Gravity.CENTER; setPadding(FrostUi.dp(ctx, 6), FrostUi.dp(ctx, 8), FrostUi.dp(ctx, 6), FrostUi.dp(ctx, 8)) })
+                addView(FrostUi.bodyText(ctx, p, ctx.getString(R.string.table_value), sizeSp = 12f, bold = true).apply { gravity = Gravity.CENTER; setPadding(FrostUi.dp(ctx, 6), FrostUi.dp(ctx, 8), FrostUi.dp(ctx, 6), FrostUi.dp(ctx, 8)) })
+            })
+            addInventoryRow(ctx.getString(R.string.inv_total_items), inv.totalItems)
+            addInventoryRow(ctx.getString(R.string.status_in_stock), inv.inStockCount)
+            addInventoryRow(ctx.getString(R.string.status_low_stock), inv.lowStockCount)
+            addInventoryRow(ctx.getString(R.string.status_out_of_stock), inv.outOfStockCount)
+            addInventoryRow(ctx.getString(R.string.status_expiring_soon), inv.expiringSoonCount)
+            addInventoryRow(ctx.getString(R.string.status_expired), inv.expiredCount)
+            addView(table)
         })
 
         // Category breakdown
@@ -500,41 +540,36 @@ object DashboardAndOverviewScreens {
                 ctx.getString(R.string.a11y_readiness_table_title),
                 sizeSp = 15f, bold = true, bottomPaddingDp = 6
             ).apply { A11yHelper.setHeading(this) })
+            val table = android.widget.TableLayout(ctx).apply {
+                isStretchAllColumns = true
+                setColumnStretchable(0, true)
+                setColumnStretchable(1, true)
+                setColumnStretchable(2, true)
+            }
+            fun cell(value: String, header: Boolean, centered: Boolean): android.widget.TextView =
+                FrostUi.bodyText(ctx, p, value, sizeSp = if (header) 12f else 13f, bold = header).apply {
+                    gravity = if (centered) Gravity.CENTER else Gravity.START or Gravity.CENTER_VERTICAL
+                    setPadding(FrostUi.dp(ctx, 6), FrostUi.dp(ctx, 8), FrostUi.dp(ctx, 6), FrostUi.dp(ctx, 8))
+                }
+            val header = android.widget.TableRow(ctx)
+            listOf(R.string.table_metric, R.string.table_weight, R.string.table_score).forEach {
+                header.addView(cell(ctx.getString(it), true, true))
+            }
+            table.addView(header)
             val rows = listOf(
-                ctx.getString(
-                    R.string.a11y_readiness_table_row,
-                    ctx.getString(R.string.overall_readiness),
-                    "100%",
-                    if (hasActiveData) "${snap.overallReadinessPercent}%" else ctx.getString(R.string.pillar_empty),
-                    ResourceLabels.readinessLevel(ctx, snap.overallReadinessPercent, hasActiveData)
-                ),
-                ctx.getString(
-                    R.string.a11y_readiness_table_row,
-                    ctx.getString(R.string.metric_tasks_score),
-                    "60%",
-                    if (snap.tasksActive) "${snap.taskCompletionPercent}%" else ctx.getString(R.string.pillar_empty),
-                    ResourceLabels.readinessLevel(ctx, snap.taskCompletionPercent, snap.tasksActive)
-                ),
-                ctx.getString(
-                    R.string.a11y_readiness_table_row,
-                    ctx.getString(R.string.metric_maintenance_score),
-                    "20%",
-                    if (snap.maintenanceActive) "${snap.maintenanceReadinessPercent}%" else ctx.getString(R.string.pillar_empty),
-                    ResourceLabels.readinessLevel(ctx, snap.maintenanceReadinessPercent, snap.maintenanceActive)
-                ),
-                ctx.getString(
-                    R.string.a11y_readiness_table_row,
-                    ctx.getString(R.string.metric_inventory_score),
-                    "20%",
-                    if (snap.inventoryActive) "${snap.inventoryHealthPercent}%" else ctx.getString(R.string.pillar_empty),
-                    ResourceLabels.readinessLevel(ctx, snap.inventoryHealthPercent, snap.inventoryActive)
-                )
+                Triple(ctx.getString(R.string.overall_readiness), "100%", if (hasActiveData) "${snap.overallReadinessPercent}%" else ctx.getString(R.string.pillar_empty)),
+                Triple(ctx.getString(R.string.metric_tasks_score), "60%", if (snap.tasksActive) "${snap.taskCompletionPercent}%" else ctx.getString(R.string.pillar_empty)),
+                Triple(ctx.getString(R.string.metric_maintenance_score), "20%", if (snap.maintenanceActive) "${snap.maintenanceReadinessPercent}%" else ctx.getString(R.string.pillar_empty)),
+                Triple(ctx.getString(R.string.metric_inventory_score), "20%", if (snap.inventoryActive) "${snap.inventoryHealthPercent}%" else ctx.getString(R.string.pillar_empty))
             )
-            for (rowText in rows) {
-                addView(FrostUi.labelText(ctx, p, rowText, color = p.textPrimary, sizeSp = 13f).apply {
-                    setPadding(0, FrostUi.dp(ctx, 2), 0, FrostUi.dp(ctx, 4))
+            rows.forEach { row ->
+                table.addView(android.widget.TableRow(ctx).apply {
+                    addView(cell(row.first, false, false))
+                    addView(cell(row.second, false, false))
+                    addView(cell(row.third, false, false))
                 })
             }
+            addView(table)
         })
     }
 

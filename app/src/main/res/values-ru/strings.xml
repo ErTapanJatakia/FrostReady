@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
     <string name="app_name">FrostReady</string>
-    <string name="tagline">Подготовьте дом к зиме.</string>
+    <string name="tagline">Подготовьте дом.\nБудьте готовы к зиме.</string>
     <string name="readiness">Готовность к зиме</string>
     <string name="checklist">Список подготовки</string>
     <string name="maintenance">История обслуживания</string>
@@ -45,17 +45,17 @@
     <string name="footer_offline">FrostReady • Работает офлайн • Все данные хранятся только на этом устройстве</string>
 
     <!-- Phase 2: 12 readiness categories -->
-    <string name="cat_home_prep">Подготовка дома</string>
-    <string name="cat_heating">Отопление</string>
+    <string name="cat_home_prep">Подготовка дома к зиме</string>
+    <string name="cat_heating">Готовность системы отопления</string>
     <string name="cat_insulation">Утепление и защита от сквозняков</string>
     <string name="cat_windows_doors">Окна и двери</string>
     <string name="cat_plumbing">Водопровод и защита от замерзания</string>
-    <string name="cat_electrical">Электричество и связь</string>
+    <string name="cat_electrical">Электробезопасность и готовность</string>
     <string name="cat_supplies">Аварийные запасы</string>
-    <string name="cat_clothing">Зимняя одежда и личные вещи</string>
-    <string name="cat_vehicle">Подготовка автомобиля</string>
-    <string name="cat_outdoor">Двор и уличное оборудование</string>
-    <string name="cat_food_water">Еда и питьевая вода</string>
+    <string name="cat_clothing">Зимняя одежда и необходимые вещи</string>
+    <string name="cat_vehicle">Подготовка автомобиля к зиме</string>
+    <string name="cat_outdoor">Участок и уличное оборудование</string>
+    <string name="cat_food_water">Запасы еды и воды</string>
     <string name="cat_safety">Безопасность и план действий</string>
 
     <!-- Phase 2: Priorities -->
@@ -201,8 +201,8 @@
     <string name="nav_back">Назад</string>
     <string name="nav_search">Поиск</string>
     <string name="nav_settings">Настройки</string>
-    <string name="splash_offline_badge">Офлайн • Все данные хранятся на этом устройстве</string>
-    <string name="splash_tap_to_continue">Нажмите в любом месте, чтобы продолжить</string>
+    <string name="splash_offline_badge">Сначала офлайн.\nВаши данные остаются только на этом устройстве.</string>
+    <string name="splash_tap_to_continue">Нажмите в любом месте, чтобы продолжить (%1$d)</string>
     <string name="onb_step_indicator">Шаг %1$d из %2$d</string>
     <string name="onb_skip">Пропустить</string>
     <string name="onb_back">Назад</string>
@@ -380,7 +380,7 @@
     <string name="a11y_p4" formatted="false">FrostReady прошёл оценку на соответствие WCAG 2.2 уровня AA. Она охватывает нативное приложение Android, включая экраны, диалоги, напоминания, настройки, зимние темы, а также интерфейсы на английском (Индия) и русском языках. Er. Tapan Jatakia, Chartered Engineer и квалифицированный аудитор WCAG, завершил оценку и несёт ответственность за определение соответствия.</string>
     <string name="a11y_h5">Обратная связь и устранение барьеров</string>
     <string name="a11y_p5" formatted="false">Мы приветствуем отзывы о доступности. Сообщайте о препятствиях, указывая экран, версию Android, модель устройства, вспомогательную технологию и шаги для воспроизведения. Обращения рассматриваются и приоритизируются по степени влияния, а существенные улучшения документируются. Не включайте конфиденциальные персональные данные.</string>
-    <string name="a11y_h6">Аудитор WCAG и контактные данные</string>
+    <string name="a11y_h6">Аудитор WCAG и контакты</string>
     <string name="a11y_p6" formatted="false">Аудитор WCAG: Er. Tapan Jatakia (Chartered Engineer)\nЭлектронная почта: cyber.litigation.advisor@gmail.com\nТелефон: +91 9664332984\nВеб-сайт / профиль: https://linktr.ee/ertapanjatakia</string>
     <string name="about_title">О приложении</string>
     <string name="about_version_label">Версия %1$s</string>
@@ -535,7 +535,7 @@
     <string name="a11y_readiness_chart_full">Диаграмма общей готовности: взвешенный показатель по задачам (60%%), обслуживанию (20%%) и запасам (20%%) равен %1$d процентам (%2$s). Цель — 80 процентов.</string>
     <string name="a11y_progress_target_met">%1$s: %2$d процентов, цель 80 процентов достигнута</string>
     <string name="a11y_progress_below_target">%1$s: %2$d процентов, ниже цели 80 процентов</string>
-    <string name="a11y_readiness_table_title">Текстовая сводка готовности (таблица)</string>
+    <string name="a11y_readiness_table_title">Сводка данных о готовности</string>
     <string name="a11y_readiness_table_row">%1$s (Вес: %2$s) • Оценка: %3$s • Цель: 80%% • Статус: %4$s</string>
     <string name="checklist_progress_summary">Прогресс: выполнено %1$d из %2$d (%3$d%%) • просрочено: %4$d</string>
     <string name="inventory_progress_summary">Запасы: всего %1$d • мало или нет в наличии: %2$d • истекает или просрочено: %3$d</string>
@@ -587,4 +587,61 @@
     <string name="form_field_label_required">%1$s %2$s</string>
     <string name="form_field_label_optional">%1$s %2$s</string>
     <string name="category_guidance_summary">%1$s: %2$s</string>
+    <string-array name="winter_tips">
+        <item>Проверьте датчики дыма и угарного газа и замените слабые батарейки.</item>
+        <item>Не закрывайте мебелью и шторами вентиляционные отверстия и радиаторы.</item>
+        <item>Узнайте, где находится главный кран перекрытия воды.</item>
+        <item>Утеплите открытые трубы в неотапливаемых помещениях.</item>
+        <item>Устраните протечки кранов до наступления холодов.</item>
+        <item>Храните фонарь и запасные батарейки в доступном месте.</item>
+        <item>Подготовьте безопасный запас питьевой воды.</item>
+        <item>Проверяйте сроки годности лекарств и аптечки.</item>
+        <item>Осмотрите уплотнители окон и устраните сквозняки.</item>
+        <item>Закрывайте шторы после заката, чтобы уменьшить потерю тепла.</item>
+        <item>Держите двери между тёплыми и холодными помещениями закрытыми.</item>
+        <item>Поручайте проверку отопления квалифицированному специалисту.</item>
+        <item>Не используйте мангал или генератор в помещении.</item>
+        <item>Держите переносные обогреватели подальше от штор и постельных принадлежностей.</item>
+        <item>Подключайте мощные обогреватели к подходящей настенной розетке.</item>
+        <item>Не перегружайте удлинители и сетевые фильтры.</item>
+        <item>Проверяйте датчики угарного газа согласно инструкции.</item>
+        <item>Очищайте важные наружные проходы от снега и льда.</item>
+        <item>Проверьте водостоки на наличие засоров.</item>
+        <item>Узнайте расположение главного выключателя электропитания.</item>
+        <item>Держите заряженный внешний аккумулятор для связи.</item>
+        <item>Подготовьте тёплую одежду, перчатки, шапки и сухие носки.</item>
+        <item>Сохраняйте обувь сухой, чтобы снизить риск скольжения и переохлаждения.</item>
+        <item>Перед зимней поездкой проверьте шины, фары, дворники и жидкости.</item>
+        <item>Положите в автомобиль скребок для льда и тёплое одеяло.</item>
+        <item>Перед дальней дорогой проверьте запас топлива или заряд аккумулятора.</item>
+        <item>Сообщайте близким маршрут и время прибытия в непогоду.</item>
+        <item>Сохраните экстренные контакты для доступа без интернета.</item>
+        <item>Обсудите с семьёй место встречи в чрезвычайной ситуации.</item>
+        <item>Закрепите уличную мебель перед сильным ветром.</item>
+        <item>Защитите уязвимые растения от мороза.</item>
+        <item>Проверьте устойчивость наружных ступеней и поручней.</item>
+        <item>Подготовьте запас продуктов длительного хранения.</item>
+        <item>Обновляйте запасы еды и воды, используя сначала ранние покупки.</item>
+        <item>Защитите важные документы от влаги.</item>
+        <item>Во время отключения электричества используйте безопасные источники света.</item>
+        <item>Держите свечи подальше от штор и не оставляйте их без присмотра.</item>
+        <item>Проверьте доступность и срок годности огнетушителей.</item>
+        <item>Удалите листья и мусор из водосточных сливов.</item>
+        <item>Проверьте утепление чердака, не перекрывая вентиляцию.</item>
+        <item>Установите уплотнители под дверями для защиты от сквозняков.</item>
+        <item>Держите под рукой небольшой набор для ремонта и инструменты.</item>
+        <item>Сохраните экстренные номера в телефоне и на бумаге.</item>
+        <item>Продумайте защиту домашних животных во время холодов и отключений света.</item>
+        <item>Обеспечьте освещение дорожек в тёмные зимние вечера.</item>
+        <item>Сушите мокрую одежду вдали от обогревателей.</item>
+        <item>Проверьте батарейки в радиоприёмнике и аварийных устройствах.</item>
+        <item>В начале холодного сезона пересмотрите зимний контрольный список.</item>
+        <item>Держите в автомобиле запасной комплект тёплой одежды.</item>
+        <item>До зимы проверьте безопасное отопление, вентиляцию и датчики.</item>
+    </string-array>
+    <string name="table_metric">Показатель</string>
+    <string name="table_weight">Вес</string>
+    <string name="table_score">Оценка</string>
+    <string name="table_value">Значение</string>
+    <string name="inv_total_items">Всего позиций</string>
 </resources>

@@ -701,12 +701,17 @@ class ComprehensiveAccessibilityTest {
         assertTrue(dashTexts.any { it.contains(ResourceLabels.readinessLevel(ctx, snap.overallReadinessPercent, true)) })
         assertTrue(dashTexts.any { it.contains("Pending tasks") || it.contains("Tasks: on track") })
 
-        // Readiness overview renders textual tabular summary + progress breakdowns
+        // Readiness overview exposes a real accessible TableLayout with localized headers and weighted rows.
         val overviewBox = LinearLayout(ctx)
         DashboardAndOverviewScreens.renderReadinessOverview(rc, overviewBox)
         val overviewTexts = collectTexts(overviewBox)
         assertTrue(overviewTexts.contains(ctx.getString(R.string.a11y_readiness_table_title)))
-        assertTrue(overviewTexts.any { it.contains("Weight: 60%") && it.contains("Target: 80%") })
+        val readinessTables = collectViewsOfType(overviewBox, android.widget.TableLayout::class.java)
+        assertTrue("Readiness summary must be a real TableLayout", readinessTables.isNotEmpty())
+        val readinessTableTexts = collectTexts(readinessTables.first())
+        assertTrue(readinessTableTexts.contains(ctx.getString(R.string.table_metric)))
+        assertTrue(readinessTableTexts.contains(ctx.getString(R.string.table_weight)))
+        assertTrue(readinessTableTexts.contains("60%"))
 
         // Categories shows localized Heating & Insulation guidance and non-color status text
         val catBox = LinearLayout(ctx)
@@ -753,8 +758,10 @@ class ComprehensiveAccessibilityTest {
         assertTrue(stmtTexts.contains(ctx.getString(R.string.a11y_h6)))
         assertTrue(stmtTexts.any { it.contains("TalkBack") && it.contains("Switch Access") })
         assertTrue(stmtTexts.any { it.contains("cyber.litigation.advisor@gmail.com") })
-        findButtonByText(statementBox, ctx.getString(R.string.publisher_email_btn))?.performClick()
-        assertTrue(actions.openedUris.any { it.startsWith("mailto:") })
+        assertNull("Accessibility Statement must not duplicate the verified email contact action", findButtonByText(statementBox, ctx.getString(R.string.publisher_email_btn)))
+        assertNull("Accessibility Statement must not duplicate the publisher telephone action", findButtonByText(statementBox, ctx.getString(R.string.publisher_call_btn)))
+        assertNull("Accessibility Statement must not duplicate the professional profile action", findButtonByText(statementBox, ctx.getString(R.string.publisher_web_btn)))
+        assertTrue("Accessibility feedback contact details must remain visible", stmtTexts.any { it.contains("cyber.litigation.advisor@gmail.com") })
         db.close()
     }
 
