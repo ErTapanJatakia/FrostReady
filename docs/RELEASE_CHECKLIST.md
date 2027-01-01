@@ -70,7 +70,7 @@ The owner-confirmed run #189 phone assessment must not be generalized to a later
 - [x] PR #10 in-app English/Russian privacy disclosure reconciliation merged at `d304e100602be2eb72f2e42c80606a00fb2cb0a8`; CI run #203 passed build and API 35 instrumentation.
 - [ ] Public Russian privacy policy URL verified in a logged-out browser and entered in RuStore Console.
 - [ ] RuStore Data Safety categories and answers compared with the exact final APK and submitted in Console.
-- [ ] Russian privacy counsel review of applicable 152-FZ obligations and filing/notice requirements.
+- [ ] Publisher human review of the AI Russian privacy/legal-risk assessment in docs/RUSSIAN_PRIVACY_LEGAL_REVIEW.md; confirm operator status, Article 6 legal basis, address and any Article 22 notification.
 
 The declaration worksheet is not a submitted RuStore Console declaration. Engineering review is not legal sign-off. Do not claim public URL verification, legal clearance or Console submission until evidenced.
 
@@ -110,7 +110,7 @@ See [docs/RUSTORE_READINESS.md](RUSTORE_READINESS.md) for the detailed preflight
 
 Main CI run #221 on the current main commit passed build, unit tests, instrumentation-test compilation, signed APK generation, CI signature verification and API 35 emulator instrumentation. The run #205 APK remains the last artifact independently inspected for compiled package/version, SDK metadata and signer fingerprint in this working record. Runs #215 and #219 are retained as historical successful candidates; run #221 is the latest CI-green signed candidate.
 
-Remaining gates include focused in-app privacy-screen review on the latest candidate, larger-screen and selected physical edge-case validation, public logged-out privacy URL verification, RuStore Console declaration and classification, Russian legal review, listing assets/metadata, and RuStore processing/moderation. Historical PR #9/#11 instrumentation failures were pre-test environment failures and the affected PRs are closed as superseded; the corrected KVM/Bluetooth-isolated workflow has since passed.
+Remaining gates include focused in-app privacy-screen review on the latest candidate, larger-screen and selected physical edge-case validation, public logged-out privacy URL verification, RuStore Console declaration and classification, publisher human review of the AI Russian privacy/legal-risk assessment, final policy corrections, listing assets/metadata, and RuStore processing/moderation. Historical PR #9/#11 instrumentation failures were pre-test environment failures and the affected PRs are closed as superseded; the corrected KVM/Bluetooth-isolated workflow has since passed.
 
 ## 9. Latest main-branch CI evidence — run #215
 
@@ -147,7 +147,7 @@ The run #221 APK was downloaded from the GitHub Actions artifact and its SHA-256
 
 The run #221 test reports confirm **64/64 unit tests passed and 2/2 API 35 instrumentation tests passed**, with zero failures, errors or skips. The two emulator tests cover fresh database creation and v1-to-v3 migration. The run #221 signed APK is the latest CI-green candidate, not a RuStore-approved release.
 
-**Release decision remains HOLD.** Public logged-out privacy URL verification, RuStore Console declaration, Russian privacy counsel review, store listing/media, focused in-app privacy-screen review and outstanding larger-screen/selected physical edge-case validation remain open.
+**Release decision remains HOLD.** Public logged-out privacy URL verification, RuStore Console declaration, publisher human review of the AI Russian privacy/legal-risk assessment, store listing/media, focused in-app privacy-screen review and outstanding larger-screen/selected physical edge-case validation remain open.
 
 ## 12. Current main-branch evidence — 1 January 2027
 
@@ -160,5 +160,5 @@ The run #221 test reports confirm **64/64 unit tests passed and 2/2 API 35 instr
 - **APK SHA-256:** `33530d7a1d7a8687ecee7d7ddba53ee310a43933d0c7778221801ec67bb2ffc2`.
 - **CI checks:** signed release APK verification and package/SDK/permission verification passed.
 
-This section supersedes the older run #221 entry as the current-main CI baseline. The older run-specific sections are retained as historical evidence. PR #41 was a maintenance/lint/test-resource change and did not intentionally alter the app's data model, permissions, package identity, SDK baseline or privacy flows. The current artifact is not RuStore approval. Focused owner acceptance of the current candidate, public policy URL verification, RuStore Console declaration, legal review, listing assets/metadata and moderation remain separate gates.
+This section supersedes the older run #221 entry as the current-main CI baseline. The older run-specific sections are retained as historical evidence. PR #41 was a maintenance/lint/test-resource change and did not intentionally alter the app's data model, permissions, package identity, SDK baseline or privacy flows. The current artifact is not RuStore approval. Focused owner acceptance of the current candidate, public policy URL verification, RuStore Console declaration, publisher legal-position decisions and final policy corrections, listing assets/metadata and moderation remain separate gates.
 
