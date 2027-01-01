@@ -45,7 +45,7 @@
 | A11Y-MAN-08 | Real-Screen Contrast & Camo Pattern Legibility | Physical OLED/LCD display (indoor & daylight) | All 20 themes (Light, Dark, 4 Camo patterns, High-Contrast) remain comfortable and readable without glare/washout. | **NOT RUN** |
 | A11Y-MAN-09 | Touch Target & Spacing Ergonomics | Physical Android device (older/younger user test) | Comfortable tap accuracy on checkboxes, filter chips, reminder timing inputs, and theme swatches. | **NOT RUN** |
 | A11Y-MAN-10 | System "Remove Animations" Setting | Physical Android device | Splash shows static loading text and no distracting indeterminate spinner when animations are disabled. | **NOT RUN** |
-| A11Y-MAN-11 | Accessibility Statement & Badge Rendering | Physical Android phone + tablet | Blue WCAG 2.2 AA badge renders crisply; full statement and non-certification disclaimer are readable in both locales. | **NOT RUN** |
+| A11Y-MAN-11 | Accessibility Statement & Badge Rendering | Physical Android phone + tablet | Blue WCAG 2.2 AA conformance mark renders crisply; the complete statement and auditor attribution are readable in both locales. | **NOT RUN** |
 | A11Y-MAN-12 | Launch 5s/Tap Flow, 4-Step Onboarding Badge & System-Bar Insets (Gesture, 3-Button, Notch/Cutout, Landscape, 200% Scale) | Physical Android phones (small/standard/large) + Tablet (portrait/landscape) | Launch badge directly below logo cleanly exits on tap or at 5s; all 4 onboarding screens show consistent non-overlapping bottom-centered badge; status/nav bars, cutouts, and icons never overlap or lose contrast in Light/Dark/HC. | **NOT RUN** |
 
 ## 3. All 20 Themes Coverage Checklist
