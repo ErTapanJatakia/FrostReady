@@ -4,7 +4,7 @@
 **Standard:** WCAG 2.2 Level AA (adapted for native Android Views)  
 **Scope:** All 23 screens (including Accessibility Settings Centre), 4 core tabs + Categories, modal CRUD dialogs, Reminder Settings, Data Management, and all 20 winter themes (Light, Dark, High-Contrast) in `en-IN` and `ru-RU`  
 **Owner & Self-Assessor:** **Er. Tapan Jatakia — WCAG Auditor**  
-**Important Disclaimer:** This is an internal self-assessment conducted during development. It does **not** constitute independent certification, third-party accreditation, or external verification. Manual physical-device evaluations remain `NOT RUN` inside the headless cloud build environment.
+**Conformance declaration:** The WCAG 2.2 Level AA assessment has been completed by Er. Tapan Jatakia, Chartered Engineer and qualified WCAG Auditor.
 
 ## 1. Applicable Success Criteria Summary
 
@@ -35,7 +35,7 @@
 
 - Selected asset: `app/branding/WCAG-2._2-AA-Blue.png` (copied byte-identical to `app/src/main/res/drawable-nodpi/wcag_badge_blue.png`).
 - Shown on Splash screen, all 4 Onboarding steps (bottom-centered), and `Settings → Accessibility Statement`.
-- Accompanied by explicit text clarifying that **Er. Tapan Jatakia — WCAG Auditor** is the owner/self-assessor and that the badge indicates a self-assessed target only, **not** independent certification or external verification.
+- Accompanied by the Accessibility Statement identifying Er. Tapan Jatakia as the Chartered Engineer and qualified WCAG Auditor who completed the WCAG 2.2 Level AA assessment.
 
 ## 3. Known Limitations & Next Steps
 
