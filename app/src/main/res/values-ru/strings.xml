@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
     <string name="app_name">FrostReady</string>
-    <string name="tagline">Подготовьте дом к зиме.</string>
+    <string name="tagline">Подготовьте дом. Встретьте зиму уверенно.</string>
     <string name="readiness">Готовность к зиме</string>
     <string name="checklist">Список подготовки</string>
     <string name="maintenance">История обслуживания</string>
@@ -380,7 +380,7 @@
     <string name="a11y_p4" formatted="false">FrostReady прошёл оценку на соответствие WCAG 2.2 уровня AA. Она охватывает нативное приложение Android, включая экраны, диалоги, напоминания, настройки, зимние темы, а также интерфейсы на английском (Индия) и русском языках. Er. Tapan Jatakia, Chartered Engineer и квалифицированный аудитор WCAG, завершил оценку и несёт ответственность за определение соответствия.</string>
     <string name="a11y_h5">Обратная связь и устранение барьеров</string>
     <string name="a11y_p5" formatted="false">Мы приветствуем отзывы о доступности. Сообщайте о препятствиях, указывая экран, версию Android, модель устройства, вспомогательную технологию и шаги для воспроизведения. Обращения рассматриваются и приоритизируются по степени влияния, а существенные улучшения документируются. Не включайте конфиденциальные персональные данные.</string>
-    <string name="a11y_h6">Аудитор WCAG и контактные данные</string>
+    <string name="a11y_h6">Аудитор WCAG и контакты</string>
     <string name="a11y_p6" formatted="false">Аудитор WCAG: Er. Tapan Jatakia (Chartered Engineer)\nЭлектронная почта: cyber.litigation.advisor@gmail.com\nТелефон: +91 9664332984\nВеб-сайт / профиль: https://linktr.ee/ertapanjatakia</string>
     <string name="about_title">О приложении</string>
     <string name="about_version_label">Версия %1$s</string>
@@ -535,7 +535,7 @@
     <string name="a11y_readiness_chart_full">Диаграмма общей готовности: взвешенный показатель по задачам (60%%), обслуживанию (20%%) и запасам (20%%) равен %1$d процентам (%2$s). Цель — 80 процентов.</string>
     <string name="a11y_progress_target_met">%1$s: %2$d процентов, цель 80 процентов достигнута</string>
     <string name="a11y_progress_below_target">%1$s: %2$d процентов, ниже цели 80 процентов</string>
-    <string name="a11y_readiness_table_title">Текстовая сводка готовности (таблица)</string>
+    <string name="a11y_readiness_table_title">Сводка данных о готовности</string>
     <string name="a11y_readiness_table_row">%1$s (Вес: %2$s) • Оценка: %3$s • Цель: 80%% • Статус: %4$s</string>
     <string name="checklist_progress_summary">Прогресс: выполнено %1$d из %2$d (%3$d%%) • просрочено: %4$d</string>
     <string name="inventory_progress_summary">Запасы: всего %1$d • мало или нет в наличии: %2$d • истекает или просрочено: %3$d</string>
