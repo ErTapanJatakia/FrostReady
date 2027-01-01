@@ -45,18 +45,18 @@
     <string name="footer_offline">FrostReady • Works offline • All data stays on this device</string>
 
     <!-- Phase 2: 12 readiness categories -->
-    <string name="cat_home_prep">Home winter preparation</string>
-    <string name="cat_heating">Heating system readiness</string>
-    <string name="cat_insulation">Insulation and draught prevention</string>
-    <string name="cat_windows_doors">Windows and doors</string>
-    <string name="cat_plumbing">Plumbing and freezing prevention</string>
-    <string name="cat_electrical">Electrical preparedness</string>
-    <string name="cat_supplies">Emergency supplies</string>
-    <string name="cat_clothing">Winter clothing and essentials</string>
-    <string name="cat_vehicle">Vehicle winter preparedness</string>
-    <string name="cat_outdoor">Outdoor property and equipment</string>
-    <string name="cat_food_water">Food and water preparedness</string>
-    <string name="cat_safety">Safety and emergency planning</string>
+    <string name="cat_home_prep">Home Winter Preparation</string>
+    <string name="cat_heating">Heating System Readiness</string>
+    <string name="cat_insulation">Insulation &amp; Draught Prevention</string>
+    <string name="cat_windows_doors">Windows &amp; Doors</string>
+    <string name="cat_plumbing">Plumbing &amp; Freezing Prevention</string>
+    <string name="cat_electrical">Electrical Preparedness</string>
+    <string name="cat_supplies">Emergency Supplies</string>
+    <string name="cat_clothing">Winter Clothing &amp; Essentials</string>
+    <string name="cat_vehicle">Vehicle Winter Preparedness</string>
+    <string name="cat_outdoor">Outdoor Property &amp; Equipment</string>
+    <string name="cat_food_water">Food &amp; Water Preparedness</string>
+    <string name="cat_safety">Safety &amp; Emergency Planning</string>
 
     <!-- Phase 2: Priorities -->
     <string name="priority_label">Priority</string>
@@ -89,7 +89,7 @@
     <string name="status_in_stock">In Stock</string>
     <string name="status_low_stock">Low Stock</string>
     <string name="status_out_of_stock">Out of Stock</string>
-    <string name="status_expiring_soon">Expiring soon</string>
+    <string name="status_expiring_soon">Expiring / Expired</string>
     <string name="status_expired">Expired</string>
 
     <!-- Phase 2: Dashboard metrics & formula -->
@@ -226,7 +226,7 @@
     <string name="pillar_empty">No items yet</string>
     <string name="categories_intro">Choose any of the 12 household winter-readiness categories to view or add tasks.</string>
     <string tools:ignore="PluralsCandidate" name="category_counts">%1$d of %2$d completed • %3$d overdue</string>
-    <string name="stats_screen_title">Progress &amp; statistics</string>
+    <string name="stats_screen_title">Progress &amp; Statistics</string>
     <string name="stats_screen_subtitle">Scores, category breakdown, and recent activity</string>
     <string name="inv_stats_line_1">Total items: %1$d • In stock: %2$d</string>
     <string name="inv_stats_line_2">Low stock: %1$d • Out of stock: %2$d</string>
@@ -581,4 +581,56 @@
     <string name="form_field_label_required">%1$s %2$s</string>
     <string name="form_field_label_optional">%1$s %2$s</string>
     <string name="category_guidance_summary">%1$s: %2$s</string>
+    <string-array name="winter_tips">
+        <item>Test smoke and carbon-monoxide alarms and replace weak batteries.</item>
+        <item>Keep heating vents and radiators clear of furniture and curtains.</item>
+        <item>Know how to shut off the main water supply in an emergency.</item>
+        <item>Insulate exposed pipes in unheated spaces.</item>
+        <item>Fix dripping taps before a cold spell.</item>
+        <item>Keep a torch and spare batteries where everyone can find them.</item>
+        <item>Store drinking water safely for household emergencies.</item>
+        <item>Keep medicines and first-aid supplies within their expiry dates.</item>
+        <item>Check window seals and repair noticeable draughts.</item>
+        <item>Close curtains after sunset to reduce heat loss through windows.</item>
+        <item>Keep doors between heated and unheated rooms closed.</item>
+        <item>Have heating equipment inspected by a qualified professional.</item>
+        <item>Never use an outdoor barbecue or generator inside a home.</item>
+        <item>Keep portable heaters away from curtains and bedding.</item>
+        <item>Plug high-power heaters directly into a suitable wall outlet.</item>
+        <item>Do not overload extension leads or power strips.</item>
+        <item>Test carbon-monoxide alarms according to their instructions.</item>
+        <item>Keep snow and ice clear from essential outdoor access routes.</item>
+        <item>Check roof gutters and downpipes for blockages.</item>
+        <item>Know the location of the household electrical isolation switch.</item>
+        <item>Keep a charged power bank available for communication needs.</item>
+        <item>Prepare warm layers, gloves, hats and dry socks.</item>
+        <item>Keep footwear dry to help prevent slips and cold-related discomfort.</item>
+        <item>Check vehicle tyres, lights, wipers and fluid before winter travel.</item>
+        <item>Keep an ice scraper and warm blanket in the vehicle.</item>
+        <item>Maintain adequate fuel or battery charge before a long journey.</item>
+        <item>Share your route and expected arrival time in severe weather.</item>
+        <item>Keep emergency contact details accessible offline.</item>
+        <item>Review household emergency meeting points with everyone.</item>
+        <item>Secure outdoor furniture and equipment before strong winds.</item>
+        <item>Bring vulnerable plants indoors or protect them from frost.</item>
+        <item>Check that exterior steps and handrails are stable.</item>
+        <item>Keep a supply of shelf-stable food for short disruptions.</item>
+        <item>Rotate stored food and water so older supplies are used first.</item>
+        <item>Keep essential documents protected from moisture.</item>
+        <item>Use only approved lighting during power outages.</item>
+        <item>Keep candles away from curtains and never leave them unattended.</item>
+        <item>Check that fire extinguishers are accessible and in date.</item>
+        <item>Clear leaves and debris from drains around the property.</item>
+        <item>Check attic insulation without blocking ventilation.</item>
+        <item>Use door sweeps to reduce cold draughts.</item>
+        <item>Keep a small repair kit and basic tools accessible.</item>
+        <item>Check that emergency numbers are saved and written down.</item>
+        <item>Plan for pets during cold weather and power interruptions.</item>
+        <item>Keep walkways well lit during darker winter evenings.</item>
+        <item>Dry wet clothing away from direct contact with heaters.</item>
+        <item>Check batteries in radios and other emergency devices.</item>
+        <item>Review your winter checklist at the start of each cold season.</item>
+        <item>Keep a spare set of warm clothing in the car.</item>
+        <item>Prioritise safe heating, ventilation and alarm checks before winter.</item>
+    </string-array>
 </resources>
