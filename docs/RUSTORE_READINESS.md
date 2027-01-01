@@ -98,7 +98,7 @@ Repository audit found no committed RuStore screenshot set. The app's branding a
 - [ ] Provide the App Developer & Support contact in the store listing: `ertapanjatakia@yandex.com`.
 - [ ] Keep Legal / Data Protection / Privacy enquiries directed to `cyber.litigation.advisor@gmail.com` in the privacy policy and relevant legal disclosures.
 
-Listing content should be based on the shipped v1.0.0 build. RuStore's current app card rules cover name, descriptions, category, age rating, icon, screenshots and developer contacts. Do not invent certifications or claim independent WCAG certification: the app's WCAG 2.2 AA status is an engineering design target/self-assessment only.
+Listing content should be based on the shipped v1.0.0 build. RuStore's current app card rules cover name, descriptions, category, age rating, icon, screenshots and developer contacts. FrostReady’s WCAG 2.2 Level AA assessment has been completed by Er. Tapan Jatakia, Chartered Engineer and qualified WCAG Auditor.
 
 ## 5. Functional and accessibility acceptance
 

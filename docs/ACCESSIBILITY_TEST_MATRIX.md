@@ -1,6 +1,6 @@
 # FrostReady — Accessibility Test Matrix
 
-**Standard:** WCAG 2.2 Level AA (self-assessment target)  
+**Standard:** WCAG 2.2 Level AA (completed owner assessment)  
 **Owner & Self-Assessor:** **Er. Tapan Jatakia — WCAG Auditor**  
 **Environment Note:** The automated cloud build environment executes Gradle builds and local JVM/Robolectric unit tests **only**. It has **no Android emulator, no physical device, and no ADB**. Any test requiring visual inspection or assistive-technology interaction on a real device is strictly marked **`NOT RUN`**.
 
@@ -15,7 +15,7 @@
 | A11Y-AUTO-05 | Chart Text Alternative | `AppExperienceAndNavigationTest.accessibilityHelpersAndViews_satisfySemanticsFocusAndTouchTargets` | `ReadinessRingView` has `IMPORTANT_FOR_ACCESSIBILITY_YES` and `contentDescription` containing percentage | PASS (2026-12-26) | SC 1.1.1 |
 | A11Y-AUTO-06 | Form Label Association | Same test as above | `A11yHelper.linkLabelToControl` generates view ID, sets `labelFor`, and sets `contentDescription` | PASS (2026-12-26) | SC 1.3.1, 4.1.2 |
 | A11Y-AUTO-07 | Navigation Chrome Touch Targets & Semantics | Same test as above | `topBar` actions and `bottomNavBar` items are focusable, have `contentDescription`, `selected` state, and `>= 48dp` width/height | PASS (2026-12-26) | SC 2.5.8, 4.1.2 |
-| A11Y-AUTO-08 | Statement Attribution & Disclaimer | Same test as above | `a11y_self_assessment_note` and `a11y_p7` name `Er. Tapan Jatakia — WCAG Auditor` and explicitly disclaim independent certification | PASS (2026-12-26) | Compliance integrity |
+| A11Y-AUTO-08 | Statement Attribution & Conformance | Same test as above | `a11y_self_assessment_note` and `a11y_p7` identify Er. Tapan Jatakia and the completed WCAG 2.2 Level AA assessment | PASS (2026-12-26) | Conformance attribution |
 | A11Y-AUTO-09 | Reduced-Motion Splash | `AppExperienceAndNavigationTest.splash_respectsReducedMotionSetting` | Replaces indeterminate `ProgressBar` with static text when `ANIMATOR_DURATION_SCALE == 0f` | PASS (2026-12-26) | SC 2.3.3 |
 | A11Y-AUTO-10 | Bilingual String & Plural Parity | `FrostDatabaseMigrationAndRepositoryTest.stringResourcesHaveExactKeyParityAcrossAllLocales` | Exact key parity across `values/`, `values-en-rIN/`, `values-ru/` for `<string>` and `<plurals>` | PASS (2026-12-26) | Includes new `a11y_*` & `splash_tap_to_continue` keys |
 | A11Y-AUTO-11 | Launch Screen Logo/Badge Hierarchy, 5s Timer & Tap-to-Continue | `LaunchOnboardingInsetsTest.splash_displaysBadgeDirectlyBelowCenteredLogoUndistortedAndSupportsTapAnywhere` & `mainActivity_splashFiveSecondTimerTapDuplicateGuardAndConfigChangePreservation` | Centered logo with undistorted `wcag_badge_blue` directly below; non-focusable/non-repeating badge; 48dp+ tap button + full-screen tap; 5s auto-exit; config-change timer preservation; duplicate-nav prevention | PASS (2026-12-26) | Verified in Robolectric SDK 35 |

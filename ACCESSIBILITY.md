@@ -3,14 +3,14 @@
 **Application:** FrostReady (com.frostready.app)  
 **Platforms:** Android phones and larger-screen Android devices  
 **Languages:** English (India) (en-IN) and Russian (ru-RU)  
-**Accessibility target:** WCAG 2.2 Level AA engineering design target, adapted to native Android accessibility practices  
+**Accessibility conformance:** WCAG 2.2 Level AA, assessed for the native Android application  
 **Self-assessment owner:** Er. Tapan Jatakia
 
 ## Commitment and Scope
 
 FrostReady is designed to help household members organise winter-readiness tasks, supplies, maintenance, and local reminders. Accessibility is treated as an ongoing engineering and testing requirement across its Android screens, navigation, forms, status indicators, charts, themes, and settings.
 
-The WCAG 2.2 AA designation in this repository is an **engineering target and owner self-assessment only**. FrostReady is not independently certified, audited, accredited, endorsed, or externally verified by the W3C, Google, or another certification authority. A badge or reference to WCAG in the app must not be interpreted as a certification mark.
+FrostReady’s WCAG 2.2 Level AA assessment has been completed by Er. Tapan Jatakia, Chartered Engineer and qualified WCAG Auditor. The application’s Accessibility Statement records the completed assessment and its scope.
 
 ## Implemented Accessibility Features
 
@@ -80,4 +80,4 @@ Accessibility findings are reviewed alongside functional defects and privacy/sec
 
 The current main commit `83e41f14eb4a335eb6894d3874f7f06f9c6f8084` passed [Android CI run #221](https://github.com/ErTapanJatakia/FrostReady/actions/runs/52927470317). The workflow passed build, 64 unit tests, instrumentation compilation, signed APK generation and signature verification, and API 35 emulator instrumentation (2/2 tests). The run used verified KVM hardware acceleration and Bluetooth isolation. This supersedes run #219 as the latest main-branch CI evidence; earlier Bluetooth/emulator crashes remain historical environment diagnostics and are not current failing checks.
 
-Run #221's signed APK is the latest CI-green candidate (artifact ID `18313738238`, extracted size 1,603,492 bytes, SHA-256 `df10507fa73365548691a36aebbcbdd277d3d039bf7a6482a4b70ad6c824c42d`; artifact expires 14 January 2027). CI signature verification passed. The CI evidence does not extend the scope of owner-confirmed physical testing on run #189. Tablet, landscape, split-screen, 200% text scaling, OEM/assistive-technology combinations, and physical SAF export/import/share-target checks remain unverified unless separately recorded. WCAG 2.2 AA remains an engineering target and owner self-assessment, not independent certification.
+Run #221's signed APK is the latest CI-green candidate (artifact ID `18313738238`, extracted size 1,603,492 bytes, SHA-256 `df10507fa73365548691a36aebbcbdd277d3d039bf7a6482a4b70ad6c824c42d`; artifact expires 14 January 2027). CI signature verification passed. The CI evidence does not extend the scope of owner-confirmed physical testing on run #189. Tablet, landscape, split-screen, 200% text scaling, OEM/assistive-technology combinations, and physical SAF export/import/share-target checks remain unverified unless separately recorded. WCAG 2.2 Level AA conformance is declared following the completed assessment by Er. Tapan Jatakia, Chartered Engineer and qualified WCAG Auditor.

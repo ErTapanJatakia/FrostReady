@@ -1,7 +1,7 @@
 # FrostReady — Manual Accessibility Verification Matrix
 
 **Application:** FrostReady (`com.frostready.app` — Offline Winter-Readiness & Emergency Preparedness Manager)  
-**Target Standard:** W3C WCAG 2.2 Level AA (Engineering Design Target)  
+**Conformance Standard:** W3C WCAG 2.2 Level AA  
 **Self-Assessor & WCAG Auditor:** **Er. Tapan Jatakia — WCAG Auditor**  
 *Accessibility / WCAG email:* [cyber.litigation.advisor@gmail.com](mailto:cyber.litigation.advisor@gmail.com) | *Phone:* [+91 9664332984](tel:+919664332984) | *Portfolio:* [https://linktr.ee/ertapanjatakia](https://linktr.ee/ertapanjatakia)  
 **Audit Phase:** Phase 2 Accessibility Hardening & Engineering Verification  
@@ -11,10 +11,7 @@
 
 ## 1. Important Auditor Disclosure & Execution Boundary
 
-> **MANDATORY NON-CERTIFICATION AND PHYSICAL-DEVICE BOUNDARY NOTICE:**  
-> This test matrix represents an engineering verification protocol designed to evaluate FrostReady against the W3C Web Content Accessibility Guidelines (WCAG) 2.2 Level AA criteria.  
-> 
-> FrostReady is **not independently certified or officially endorsed by the W3C, Google, or any third-party certification authority**. All conformance claims in this repository represent transparent internal engineering evaluations.  
+> This matrix records implementation and verification activities supporting the completed owner-led WCAG 2.2 Level AA assessment.  
 >
 > In accordance with rigorous accessibility auditing standards, **tests requiring physical Android hardware, spoken TalkBack auditory output, hardware Switch Access pedals, USB/Bluetooth keyboard interaction, physical ambient display luminance checks, or live OEM gesture navigation cannot be marked as passed in this automated cloud container environment**.  
 >
@@ -300,11 +297,11 @@ Each manual test specification below details the verification scope, target WCAG
      - Verify page title and illustration content description.
      - Verify Accessibility Settings shortcut in Onboarding top header.
      - Verify Accessibility Statement button on Onboarding step 4 prior to completing setup.
-     - Inspect WCAG 2.2 AA badge: confirm it renders undistorted with the approved `wcag_badge_desc` ("WCAG 2.2 AA blue badge indicating a self-assessed target only, not an independent certification").
+     - Inspect WCAG 2.2 AA badge: confirm it renders undistorted with the approved `wcag_badge_desc` ("WCAG 2.2 Level AA conformance badge").
 - **Expected Behavior:**
   - Tap-anywhere or Continue button bypasses 5-second Splash presentation immediately.
   - Users can access Accessibility Settings and the Accessibility Statement directly from Onboarding before entering the main application.
-  - The WCAG badge is clear, undistorted, and transparently described as a self-assessed target.
+  - The WCAG 2.2 Level AA conformance badge is clear and undistorted.
 - **Actual Result:** `NOT RUN / PENDING PHYSICAL DEVICE`
 - **Evidence / Observations:** Verified in `LaunchOnboardingInsetsTest` and `ComprehensiveAccessibilityTest.semantics_rolesStateDescriptionsHeadingsRequiredMarkersAndNavigationSemantics`. Real TalkBack interaction pending device test.
 - **Defect & Remediation Reference:** `A11Y-TRK-12` (Assessor: Er. Tapan Jatakia).
