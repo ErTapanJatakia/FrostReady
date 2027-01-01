@@ -134,25 +134,6 @@ object EntryScreens {
                 setPadding(0, FrostTheme.dp(context, 8), 0, FrostTheme.dp(context, 22))
             })
 
-            if (!A11yHelper.prefersReducedMotion(context)) {
-                addView(ProgressBar(context).apply {
-                    isIndeterminate = true
-                    contentDescription = context.getString(R.string.loading)
-                    layoutParams = LinearLayout.LayoutParams(
-                        FrostTheme.dp(context, 32),
-                        FrostTheme.dp(context, 32)
-                    ).apply { gravity = Gravity.CENTER_HORIZONTAL }
-                })
-            } else {
-                addView(TextView(context).apply {
-                    text = context.getString(R.string.loading)
-                    textSize = 14f
-                    setTextColor(fgSecondary)
-                    gravity = Gravity.CENTER
-                    A11yHelper.setPoliteLiveRegion(this)
-                })
-            }
-
             addView(TextView(context).apply {
                 tag = TAG_SPLASH_TAP_HINT
                 text = context.getString(R.string.splash_tap_to_continue)
