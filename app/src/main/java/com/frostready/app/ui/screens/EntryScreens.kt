@@ -117,25 +117,6 @@ object EntryScreens {
             }
             addView(logoBadge)
 
-            // Approved Blue WCAG 2.2 AA badge directly below the FrostReady logo, centered & undistorted
-            addView(ImageView(context).apply {
-                tag = TAG_SPLASH_WCAG_BADGE
-                setImageResource(R.drawable.wcag_badge_blue)
-                contentDescription = context.getString(R.string.wcag_badge_desc)
-                adjustViewBounds = true
-                scaleType = ImageView.ScaleType.FIT_CENTER
-                isFocusable = false
-                isClickable = false
-                accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_NONE
-                layoutParams = LinearLayout.LayoutParams(
-                    FrostTheme.dp(context, 185),
-                    ViewGroup.LayoutParams.WRAP_CONTENT
-                ).apply {
-                    gravity = Gravity.CENTER_HORIZONTAL
-                    bottomMargin = FrostTheme.dp(context, 20)
-                }
-            })
-
             addView(TextView(context).apply {
                 text = context.getString(R.string.app_name)
                 textSize = 43f
@@ -203,6 +184,25 @@ object EntryScreens {
                     gravity = Gravity.CENTER_HORIZONTAL
                     topMargin = FrostTheme.dp(context, 24)
                     bottomMargin = FrostTheme.dp(context, 12)
+                }
+            })
+
+            // Approved Blue WCAG 2.2 AA badge directly below the FrostReady logo, centered & undistorted
+            addView(ImageView(context).apply {
+                tag = TAG_SPLASH_WCAG_BADGE
+                setImageResource(R.drawable.wcag_badge_blue)
+                contentDescription = context.getString(R.string.wcag_badge_desc)
+                adjustViewBounds = true
+                scaleType = ImageView.ScaleType.FIT_CENTER
+                isFocusable = false
+                isClickable = false
+                accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_NONE
+                layoutParams = LinearLayout.LayoutParams(
+                    FrostTheme.dp(context, 185),
+                    ViewGroup.LayoutParams.WRAP_CONTENT
+                ).apply {
+                    gravity = Gravity.CENTER_HORIZONTAL
+                    bottomMargin = FrostTheme.dp(context, 20)
                 }
             })
 
