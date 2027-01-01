@@ -10,7 +10,7 @@
 | # | String Keys | Required Topic | Code / Config Evidence | Honest / Verified? |
 |---|---|---|---|---|
 | Q&A | `privacy_question_title`, `privacy_question_answer` | *"How FrostReady stores, processes, and transmits your Data?"* | Private local storage, on-device processing, zero network transmission. | YES |
-| 1 | `privacy_h1` / `privacy_p1` | Introduction | Package `com.frostready.app`, plain language ages 10–80, reflects actual code. | YES |
+| 1 | `privacy_h1` / `privacy_p1` | Introduction | Package `com.frostready.app`, plain language for household users, reflects actual code. | YES |
 | 2 | `privacy_h2` / `privacy_p2` | Application purpose | Offline household winter readiness without accounts or cloud. | YES |
 | 3 | `privacy_h3` / `privacy_p3` | Data entered by users | Exact fields in `FrostDatabase.kt` & `FormDialogs.kt`; explains that free-text descriptions/notes may contain personal or sensitive information if voluntarily entered, advises users not to enter it unless essential, and reminds them to protect device access and exported/shared backups. | YES |
 | 4 | `privacy_h4` / `privacy_p4` | Data stored locally | `frostready.db` v3 (`tasks`, `supplies`, `maintenance`, `activity_log`, `meta`, `reminder_state`) + `frostready_prefs` + `frostready_reminders`. | YES |

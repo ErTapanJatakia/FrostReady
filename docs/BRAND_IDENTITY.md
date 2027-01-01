@@ -9,7 +9,7 @@
 
 ## 1. Logo Concept — “Warm Hearth Shield”
 
-The FrostReady mark communicates **winter preparedness, safety, warmth, shelter, household resilience, reliability, organization, and confidence** within a **Russian winter context**, appealing calmly to users aged **10–80**:
+The FrostReady mark communicates **winter preparedness, safety, warmth, shelter, household resilience, reliability, organization, and confidence** within a **Russian winter context**, appealing calmly to households preparing for winter:
 
 - **Protective Shield (`#0A3558` with `#A5D7F2` rim):** Represents readiness, reliability, and calm protection against harsh seasonal weather without intimidating emergency/siren imagery.
 - **Symmetrical Winter House (`#FFFFFF`):** Features a strong pitched gable roof and chimney suited to northern and Russian winter homes, resting above a smooth curved snow horizon (`#4F708F`).
@@ -52,7 +52,7 @@ All text pairings target WCAG 2.2 AA contrast (≥4.5:1 normal text, ≥3:1 larg
 
 ## 4. Typography
 
-FrostReady uses crisp platform sans-serif typography scaled strictly in `sp` so system font-size settings (up to 200%+) are respected across ages 10–80:
+FrostReady uses crisp platform sans-serif typography scaled strictly in `sp` so system font-size settings (up to 200%+) are respected across supported device configurations:
 
 | Role | Size | Weight | Notes |
 |---|---|---|---|

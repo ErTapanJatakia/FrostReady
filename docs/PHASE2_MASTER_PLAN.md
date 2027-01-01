@@ -3,7 +3,6 @@
 **Application:** FrostReady (`com.frostready.app`)  
 **Current Version:** `1.0.0` (versionCode `1`, V1 baseline)  
 **Target Locales:** `en-IN`, `ru-RU` (plus safe fallback behavior documented in `KNOWN_ISSUES.md`)  
-**Target Audience:** Ages 10–80  
 **WCAG Auditor:** Er. Tapan Jatakia (app owner and self-assessor)  
 **Baseline Inspected:** 2026-12-26 (AI Studio imported workspace)
 

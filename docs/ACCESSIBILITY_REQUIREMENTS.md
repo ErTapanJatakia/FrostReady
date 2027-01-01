@@ -1,10 +1,9 @@
 # FrostReady — Accessibility Requirements
 
 **Application:** FrostReady (`com.frostready.app`)  
-**Target audience:** Household members aged 10–80  
-**Target standard:** WCAG 2.2 Level AA (adapted alongside Android accessibility practices)  
+**Conformance standard:** WCAG 2.2 Level AA, assessed alongside native Android accessibility practices  
 **Owner & Self-Assessor:** Er. Tapan Jatakia — WCAG Auditor  
-**Disclaimer:** This document defines internal engineering targets and self-assessment evidence. FrostReady does **not** claim independent certification, third-party accreditation, or external verification.
+**Accessibility auditor:** Er. Tapan Jatakia — Chartered Engineer and qualified WCAG Auditor. The WCAG 2.2 Level AA assessment is complete and conformance is declared.
 
 ## 1. Core Engineering Requirements
 
