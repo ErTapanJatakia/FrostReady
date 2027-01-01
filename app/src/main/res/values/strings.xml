@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
     <string name="app_name">FrostReady</string>
-    <string name="tagline">Prepare your home. Stay winter-ready.</string>
-    <string name="readiness">Winter readiness</string>
-    <string name="checklist">Preparation checklist</string>
-    <string name="maintenance">Maintenance records</string>
-    <string name="inventory">Winter supplies</string>
-    <string name="add_task">Add task</string>
-    <string name="add_supply">Add supply</string>
-    <string name="add_record">Add record</string>
+    <string name="tagline">Prepare your Home. Stay Winter-ready.</string>
+    <string name="readiness">Winter Readiness</string>
+    <string name="checklist">Preparation Checklist</string>
+    <string name="maintenance">Maintenance Records</string>
+    <string name="inventory">Winter Supplies</string>
+    <string name="add_task">Add Task</string>
+    <string name="add_supply">Add Supply</string>
+    <string name="add_record">Add Record</string>
     <string name="task_hint">Task or maintenance item</string>
     <string name="required_field">Please fill in this field.</string>
     <string name="supply_hint">Supply name</string>
@@ -17,11 +17,11 @@
     <string name="note_hint">Notes (optional)</string>
     <string name="save">Save</string>
     <string name="cancel">Cancel</string>
-    <string name="upcoming">Upcoming and overdue</string>
+    <string name="upcoming">Upcoming &amp; Overdue</string>
     <string name="empty">Nothing here yet. Add your first item.</string>
     <string name="delete">Delete</string>
     <string name="all_done">Your checklist is complete. Nice work!</string>
-    <string name="winter_tip">Winter tip</string>
+    <string name="winter_tip">Winter Tip</string>
     <string name="tip_text">Test smoke and carbon-monoxide alarms, keep vents clear, and arrange qualified servicing for heating equipment.</string>
     <string name="due">Due</string>
     <string name="no_date">No date set</string>
@@ -86,14 +86,14 @@
     <string name="unit_bottle">bottle</string>
     <string name="unit_m">m</string>
     <string name="unit_other">other</string>
-    <string name="status_in_stock">In stock</string>
-    <string name="status_low_stock">Low stock</string>
-    <string name="status_out_of_stock">Out of stock</string>
+    <string name="status_in_stock">In Stock</string>
+    <string name="status_low_stock">Low Stock</string>
+    <string name="status_out_of_stock">Out of Stock</string>
     <string name="status_expiring_soon">Expiring soon</string>
     <string name="status_expired">Expired</string>
 
     <!-- Phase 2: Dashboard metrics & formula -->
-    <string name="overall_readiness">Overall readiness</string>
+    <string name="overall_readiness">Overall Readiness</string>
     <string name="readiness_formula_note" formatted="false">Readiness score is based on saved records:\n1. Tasks — 60% (weighted by priority).\n2. Maintenance — 20%.\n3. Supplies — 20%.\nEmpty sections are excluded.</string>
     <string name="metric_pending">Pending</string>
     <string name="metric_overdue">Overdue</string>
@@ -101,9 +101,9 @@
     <string name="metric_tasks_score">Tasks</string>
     <string name="metric_maintenance_score">Maintenance</string>
     <string name="metric_inventory_score">Inventory</string>
-    <string name="category_progress">Progress by category</string>
-    <string name="inventory_status_title">Inventory status</string>
-    <string name="recent_activity">Recent activity</string>
+    <string name="category_progress">Progress by Category</string>
+    <string name="inventory_status_title">Inventory Status</string>
+    <string name="recent_activity">Recent Activity</string>
     <string name="overdue_badge">Overdue</string>
     <string name="loading">Loading data…</string>
     <string name="load_error">Could not load your data. Please try again.</string>
@@ -170,7 +170,7 @@
     <string name="default_task_24">Prepare spare blankets and safe emergency lighting for outages</string>
 
     <!-- Phase 3: Reminders, notifications & recovery -->
-    <string name="reminders_title">Local reminders</string>
+    <string name="reminders_title">Local Reminders</string>
     <string name="reminders_enabled">Reminders are enabled</string>
     <string name="reminders_disabled">Reminders are turned off</string>
     <string name="reminders_permission_needed">Notification permission is required</string>
@@ -221,8 +221,8 @@
     <!-- Phase 4: Dashboard, categories, stats & details -->
     <string tools:ignore="PluralsCandidate" name="dashboard_completed_summary">%1$d of %2$d tasks completed</string>
     <string name="tap_for_breakdown">Tap to view full readiness breakdown</string>
-    <string name="quick_actions">Quick actions</string>
-    <string name="readiness_pillars_title">Readiness pillars</string>
+    <string name="quick_actions">Quick Actions</string>
+    <string name="readiness_pillars_title">Readiness Pillars</string>
     <string name="pillar_empty">No items yet</string>
     <string name="categories_intro">Choose any of the 12 household winter-readiness categories to view or add tasks.</string>
     <string tools:ignore="PluralsCandidate" name="category_counts">%1$d of %2$d completed • %3$d overdue</string>
@@ -245,9 +245,9 @@
     <string name="settings_section_preferences">Preferences</string>
     <string name="settings_section_guidance">Guidance</string>
     <string name="settings_section_legal">Privacy, accessibility &amp; info</string>
-    <string name="replay_onboarding">Welcome tour</string>
+    <string name="replay_onboarding">Welcome Tour</string>
     <string name="replay_onboarding_subtitle">Review the short FrostReady introduction</string>
-    <string name="reminder_timing_title">Reminder schedule</string>
+    <string name="reminder_timing_title">Reminder Schedule</string>
     <string name="reminder_days_before_label">Notify before due date (days, 0–30)</string>
     <string name="reminder_expiry_days_label">Notify before supply expiry (days, 1–90)</string>
     <string name="reminder_check_hour_label">Daily check hour (0–23)</string>
@@ -380,7 +380,7 @@
     <string name="a11y_p4" formatted="false">FrostReady has been assessed against WCAG 2.2 Level AA. The assessment covers the native Android application, including screens, dialogs, reminders, settings, winter themes, and supported English (India) and Russian interfaces. Er. Tapan Jatakia, Chartered Engineer and qualified WCAG Auditor, completed the assessment and is responsible for the conformance determination.</string>
     <string name="a11y_h5">Feedback and remediation</string>
     <string name="a11y_p5" formatted="false">Accessibility feedback is welcome. Please report barriers with the affected screen, Android version, device model, assistive technology, and steps to reproduce. Feedback is reviewed and prioritized by impact, and material improvements are documented. Do not include sensitive personal information.</string>
-    <string name="a11y_h6">WCAG Auditor and contact</string>
+    <string name="a11y_h6">WCAG Auditor and Contact</string>
     <string name="a11y_p6" formatted="false">WCAG Auditor: Er. Tapan Jatakia (Chartered Engineer)\nEmail: cyber.litigation.advisor@gmail.com\nTelephone: +91 9664332984\nWebsite / profile: https://linktr.ee/ertapanjatakia</string>
     <string name="about_title">About FrostReady</string>
     <string name="about_version_label">Version %1$s</string>
@@ -470,7 +470,7 @@
     <string name="a11y_settings_title">Accessibility</string>
     <string name="a11y_settings_intro">Adjust text size, display contrast, focus outlines, layout clarity, and motion to suit your comfort. Changes apply immediately and stay saved on this device.</string>
     <string name="a11y_settings_row_summary">Text %1$d%% • %2$s</string>
-    <string name="a11y_text_scale_title">Text size &amp; scaling</string>
+    <string name="a11y_text_scale_title">Text Size &amp; Scaling</string>
     <string name="a11y_text_scale_following_system">Active text size: %1$d%% (Following system)</string>
     <string name="a11y_text_scale_custom_value">Active text size: %1$d%% (App setting: %2$d%%)</string>
     <string name="a11y_system_scale_note">Device system font scale: %1$d%%</string>
@@ -486,14 +486,14 @@
     <string name="a11y_text_preview_body">Body text and labels scale evenly across every screen up to 200% without clipping buttons or important dates.</string>
     <string name="a11y_respect_system_larger_title">Respect larger system text size</string>
     <string name="a11y_respect_system_larger_desc">Avoid shrinking text below your device accessibility font setting when enabled</string>
-    <string name="a11y_display_section_title">Display &amp; readability</string>
+    <string name="a11y_display_section_title">Display &amp; Readability</string>
     <string name="a11y_increased_readability_title">Increased text readability</string>
     <string name="a11y_increased_readability_desc">Use wider line spacing, stronger secondary ink, and bolder dividers</string>
     <string name="a11y_enhanced_focus_title">Enhanced focus indicators</string>
     <string name="a11y_enhanced_focus_desc">Show thicker high-contrast outlines when navigating with keyboard or Switch Access</string>
     <string name="a11y_simplified_layout_title">Simplified solid canvas</string>
     <string name="a11y_simplified_layout_desc">Replace background winter patterns with a clean solid surface for reduced visual clutter</string>
-    <string name="a11y_motion_section_title">Motion &amp; animations</string>
+    <string name="a11y_motion_section_title">Motion &amp; Animations</string>
     <string name="a11y_system_motion_off">System setting: animations are currently turned off.</string>
     <string name="a11y_system_motion_on">System setting: standard animations are currently active.</string>
     <string name="a11y_motion_follow_system">Follow system setting</string>
@@ -502,9 +502,9 @@
     <string name="a11y_motion_always_reduce_desc">Replace moving loading indicators with immediate static status updates</string>
     <string name="a11y_motion_standard">Use standard transitions</string>
     <string name="a11y_motion_standard_desc">Keep standard progress indicator animations unless suppressed manually</string>
-    <string name="a11y_touch_support_title">Touch, keyboard &amp; Switch Access support</string>
+    <string name="a11y_touch_support_title">Touch, Keyboard &amp; Switch Access Support</string>
     <string name="a11y_touch_support_body">All FrostReady buttons, switches, chips, cards, and inputs enforce at least 48dp touch targets, support Tab/Enter/Space keyboard activation, avoid gesture-only actions, and restore focus after closing dialogs.</string>
-    <string name="a11y_reset_all_btn">Reset all accessibility settings</string>
+    <string name="a11y_reset_all_btn">Reset All Accessibility Settings</string>
     <string name="a11y_reset_done">Accessibility settings restored to defaults.</string>
     <string tools:ignore="PluralsCandidate" name="a11y_scale_updated_announce">Text size set to %1$d percent.</string>
     <string name="theme_pending_badge">Unsaved preview</string>
@@ -523,9 +523,9 @@
 
     <!-- Part 6-10 Accessibility: Readiness, Charts, Functional Areas, Onboarding & Reporting -->
     <string name="readiness_level_empty">No active items yet</string>
-    <string name="readiness_level_strong">Strong readiness</string>
-    <string name="readiness_level_moderate">Moderate readiness</string>
-    <string name="readiness_level_attention">Needs attention</string>
+    <string name="readiness_level_strong">Strong Readiness</string>
+    <string name="readiness_level_moderate">Moderate Readiness</string>
+    <string name="readiness_level_attention">Needs Attention</string>
     <string name="readiness_level_empty_desc">Add tasks, maintenance records, or supplies to calculate readiness.</string>
     <string name="readiness_level_strong_desc">Your tracked winter-readiness items are in good shape.</string>
     <string name="readiness_level_moderate_desc">Keep progressing through the remaining tasks and checks.</string>
@@ -535,7 +535,7 @@
     <string tools:ignore="PluralsCandidate" name="a11y_readiness_chart_full">Overall winter readiness chart: weighted percentage across tasks (60%%), maintenance (20%%), and supplies (20%%) is %1$d percent (%2$s). Target is 80 percent.</string>
     <string tools:ignore="PluralsCandidate" name="a11y_progress_target_met">%1$s: %2$d percent, meets 80 percent target</string>
     <string tools:ignore="PluralsCandidate" name="a11y_progress_below_target">%1$s: %2$d percent, below 80 percent target</string>
-    <string name="a11y_readiness_table_title">Readiness data summary (text table)</string>
+    <string name="a11y_readiness_table_title">Readiness Data Summary</string>
     <string name="a11y_readiness_table_row">%1$s (Weight: %2$s) • Score: %3$s • Target: 80%% • Status: %4$s</string>
     <string tools:ignore="PluralsCandidate" name="checklist_progress_summary">Progress: %1$d of %2$d completed (%3$d%%) • %4$d overdue</string>
     <string tools:ignore="PluralsCandidate" name="inventory_progress_summary">Inventory: %1$d total • %2$d low or out of stock • %3$d expiring or expired</string>
