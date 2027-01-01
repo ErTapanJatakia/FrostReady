@@ -207,6 +207,19 @@ class ComprehensiveAccessibilityTest {
         // When respectLargerSystem = false, custom 120% takes effect directly
         assertEquals(1.2f, LocaleHelper.resolveEffectiveFontScale(1.5f, 120, respectLargerSystem = false), 0.001f)
 
+        // Fine-grained custom scales below a 110% system setting must apply exactly,
+        // rather than being rounded up to the system scale or multiplied twice.
+        for (percent in listOf(105, 100, 95, 90, 85)) {
+            assertEquals(
+                percent / 100f,
+                LocaleHelper.resolveEffectiveFontScale(1.10f, percent, respectLargerSystem = false),
+                0.001f
+            )
+        }
+        assertEquals(1.10f, LocaleHelper.resolveEffectiveFontScale(1.10f, 105, respectLargerSystem = true), 0.001f)
+        val belowSystemContext = LocaleHelper.wrapContext(base, LocaleMode.EN_IN, 1.05f)
+        assertEquals(1.05f, belowSystemContext.resources.configuration.fontScale, 0.001f)
+
         // Repeatedly wrapping context sets exact fontScale without multiplying
         val wrapped1 = LocaleHelper.wrapContext(base, LocaleMode.EN_IN, 1.75f)
         assertEquals(1.75f, wrapped1.resources.configuration.fontScale, 0.001f)
