@@ -758,8 +758,10 @@ class ComprehensiveAccessibilityTest {
         assertTrue(stmtTexts.contains(ctx.getString(R.string.a11y_h6)))
         assertTrue(stmtTexts.any { it.contains("TalkBack") && it.contains("Switch Access") })
         assertTrue(stmtTexts.any { it.contains("cyber.litigation.advisor@gmail.com") })
-        findButtonByText(statementBox, ctx.getString(R.string.publisher_email_btn))?.performClick()
-        assertTrue(actions.openedUris.any { it.startsWith("mailto:") })
+        assertNull("Accessibility Statement must not duplicate the verified email contact action", findButtonByText(statementBox, ctx.getString(R.string.publisher_email_btn)))
+        assertNull("Accessibility Statement must not duplicate the publisher telephone action", findButtonByText(statementBox, ctx.getString(R.string.publisher_call_btn)))
+        assertNull("Accessibility Statement must not duplicate the professional profile action", findButtonByText(statementBox, ctx.getString(R.string.publisher_web_btn)))
+        assertTrue("Accessibility feedback contact details must remain visible", stmtTexts.any { it.contains("cyber.litigation.advisor@gmail.com") })
         db.close()
     }
 
