@@ -723,6 +723,7 @@ class MainActivity : Activity(), ScreenActions {
         captureDialogAnchor()
         FormDialogs.showTaskDialog(
             context = uiCtx,
+            dialogContext = this,
             existing = null,
             supplies = state.supplies,
             maintenance = state.maintenance,
@@ -739,6 +740,7 @@ class MainActivity : Activity(), ScreenActions {
         captureDialogAnchor()
         FormDialogs.showTaskDialog(
             context = uiCtx,
+            dialogContext = this,
             existing = task,
             supplies = state.supplies,
             maintenance = state.maintenance,
@@ -790,6 +792,7 @@ class MainActivity : Activity(), ScreenActions {
         FormDialogs.confirmDelete(
             context = uiCtx,
             itemTitle = LocaleHelper.displayTaskTitle(uiCtx, task),
+            dialogContext = this,
             isDarkTheme = isDarkPalette(uiCtx),
             onDismiss = { restoreDialogAnchor() }
         ) {
@@ -812,6 +815,7 @@ class MainActivity : Activity(), ScreenActions {
         captureDialogAnchor()
         FormDialogs.showSupplyDialog(
             context = uiCtx,
+            dialogContext = this,
             existing = null,
             submit = { draft, _, cb -> saveSupplyAsync(draft, null, cb) },
             onSaved = { loadAllDataAsync(reconcileReminders = true) },
@@ -825,6 +829,7 @@ class MainActivity : Activity(), ScreenActions {
         captureDialogAnchor()
         FormDialogs.showSupplyDialog(
             context = uiCtx,
+            dialogContext = this,
             existing = item,
             submit = { draft, id, cb -> saveSupplyAsync(draft, id, cb) },
             onSaved = { loadAllDataAsync(reconcileReminders = true) },
@@ -848,6 +853,7 @@ class MainActivity : Activity(), ScreenActions {
         FormDialogs.confirmDelete(
             context = uiCtx,
             itemTitle = item.title,
+            dialogContext = this,
             isDarkTheme = isDarkPalette(uiCtx),
             onDismiss = { restoreDialogAnchor() }
         ) {
@@ -870,6 +876,7 @@ class MainActivity : Activity(), ScreenActions {
         captureDialogAnchor()
         FormDialogs.showMaintenanceDialog(
             context = uiCtx,
+            dialogContext = this,
             existing = null,
             submit = { draft, _, cb -> saveMaintAsync(draft, null, cb) },
             onSaved = { loadAllDataAsync(reconcileReminders = true) },
@@ -883,6 +890,7 @@ class MainActivity : Activity(), ScreenActions {
         captureDialogAnchor()
         FormDialogs.showMaintenanceDialog(
             context = uiCtx,
+            dialogContext = this,
             existing = record,
             submit = { draft, id, cb -> saveMaintAsync(draft, id, cb) },
             onSaved = { loadAllDataAsync(reconcileReminders = true) },
@@ -950,6 +958,7 @@ class MainActivity : Activity(), ScreenActions {
         FormDialogs.confirmDelete(
             context = uiCtx,
             itemTitle = record.title,
+            dialogContext = this,
             isDarkTheme = isDarkPalette(uiCtx),
             onDismiss = { restoreDialogAnchor() }
         ) {
