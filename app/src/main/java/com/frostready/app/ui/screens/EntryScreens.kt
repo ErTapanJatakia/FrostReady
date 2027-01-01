@@ -263,19 +263,19 @@ object EntryScreens {
         // conformance badge remain visible without colliding with bottom navigation.
         val compactPhone = context.resources.configuration.screenWidthDp < 600 &&
             context.resources.configuration.screenHeightDp <= 800
-        val heroPaddingDp = if (compactPhone) 16 else 24
-        val heroMarginBottomDp = if (compactPhone) 10 else 16
-        val heroIconDp = if (compactPhone) 56 else 72
-        val heroIconBottomDp = if (compactPhone) 10 else 18
-        val heroTitleSp = if (compactPhone) 21f else 23f
-        val heroTitleBottomDp = if (compactPhone) 8 else 12
-        val heroBodySp = if (compactPhone) 14f else 15f
-        val reassurancePaddingDp = if (compactPhone) 10 else 14
+        val heroPaddingDp = if (compactPhone) 10 else 24
+        val heroMarginBottomDp = if (compactPhone) 6 else 16
+        val heroIconDp = if (compactPhone) 40 else 72
+        val heroIconBottomDp = if (compactPhone) 4 else 18
+        val heroTitleSp = if (compactPhone) 19f else 23f
+        val heroTitleBottomDp = if (compactPhone) 4 else 12
+        val heroBodySp = if (compactPhone) 13f else 15f
+        val reassurancePaddingDp = if (compactPhone) 8 else 14
         val reassuranceTextSp = if (compactPhone) 12f else 13f
-        val statementTopMarginDp = if (compactPhone) 4 else 8
-        val badgeWidthDp = if (compactPhone) 104 else 120
-        val badgeTopMarginDp = if (compactPhone) 8 else 16
-        val badgeBottomMarginDp = if (compactPhone) 2 else 4
+        val statementTopMarginDp = if (compactPhone) 2 else 8
+        val badgeWidthDp = if (compactPhone) 96 else 120
+        val badgeTopMarginDp = if (compactPhone) 4 else 16
+        val badgeBottomMarginDp = if (compactPhone) 0 else 4
 
         val root = LinearLayout(context).apply {
             tag = TAG_ONBOARDING_ROOT
@@ -325,7 +325,7 @@ object EntryScreens {
             orientation = LinearLayout.VERTICAL
             gravity = Gravity.CENTER_HORIZONTAL
             val hPad = FrostTheme.dp(context, 20)
-            val vPad = FrostTheme.dp(context, if (compactPhone) 8 else 12)
+            val vPad = FrostTheme.dp(context, if (compactPhone) 4 else 12)
             setPadding(hPad, vPad, hPad, vPad)
 
             // Flexible top spacer centers main content while keeping badge anchored at bottom of visible content
@@ -430,29 +430,29 @@ object EntryScreens {
             addView(View(context).apply {
                 layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f)
             })
-
-            // Consistent bottom-centred Blue WCAG 2.2 AA badge across ALL 4 onboarding pages
-            addView(ImageView(context).apply {
-                tag = TAG_ONBOARDING_WCAG_BADGE
-                setImageResource(R.drawable.wcag_badge_blue)
-                contentDescription = context.getString(R.string.wcag_badge_desc)
-                adjustViewBounds = true
-                scaleType = ImageView.ScaleType.FIT_CENTER
-                isFocusable = false
-                isClickable = false
-                accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_NONE
-                layoutParams = LinearLayout.LayoutParams(
-                    FrostTheme.dp(context, badgeWidthDp),
-                    ViewGroup.LayoutParams.WRAP_CONTENT
-                ).apply {
-                    gravity = Gravity.CENTER_HORIZONTAL
-                    topMargin = FrostTheme.dp(context, badgeTopMarginDp)
-                    bottomMargin = FrostTheme.dp(context, badgeBottomMarginDp)
-                }
-            })
         }
         scroll.addView(bodyWrapper)
         root.addView(scroll)
+
+        // Fixed bottom-centred badge remains outside the scrollable content and above navigation.
+        root.addView(ImageView(context).apply {
+            tag = TAG_ONBOARDING_WCAG_BADGE
+            setImageResource(R.drawable.wcag_badge_blue)
+            contentDescription = context.getString(R.string.wcag_badge_desc)
+            adjustViewBounds = true
+            scaleType = ImageView.ScaleType.FIT_CENTER
+            isFocusable = false
+            isClickable = false
+            accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_NONE
+            layoutParams = LinearLayout.LayoutParams(
+                FrostTheme.dp(context, badgeWidthDp),
+                ViewGroup.LayoutParams.WRAP_CONTENT
+            ).apply {
+                gravity = Gravity.CENTER_HORIZONTAL
+                topMargin = FrostTheme.dp(context, badgeTopMarginDp)
+                bottomMargin = FrostTheme.dp(context, badgeBottomMarginDp)
+            }
+        })
 
         // Bottom dots + Back / Next controls (cleared cleanly above system nav/gesture bar)
         val bottomChrome = LinearLayout(context).apply {
