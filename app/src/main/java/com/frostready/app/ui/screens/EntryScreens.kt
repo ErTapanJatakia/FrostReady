@@ -98,8 +98,8 @@ object EntryScreens {
                     28
                 )
                 layoutParams = LinearLayout.LayoutParams(
-                    FrostTheme.dp(context, 120),
-                    FrostTheme.dp(context, 120)
+                    FrostTheme.dp(context, 168),
+                    FrostTheme.dp(context, 168)
                 ).apply {
                     gravity = Gravity.CENTER_HORIZONTAL
                     bottomMargin = FrostTheme.dp(context, 16)
@@ -128,7 +128,7 @@ object EntryScreens {
                 isClickable = false
                 accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_NONE
                 layoutParams = LinearLayout.LayoutParams(
-                    FrostTheme.dp(context, 132),
+                    FrostTheme.dp(context, 185),
                     ViewGroup.LayoutParams.WRAP_CONTENT
                 ).apply {
                     gravity = Gravity.CENTER_HORIZONTAL
@@ -138,7 +138,7 @@ object EntryScreens {
 
             addView(TextView(context).apply {
                 text = context.getString(R.string.app_name)
-                textSize = 31f
+                textSize = 43f
                 setTypeface(typeface, Typeface.BOLD)
                 setTextColor(fgPrimary)
                 gravity = Gravity.CENTER
