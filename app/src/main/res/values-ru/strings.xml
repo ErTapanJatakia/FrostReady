@@ -639,4 +639,9 @@
         <item>Держите в автомобиле запасной комплект тёплой одежды.</item>
         <item>До зимы проверьте безопасное отопление, вентиляцию и датчики.</item>
     </string-array>
+    <string name="table_metric">Показатель</string>
+    <string name="table_weight">Вес</string>
+    <string name="table_score">Оценка</string>
+    <string name="table_value">Значение</string>
+    <string name="inv_total_items">Всего позиций</string>
 </resources>
