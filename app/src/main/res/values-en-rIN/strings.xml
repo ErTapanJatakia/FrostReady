@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
     <string name="app_name">FrostReady</string>
-    <string name="tagline">Prepare your home. Stay winter-ready.</string>
+    <string name="tagline">Prepare your Home.\nStay Winter-ready.</string>
     <string name="readiness">Winter Readiness</string>
     <string name="checklist">Preparation Checklist</string>
     <string name="maintenance">Maintenance Records</string>
@@ -17,11 +17,11 @@
     <string name="note_hint">Notes (optional)</string>
     <string name="save">Save</string>
     <string name="cancel">Cancel</string>
-    <string name="upcoming">Upcoming and overdue</string>
+    <string name="upcoming">Upcoming &amp; Overdue</string>
     <string name="empty">Nothing here yet. Add your first item.</string>
     <string name="delete">Delete</string>
     <string name="all_done">Your checklist is complete. Nice work!</string>
-    <string name="winter_tip">Winter tip</string>
+    <string name="winter_tip">Winter Tip</string>
     <string name="tip_text">Test smoke and carbon-monoxide alarms, keep vents clear, and arrange qualified servicing for heating equipment.</string>
     <string name="due">Due</string>
     <string name="no_date">No date set</string>
@@ -102,8 +102,8 @@
     <string name="metric_maintenance_score">Maintenance</string>
     <string name="metric_inventory_score">Inventory</string>
     <string name="category_progress">Progress by Category</string>
-    <string name="inventory_status_title">Inventory status</string>
-    <string name="recent_activity">Recent activity</string>
+    <string name="inventory_status_title">Inventory Status</string>
+    <string name="recent_activity">Recent Activity</string>
     <string name="overdue_badge">Overdue</string>
     <string name="loading">Loading data…</string>
     <string name="load_error">Could not load your data. Please try again.</string>
@@ -170,7 +170,7 @@
     <string name="default_task_24">Prepare spare blankets and safe emergency lighting for outages</string>
 
     <!-- Phase 3: Reminders, notifications & recovery -->
-    <string name="reminders_title">Local reminders</string>
+    <string name="reminders_title">Local Reminders</string>
     <string name="reminders_enabled">Reminders are enabled</string>
     <string name="reminders_disabled">Reminders are turned off</string>
     <string name="reminders_permission_needed">Notification permission is required</string>
@@ -201,7 +201,7 @@
     <string name="nav_back">Back</string>
     <string name="nav_search">Search</string>
     <string name="nav_settings">Settings</string>
-    <string name="splash_offline_badge">Offline-first • Your data stays on this device</string>
+    <string name="splash_offline_badge">Offline First.\nYour Data stays on this Device Only.</string>
     <string name="splash_tap_to_continue">Tap anywhere to continue (%1$d)</string>
     <string name="onb_step_indicator">Step %1$d of %2$d</string>
     <string name="onb_skip">Skip</string>
@@ -221,12 +221,12 @@
     <!-- Phase 4: Dashboard, categories, stats & details -->
     <string tools:ignore="PluralsCandidate" name="dashboard_completed_summary">%1$d of %2$d tasks completed</string>
     <string name="tap_for_breakdown">Tap to view full readiness breakdown</string>
-    <string name="quick_actions">Quick actions</string>
+    <string name="quick_actions">Quick Actions</string>
     <string name="readiness_pillars_title">Readiness Pillars</string>
     <string name="pillar_empty">No items yet</string>
     <string name="categories_intro">Choose any of the 12 household winter-readiness categories to view or add tasks.</string>
     <string tools:ignore="PluralsCandidate" name="category_counts">%1$d of %2$d completed • %3$d overdue</string>
-    <string name="stats_screen_title">Progress &amp; statistics</string>
+    <string name="stats_screen_title">Progress &amp; Statistics</string>
     <string name="stats_screen_subtitle">Scores, category breakdown, and recent activity</string>
     <string name="task_detail_title">Task details</string>
     <string name="inventory_detail_title">Supply details</string>
@@ -244,7 +244,7 @@
     <string name="settings_section_legal">Privacy, accessibility &amp; info</string>
     <string name="replay_onboarding">Welcome tour</string>
     <string name="replay_onboarding_subtitle">Review the short FrostReady introduction</string>
-    <string name="reminder_timing_title">Reminder schedule</string>
+    <string name="reminder_timing_title">Reminder Schedule</string>
     <string name="reminder_days_before_label">Notify before due date (days, 0–30)</string>
     <string name="reminder_expiry_days_label">Notify before supply expiry (days, 1–90)</string>
     <string name="reminder_check_hour_label">Daily check hour (0–23)</string>
