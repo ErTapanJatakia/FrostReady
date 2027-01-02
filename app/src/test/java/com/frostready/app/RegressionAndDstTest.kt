@@ -157,7 +157,7 @@ class RegressionAndDstTest {
         prefs.setEnabled(true)
 
         try {
-            repo.saveTask(TaskDraft(title = "Overdue check", category = ReadinessCategory.HEATING, dueDate = "2026-12-10"))
+            repo.saveTask(TaskDraft(title = "Upcoming check", category = ReadinessCategory.HEATING, dueDate = "2026-12-16"))
             val reconciler = ReminderReconciler(
                 repository = repo,
                 ledgerDao = ReminderLedgerDao(db),
