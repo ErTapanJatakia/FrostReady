@@ -167,6 +167,42 @@ class ResponsiveAndRussianLocalizationTest {
         assertEquals("Истекает / Просрочено", ru.getString(R.string.filter_expiring))
         assertEquals("Истекает / Просрочено", ru.getString(R.string.status_expiring_soon))
         assertEquals("Сводка данных о готовности", ru.getString(R.string.a11y_readiness_table_title))
+        assertEquals("Upcoming & Overdue", en.getString(R.string.upcoming))
+        assertEquals("Winter Tip", en.getString(R.string.winter_tip))
+        assertEquals("Local Reminders", en.getString(R.string.reminders_title))
+        assertEquals("Reminder Schedule", en.getString(R.string.reminder_timing_title))
+        assertEquals("Quick Actions", en.getString(R.string.quick_actions))
+        assertEquals("Progress & Statistics", en.getString(R.string.stats_screen_title))
+        assertEquals("Inventory Status", en.getString(R.string.inventory_status_title))
+        assertEquals("Recent Activity", en.getString(R.string.recent_activity))
+        assertEquals("Предстоящие и просроченные", ru.getString(R.string.upcoming))
+        assertEquals("Зимний совет", ru.getString(R.string.winter_tip))
+        assertEquals("Локальные напоминания", ru.getString(R.string.reminders_title))
+        assertEquals("Расписание напоминаний", ru.getString(R.string.reminder_timing_title))
+        assertEquals("Быстрые действия", ru.getString(R.string.quick_actions))
+        assertEquals("Прогресс и статистика", ru.getString(R.string.stats_screen_title))
+        assertEquals("Состояние запасов", ru.getString(R.string.inventory_status_title))
+        assertEquals("Недавние действия", ru.getString(R.string.recent_activity))
+        assertEquals("Подготовьте дом.\\nВстречайте зиму уверенно.", ru.getString(R.string.tagline))
+    }
+
+    @Test
+    fun winterTips_includeAtLeastFiftyLocalizedEntriesAndRotateEveryTenSeconds() {
+        val base = ApplicationProvider.getApplicationContext<Context>()
+        val en = LocaleHelper.wrapContext(base, LocaleMode.EN_IN)
+        val ru = LocaleHelper.wrapContext(base, LocaleMode.RU_RU)
+        val englishTips = en.resources.getStringArray(R.array.winter_tips)
+        val russianTips = ru.resources.getStringArray(R.array.winter_tips)
+
+        assertTrue("English winter tip catalogue must contain at least 50 entries", englishTips.size >= 50)
+        assertTrue("Russian winter tip catalogue must contain at least 50 entries", russianTips.size >= 50)
+        assertEquals("Every English tip must have a Russian translation", englishTips.size, russianTips.size)
+        assertEquals("English tips must not contain blank entries", englishTips.size, englishTips.count { it.isNotBlank() })
+        assertEquals("Russian tips must not contain blank entries", russianTips.size, russianTips.count { it.isNotBlank() })
+        assertEquals("English tips should be distinct", englishTips.size, englishTips.toSet().size)
+        assertEquals("Russian tips should be distinct", russianTips.size, russianTips.toSet().size)
+        assertNotEquals("Russian tips must not fall back to English", englishTips.first(), russianTips.first())
+        assertEquals(10_000L, com.frostready.app.ui.screens.EntryScreens.WINTER_TIP_ROTATION_INTERVAL_MS)
     }
 
     @Test
