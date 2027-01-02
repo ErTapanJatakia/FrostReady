@@ -203,6 +203,24 @@ class ReminderAndSecurityTest {
                 )
             ) as AppResult.Success).value.id
 
+            // Same-day and expired supplies must also stay out of the reminder ledger.
+            repo.saveSupply(
+                SupplyDraft(
+                    title = "Same-day filter",
+                    quantityRaw = "1",
+                    unit = SupplyUnit.PCS,
+                    expiryDate = "2026-12-15"
+                )
+            )
+            repo.saveSupply(
+                SupplyDraft(
+                    title = "Expired filter",
+                    quantityRaw = "1",
+                    unit = SupplyUnit.PCS,
+                    expiryDate = "2026-12-14"
+                )
+            )
+
             // Future-only policy: overdue task and same-day maintenance are excluded.
             val futureTaskId = (repo.saveTask(
                 TaskDraft(
