@@ -102,7 +102,7 @@ class LaunchOnboardingInsetsTest {
         assertNotNull("Splash app name missing", appName)
         assertNotNull("Splash tagline missing", tagline)
         assertNotNull("Splash offline note missing", offlineNote)
-        assertTrue("Default logo size must increase by at least 40%", logo.measuredWidth >= px(ctx, 235))
+        assertTrue("Default logo size must increase by at least 40%", logo.measuredWidth >= px(ctx, 236))
         assertEquals(60.2f, appName.textSize / ctx.resources.displayMetrics.scaledDensity, 0.1f)
         assertEquals(19.6f, (tapHint as android.widget.TextView).textSize / ctx.resources.displayMetrics.scaledDensity, 0.1f)
         assertEquals("Prepare your Home.\nStay Winter-ready.", tagline.text.toString())
@@ -112,9 +112,15 @@ class LaunchOnboardingInsetsTest {
         // Requested splash sequence: logo, title/tagline, countdown, WCAG badge, offline reassurance.
         val stack = logo.parent as ViewGroup
         assertEquals(stack, badge.parent)
+        val appName = splash.findViewWithTag<View>(EntryScreens.TAG_SPLASH_APP_NAME)
+        val tagline = splash.findViewWithTag<View>(EntryScreens.TAG_SPLASH_TAGLINE)
+        val offlineNote = splash.findViewWithTag<View>(EntryScreens.TAG_SPLASH_OFFLINE_NOTE)
         val tapHintIndex = stack.indexOfChild(tapHint)
-        assertTrue("Countdown must appear after the logo", tapHintIndex > stack.indexOfChild(logo))
+        assertTrue("App name must follow the logo", stack.indexOfChild(appName) > stack.indexOfChild(logo))
+        assertTrue("Tagline must follow the app name", stack.indexOfChild(tagline) > stack.indexOfChild(appName))
+        assertTrue("Countdown must follow the tagline", tapHintIndex > stack.indexOfChild(tagline))
         assertTrue("WCAG badge must appear after the countdown", stack.indexOfChild(badge) > tapHintIndex)
+        assertTrue("Offline reassurance must follow the WCAG badge", stack.indexOfChild(offlineNote) > stack.indexOfChild(badge))
 
         val logoRect = rectInRoot(splash, logo)
         val badgeRect = rectInRoot(splash, badge)
