@@ -29,7 +29,7 @@ app/src/main/java/com/frostready/app/
 ├── reminders/
 │   ├── ReminderModels.kt                  // ReminderSettings, ReminderItem, ReminderKind, ReconciliationSummary
 │   ├── ReminderPreferences.kt             // SharedPreferences (`frostready_reminders`)
-│   ├── ReminderPlanner.kt                 // Pure due/overdue/expiry planner + multi-timezone / DST next-trigger math
+│   ├── ReminderPlanner.kt                 // Pure future-only task/maintenance/expiry planner (same-day and overdue items excluded) + multi-timezone / DST next-trigger math
 │   ├── ReminderScheduler.kt               // AndroidAlarmScheduler (`AlarmManager.setWindow`, 30m inexact), ReminderLedgerDao, ReminderReconciler
 │   ├── NotificationHelper.kt              // API 26+ channels, VISIBILITY_PRIVATE, summary cap (>3), FLAG_IMMUTABLE deep links
 │   ├── ReminderReceiver.kt                // Non-exported internal alarm receiver
