@@ -467,7 +467,7 @@
     <string name="a11y_settings_title">Accessibility</string>
     <string name="a11y_settings_intro">Adjust text size, display contrast, focus outlines, layout clarity, and motion to suit your comfort. Changes apply immediately and stay saved on this device.</string>
     <string name="a11y_settings_row_summary">Text %1$d%% • %2$s</string>
-    <string name="a11y_text_scale_title">Text size &amp; scaling</string>
+    <string name="a11y_text_scale_title">Text Size &amp; Scaling</string>
     <string name="a11y_text_scale_following_system">Active text size: %1$d%% (Following system)</string>
     <string name="a11y_text_scale_custom_value">Active text size: %1$d%% (App setting: %2$d%%)</string>
     <string name="a11y_system_scale_note">Device system font scale: %1$d%%</string>
@@ -483,14 +483,14 @@
     <string name="a11y_text_preview_body">Body text and labels scale evenly across every screen up to 200% without clipping buttons or important dates.</string>
     <string name="a11y_respect_system_larger_title">Respect larger system text size</string>
     <string name="a11y_respect_system_larger_desc">Avoid shrinking text below your device accessibility font setting when enabled</string>
-    <string name="a11y_display_section_title">Display &amp; readability</string>
+    <string name="a11y_display_section_title">Display &amp; Readability</string>
     <string name="a11y_increased_readability_title">Increased text readability</string>
     <string name="a11y_increased_readability_desc">Use wider line spacing, stronger secondary ink, and bolder dividers</string>
     <string name="a11y_enhanced_focus_title">Enhanced focus indicators</string>
     <string name="a11y_enhanced_focus_desc">Show thicker high-contrast outlines when navigating with keyboard or Switch Access</string>
     <string name="a11y_simplified_layout_title">Simplified solid canvas</string>
     <string name="a11y_simplified_layout_desc">Replace background winter patterns with a clean solid surface for reduced visual clutter</string>
-    <string name="a11y_motion_section_title">Motion &amp; animations</string>
+    <string name="a11y_motion_section_title">Motion &amp; Animations</string>
     <string name="a11y_system_motion_off">System setting: animations are currently turned off.</string>
     <string name="a11y_system_motion_on">System setting: standard animations are currently active.</string>
     <string name="a11y_motion_follow_system">Follow system setting</string>
@@ -499,9 +499,9 @@
     <string name="a11y_motion_always_reduce_desc">Replace moving loading indicators with immediate static status updates</string>
     <string name="a11y_motion_standard">Use standard transitions</string>
     <string name="a11y_motion_standard_desc">Keep standard progress indicator animations unless suppressed manually</string>
-    <string name="a11y_touch_support_title">Touch, keyboard &amp; Switch Access support</string>
+    <string name="a11y_touch_support_title">Touch, Keyboard &amp; Switch Access Support</string>
     <string name="a11y_touch_support_body">All FrostReady buttons, switches, chips, cards, and inputs enforce at least 48dp touch targets, support Tab/Enter/Space keyboard activation, avoid gesture-only actions, and restore focus after closing dialogs.</string>
-    <string name="a11y_reset_all_btn">Reset all accessibility settings</string>
+    <string name="a11y_reset_all_btn">Reset All Accessibility Settings</string>
     <string name="a11y_reset_done">Accessibility settings restored to defaults.</string>
     <string tools:ignore="PluralsCandidate" name="a11y_scale_updated_announce">Text size set to %1$d percent.</string>
     <string name="theme_pending_badge">Unsaved preview</string>
