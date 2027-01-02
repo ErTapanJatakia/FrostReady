@@ -183,7 +183,8 @@ class ResponsiveAndRussianLocalizationTest {
         assertEquals("Прогресс и статистика", ru.getString(R.string.stats_screen_title))
         assertEquals("Состояние запасов", ru.getString(R.string.inventory_status_title))
         assertEquals("Недавние действия", ru.getString(R.string.recent_activity))
-        assertEquals("Подготовьте дом.\\nВстречайте зиму уверенно.", ru.getString(R.string.tagline))
+        assertEquals("Подготовьте дом.\nВстречайте зиму уверенно.", ru.getString(R.string.tagline))
+        assertEquals("Сначала офлайн.\nВаши данные остаются только на этом устройстве.", ru.getString(R.string.splash_offline_badge))
     }
 
     @Test
