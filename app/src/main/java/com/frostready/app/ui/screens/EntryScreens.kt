@@ -102,8 +102,8 @@ object EntryScreens {
                     28
                 )
                 layoutParams = LinearLayout.LayoutParams(
-                    FrostTheme.dp(context, 235),
-                    FrostTheme.dp(context, 235)
+                    FrostTheme.dp(context, 236),
+                    FrostTheme.dp(context, 236)
                 ).apply {
                     gravity = Gravity.CENTER_HORIZONTAL
                     bottomMargin = FrostTheme.dp(context, 16)
