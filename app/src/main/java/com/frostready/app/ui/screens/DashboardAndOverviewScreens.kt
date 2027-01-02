@@ -572,7 +572,7 @@ object DashboardAndOverviewScreens {
             )
             rows.forEach { row ->
                 table.addView(android.widget.TableRow(ctx).apply {
-                    addView(cell(row.first, false, false))
+                    addView(cell(row.first, true, true))
                     addView(cell(row.second, false, false))
                     addView(cell(row.third, false, false))
                 })
