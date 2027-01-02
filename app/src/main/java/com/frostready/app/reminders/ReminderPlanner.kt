@@ -63,11 +63,12 @@ object ReminderPlanner {
             if (rec.done) continue
             val dueIso = DateUtils.normalizeIsoDateOrNull(rec.dueDate) ?: continue
             val days = DateUtils.daysUntil(dueIso, today) ?: continue
-            val kind = when {
-                days < 0L -> ReminderKind.OVERDUE
-                days == 0L -> ReminderKind.DUE_TODAY
-                days <= settings.upcomingDaysBefore.toLong() -> ReminderKind.UPCOMING
-                else -> null
+            // Only future-dated maintenance may generate reminders; same-day and overdue items are excluded.
+            if (days <= 0L) continue
+            val kind = if (days <= settings.upcomingDaysBefore.toLong()) {
+                ReminderKind.UPCOMING
+            } else {
+                null
             } ?: continue
             val key = buildKey(ReminderTargetType.MAINTENANCE, rec.id, kind, dueIso)
             active.add(ReminderItem(key, ReminderTargetType.MAINTENANCE, rec.id, rec.title, dueIso, kind))
