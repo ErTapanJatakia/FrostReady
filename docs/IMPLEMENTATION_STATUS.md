@@ -27,3 +27,18 @@
 - **`app/branding/WCAG-2._2-AA-Blue.png` & `WCAG-2._2-AA-Gold.png`**: Visually inspected; W3C WCAG 2.2 AA badge variants (blue and gold). Currently unused in Android resources.
 - **`docs/RELEASE_CHECKLIST.md`**: Records latest external CI verification (`run 48347063435`, commit `884074c95316e13927f1fd149483dc85384a7215`, dated `2026-12-09`, result: `success`) and lists 10 pending owner acceptance items on physical hardware / RuStore.
 - **`.build-outputs/app-debug.apk`**: Built artifact present from initial AI Studio migration verification.
+
+
+## 2 January 2027 — Post-merge final-candidate CI update
+
+The earlier local-workspace inspection note is retained as historical context. Live GitHub Actions verification subsequently completed on main commit 7b444ca676a24a4be80d4e4018f787ae363c1957 after PR #48 (cosmetic labels, Russian locale parity, and readiness summary table presentation) was merged.
+
+- Android CI run [53245497316](https://github.com/ErTapanJatakia/FrostReady/actions/runs/53245497316): PASS (build, unit tests, instrumentation compile, release lint, signed APK, identity/SDK/permission checks, signature verification, artifact upload).
+- Automated JVM/Robolectric unit tests: 69 passed, 0 failed, 0 skipped.
+- API 35 emulator instrumentation: 2 passed, 0 failed, 0 skipped (fresh database and v1-to-v3 migration).
+- Release lint report: 0 issues.
+- CodeQL 53245497343, OpenSSF Scorecard 53245497356, Dependency Graph 53245497392: PASS.
+- Signed APK artifact 18445016026; extracted size 1,671,163 bytes; SHA-256 cd0d3874b9bd6d28ab95d5f77f0f1aab39aa179e76651cf46f0170e2e22adbc2.
+- Package/version com.frostready.app / 1.0.0 (1); compile/target SDK 35; CI confirmed only POST_NOTIFICATIONS and RECEIVE_BOOT_COMPLETED permissions and successful APK signature verification.
+
+The build is ready for the owner's physical-device acceptance. This CI evidence does not replace physical acceptance, nor does it imply RuStore legal, listing, Console, or moderation completion.
