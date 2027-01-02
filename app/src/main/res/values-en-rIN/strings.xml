@@ -323,7 +323,7 @@
     <string name="data_mgmt_title">Data Management</string>
     <string name="data_mgmt_subtitle">Local JSON export, safe restore &amp; clear data</string>
     <string name="data_mgmt_summary_title">Local Storage Summary</string>
-    <string name="data_mgmt_summary_body">Tasks: %1$d • Supplies: %2$d • Maintenance: %3$d • Activity entries: %4$d • Stored on this device in the app's private SQLite database (not encrypted).</string>
+    <string name="data_mgmt_summary_body">Tasks: %1$d • Supplies: %2$d • Maintenance: %3$d • Activity entries: %4$d • Stored on this device in the app\'s private SQLite database (not encrypted).</string>
     <string name="data_mgmt_export_title">Export Local Backup (JSON)</string>
     <string name="data_mgmt_export_body">Save a readable, unencrypted UTF-8 JSON copy of your tasks, supplies, maintenance records, activity log, theme/language settings, and reminder timing to a folder you choose. Nothing is sent automatically.</string>
     <string name="data_mgmt_export_btn">Export Backup</string>
