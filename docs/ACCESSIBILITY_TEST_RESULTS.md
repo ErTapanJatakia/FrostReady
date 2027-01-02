@@ -7,7 +7,7 @@
 **Reported Test Execution Environment:** Android Robolectric SDK 35, OpenJDK 21, Gradle 9.3.1 (owner-provided test report).  
 **CI Build Environment:** Android SDK 35, Temurin OpenJDK 17, Gradle 8.13 via the repository wrapper.  
 **Build & Test Command:** `./gradlew :app:testDebugUnitTest :app:assembleDebug --no-daemon`  
-**Overall Test Result:** **ALL 64 TESTS PASSED (100% SUCCESS RATE, 0 FAILURES, 0 SKIPPED)**  
+**Historical accessibility suite result:** ALL 64 TESTS PASSED (see detailed suite inventory below). **Latest main-branch CI (2 January 2027): 69/69 unit tests and 2/2 API 35 instrumentation tests passed; 0 failures, errors or skips.**  
 
 ---
 
@@ -116,4 +116,17 @@ In accordance with Section 13 change control requirements, every WCAG 2.2 Level 
 
 - **Lead Auditor:** Er. Tapan Jatakia — WCAG Auditor
 - **Accessibility / WCAG contact:** `cyber.litigation.advisor@gmail.com` | `+91 9664332984` | `https://linktr.ee/ertapanjatakia`
-- **Audit Conclusion:** The codebase passes all 64 automated unit, integration, and accessibility tests. The engineering implementation meets all prerequisites for physical device verification.
+- **Audit Conclusion:** The 64-test accessibility suite recorded in this report passed. The latest main-branch CI run on 2 January 2027 additionally passed 69/69 unit tests and 2/2 API 35 database migration instrumentation tests. These results are automated evidence only; do not infer that the new final candidate has undergone owner physical-device acceptance.
+
+
+## 6. Latest main-branch regression evidence — 2 January 2027
+
+- Source commit: 7b444ca676a24a4be80d4e4018f787ae363c1957 (PR #48 merged; cosmetic UI/localisation/table presentation scope).
+- Android CI run: [53245497316](https://github.com/ErTapanJatakia/FrostReady/actions/runs/53245497316) — successful.
+- JVM/Robolectric: 69 tests, 0 failures, 0 errors, 0 skipped (JUnit XML reports independently counted across 10 test suites).
+- API 35 emulator: 2 instrumentation tests, 0 failures, 0 errors, 0 skipped. These cover fresh database schema health and migration of a real v1 database to v3 without losing household records.
+- Release lint: XML report contains 0 issues.
+- CodeQL, Scorecard and Dependency Graph checks all succeeded on the same main commit.
+- The current signed APK was built and its signature verification passed in CI. APK SHA-256: cd0d3874b9bd6d28ab95d5f77f0f1aab39aa179e76651cf46f0170e2e22adbc2.
+
+**Verification boundary:** automated tests and emulator instrumentation do not constitute physical TalkBack/Switch Access/keyboard or visual acceptance of this newly built APK. The previously recorded owner assessment for run #189 remains historical evidence and must not be transferred to this new candidate. Owner physical acceptance remains the final app-side gate.
