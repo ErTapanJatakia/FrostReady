@@ -47,11 +47,12 @@ object ReminderPlanner {
             if (task.done) continue
             val dueIso = DateUtils.normalizeIsoDateOrNull(task.dueDate) ?: continue
             val days = DateUtils.daysUntil(dueIso, today) ?: continue
-            val kind = when {
-                days < 0L -> ReminderKind.OVERDUE
-                days == 0L -> ReminderKind.DUE_TODAY
-                days <= settings.upcomingDaysBefore.toLong() -> ReminderKind.UPCOMING
-                else -> null
+            // Only future-dated work may generate reminders; same-day and overdue items are excluded.
+            if (days <= 0L) continue
+            val kind = if (days <= settings.upcomingDaysBefore.toLong()) {
+                ReminderKind.UPCOMING
+            } else {
+                null
             } ?: continue
             val key = buildKey(ReminderTargetType.TASK, task.id, kind, dueIso)
             active.add(ReminderItem(key, ReminderTargetType.TASK, task.id, task.title, dueIso, kind))
@@ -76,10 +77,12 @@ object ReminderPlanner {
         for (item in supplies) {
             val expiryIso = DateUtils.normalizeIsoDateOrNull(item.expiryDate) ?: continue
             val days = DateUtils.daysUntil(expiryIso, today) ?: continue
-            val kind = when {
-                days < 0L -> ReminderKind.EXPIRED
-                days <= settings.expiryDaysBefore.toLong() -> ReminderKind.EXPIRING_SOON
-                else -> null
+            // Already-expired supplies are not reminder candidates.
+            if (days <= 0L) continue
+            val kind = if (days <= settings.expiryDaysBefore.toLong()) {
+                ReminderKind.EXPIRING_SOON
+            } else {
+                null
             } ?: continue
             val key = buildKey(ReminderTargetType.SUPPLY, item.id, kind, expiryIso)
             active.add(ReminderItem(key, ReminderTargetType.SUPPLY, item.id, item.title, expiryIso, kind))
