@@ -203,11 +203,22 @@ class ReminderAndSecurityTest {
                 )
             ) as AppResult.Success).value.id
 
-            // Run 1: notifies all 3 items and schedules strictly future alarm
+            // Future-only policy: overdue task and same-day maintenance are excluded.
+            val futureTaskId = (repo.saveTask(
+                TaskDraft(
+                    title = "Insulate attic hatch",
+                    category = ReadinessCategory.HOME_PREP,
+                    priority = TaskPriority.MEDIUM,
+                    dueDate = "2026-12-16"
+                )
+            ) as AppResult.Success).value.id
+
+            // Run 1: only the future task and future-expiry supply are notified.
             val run1 = reconciler.reconcile(allowNotifyNow = true)
             assertFalse(run1.errorOccurred)
-            assertEquals(3, run1.activeItemCount)
-            assertEquals(3, run1.notifiedCount)
+            assertEquals(2, run1.activeItemCount)
+            assertEquals(2, run1.notifiedCount)
+            assertTrue(notif.notifiedItems.all { it.kind == ReminderKind.UPCOMING || it.kind == ReminderKind.EXPIRING_SOON })
             assertNotNull(alarm.lastTriggerMs)
             assertTrue(alarm.lastTriggerMs!! > clock.millis())
 
@@ -219,6 +230,7 @@ class ReminderAndSecurityTest {
 
             // Complete task & delete maintenance & change supply expiry far ahead -> all 3 become stale & cancelled
             repo.setTaskDone(taskId, true)
+            repo.setTaskDone(futureTaskId, true)
             repo.deleteMaintenance(maintId)
             repo.saveSupply(
                 SupplyDraft(
@@ -232,15 +244,16 @@ class ReminderAndSecurityTest {
 
             val run3 = reconciler.reconcile(allowNotifyNow = true)
             assertEquals(0, run3.activeItemCount)
-            assertEquals(3, run3.cancelledCount)
-            assertEquals(3, notif.cancelledKeys.size)
+            assertEquals(2, run3.cancelledCount)
+            assertEquals(2, notif.cancelledKeys.size)
 
-            // Re-add overdue task with denied permission -> zero notification crashes or spam
+            // Re-add an overdue task with denied permission: it remains excluded from reminders.
             repo.saveTask(TaskDraft(title = "Test alarm", category = ReadinessCategory.SAFETY, dueDate = "2026-12-10"))
             notif.permitted = false
             notif.notifiedItems.clear()
             val run4 = reconciler.reconcile(allowNotifyNow = true)
             assertFalse(run4.notificationsPermitted)
+            assertEquals(0, run4.activeItemCount)
             assertEquals(0, run4.notifiedCount)
 
             // Disable reminders globally -> cancels scheduled alarms
