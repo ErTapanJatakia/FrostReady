@@ -296,16 +296,18 @@ object DashboardAndOverviewScreens {
                 gravity = Gravity.CENTER
                 setPadding(0, FrostUi.dp(ctx, 6), 0, FrostUi.dp(ctx, 4))
             })
+            // The explanatory status remains centred; numbered details are left aligned for scanning.
             addView(FrostUi.labelText(ctx, p, incompleteSummary, sizeSp = 13f).apply {
-                gravity = Gravity.CENTER
-                setPadding(0, FrostUi.dp(ctx, 2), 0, FrostUi.dp(ctx, 6))
+                gravity = Gravity.START or Gravity.CENTER_VERTICAL
+                setPadding(FrostUi.dp(ctx, 8), FrostUi.dp(ctx, 2), FrostUi.dp(ctx, 8), FrostUi.dp(ctx, 6))
             })
             addView(FrostUi.labelText(ctx, p, ctx.getString(R.string.readiness_formula_note), sizeSp = 13f).apply {
-                gravity = Gravity.CENTER
+                gravity = Gravity.START or Gravity.CENTER_VERTICAL
+                setPadding(FrostUi.dp(ctx, 8), 0, FrostUi.dp(ctx, 8), 0)
             })
         })
 
-        // Textual tabular representation of readiness data for assistive tools
+        // Structured, bordered readiness table with semantic row/column headers.
         addReadinessTableCard(rc, container, snap, hasActiveData)
 
         // Pillar breakdown cards
@@ -549,7 +551,13 @@ object DashboardAndOverviewScreens {
             fun cell(value: String, header: Boolean, centered: Boolean): android.widget.TextView =
                 FrostUi.bodyText(ctx, p, value, sizeSp = if (header) 12f else 13f, bold = header).apply {
                     gravity = if (centered) Gravity.CENTER else Gravity.START or Gravity.CENTER_VERTICAL
-                    setPadding(FrostUi.dp(ctx, 6), FrostUi.dp(ctx, 8), FrostUi.dp(ctx, 6), FrostUi.dp(ctx, 8))
+                    // A 1dp stroke is approximately 0.75pt: clear, compact cell boundaries.
+                    background = android.graphics.drawable.GradientDrawable().apply {
+                        setColor(p.surface)
+                        setStroke(FrostUi.dp(ctx, 1), p.outline)
+                    }
+                    setPadding(FrostUi.dp(ctx, 8), FrostUi.dp(ctx, 9), FrostUi.dp(ctx, 8), FrostUi.dp(ctx, 9))
+                    minHeight = FrostUi.dp(ctx, 40)
                 }
             val header = android.widget.TableRow(ctx)
             listOf(R.string.table_metric, R.string.table_weight, R.string.table_score).forEach {
@@ -564,7 +572,7 @@ object DashboardAndOverviewScreens {
             )
             rows.forEach { row ->
                 table.addView(android.widget.TableRow(ctx).apply {
-                    addView(cell(row.first, false, false))
+                    addView(cell(row.first, true, true))
                     addView(cell(row.second, false, false))
                     addView(cell(row.third, false, false))
                 })

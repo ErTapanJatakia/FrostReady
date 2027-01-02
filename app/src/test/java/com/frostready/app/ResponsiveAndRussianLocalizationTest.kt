@@ -106,6 +106,70 @@ class ResponsiveAndRussianLocalizationTest {
     }
 
     @Test
+    fun categoryAndReadinessLabels_matchThePolishedEnglishAndRussianLocales() {
+        val base = ApplicationProvider.getApplicationContext<Context>()
+        val en = LocaleHelper.wrapContext(base, LocaleMode.EN_IN)
+        val ru = LocaleHelper.wrapContext(base, LocaleMode.RU_RU)
+
+        val categories = listOf(
+            Triple(R.string.cat_home_prep, "Home Winter Preparation", "Подготовка дома к зиме"),
+            Triple(R.string.cat_heating, "Heating System Readiness", "Готовность системы отопления"),
+            Triple(R.string.cat_insulation, "Insulation & Draught Prevention", "Теплоизоляция и защита от сквозняков"),
+            Triple(R.string.cat_windows_doors, "Windows & Doors", "Окна и двери"),
+            Triple(R.string.cat_plumbing, "Plumbing & Freezing Prevention", "Водопровод и защита от замерзания"),
+            Triple(R.string.cat_electrical, "Electrical Preparedness", "Электрическая готовность и безопасность"),
+            Triple(R.string.cat_supplies, "Emergency Supplies", "Аварийные запасы"),
+            Triple(R.string.cat_clothing, "Winter Clothing & Essentials", "Зимняя одежда и необходимые вещи"),
+            Triple(R.string.cat_vehicle, "Vehicle Winter Preparedness", "Подготовка автомобиля к зиме"),
+            Triple(R.string.cat_outdoor, "Outdoor Property & Equipment", "Придомовая территория и уличное оборудование"),
+            Triple(R.string.cat_food_water, "Food & Water Preparedness", "Запасы продуктов и питьевой воды"),
+            Triple(R.string.cat_safety, "Safety & Emergency Planning", "Безопасность и планирование действий при чрезвычайных ситуациях")
+        )
+        categories.forEach { (id, english, russian) ->
+            assertEquals(english, en.getString(id))
+            assertEquals(russian, ru.getString(id))
+        }
+
+        val englishLabels = mapOf(
+            R.string.readiness to "Winter Readiness",
+            R.string.checklist to "Preparation Checklist",
+            R.string.inventory to "Winter Supplies",
+            R.string.maintenance to "Maintenance Records",
+            R.string.add_task to "Add Task",
+            R.string.add_supply to "Add Supply",
+            R.string.add_record to "Add Record",
+            R.string.overall_readiness to "Overall Readiness",
+            R.string.readiness_pillars_title to "Readiness Pillars",
+            R.string.category_progress to "Progress by Category",
+            R.string.filter_attention to "Needs Attention",
+            R.string.filter_expiring to "Expiring / Expired",
+            R.string.status_in_stock to "In Stock",
+            R.string.status_low_stock to "Low Stock",
+            R.string.status_out_of_stock to "Out of Stock",
+            R.string.status_expiring_soon to "Expiring / Expired",
+            R.string.readiness_level_strong to "Strong Readiness",
+            R.string.readiness_level_moderate to "Moderate Readiness",
+            R.string.readiness_level_attention to "Needs Attention",
+            R.string.a11y_readiness_table_title to "Readiness Data Summary"
+        )
+        englishLabels.forEach { (id, expected) -> assertEquals(expected, en.getString(id)) }
+
+        assertEquals("Готовность к зиме", ru.getString(R.string.readiness))
+        assertEquals("Список подготовки", ru.getString(R.string.checklist))
+        assertEquals("Зимние запасы", ru.getString(R.string.inventory))
+        assertEquals("История обслуживания", ru.getString(R.string.maintenance))
+        assertEquals("Добавить задачу", ru.getString(R.string.add_task))
+        assertEquals("Добавить запас", ru.getString(R.string.add_supply))
+        assertEquals("Добавить запись", ru.getString(R.string.add_record))
+        assertEquals("Общая готовность", ru.getString(R.string.overall_readiness))
+        assertEquals("Составляющие готовности", ru.getString(R.string.readiness_pillars_title))
+        assertEquals("Прогресс по категориям", ru.getString(R.string.category_progress))
+        assertEquals("Истекает / Просрочено", ru.getString(R.string.filter_expiring))
+        assertEquals("Истекает / Просрочено", ru.getString(R.string.status_expiring_soon))
+        assertEquals("Сводка данных о готовности", ru.getString(R.string.a11y_readiness_table_title))
+    }
+
+    @Test
     fun everyRussianStringResource_isLocalizedOrIntentionallyLanguageNeutral() {
         val base = ApplicationProvider.getApplicationContext<Context>()
         val en = LocaleHelper.wrapContext(base, LocaleMode.EN_IN)

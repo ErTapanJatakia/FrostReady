@@ -123,8 +123,8 @@
     <string name="filter_completed">Completed</string>
     <string name="filter_overdue">Overdue</string>
     <string name="filter_high_priority">High priority</string>
-    <string name="filter_attention">Needs attention</string>
-    <string name="filter_expiring">Expiring / expired</string>
+    <string name="filter_attention">Needs Attention</string>
+    <string name="filter_expiring">Expiring / Expired</string>
     <string name="description_hint">Description (optional)</string>
     <string name="subcategory_hint">Subcategory (optional)</string>
     <string name="min_stock_hint">Minimum stock level (optional)</string>
@@ -393,7 +393,7 @@
     <string name="help_h1">Getting started with tasks</string>
     <string name="help_p1">Open Categories to browse all 12 winter areas or tap Checklist to see everything. Tap any task to view notes, edit details, or mark it complete. Your readiness percentage updates automatically.</string>
     <string name="help_h2">Managing supplies &amp; maintenance</string>
-    <string name="help_p2">Use Supplies to track stock levels and expiry dates; low or expired items appear under Needs attention. Use Maintenance for heating checks, filters, or vehicle servicing — recurring items schedule the next date automatically when marked done.</string>
+    <string name="help_p2">Use Supplies to track stock levels and expiry dates; low or expired items appear under Needs Attention. Use Maintenance for heating checks, filters, or vehicle servicing — recurring items schedule the next date automatically when marked done.</string>
     <string name="help_h3">Troubleshooting reminders</string>
     <string name="help_p3">If reminders do not appear:\n1. Open Settings → Local reminders and confirm they are enabled.\n2. Allow notification permission.\n3. Check your phone’s battery optimization settings for FrostReady.\n4. Remember, reminders use flexible inexact timing to save battery.</string>
     <string name="help_h4">Changing language or theme</string>
