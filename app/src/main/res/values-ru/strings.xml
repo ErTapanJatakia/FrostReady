@@ -499,9 +499,9 @@
     <string name="a11y_motion_always_reduce_desc">Заменять движущиеся индикаторы статичным статусом</string>
     <string name="a11y_motion_standard">Стандартные переходы</string>
     <string name="a11y_motion_standard_desc">Использовать стандартные индикаторы прогресса</string>
-    <string name="a11y_touch_support_title">Касание, клавиатура и Switch Access</string>
+    <string name="a11y_touch_support_title">Поддержка сенсорного управления, клавиатуры и Switch Access</string>
     <string name="a11y_touch_support_body">Все кнопки, переключатели, карточки и поля ввода в FrostReady имеют область нажатия не менее 48dp, поддерживают навигацию Tab/Enter/Space, не требуют сложных жестов и возвращают фокус после закрытия диалогов.</string>
-    <string name="a11y_reset_all_btn">Сбросить все настройки доступности</string>
+    <string name="a11y_reset_all_btn">Сбросить все настройки специальных возможностей</string>
     <string name="a11y_reset_done">Настройки доступности сброшены по умолчанию.</string>
     <string name="a11y_scale_updated_announce">Размер текста установлен на %1$d процентов.</string>
     <string name="theme_pending_badge">Предпросмотр (не применено)</string>
