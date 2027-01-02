@@ -112,9 +112,6 @@ class LaunchOnboardingInsetsTest {
         // Requested splash sequence: logo, title/tagline, countdown, WCAG badge, offline reassurance.
         val stack = logo.parent as ViewGroup
         assertEquals(stack, badge.parent)
-        val appName = splash.findViewWithTag<View>(EntryScreens.TAG_SPLASH_APP_NAME)
-        val tagline = splash.findViewWithTag<View>(EntryScreens.TAG_SPLASH_TAGLINE)
-        val offlineNote = splash.findViewWithTag<View>(EntryScreens.TAG_SPLASH_OFFLINE_NOTE)
         val tapHintIndex = stack.indexOfChild(tapHint)
         assertTrue("App name must follow the logo", stack.indexOfChild(appName) > stack.indexOfChild(logo))
         assertTrue("Tagline must follow the app name", stack.indexOfChild(tagline) > stack.indexOfChild(appName))
