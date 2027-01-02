@@ -201,7 +201,7 @@ class ResponsiveAndRussianLocalizationTest {
         assertEquals("Russian tips must not contain blank entries", russianTips.size, russianTips.count { it.isNotBlank() })
         assertEquals("English tips should be distinct", englishTips.size, englishTips.toSet().size)
         assertEquals("Russian tips should be distinct", russianTips.size, russianTips.toSet().size)
-        assertNotEquals("Russian tips must not fall back to English", englishTips.first(), russianTips.first())
+        assertTrue("Russian tips must not fall back to English", englishTips.first() != russianTips.first())
         assertEquals(10_000L, com.frostready.app.ui.screens.EntryScreens.WINTER_TIP_ROTATION_INTERVAL_MS)
     }
 
