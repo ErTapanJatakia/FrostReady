@@ -700,8 +700,6 @@ object SettingsAndInfoScreens {
             infoSection(rc, container, ctx.getString(headRes), ctx.getString(bodyRes), justifyBody = true)
         }
 
-        addPublisherContactButtons(rc, container)
-
         container.addView(FrostUi.settingsRow(
             ctx, p, R.drawable.ic_info,
             ctx.getString(R.string.data_mgmt_title),
@@ -718,24 +716,19 @@ object SettingsAndInfoScreens {
         val p = rc.palette
         val st = rc.state
 
-        // Storage summary card
-        container.addView(FrostUi.card(ctx, p, paddingDp = 16, marginBottomDp = 12).apply {
-            addView(FrostUi.bodyText(
-                ctx, p,
-                ctx.getString(R.string.data_mgmt_summary_title),
-                sizeSp = 16f, bold = true, bottomPaddingDp = 6
-            ).apply { A11yHelper.setHeading(this) })
-            addView(FrostUi.bodyText(
-                ctx, p,
-                ctx.getString(
-                    R.string.data_mgmt_summary_body,
-                    st.tasks.size,
-                    st.supplies.size,
-                    st.maintenance.size,
-                    st.activityCount
-                ),
-                color = p.textSecondary, sizeSp = 14f
-            ).apply { A11yHelper.setPoliteLiveRegion(this) })
+        // Compact, visually distinct local-storage summary card.
+        container.addView(FrostUi.card(ctx, p, fillColor = p.surfaceVariant, strokeColor = p.outline, paddingDp = 18, marginBottomDp = 12).apply {
+            addView(FrostUi.bodyText(ctx, p, ctx.getString(R.string.data_mgmt_summary_title), sizeSp = 16f, bold = true, bottomPaddingDp = 8).apply {
+                gravity = Gravity.START
+                A11yHelper.setHeading(this)
+            })
+            addView(FrostUi.bodyText(ctx, p, ctx.getString(
+                R.string.data_mgmt_summary_body, st.tasks.size, st.supplies.size, st.maintenance.size, st.activityCount
+            ), color = p.textSecondary, sizeSp = 14f).apply {
+                gravity = Gravity.START
+                justifyParagraph(this)
+                A11yHelper.setPoliteLiveRegion(this)
+            })
         })
 
         // Export card
@@ -744,12 +737,12 @@ object SettingsAndInfoScreens {
                 ctx, p,
                 ctx.getString(R.string.data_mgmt_export_title),
                 sizeSp = 16f, bold = true, bottomPaddingDp = 6
-            ).apply { A11yHelper.setHeading(this) })
+            ).apply { gravity = Gravity.START; A11yHelper.setHeading(this) })
             addView(FrostUi.bodyText(
                 ctx, p,
                 ctx.getString(R.string.data_mgmt_export_body),
                 color = p.textSecondary, sizeSp = 14f, bottomPaddingDp = 12
-            ))
+            ).apply { gravity = Gravity.START; justifyParagraph(this) })
             addView(FrostUi.primaryButton(ctx, p, ctx.getString(R.string.data_mgmt_export_btn)) {
                 rc.actions.exportBackup()
             }.apply {
@@ -765,12 +758,12 @@ object SettingsAndInfoScreens {
                 ctx, p,
                 ctx.getString(R.string.data_mgmt_restore_title),
                 sizeSp = 16f, bold = true, bottomPaddingDp = 6
-            ).apply { A11yHelper.setHeading(this) })
+            ).apply { gravity = Gravity.START; A11yHelper.setHeading(this) })
             addView(FrostUi.bodyText(
                 ctx, p,
                 ctx.getString(R.string.data_mgmt_restore_body),
                 color = p.textSecondary, sizeSp = 14f, bottomPaddingDp = 12
-            ))
+            ).apply { gravity = Gravity.START; justifyParagraph(this) })
             addView(FrostUi.secondaryButton(ctx, p, ctx.getString(R.string.data_mgmt_restore_btn)) {
                 rc.actions.importBackup()
             }.apply {
@@ -795,12 +788,12 @@ object SettingsAndInfoScreens {
                 ctx, p,
                 ctx.getString(R.string.data_mgmt_clear_title),
                 color = p.onErrorContainer, sizeSp = 16f, bold = true, bottomPaddingDp = 6
-            ).apply { A11yHelper.setHeading(this) })
+            ).apply { gravity = Gravity.START; A11yHelper.setHeading(this) })
             addView(FrostUi.bodyText(
                 ctx, p,
                 ctx.getString(R.string.data_mgmt_clear_body),
                 color = p.onErrorContainer, sizeSp = 14f, bottomPaddingDp = 12
-            ))
+            ).apply { gravity = Gravity.START; justifyParagraph(this) })
             addView(FrostUi.dangerButton(ctx, p, ctx.getString(R.string.data_mgmt_clear_btn)) {
                 rc.actions.clearAllLocalData()
             }.apply {
@@ -1179,11 +1172,11 @@ object SettingsAndInfoScreens {
                 setImageResource(R.drawable.ic_frostready_logo)
                 contentDescription = ctx.getString(R.string.app_name)
                 layoutParams = LinearLayout.LayoutParams(
-                    FrostTheme.dp(ctx, 76), FrostTheme.dp(ctx, 76)
+                    FrostTheme.dp(ctx, 114), FrostTheme.dp(ctx, 114)
                 ).apply { bottomMargin = FrostTheme.dp(ctx, 12) }
             })
-            addView(FrostUi.bodyText(ctx, p, ctx.getString(R.string.app_name), sizeSp = 22f, bold = true))
-            addView(FrostUi.labelText(ctx, p, ctx.getString(R.string.about_version_label, "1.0.0")))
+            addView(FrostUi.bodyText(ctx, p, ctx.getString(R.string.app_name), sizeSp = 22f, bold = true).apply { gravity = Gravity.CENTER })
+            addView(FrostUi.labelText(ctx, p, ctx.getString(R.string.about_version_label, "1.0.0")).apply { gravity = Gravity.CENTER })
             addView(FrostUi.bodyText(ctx, p, ctx.getString(R.string.about_purpose), sizeSp = 14f).apply {
                 gravity = Gravity.CENTER
                 setPadding(0, FrostTheme.dp(ctx, 10), 0, 0)
@@ -1191,8 +1184,7 @@ object SettingsAndInfoScreens {
         })
 
         infoSection(rc, container, ctx.getString(R.string.about_publisher_title), ctx.getString(R.string.about_publisher_body))
-        addPublisherContactButtons(rc, container)
-        infoSection(rc, container, ctx.getString(R.string.about_offline_title), ctx.getString(R.string.about_offline_body))
+        infoSection(rc, container, ctx.getString(R.string.about_offline_title), ctx.getString(R.string.about_offline_body), bodyGravity = Gravity.CENTER)
 
         container.addView(FrostUi.settingsRow(
             ctx, p, R.drawable.ic_shield_check,
@@ -1212,7 +1204,7 @@ object SettingsAndInfoScreens {
             ctx.getString(R.string.accessibility_subtitle)
         ) { rc.actions.navigate(ScreenRoute.AccessibilityStatement) })
 
-        infoSection(rc, container, ctx.getString(R.string.about_oss_title), ctx.getString(R.string.about_oss_body))
+        infoSection(rc, container, ctx.getString(R.string.about_oss_title), ctx.getString(R.string.about_oss_body), headingGravity = Gravity.START, justifyBody = true)
     }
 
     fun renderHelp(rc: ScreenRenderContext, container: LinearLayout) {
@@ -1251,7 +1243,8 @@ object SettingsAndInfoScreens {
         heading: String,
         body: String,
         headingGravity: Int = Gravity.START,
-        justifyBody: Boolean = false
+        justifyBody: Boolean = false,
+        bodyGravity: Int = Gravity.START
     ) {
         val ctx = rc.context
         val p = rc.palette
@@ -1261,36 +1254,18 @@ object SettingsAndInfoScreens {
                 A11yHelper.setHeading(this)
             })
             addView(FrostUi.bodyText(ctx, p, body, color = p.textSecondary, sizeSp = 14f).apply {
-                gravity = Gravity.START
-                if (justifyBody && android.os.Build.VERSION.SDK_INT >= 26) {
-                    justificationMode = android.graphics.text.LineBreaker.JUSTIFICATION_MODE_INTER_WORD
-                }
+                gravity = bodyGravity
+                if (justifyBody) justifyParagraph(this)
             })
         })
     }
 
-    private fun addPublisherContactButtons(rc: ScreenRenderContext, container: LinearLayout) {
-        val ctx = rc.context
-        val p = rc.palette
-        val buttons = listOf(
-            R.string.publisher_email_btn to PUBLISHER_MAILTO,
-            R.string.publisher_call_btn to PUBLISHER_TEL,
-            R.string.publisher_web_btn to PUBLISHER_WEB
-        )
-        for ((labelRes, uri) in buttons) {
-            container.addView(FrostUi.outlinedButton(ctx, p, ctx.getString(labelRes)) {
-                rc.actions.openExternalUri(uri)
-            }.apply {
-                layoutParams = LinearLayout.LayoutParams(
-                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT
-                ).apply { bottomMargin = FrostUi.dp(ctx, 8) }
-            })
+    @SuppressLint("InlinedApi") // TextView justification is available from API 26.
+    private fun justifyParagraph(textView: TextView) {
+        if (android.os.Build.VERSION.SDK_INT >= 26) {
+            textView.justificationMode = android.graphics.text.LineBreaker.JUSTIFICATION_MODE_INTER_WORD
         }
     }
-
-    private const val PUBLISHER_MAILTO = "mailto:cyber.litigation.advisor@gmail.com"
-    private const val PUBLISHER_TEL = "tel:+919664332984"
-    private const val PUBLISHER_WEB = "https://linktr.ee/ertapanjatakia"
 
     private fun numberField(
         rc: ScreenRenderContext,
