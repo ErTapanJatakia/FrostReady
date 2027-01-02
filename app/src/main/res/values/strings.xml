@@ -123,8 +123,8 @@
     <string name="filter_completed">Completed</string>
     <string name="filter_overdue">Overdue</string>
     <string name="filter_high_priority">High priority</string>
-    <string name="filter_attention">Needs attention</string>
-    <string name="filter_expiring">Expiring / expired</string>
+    <string name="filter_attention">Needs Attention</string>
+    <string name="filter_expiring">Expiring / Expired</string>
     <string name="description_hint">Description (optional)</string>
     <string name="subcategory_hint">Subcategory (optional)</string>
     <string name="min_stock_hint">Minimum stock level (optional)</string>
