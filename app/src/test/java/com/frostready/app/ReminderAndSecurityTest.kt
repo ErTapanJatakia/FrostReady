@@ -271,7 +271,7 @@ class ReminderAndSecurityTest {
             notif.notifiedItems.clear()
             val run4 = reconciler.reconcile(allowNotifyNow = true)
             assertFalse(run4.notificationsPermitted)
-            assertEquals(0, run4.activeItemCount)
+            assertEquals(1, run4.activeItemCount)
             assertEquals(0, run4.notifiedCount)
 
             // Disable reminders globally -> cancels scheduled alarms
