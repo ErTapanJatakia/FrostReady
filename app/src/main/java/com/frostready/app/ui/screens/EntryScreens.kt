@@ -25,6 +25,10 @@ object EntryScreens {
     const val TAG_SPLASH_LOGO = "splash_logo"
     const val TAG_SPLASH_WCAG_BADGE = "splash_wcag_badge"
     const val TAG_SPLASH_TAP_HINT = "splash_tap_to_continue"
+    const val TAG_SPLASH_APP_NAME = "splash_app_name"
+    const val TAG_SPLASH_TAGLINE = "splash_tagline"
+    const val TAG_SPLASH_OFFLINE_NOTE = "splash_offline_note"
+    const val WINTER_TIP_ROTATION_INTERVAL_MS = 10_000L
 
     const val TAG_ONBOARDING_ROOT = "onboarding_root"
     const val TAG_ONBOARDING_TOP_ROW = "onboarding_top_row"
@@ -81,6 +85,7 @@ object EntryScreens {
         val centerStack = LinearLayout(context).apply {
             orientation = LinearLayout.VERTICAL
             gravity = Gravity.CENTER_HORIZONTAL
+            translationY = -FrostTheme.dp(context, 18).toFloat()
             val maxW = if (context.resources.configuration.screenWidthDp >= 640) FrostTheme.dp(context, 520) else ViewGroup.LayoutParams.MATCH_PARENT
             layoutParams = LinearLayout.LayoutParams(maxW, ViewGroup.LayoutParams.WRAP_CONTENT)
 
@@ -98,8 +103,8 @@ object EntryScreens {
                     28
                 )
                 layoutParams = LinearLayout.LayoutParams(
-                    FrostTheme.dp(context, 168),
-                    FrostTheme.dp(context, 168)
+                    FrostTheme.dp(context, 235),
+                    FrostTheme.dp(context, 235)
                 ).apply {
                     gravity = Gravity.CENTER_HORIZONTAL
                     bottomMargin = FrostTheme.dp(context, 16)
@@ -118,8 +123,9 @@ object EntryScreens {
             addView(logoBadge)
 
             addView(TextView(context).apply {
+                tag = TAG_SPLASH_APP_NAME
                 text = context.getString(R.string.app_name)
-                textSize = 43f
+                textSize = 60.2f
                 setTypeface(typeface, Typeface.BOLD)
                 setTextColor(fgPrimary)
                 gravity = Gravity.CENTER
@@ -127,6 +133,7 @@ object EntryScreens {
             })
 
             addView(TextView(context).apply {
+                tag = TAG_SPLASH_TAGLINE
                 text = context.getString(R.string.tagline)
                 textSize = 16f
                 setTextColor(fgSecondary)
@@ -137,7 +144,7 @@ object EntryScreens {
             addView(TextView(context).apply {
                 tag = TAG_SPLASH_TAP_HINT
                 text = context.getString(R.string.splash_tap_to_continue, 5)
-                textSize = 14f
+                textSize = 19.6f
                 setTypeface(typeface, Typeface.BOLD)
                 setTextColor(fgPrimary)
                 gravity = Gravity.CENTER
@@ -188,6 +195,7 @@ object EntryScreens {
             })
 
             addView(TextView(context).apply {
+                tag = TAG_SPLASH_OFFLINE_NOTE
                 text = context.getString(R.string.splash_offline_badge)
                 textSize = 12f
                 setTextColor(fgSecondary)
