@@ -266,7 +266,7 @@ class ReminderAndSecurityTest {
             assertEquals(2, notif.cancelledKeys.size)
 
             // Re-add an overdue task with denied permission: it remains excluded from reminders.
-            repo.saveTask(TaskDraft(title = "Test alarm", category = ReadinessCategory.SAFETY, dueDate = "2026-12-10"))
+            repo.saveTask(TaskDraft(title = "Test alarm", category = ReadinessCategory.SAFETY, dueDate = "2026-12-16"))
             notif.permitted = false
             notif.notifiedItems.clear()
             val run4 = reconciler.reconcile(allowNotifyNow = true)
@@ -325,7 +325,7 @@ class ReminderAndSecurityTest {
         assertTrue(indiaNext > utcNow)
         assertTrue(londonNext > utcNow)
         assertTrue(londonNext < moscowNext)
-        assertEquals(ReminderKind.OVERDUE.isUrgent, true)
+        assertEquals(9, ReminderSettings().dailyCheckHour)
     }
 
     @Test
