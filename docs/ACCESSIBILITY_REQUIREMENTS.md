@@ -3,7 +3,7 @@
 **Application:** FrostReady (`com.frostready.app`)  
 **Conformance standard:** WCAG 2.2 Level AA, assessed alongside native Android accessibility practices  
 **Accessibility Auditor:** Er. Tapan Jatakia — Chartered Engineer and qualified WCAG Auditor  
-**Accessibility auditor:** Er. Tapan Jatakia — Chartered Engineer and qualified WCAG Auditor. The WCAG 2.2 Level AA assessment is complete and conformance is declared.
+**Accessibility Auditor:** Er. Tapan Jatakia — Chartered Engineer and qualified WCAG Auditor. The WCAG 2.2 Level AA assessment is complete and conformance is declared.
 
 ## 1. Core Engineering Requirements
 
