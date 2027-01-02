@@ -19,6 +19,8 @@ import com.frostready.app.ui.navigation.ScreenRoute
 
 object DashboardAndOverviewScreens {
 
+    const val WINTER_TIP_ROTATION_INTERVAL_MS = 10_000L
+
     fun renderDashboard(rc: ScreenRenderContext, container: LinearLayout) {
         val ctx = rc.context
         val p = rc.palette
