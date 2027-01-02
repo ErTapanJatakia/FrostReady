@@ -2,13 +2,13 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <string name="app_name">FrostReady</string>
     <string name="tagline">Prepare your home. Stay winter-ready.</string>
-    <string name="readiness">Winter readiness</string>
-    <string name="checklist">Preparation checklist</string>
-    <string name="maintenance">Maintenance records</string>
-    <string name="inventory">Winter supplies</string>
-    <string name="add_task">Add task</string>
-    <string name="add_supply">Add supply</string>
-    <string name="add_record">Add record</string>
+    <string name="readiness">Winter Readiness</string>
+    <string name="checklist">Preparation Checklist</string>
+    <string name="maintenance">Maintenance Records</string>
+    <string name="inventory">Winter Supplies</string>
+    <string name="add_task">Add Task</string>
+    <string name="add_supply">Add Supply</string>
+    <string name="add_record">Add Record</string>
     <string name="task_hint">Task or maintenance item</string>
     <string name="required_field">Please fill in this field.</string>
     <string name="supply_hint">Supply name</string>
@@ -86,14 +86,14 @@
     <string name="unit_bottle">bottle</string>
     <string name="unit_m">m</string>
     <string name="unit_other">other</string>
-    <string name="status_in_stock">In stock</string>
-    <string name="status_low_stock">Low stock</string>
-    <string name="status_out_of_stock">Out of stock</string>
-    <string name="status_expiring_soon">Expiring soon</string>
+    <string name="status_in_stock">In Stock</string>
+    <string name="status_low_stock">Low Stock</string>
+    <string name="status_out_of_stock">Out of Stock</string>
+    <string name="status_expiring_soon">Expiring / Expired</string>
     <string name="status_expired">Expired</string>
 
     <!-- Phase 2: Dashboard metrics & formula -->
-    <string name="overall_readiness">Overall readiness</string>
+    <string name="overall_readiness">Overall Readiness</string>
     <string name="readiness_formula_note" formatted="false">Readiness score is based on saved records:\n1. Tasks — 60% (weighted by priority).\n2. Maintenance — 20%.\n3. Supplies — 20%.\nEmpty sections are excluded.</string>
     <string name="metric_pending">Pending</string>
     <string name="metric_overdue">Overdue</string>
@@ -101,7 +101,7 @@
     <string name="metric_tasks_score">Tasks</string>
     <string name="metric_maintenance_score">Maintenance</string>
     <string name="metric_inventory_score">Inventory</string>
-    <string name="category_progress">Progress by category</string>
+    <string name="category_progress">Progress by Category</string>
     <string name="inventory_status_title">Inventory status</string>
     <string name="recent_activity">Recent activity</string>
     <string name="overdue_badge">Overdue</string>
@@ -123,8 +123,8 @@
     <string name="filter_completed">Completed</string>
     <string name="filter_overdue">Overdue</string>
     <string name="filter_high_priority">High priority</string>
-    <string name="filter_attention">Needs attention</string>
-    <string name="filter_expiring">Expiring / expired</string>
+    <string name="filter_attention">Needs Attention</string>
+    <string name="filter_expiring">Expiring / Expired</string>
     <string name="description_hint">Description (optional)</string>
     <string name="subcategory_hint">Subcategory (optional)</string>
     <string name="min_stock_hint">Minimum stock level (optional)</string>
@@ -222,7 +222,7 @@
     <string tools:ignore="PluralsCandidate" name="dashboard_completed_summary">%1$d of %2$d tasks completed</string>
     <string name="tap_for_breakdown">Tap to view full readiness breakdown</string>
     <string name="quick_actions">Quick actions</string>
-    <string name="readiness_pillars_title">Readiness pillars</string>
+    <string name="readiness_pillars_title">Readiness Pillars</string>
     <string name="pillar_empty">No items yet</string>
     <string name="categories_intro">Choose any of the 12 household winter-readiness categories to view or add tasks.</string>
     <string tools:ignore="PluralsCandidate" name="category_counts">%1$d of %2$d completed • %3$d overdue</string>
@@ -520,19 +520,19 @@
 
     <!-- Part 6-10 Accessibility: Readiness, Charts, Functional Areas, Onboarding & Reporting -->
     <string name="readiness_level_empty">No active items yet</string>
-    <string name="readiness_level_strong">Strong readiness</string>
-    <string name="readiness_level_moderate">Moderate readiness</string>
-    <string name="readiness_level_attention">Needs attention</string>
+    <string name="readiness_level_strong">Strong Readiness</string>
+    <string name="readiness_level_moderate">Moderate Readiness</string>
+    <string name="readiness_level_attention">Needs Attention</string>
     <string name="readiness_level_empty_desc">Add tasks, maintenance records, or supplies to calculate readiness.</string>
     <string name="readiness_level_strong_desc">Your tracked winter-readiness items are in good shape.</string>
     <string name="readiness_level_moderate_desc">Keep progressing through the remaining tasks and checks.</string>
     <string name="readiness_level_attention_desc">Start with overdue and high-priority items, then review supply alerts.</string>
     <string tools:ignore="PluralsCandidate" name="readiness_incomplete_summary">1. Pending tasks: %1$d (%2$d high priority).\n2. Overdue tasks: %3$d.\n3. Supply alerts: %4$d.</string>
-    <string name="readiness_all_clear_summary">1. Tasks: on track.\n2. Maintenance: on track.\n3. Supplies: on track.</string>
+    <string name="readiness_all_clear_summary">1. Tasks: On Track.\n2. Maintenance: On Track.\n3. Supplies: On Track.</string>
     <string tools:ignore="PluralsCandidate" name="a11y_readiness_chart_full">Overall winter readiness chart: weighted percentage across tasks (60%%), maintenance (20%%), and supplies (20%%) is %1$d percent (%2$s). Target is 80 percent.</string>
     <string tools:ignore="PluralsCandidate" name="a11y_progress_target_met">%1$s: %2$d percent, meets 80 percent target</string>
     <string tools:ignore="PluralsCandidate" name="a11y_progress_below_target">%1$s: %2$d percent, below 80 percent target</string>
-    <string name="a11y_readiness_table_title">Readiness data summary (text table)</string>
+    <string name="a11y_readiness_table_title">Readiness Data Summary</string>
     <string tools:ignore="PluralsCandidate" name="checklist_progress_summary">Progress: %1$d of %2$d completed (%3$d%%) • %4$d overdue</string>
     <string tools:ignore="PluralsCandidate" name="inventory_progress_summary">Inventory: %1$d total • %2$d low or out of stock • %3$d expiring or expired</string>
     <string tools:ignore="PluralsCandidate" name="maint_progress_summary">Maintenance: %1$d of %2$d completed • %3$d overdue</string>
