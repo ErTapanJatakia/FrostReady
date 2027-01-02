@@ -47,16 +47,16 @@
     <!-- Phase 2: 12 readiness categories -->
     <string name="cat_home_prep">Подготовка дома к зиме</string>
     <string name="cat_heating">Готовность системы отопления</string>
-    <string name="cat_insulation">Утепление и защита от сквозняков</string>
+    <string name="cat_insulation">Теплоизоляция и защита от сквозняков</string>
     <string name="cat_windows_doors">Окна и двери</string>
     <string name="cat_plumbing">Водопровод и защита от замерзания</string>
-    <string name="cat_electrical">Электробезопасность и готовность</string>
+    <string name="cat_electrical">Электрическая готовность и безопасность</string>
     <string name="cat_supplies">Аварийные запасы</string>
     <string name="cat_clothing">Зимняя одежда и необходимые вещи</string>
     <string name="cat_vehicle">Подготовка автомобиля к зиме</string>
-    <string name="cat_outdoor">Участок и уличное оборудование</string>
-    <string name="cat_food_water">Запасы еды и воды</string>
-    <string name="cat_safety">Безопасность и план действий</string>
+    <string name="cat_outdoor">Придомовая территория и уличное оборудование</string>
+    <string name="cat_food_water">Запасы продуктов и питьевой воды</string>
+    <string name="cat_safety">Безопасность и планирование действий при чрезвычайных ситуациях</string>
 
     <!-- Phase 2: Priorities -->
     <string name="priority_label">Приоритет</string>

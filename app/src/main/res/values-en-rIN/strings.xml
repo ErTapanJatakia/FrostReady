@@ -45,18 +45,18 @@
     <string name="footer_offline">FrostReady • Works offline • All data stays on this device</string>
 
     <!-- Phase 2: 12 readiness categories -->
-    <string name="cat_home_prep">Home winter preparation</string>
-    <string name="cat_heating">Heating system readiness</string>
-    <string name="cat_insulation">Insulation and draught prevention</string>
-    <string name="cat_windows_doors">Windows and doors</string>
-    <string name="cat_plumbing">Plumbing and freezing prevention</string>
-    <string name="cat_electrical">Electrical preparedness</string>
-    <string name="cat_supplies">Emergency supplies</string>
-    <string name="cat_clothing">Winter clothing and essentials</string>
-    <string name="cat_vehicle">Vehicle winter preparedness</string>
-    <string name="cat_outdoor">Outdoor property and equipment</string>
-    <string name="cat_food_water">Food and water preparedness</string>
-    <string name="cat_safety">Safety and emergency planning</string>
+    <string name="cat_home_prep">Home Winter Preparation</string>
+    <string name="cat_heating">Heating System Readiness</string>
+    <string name="cat_insulation">Insulation &amp; Draught Prevention</string>
+    <string name="cat_windows_doors">Windows &amp; Doors</string>
+    <string name="cat_plumbing">Plumbing &amp; Freezing Prevention</string>
+    <string name="cat_electrical">Electrical Preparedness</string>
+    <string name="cat_supplies">Emergency Supplies</string>
+    <string name="cat_clothing">Winter Clothing &amp; Essentials</string>
+    <string name="cat_vehicle">Vehicle Winter Preparedness</string>
+    <string name="cat_outdoor">Outdoor Property &amp; Equipment</string>
+    <string name="cat_food_water">Food &amp; Water Preparedness</string>
+    <string name="cat_safety">Safety &amp; Emergency Planning</string>
 
     <!-- Phase 2: Priorities -->
     <string name="priority_label">Priority</string>
