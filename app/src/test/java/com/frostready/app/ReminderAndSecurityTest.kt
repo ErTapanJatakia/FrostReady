@@ -265,7 +265,7 @@ class ReminderAndSecurityTest {
             assertEquals(2, run3.cancelledCount)
             assertEquals(2, notif.cancelledKeys.size)
 
-            // Re-add an overdue task with denied permission: it remains excluded from reminders.
+            // Re-add a future-dated task with denied permission: it must not notify without permission.
             repo.saveTask(TaskDraft(title = "Test alarm", category = ReadinessCategory.SAFETY, dueDate = "2026-12-16"))
             notif.permitted = false
             notif.notifiedItems.clear()
@@ -302,7 +302,7 @@ class ReminderAndSecurityTest {
 
         try {
             for (i in 1..5) {
-                repo.saveTask(TaskDraft(title = "Urgent item $i", category = ReadinessCategory.SAFETY, dueDate = "2026-12-10"))
+                repo.saveTask(TaskDraft(title = "Urgent item $i", category = ReadinessCategory.SAFETY, dueDate = "2026-12-16"))
             }
             val result = reconciler.reconcile(allowNotifyNow = true)
             assertEquals(5, result.activeItemCount)
