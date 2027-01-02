@@ -2,8 +2,8 @@
 
 **Application:** FrostReady (`com.frostready.app`)  
 **Release:** V1 / version 1.0.0 / versionCode 1  
-**Current source baseline:** `main` — `c94def9b86c75e5c899c67df10d9d9cb3fc30966` (PR #41 merged; Android CI run `53080491370` passed)  
-**Last updated:** 1 January 2027
+**Current source baseline:** `main` — `7b444ca676a24a4be80d4e4018f787ae363c1957` (PR #48 merged; Android CI run `53245497316` passed)  
+**Last updated:** 2 January 2027
 
 ## 1. Previously inspected main-branch CI evidence — run #205
 
@@ -162,3 +162,29 @@ The run #221 test reports confirm **64/64 unit tests passed and 2/2 API 35 instr
 
 This section supersedes the older run #221 entry as the current-main CI baseline. The older run-specific sections are retained as historical evidence. PR #41 was a maintenance/lint/test-resource change and did not intentionally alter the app's data model, permissions, package identity, SDK baseline or privacy flows. The current artifact is not RuStore approval. Focused owner acceptance of the current candidate, public policy URL verification, RuStore Console declaration, publisher legal-position decisions and final policy corrections, listing assets/metadata and moderation remain separate gates.
 
+
+
+## 13. Current final-candidate build — 2 January 2027
+
+**Workflow:** [Android CI run 53245497316](https://github.com/ErTapanJatakia/FrostReady/actions/runs/53245497316)  
+**Source commit:** 7b444ca676a24a4be80d4e4018f787ae363c1957 (PR #48 merged)  
+**Result:** PASS — build, unit tests, instrumentation-test compilation, release lint, signed APK build, package/SDK/permission checks, APK signature verification, artifact uploads, and API 35 emulator instrumentation all succeeded. CodeQL run 53245497343, Scorecard run 53245497356, and Dependency Graph run 53245497392 also succeeded.
+
+| Current candidate field | Verified value |
+|---|---|
+| GitHub artifact | FrostReady-release-signed |
+| Artifact ID | 18445016026 |
+| Extracted APK filename | app-release.apk |
+| APK size | 1,671,163 bytes |
+| APK SHA-256 | cd0d3874b9bd6d28ab95d5f77f0f1aab39aa179e76651cf46f0170e2e22adbc2 |
+| Artifact ZIP SHA-256 | c8326fd701f35bf91d3ee99e5d3004bae37d7559b80c832ee47e25b622d34193 |
+| Package / version | com.frostready.app, 1.0.0 / versionCode 1 |
+| SDK | compileSdk 35; targetSdk 35; project minSdk 23 |
+| Manifest permissions | POST_NOTIFICATIONS, RECEIVE_BOOT_COMPLETED only (as asserted by CI) |
+| APK signature | CI apksigner verify --verbose passed; one signer; v1 and v2 signatures verified |
+| Release lint | Empty XML issue report (0 lint issues) |
+| Automated tests | 69/69 unit tests and 2/2 API 35 instrumentation tests passed; 0 failures, errors or skips |
+
+The signed artifact was downloaded from GitHub Actions and its extracted APK SHA-256 was independently calculated in the working environment. The artifact ZIP checksum was also independently calculated. CI verified package/version, target SDK, the two declared permissions and APK signature. The repository's established release configuration retains the pinned release signing identity and backup-disabled configuration; this run's logs confirm the signature-verification step succeeded. Preserve the exact APK in the controlled release archive before GitHub artifact expiry.
+
+**Engineering decision:** the production-signed APK build is ready for owner physical-device acceptance. This does not mean RuStore submission is complete or approved. Owner review of the final candidate, public logged-out privacy URL, RuStore Console data-safety declaration, publisher legal decisions, listing media/metadata, and RuStore moderation remain separate gates. Do not claim legal clearance or store approval.
