@@ -236,11 +236,11 @@ object DashboardAndOverviewScreens {
                     if (!tipCard.isAttachedToWindow) return
                     tipIndex = (tipIndex + 1) % tipValues.size
                     tipBody.text = tipValues[tipIndex]
-                    tipCard.postDelayed(this, 10_000L)
+                    tipCard.postDelayed(this, WINTER_TIP_ROTATION_INTERVAL_MS)
                 }
             }
             tipCard.addOnAttachStateChangeListener(object : View.OnAttachStateChangeListener {
-                override fun onViewAttachedToWindow(v: View) { v.postDelayed(rotateTip, 10_000L) }
+                override fun onViewAttachedToWindow(v: View) { v.postDelayed(rotateTip, WINTER_TIP_ROTATION_INTERVAL_MS) }
                 override fun onViewDetachedFromWindow(v: View) { v.removeCallbacks(rotateTip) }
             })
         }
@@ -438,26 +438,31 @@ object DashboardAndOverviewScreens {
 
         addReadinessTableCard(rc, container, snap, hasActiveData)
 
-        // Inventory summary
+        // Inventory summary with clearly defined, accessible table-cell boundaries.
         val inv = snap.inventorySummary
         container.addView(FrostUi.sectionTitle(ctx, p, ctx.getString(R.string.inventory_status_title)))
         container.addView(FrostUi.card(ctx, p, paddingDp = 14).apply {
             val table = android.widget.TableLayout(ctx).apply { isStretchAllColumns = true }
-            fun addInventoryRow(label: String, value: Int, header: Boolean = false) {
+            fun inventoryCell(value: String, header: Boolean): android.widget.TextView =
+                FrostUi.bodyText(ctx, p, value, sizeSp = if (header) 12f else 13f, bold = header).apply {
+                    gravity = if (header) Gravity.CENTER else Gravity.START or Gravity.CENTER_VERTICAL
+                    background = android.graphics.drawable.GradientDrawable().apply {
+                        setColor(p.surface)
+                        // 1dp is approximately 0.75pt: crisp borders without visual heaviness.
+                        setStroke(FrostUi.dp(ctx, 1), p.outline)
+                    }
+                    setPadding(FrostUi.dp(ctx, 6), FrostUi.dp(ctx, 8), FrostUi.dp(ctx, 6), FrostUi.dp(ctx, 8))
+                    minHeight = FrostUi.dp(ctx, 40)
+                }
+            fun addInventoryRow(label: String, value: Int) {
                 table.addView(android.widget.TableRow(ctx).apply {
-                    addView(FrostUi.bodyText(ctx, p, label, sizeSp = if (header) 12f else 13f, bold = header).apply {
-                        gravity = if (header) Gravity.CENTER else Gravity.START or Gravity.CENTER_VERTICAL
-                        setPadding(FrostUi.dp(ctx, 6), FrostUi.dp(ctx, 8), FrostUi.dp(ctx, 6), FrostUi.dp(ctx, 8))
-                    })
-                    addView(FrostUi.bodyText(ctx, p, if (header) ctx.getString(R.string.table_value) else value.toString(), sizeSp = if (header) 12f else 13f, bold = header).apply {
-                        gravity = if (header) Gravity.CENTER else Gravity.START or Gravity.CENTER_VERTICAL
-                        setPadding(FrostUi.dp(ctx, 6), FrostUi.dp(ctx, 8), FrostUi.dp(ctx, 6), FrostUi.dp(ctx, 8))
-                    })
+                    addView(inventoryCell(label, false))
+                    addView(inventoryCell(value.toString(), false))
                 })
             }
             table.addView(android.widget.TableRow(ctx).apply {
-                addView(FrostUi.bodyText(ctx, p, ctx.getString(R.string.table_metric), sizeSp = 12f, bold = true).apply { gravity = Gravity.CENTER; setPadding(FrostUi.dp(ctx, 6), FrostUi.dp(ctx, 8), FrostUi.dp(ctx, 6), FrostUi.dp(ctx, 8)) })
-                addView(FrostUi.bodyText(ctx, p, ctx.getString(R.string.table_value), sizeSp = 12f, bold = true).apply { gravity = Gravity.CENTER; setPadding(FrostUi.dp(ctx, 6), FrostUi.dp(ctx, 8), FrostUi.dp(ctx, 6), FrostUi.dp(ctx, 8)) })
+                addView(inventoryCell(ctx.getString(R.string.table_metric), true))
+                addView(inventoryCell(ctx.getString(R.string.table_value), true))
             })
             addInventoryRow(ctx.getString(R.string.inv_total_items), inv.totalItems)
             addInventoryRow(ctx.getString(R.string.status_in_stock), inv.inStockCount)
