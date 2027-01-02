@@ -7,6 +7,7 @@ import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.RectF
 import android.graphics.Typeface
+import android.util.TypedValue
 import android.view.View
 import com.frostready.app.ui.theme.FrostPalette
 import com.frostready.app.ui.theme.FrostTheme
@@ -43,7 +44,11 @@ class ReadinessRingView(
         textAlign = Paint.Align.CENTER
         typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
         color = palette.textPrimary
-        textSize = 24f * context.resources.displayMetrics.scaledDensity
+        textSize = TypedValue.applyDimension(
+            TypedValue.COMPLEX_UNIT_SP,
+            24f,
+            context.resources.displayMetrics
+        )
     }
     private val arcRect = RectF()
 
