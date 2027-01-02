@@ -93,9 +93,21 @@ class LaunchOnboardingInsetsTest {
         val logo = splash.findViewWithTag<View>(EntryScreens.TAG_SPLASH_LOGO)
         val badge = splash.findViewWithTag<ImageView>(EntryScreens.TAG_SPLASH_WCAG_BADGE)
         val tapHint = splash.findViewWithTag<View>(EntryScreens.TAG_SPLASH_TAP_HINT)
+        val appName = splash.findViewWithTag<android.widget.TextView>(EntryScreens.TAG_SPLASH_APP_NAME)
+        val tagline = splash.findViewWithTag<android.widget.TextView>(EntryScreens.TAG_SPLASH_TAGLINE)
+        val offlineNote = splash.findViewWithTag<android.widget.TextView>(EntryScreens.TAG_SPLASH_OFFLINE_NOTE)
         assertNotNull("Splash logo missing", logo)
         assertNotNull("Splash WCAG badge missing", badge)
         assertNotNull("Splash tap hint missing", tapHint)
+        assertNotNull("Splash app name missing", appName)
+        assertNotNull("Splash tagline missing", tagline)
+        assertNotNull("Splash offline note missing", offlineNote)
+        assertTrue("Default logo size must increase by at least 40%", logo.measuredWidth >= px(ctx, 235))
+        assertEquals(60.2f, appName.textSize, 0.1f)
+        assertEquals(19.6f, (tapHint as android.widget.TextView).textSize, 0.1f)
+        assertEquals("Prepare your Home.\nStay Winter-ready.", tagline.text.toString())
+        assertEquals("Offline First.\nYour Data stays on this Device Only.", offlineNote.text.toString())
+        assertTrue("Splash content should sit slightly above vertical centre", (logo.parent as View).translationY < 0f)
 
         // Requested splash sequence: logo, title/tagline, countdown, WCAG badge, offline reassurance.
         val stack = logo.parent as ViewGroup
