@@ -228,9 +228,6 @@
     <string tools:ignore="PluralsCandidate" name="category_counts">%1$d of %2$d completed • %3$d overdue</string>
     <string name="stats_screen_title">Progress &amp; Statistics</string>
     <string name="stats_screen_subtitle">Scores, category breakdown, and recent activity</string>
-    <string name="inv_stats_line_1">Total items: %1$d • In stock: %2$d</string>
-    <string name="inv_stats_line_2">Low stock: %1$d • Out of stock: %2$d</string>
-    <string name="inv_stats_line_3">Expiring soon: %1$d • Expired: %2$d</string>
     <string name="task_detail_title">Task details</string>
     <string name="inventory_detail_title">Supply details</string>
     <string name="maintenance_detail_title">Maintenance details</string>
@@ -536,7 +533,6 @@
     <string tools:ignore="PluralsCandidate" name="a11y_progress_target_met">%1$s: %2$d percent, meets 80 percent target</string>
     <string tools:ignore="PluralsCandidate" name="a11y_progress_below_target">%1$s: %2$d percent, below 80 percent target</string>
     <string name="a11y_readiness_table_title">Readiness Data Summary</string>
-    <string name="a11y_readiness_table_row">%1$s (Weight: %2$s) • Score: %3$s • Target: 80%% • Status: %4$s</string>
     <string tools:ignore="PluralsCandidate" name="checklist_progress_summary">Progress: %1$d of %2$d completed (%3$d%%) • %4$d overdue</string>
     <string tools:ignore="PluralsCandidate" name="inventory_progress_summary">Inventory: %1$d total • %2$d low or out of stock • %3$d expiring or expired</string>
     <string tools:ignore="PluralsCandidate" name="maint_progress_summary">Maintenance: %1$d of %2$d completed • %3$d overdue</string>
