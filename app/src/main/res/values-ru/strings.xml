@@ -241,7 +241,7 @@
     <!-- Phase 4: Settings, reminders, theme & language -->
     <string name="settings_section_preferences">Предпочтения</string>
     <string name="settings_section_guidance">Подсказки</string>
-    <string name="settings_section_legal">Конфиденциальность, доступность и о программе</string>
+    <string name="settings_section_legal">Конфиденциальность, доступность и информация</string>
     <string name="replay_onboarding">Обзор возможностей</string>
     <string name="replay_onboarding_subtitle">Повторно открыть краткое знакомство с FrostReady</string>
     <string name="reminder_timing_title">Расписание напоминаний</string>
@@ -323,10 +323,10 @@
     <string name="data_mgmt_title">Управление данными</string>
     <string name="data_mgmt_subtitle">Локальный экспорт JSON, восстановление и очистка</string>
     <string name="data_mgmt_summary_title">Сводка локального хранилища</string>
-    <string name="data_mgmt_summary_body">Задач: %1$d • Запасов: %2$d • Обслуживание: %3$d • Событий журнала: %4$d\nХранится локально в закрытой незашифрованной SQLite (frostready.db v3).</string>
-    <string name="data_mgmt_export_title">Экспорт резервной копии (JSON)</string>
-    <string name="data_mgmt_export_body">Сохраните читаемую незашифрованную копию UTF-8 JSON (задачи, запасы, обслуживание, журнал, тема, язык и напоминания) в выбранную папку. Автоматической отправки нет.</string>
-    <string name="data_mgmt_export_btn">Экспортировать</string>
+    <string name="data_mgmt_summary_body">Задачи: %1$d • Запасы: %2$d • Обслуживание: %3$d • Записи журнала: %4$d\nДанные хранятся только на устройстве в закрытой базе SQLite приложения (без шифрования).</string>
+    <string name="data_mgmt_export_title">Экспорт локальной резервной копии (JSON)</string>
+    <string name="data_mgmt_export_body">Сохраните читаемую незашифрованную копию JSON в выбранную папку. В неё входят задачи, запасы, обслуживание, журнал, настройки темы и языка, а также расписание напоминаний. Данные не отправляются автоматически.</string>
+    <string name="data_mgmt_export_btn">Экспортировать резервную копию</string>
     <string name="data_mgmt_export_warning_title">Незашифрованная копия</string>
     <string name="data_mgmt_export_warning_body">Экспортируемый JSON-файл хранится в открытом виде и НЕ зашифрован. Любой, у кого есть доступ к файлу, сможет прочитать записи. Продолжить выбор места сохранения?</string>
     <string name="data_mgmt_export_success">Копия сохранена локально. Хотите дополнительно отправить этот файл через другое приложение?</string>
@@ -334,9 +334,9 @@
     <string name="data_mgmt_share_chooser">Отправить резервную копию FrostReady</string>
     <string name="data_mgmt_share_warning">При отправке читаемый файл передаётся другому приложению вне контроля FrostReady.</string>
     <string name="data_mgmt_export_failed">Не удалось сохранить файл. Ваши данные не изменились.</string>
-    <string name="data_mgmt_restore_title">Восстановление из копии (JSON)</string>
-    <string name="data_mgmt_restore_body">Выберите ранее сохранённый JSON-файл FrostReady. Приложение проверит файл и покажет количество записей до внесения изменений. Существующие записи никогда не заменяются молча.</string>
-    <string name="data_mgmt_restore_btn">Восстановить</string>
+    <string name="data_mgmt_restore_title">Восстановление из резервной копии</string>
+    <string name="data_mgmt_restore_body">Выберите ранее экспортированный файл FrostReady JSON. Приложение проверит файл и покажет количество записей до изменений. Существующие записи не заменяются без подтверждения.</string>
+    <string name="data_mgmt_restore_btn">Восстановить резервную копию</string>
     <string name="data_mgmt_restore_preview_title">Проверка перед восстановлением</string>
     <string name="data_mgmt_restore_preview_body">В файле:\n• Задач: %1$d\n• Запасов: %2$d\n• Обслуживание: %3$d\n• Событий журнала: %4$d\n\nВыберите «Объединить», чтобы сохранить текущие записи, или «Заменить всё», чтобы полностью перезаписать данные.</string>
     <string name="data_mgmt_restore_merge">Объединить</string>
@@ -346,9 +346,9 @@
     <string name="data_mgmt_restore_success">Восстановлено: задач %1$d, запасов %2$d, обслуживания %3$d (дубликатов пропущено: %4$d).</string>
     <string name="data_mgmt_restore_failed">Не удалось восстановить резервную копию. Текущие данные не изменены.</string>
     <string name="data_mgmt_backup_disabled_note">Автоматическое облачное копирование и перенос данных Android отключены (allowBackup=false).</string>
-    <string name="data_mgmt_clear_title">Очистить все локальные данные</string>
-    <string name="data_mgmt_clear_body">Безвозвратно удалить все задачи, запасы, историю обслуживания, журнал, состояние напоминаний и активные уведомления с этого устройства. Ранее экспортированные копии НЕ удаляются.</string>
-    <string name="data_mgmt_clear_btn">Очистить все данные</string>
+    <string name="data_mgmt_clear_title">Удалить все локальные данные</string>
+    <string name="data_mgmt_clear_body">Безвозвратно удаляются задачи, запасы, записи обслуживания, история действий, настройки напоминаний и активные уведомления на этом устройстве. Ранее экспортированные или отправленные копии за пределами приложения не удаляются.</string>
+    <string name="data_mgmt_clear_btn">Удалить все данные</string>
     <string name="data_mgmt_clear_confirm_1_title">Очистить все данные FrostReady?</string>
     <string name="data_mgmt_clear_confirm_1_body">Будут удалены все задачи, запасы, записи обслуживания, журнал и состояние напоминаний внутри приложения. Ранее сохранённые или отправленные копии останутся нетронутыми вне FrostReady.</string>
     <string name="data_mgmt_clear_confirm_2_title">Окончательное подтверждение</string>
@@ -384,9 +384,9 @@
     <string name="about_purpose">FrostReady помогает семье планировать, отслеживать и поддерживать всё необходимое для безопасной и тёплой зимы полностью офлайн.</string>
     <string name="about_publisher_title">Издатель и авторство</string>
     <string name="about_publisher_body">Издатель и аудитор доступности: Er. Tapan Jatakia\nЭлектронная почта: cyber.litigation.advisor@gmail.com\nТелефон: +91 9664332984\nСайт / профиль: https://linktr.ee/ertapanjatakia\nПакет: com.frostready.app\nОсновные языки: английский (Индия) и русский</string>
-    <string name="about_offline_title">Офлайн-гарантия</string>
+    <string name="about_offline_title">Гарантия автономной работы</string>
     <string name="about_offline_body">Без интернета, облачных аккаунтов, рекламы и сторонних трекеров. Вся информация остаётся локально на вашем устройстве.</string>
-    <string name="about_oss_title">Уведомления об открытом ПО</string>
+    <string name="about_oss_title">Уведомления об открытом программном обеспечении</string>
     <string name="about_oss_body">Создано с использованием Kotlin (Apache 2.0) и desugar_jdk_libs (GPL-2.0 с Classpath Exception). Локальные тесты используют JUnit 4 (EPL 1.0), AndroidX Test Core (Apache 2.0) и Robolectric (MIT).</string>
     <string name="help_screen_title">Справка и устранение неполадок</string>
     <string name="help_screen_subtitle">Краткое руководство по функциям и напоминаниям</string>
