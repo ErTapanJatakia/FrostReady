@@ -323,7 +323,7 @@
     <string name="data_mgmt_title">Управление данными</string>
     <string name="data_mgmt_subtitle">Локальный экспорт JSON, восстановление и очистка</string>
     <string name="data_mgmt_summary_title">Сводка локального хранилища</string>
-    <string name="data_mgmt_summary_body">Задачи: %1$d • Запасы: %2$d • Обслуживание: %3$d • Записи журнала: %4$d\nДанные хранятся только на устройстве в закрытой базе SQLite приложения (без шифрования).</string>
+    <string name="data_mgmt_summary_body">Задачи: %1$d • Запасы: %2$d • Обслуживание: %3$d • Записи журнала: %4$d • Данные хранятся только на устройстве в закрытой базе SQLite приложения (без шифрования).</string>
     <string name="data_mgmt_export_title">Экспорт локальной резервной копии (JSON)</string>
     <string name="data_mgmt_export_body">Сохраните читаемую незашифрованную копию JSON в выбранную папку. В неё входят задачи, запасы, обслуживание, журнал, настройки темы и языка, а также расписание напоминаний. Данные не отправляются автоматически.</string>
     <string name="data_mgmt_export_btn">Экспортировать резервную копию</string>
