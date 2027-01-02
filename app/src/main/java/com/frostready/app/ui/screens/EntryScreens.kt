@@ -28,7 +28,6 @@ object EntryScreens {
     const val TAG_SPLASH_APP_NAME = "splash_app_name"
     const val TAG_SPLASH_TAGLINE = "splash_tagline"
     const val TAG_SPLASH_OFFLINE_NOTE = "splash_offline_note"
-    const val WINTER_TIP_ROTATION_INTERVAL_MS = 10_000L
 
     const val TAG_ONBOARDING_ROOT = "onboarding_root"
     const val TAG_ONBOARDING_TOP_ROW = "onboarding_top_row"
