@@ -112,18 +112,18 @@ class ResponsiveAndRussianLocalizationTest {
         val ru = LocaleHelper.wrapContext(base, LocaleMode.RU_RU)
 
         val categories = listOf(
-            R.string.cat_home_prep to "Home Winter Preparation" to "Подготовка дома к зиме",
-            R.string.cat_heating to "Heating System Readiness" to "Готовность системы отопления",
-            R.string.cat_insulation to "Insulation & Draught Prevention" to "Теплоизоляция и защита от сквозняков",
-            R.string.cat_windows_doors to "Windows & Doors" to "Окна и двери",
-            R.string.cat_plumbing to "Plumbing & Freezing Prevention" to "Водопровод и защита от замерзания",
-            R.string.cat_electrical to "Electrical Preparedness" to "Электрическая готовность и безопасность",
-            R.string.cat_supplies to "Emergency Supplies" to "Аварийные запасы",
-            R.string.cat_clothing to "Winter Clothing & Essentials" to "Зимняя одежда и необходимые вещи",
-            R.string.cat_vehicle to "Vehicle Winter Preparedness" to "Подготовка автомобиля к зиме",
-            R.string.cat_outdoor to "Outdoor Property & Equipment" to "Придомовая территория и уличное оборудование",
-            R.string.cat_food_water to "Food & Water Preparedness" to "Запасы продуктов и питьевой воды",
-            R.string.cat_safety to "Safety & Emergency Planning" to "Безопасность и планирование действий при чрезвычайных ситуациях"
+            Triple(R.string.cat_home_prep, "Home Winter Preparation", "Подготовка дома к зиме"),
+            Triple(R.string.cat_heating, "Heating System Readiness", "Готовность системы отопления"),
+            Triple(R.string.cat_insulation, "Insulation & Draught Prevention", "Теплоизоляция и защита от сквозняков"),
+            Triple(R.string.cat_windows_doors, "Windows & Doors", "Окна и двери"),
+            Triple(R.string.cat_plumbing, "Plumbing & Freezing Prevention", "Водопровод и защита от замерзания"),
+            Triple(R.string.cat_electrical, "Electrical Preparedness", "Электрическая готовность и безопасность"),
+            Triple(R.string.cat_supplies, "Emergency Supplies", "Аварийные запасы"),
+            Triple(R.string.cat_clothing, "Winter Clothing & Essentials", "Зимняя одежда и необходимые вещи"),
+            Triple(R.string.cat_vehicle, "Vehicle Winter Preparedness", "Подготовка автомобиля к зиме"),
+            Triple(R.string.cat_outdoor, "Outdoor Property & Equipment", "Придомовая территория и уличное оборудование"),
+            Triple(R.string.cat_food_water, "Food & Water Preparedness", "Запасы продуктов и питьевой воды"),
+            Triple(R.string.cat_safety, "Safety & Emergency Planning", "Безопасность и планирование действий при чрезвычайных ситуациях")
         )
         categories.forEach { (id, english, russian) ->
             assertEquals(english, en.getString(id))
